@@ -1,0 +1,79 @@
+/* WineryUI · Modal — 墨色半透遮罩 + 发丝描边直角对话框：淡入 + 上浮 8px。令牌驱动，生态无关。 */
+.wui-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--winery-layout-base-unit) * 4);
+  background: rgba(28, 28, 28, 0.4);
+  animation: wui-modal-fade var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+.wui-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  width: 100%;
+  max-width: calc(var(--winery-layout-base-unit) * 48);
+  padding: calc(var(--winery-layout-base-unit) * 3);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border-strong);
+  animation: wui-modal-rise var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+.wui-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-modal__title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  line-height: var(--winery-text-heading-line-height);
+  color: var(--winery-text);
+}
+
+.wui-modal__close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: var(--winery-text-body-lg-size);
+  line-height: 1;
+  color: var(--winery-text-secondary);
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-modal__close:hover { color: var(--winery-text); }
+.wui-modal__close:focus-visible { outline: 2px solid var(--winery-text); outline-offset: 2px; }
+
+.wui-modal__body {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.wui-modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+@keyframes wui-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wui-modal-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-modal, .wui-modal__dialog { animation: none; }
+  .wui-modal__close { transition: none; }
+}

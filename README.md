@@ -48,7 +48,7 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 - [x] 四生态移植 — React ✓ / Vue ✓（SFC，共享 components/css/）/ Vanilla ✓（纯 HTML + 共享 CSS，零 JS）/ Flutter ✓（源码级 12 个 Dart 文件；本机无 SDK，编译验证待补）
 - [x] 第二风格包：dark-console v0.1.0 — tokens/themes/dark-console.json + styles/dark-console/STYLE.md；showcase 主题切换器（React/Vue 双挂载，localStorage 持久化，换 html data-winery-theme 即整页换肤
 - [x] 组件总清单：research/COMPONENT-MASTER-LIST.md —— 四库并集 101 个规范名，六类+其他/重型组件（分类取自 antd 概览页实测标题），P0(四库全有)=52；生成器 research/build-master-list.mjs 可重跑
-- [ ] 第一批高频组件 10 个（数据录入/反馈优先）：Radio / Select / Tooltip / Modal / Message / Alert / Progress / Tabs / Skeleton / Empty —— 四件套 + registry + showcase）
+- [x] 第一批高频组件 10 个（数据录入/反馈优先）：Radio / Select / Tooltip / Modal / Message / Alert / Progress / Tabs / Skeleton / Empty —— 四件套 + registry + showcase）
 
 ## 进展
 
@@ -59,4 +59,5 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 - 2026-12-09 · dark-console 风格包 v0.1.0 + 主题切换器：tokens/themes/dark-console.json（graphite.950 底 / 纸色发丝线 / wine.400 陈玫提亮 / mono 展示面 / 圆角 2–4px / 动效快一档）+ styles/dark-console/STYLE.md；showcase App.jsx 与 App.vue 各挂 ThemeSwitcher（documentElement 换 data-winery-theme + localStorage 持久化），切换器样式进 showcase.css 共享层。构建与 dump-dom 验证见提交。
 - 2026-12-09 · 组件库调研：Element Plus 83 / Ant Design 72 / Arco Design 70 / TDesign 67（均为实测链接 grep）/ designeer 目录 109 库；研究文件 research/COMPONENT-LIBS-SURVEY.md + research/*.txt 清单。结论：定位坐实为组件库+设计库形态，registry 复制粘贴 = shadcn 模式被验证；差距清单 = 每组件文档页 / 库级设计哲学章 / Figma 资源导出 / 图标库 / 主题定制器 / CLI / MCP 服务。
 - 2026-12-09 · 整体方案 PLAN.md：定位（组件库+设计库，差异化三件事）/ 现状盘点 / 调研结论 / 按来源的参考-学习清单（四大库各学各的强项 + designeer 学形态与基元）/ 差距三阶段路线（P0 组件总清单+第一批 8–10 组件，P1 文档+Figma+图标，P2 定制器+CLI+MCP）/ 执行机制 / 验收判据。
+- 2026-12-09 · P0 第一批 10/10 收口：Radio/RadioGroup、Alert、Select、Progress、Skeleton、Tooltip、Modal、Message、Tabs、Empty —— 每个四件套（css 共享层 + react + vue + flutter）+ registry.json + showcase 双区演示；构建零警告，dump-dom 计数断言全过。组件总数 21/21（第一批 10 + 既有 11）。
 - 2026-12-09 · P0.1 组件总清单：build-master-list.mjs 生成 COMPONENT-MASTER-LIST.md——四库并集 101（EP83/AN72/AR70/TD67 规范名去重），antd 概览页 8 类标题实测分类（通用6/布局11/导航10/数据录入29/数据展示26/反馈15/其他4），P0 四库全有 52 个，未归类 0；别名归并（dialog→modal、radio-group→radio、-v 虚拟列系→基名）。

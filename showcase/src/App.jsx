@@ -14,6 +14,11 @@ import Alert from "../../components/react/alert.jsx";
 import Select from "../../components/react/select.jsx";
 import Progress from "../../components/react/progress.jsx";
 import Skeleton from "../../components/react/skeleton.jsx";
+import Tooltip from "../../components/react/tooltip.jsx";
+import Modal from "../../components/react/modal.jsx";
+import Message from "../../components/react/message.jsx";
+import Tabs from "../../components/react/tabs.jsx";
+import Empty from "../../components/react/empty.jsx";
 import { useEffect, useState } from "react";
 
 const THEMES = [
@@ -36,6 +41,28 @@ function ThemeSwitcher({ slug, setSlug }) {
         </button>
       ))}
     </div>
+  );
+}
+
+function ModalDemo() {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>打开 Modal</Button>
+      <Modal
+        open={open}
+        title="确认发布"
+        onDismiss={() => setOpen(false)}
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setOpen(false)}>取消</Button>
+            <Button onClick={() => setOpen(false)}>确认</Button>
+          </>
+        }
+      >
+        发布后，风格包写入 db.json，Showcase 同步刷新。
+      </Modal>
+    </>
   );
 }
 
@@ -171,6 +198,34 @@ export default function App() {
           <Skeleton variant="title" />
           <Skeleton />
         </div>
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Tooltip · Tabs</SectionLabel>
+        <div className="showcase__form">
+          <Tooltip content="发丝描边浮层，hover 浮现">
+            <Button variant="outline">悬停看 Tooltip</Button>
+          </Tooltip>
+          <Tabs
+            defaultValue="design"
+            tabs={[
+              { value: "design", label: "设计", panel: "编辑纪律：四色板、零圆角、零阴影。" },
+              { value: "code", label: "工程", panel: "令牌单一真源；组件零字面值。" },
+              { value: "ops", label: "运营", panel: "换肤只换 data-winery-theme 属性。" },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Modal · Message · Empty</SectionLabel>
+        <div className="showcase__row">
+          <ModalDemo />
+        </div>
+        <Message type="success" autoClose={0}>已发布 · progress=72 落 db.json</Message>
+        <Empty description="暂无数据">
+          <Button>新建条目</Button>
+        </Empty>
       </section>
 
       <section className="showcase__section">

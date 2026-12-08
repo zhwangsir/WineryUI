@@ -14,6 +14,11 @@ import WuiAlert from "../../../components/vue/alert.vue";
 import WuiSelect from "../../../components/vue/select.vue";
 import WuiProgress from "../../../components/vue/progress.vue";
 import WuiSkeleton from "../../../components/vue/skeleton.vue";
+import WuiTooltip from "../../../components/vue/tooltip.vue";
+import WuiModal from "../../../components/vue/modal.vue";
+import WuiMessage from "../../../components/vue/message.vue";
+import WuiTabs from "../../../components/vue/tabs.vue";
+import WuiEmpty from "../../../components/vue/empty.vue";
 import { ref } from "vue";
 
 const THEMES = [
@@ -23,6 +28,7 @@ const THEMES = [
 
 const stored = localStorage.getItem("winery-theme");
 const slug = ref(stored || document.documentElement.getAttribute("data-winery-theme") || "editorial");
+const modalOpen = ref(false);
 
 function setTheme(s) {
   slug.value = s;
@@ -124,6 +130,41 @@ setTheme(slug.value);
         <WuiSkeleton />
       </div>
     </section>
+
+    <section class="showcase__section">
+      <WuiSectionLabel>Tooltip · Tabs · Vue</WuiSectionLabel>
+      <div class="showcase__form">
+        <WuiTooltip content="发丝描边浮层，hover 浮现">
+          <WuiButton variant="outline">悬停看 Tooltip</WuiButton>
+        </WuiTooltip>
+        <WuiTabs
+          :tabs="[
+            { value: 'design', label: '设计', panel: '编辑纪律：四色板、零圆角、零阴影。' },
+            { value: 'code', label: '工程', panel: '令牌单一真源；组件零字面值。' },
+          ]"
+          default-value="design"
+        />
+      </div>
+    </section>
+
+    <section class="showcase__section">
+      <WuiSectionLabel>Modal · Message · Empty · Vue</WuiSectionLabel>
+      <div class="showcase__form">
+        <WuiButton variant="outline" @click="modalOpen = true">打开 Modal</WuiButton>
+      </div>
+      <WuiEmpty description="暂无数据">
+        <WuiButton>新建条目</WuiButton>
+      </WuiEmpty>
+      <WuiMessage type="success" :auto-close="0">已发布 · progress=72 落 db.json</WuiMessage>
+    </section>
+
+    <WuiModal :open="modalOpen" title="确认发布" @dismiss="modalOpen = false">
+      <template #footer>
+        <WuiButton variant="outline" @click="modalOpen = false">取消</WuiButton>
+        <WuiButton @click="modalOpen = false">确认</WuiButton>
+      </template>
+      发布后，风格包写入 db.json，Showcase 同步刷新。
+    </WuiModal>
 
     <WuiDivider />
 

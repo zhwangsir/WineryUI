@@ -1,0 +1,47 @@
+/* WineryUI · Tabs — label 令牌页签 + 激活态墨黑下划线 2px。令牌驱动，生态无关。 */
+.wui-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  font-family: var(--winery-font-body);
+}
+
+.wui-tabs__list {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 4);
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.wui-tabs__tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  padding: calc(var(--winery-layout-base-unit) * 1) 0;
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+  transition:
+    color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+    border-bottom-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-tabs__tab:hover { color: var(--winery-text); }
+.wui-tabs__tab:focus-visible { outline: 2px solid var(--winery-text); outline-offset: 2px; }
+
+.wui-tabs__tab--active {
+  color: var(--winery-text);
+  border-bottom-color: var(--winery-text);
+}
+
+.wui-tabs__panel {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-tabs__tab { transition: none; }
+}

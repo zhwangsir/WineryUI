@@ -1,0 +1,39 @@
+/* WineryUI · Empty — 居中发丝圆环 + 说明 + 可选动作。令牌驱动，生态无关。 */
+.wui-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  padding: calc(var(--winery-layout-base-unit) * 8) calc(var(--winery-layout-base-unit) * 2);
+  text-align: center;
+  font-family: var(--winery-font-body);
+}
+
+.wui-empty__icon {
+  position: relative;
+  width: calc(var(--winery-layout-base-unit) * 10);
+  height: calc(var(--winery-layout-base-unit) * 10);
+  border-radius: 50%;
+  border: 1px solid var(--winery-border-strong);
+}
+
+.wui-empty__icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(var(--winery-layout-base-unit) * 4);
+  height: 1px;
+  background: var(--winery-text-muted);
+}
+
+.wui-empty__desc {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.wui-empty__action {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}

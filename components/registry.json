@@ -302,6 +302,66 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "发丝描边浮层：hover / focus-within 浮现，透明度 160ms。",
+      "dependencies": [],
+      "files": [
+        { "path": "components/react/tooltip.jsx", "type": "registry:ui" },
+        { "path": "components/vue/tooltip.vue", "type": "registry:ui" },
+        { "path": "components/css/tooltip.css", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal",
+      "description": "墨色半透遮罩 + 发丝描边直角对话框；淡入 + 上浮 8px。",
+      "dependencies": [],
+      "files": [
+        { "path": "components/react/modal.jsx", "type": "registry:ui" },
+        { "path": "components/vue/modal.vue", "type": "registry:ui" },
+        { "path": "components/css/modal.css", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "顶部居中吐司：发丝描边 + 左侧 2px 语义色；可自动关闭。",
+      "dependencies": [],
+      "files": [
+        { "path": "components/react/message.jsx", "type": "registry:ui" },
+        { "path": "components/vue/message.vue", "type": "registry:ui" },
+        { "path": "components/css/message.css", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "label 令牌页签 + 激活态墨黑下划线 2px；受控 / 非受控。",
+      "dependencies": [],
+      "files": [
+        { "path": "components/react/tabs.jsx", "type": "registry:ui" },
+        { "path": "components/vue/tabs.vue", "type": "registry:ui" },
+        { "path": "components/css/tabs.css", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "空状态：发丝圆环 + 说明 + 可选动作。",
+      "dependencies": [],
+      "files": [
+        { "path": "components/react/empty.jsx", "type": "registry:ui" },
+        { "path": "components/vue/empty.vue", "type": "registry:ui" },
+        { "path": "components/css/empty.css", "type": "registry:ui" }
+      ]
     }
   ]
 }

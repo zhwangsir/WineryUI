@@ -1,0 +1,44 @@
+/* WineryUI · Tooltip — 发丝描边浮层：hover / focus-within 浮现，透明度 160ms。令牌驱动，生态无关。 */
+.wui-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.wui-tooltip__content {
+  position: absolute;
+  bottom: calc(100% + calc(var(--winery-layout-base-unit) * 2));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border-strong);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--winery-motion-status-duration) var(--winery-motion-status-easing);
+}
+
+.wui-tooltip:hover .wui-tooltip__content,
+.wui-tooltip:focus-within .wui-tooltip__content {
+  opacity: 1;
+}
+
+.wui-tooltip__arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--winery-surface);
+  border-right: 1px solid var(--winery-border-strong);
+  border-bottom: 1px solid var(--winery-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-tooltip__content { transition: none; }
+}
