@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: "index.html",
         vanilla: "vanilla.html",
+        docs: "docs.html",
       },
     },
   },

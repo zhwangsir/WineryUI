@@ -1,0 +1,70 @@
+/* WineryUI docs page chrome — 全部令牌驱动，零字面值。 */
+.docs__title {
+  font-family: var(--winery-text-heading-family);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  line-height: var(--winery-text-heading-line-height);
+  margin: calc(var(--winery-layout-base-unit) * 2) 0 var(--winery-layout-base-unit);
+}
+.docs__desc {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  margin: 0 0 calc(var(--winery-layout-base-unit) * 2);
+  max-width: 640px;
+}
+.docs__demo {
+  margin: calc(var(--winery-layout-base-unit) * 3) 0;
+  padding: calc(var(--winery-layout-base-unit) * 3);
+  border: 1px solid var(--winery-border);
+}
+.docs__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--winery-text-body-size);
+  margin: calc(var(--winery-layout-base-unit) * 2) 0;
+}
+.docs__table th {
+  text-align: left;
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+  border-bottom: 1px solid var(--winery-border-strong);
+  padding: var(--winery-layout-base-unit) calc(var(--winery-layout-base-unit) * 1.5) var(--winery-layout-base-unit) 0;
+}
+.docs__table td {
+  border-bottom: 1px solid var(--winery-border);
+  padding: var(--winery-layout-base-unit) calc(var(--winery-layout-base-unit) * 1.5) var(--winery-layout-base-unit) 0;
+  vertical-align: top;
+  color: var(--winery-text-secondary);
+}
+.docs__table code {
+  font-family: var(--winery-font-mono, monospace);
+  color: var(--winery-text);
+}
+.docs__usage {
+  border-left: 2px solid var(--winery-text);
+  background: var(--winery-surface-alt);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  overflow-x: auto;
+  margin: calc(var(--winery-layout-base-unit) * 2) 0 0;
+}
+.docs__usage code {
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-body-size);
+  line-height: 1.6;
+  white-space: pre;
+  color: var(--winery-text);
+}
+.docs__skel {
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+}
+.docs__back {
+  display: inline-block;
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}

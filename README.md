@@ -61,4 +61,5 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 - 2026-12-09 · 整体方案 PLAN.md：定位（组件库+设计库，差异化三件事）/ 现状盘点 / 调研结论 / 按来源的参考-学习清单（四大库各学各的强项 + designeer 学形态与基元）/ 差距三阶段路线（P0 组件总清单+第一批 8–10 组件，P1 文档+Figma+图标，P2 定制器+CLI+MCP）/ 执行机制 / 验收判据。
 - 2026-12-09 · P0 第一批 10/10 收口：Radio/RadioGroup、Alert、Select、Progress、Skeleton、Tooltip、Modal、Message、Tabs、Empty —— 每个四件套（css 共享层 + react + vue + flutter）+ registry.json + showcase 双区演示；构建零警告，dump-dom 计数断言全过。组件总数 21/21（第一批 10 + 既有 11）。
 - 2026-12-09 · P1 开工：Figma Variables 导出脚本（scripts/build-figma-tokens.mjs，W3C DTCG $value/$type，双主题 → tokens/dist/figma/）+ docs/philosophy.md 设计哲学章（五原则/编辑纪律/换肤不漂移证明/配方总纲/验收判据）。
+- 2026-12-09 · P1 文档站：docs/manifest.json（21 组件元数据，props 签名源码核对，scripts/build-docs-manifest.mjs 可重跑）+ showcase 文档页 docs.html（live demo + props API 表 + 设计说明 + 用法片段，跟随主题切换）+ docs.css 全令牌驱动；vite 三入口构建。
 - 2026-12-09 · P0.1 组件总清单：build-master-list.mjs 生成 COMPONENT-MASTER-LIST.md——四库并集 101（EP83/AN72/AR70/TD67 规范名去重），antd 概览页 8 类标题实测分类（通用6/布局11/导航10/数据录入29/数据展示26/反馈15/其他4），P0 四库全有 52 个，未归类 0；别名归并（dialog→modal、radio-group→radio、-v 虚拟列系→基名）。
