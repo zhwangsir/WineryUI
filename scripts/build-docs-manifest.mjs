@@ -159,6 +159,13 @@ const components = [
     props: [P("description", "string", "—", "说明文字"), P("children", "ReactNode", "—", "动作插槽")],
     usage: '<Empty description="暂无数据">\n  <Button>新建条目</Button>\n</Empty>',
   },
+  {
+    name: "icon", title: "Icon", category: "通用",
+    description: "细线图标集：16 个描边图标，方端点直角接合，继承文字色。",
+    designNotes: "stroke = currentColor；strokeWidth 1.5；strokeLinecap square + linejoin miter——无圆角；viewBox 24；size 属性单位 px。",
+    props: [P("name", "图标名（16 种）", "—", "必填；见 docs 画廊"), P("size", "number", "20", "尺寸（px）"), P("strokeWidth", "number", "1.5", "描边宽度"), P("...rest", "svg 原生属性", "—", "透传")],
+    usage: '<Icon name="arrow-right" size={20} />',
+  },
 ];
 
 const doc = {

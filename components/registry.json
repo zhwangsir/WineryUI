@@ -362,6 +362,18 @@
         { "path": "components/vue/empty.vue", "type": "registry:ui" },
         { "path": "components/css/empty.css", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "细线图标集：16 枚描边图标，方端点直角接合，继承文字色。",
+      "dependencies": [],
+      "files": [
+        { "path": "components/react/icon.jsx", "type": "registry:ui" },
+        { "path": "components/vue/icon.vue", "type": "registry:ui" },
+        { "path": "components/css/icon.css", "type": "registry:ui" }
+      ]
     }
   ]
 }

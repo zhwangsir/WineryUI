@@ -1,0 +1,6 @@
+/* Icon — 细线图标：继承文字色（stroke=currentColor），方端点直角接合。 */
+.wui-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}

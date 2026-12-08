@@ -1,6 +1,6 @@
 {
   "generator": "scripts/build-docs-manifest.mjs（props 签名自 components/react/*.jsx 源码核对，2026-12-09）",
-  "count": 21,
+  "count": 22,
   "components": [
     {
       "name": "button",
@@ -661,6 +661,40 @@
         }
       ],
       "usage": "<Empty description=\"暂无数据\">\n  <Button>新建条目</Button>\n</Empty>"
+    },
+    {
+      "name": "icon",
+      "title": "Icon",
+      "category": "通用",
+      "description": "细线图标集：16 个描边图标，方端点直角接合，继承文字色。",
+      "designNotes": "stroke = currentColor；strokeWidth 1.5；strokeLinecap square + linejoin miter——无圆角；viewBox 24；size 属性单位 px。",
+      "props": [
+        {
+          "name": "name",
+          "type": "图标名（16 种）",
+          "default": "—",
+          "description": "必填；见 docs 画廊"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "20",
+          "description": "尺寸（px）"
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "default": "1.5",
+          "description": "描边宽度"
+        },
+        {
+          "name": "...rest",
+          "type": "svg 原生属性",
+          "default": "—",
+          "description": "透传"
+        }
+      ],
+      "usage": "<Icon name=\"arrow-right\" size={20} />"
     }
   ]
 }

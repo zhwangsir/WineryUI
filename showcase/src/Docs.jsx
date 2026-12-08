@@ -21,8 +21,16 @@ import { Modal } from "../../components/react/modal.jsx";
 import { Message } from "../../components/react/message.jsx";
 import { Tabs } from "../../components/react/tabs.jsx";
 import { Empty } from "../../components/react/empty.jsx";
+import { Icon } from "../../components/react/icon.jsx";
 
 const noop = (e) => e.preventDefault();
+
+const ICON_NAMES = [
+  "arrow-right", "arrow-left", "arrow-up", "arrow-down",
+  "chevron-down", "chevron-up", "close", "check",
+  "plus", "minus", "search", "menu",
+  "info", "warning", "calendar", "user",
+];
 
 function DocsModalDemo() {
   const [open, setOpen] = useState(false);
@@ -142,6 +150,16 @@ const demos = {
     <Empty description="暂无数据">
       <Button>新建条目</Button>
     </Empty>
+  ),
+  icon: (
+    <div className="docs__icons">
+      {ICON_NAMES.map((n) => (
+        <span key={n} className="docs__icon-cell">
+          <Icon name={n} size={20} />
+          <span className="docs__icon-name">{n}</span>
+        </span>
+      ))}
+    </div>
   ),
 };
 
