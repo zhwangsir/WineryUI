@@ -4,6 +4,14 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), vue()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        vanilla: "vanilla.html",
+      },
+    },
+  },
   server: { fs: { allow: [".."] }, port: 5198 },
   preview: { port: 5199 },
 });
