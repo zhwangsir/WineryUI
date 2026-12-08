@@ -1,0 +1,10 @@
+{
+  "name": "wineryui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "WineryUI — 个人 UI 组件库与前端风格库（tokens · styles · components · showcase · rules）",
+  "type": "module",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs"
+  }
+}

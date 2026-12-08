@@ -1,0 +1,23 @@
+/* WineryUI Tailwind v4 theme — generated. Usage: import into your CSS; themes switch via [data-winery-theme]. */
+@theme inline {
+  --color-bg: var(--winery-bg);
+  --color-surface: var(--winery-surface);
+  --color-surface-alt: var(--winery-surface-alt);
+  --color-border: var(--winery-border);
+  --color-border-strong: var(--winery-border-strong);
+  --color-text: var(--winery-text);
+  --color-text-secondary: var(--winery-text-secondary);
+  --color-text-muted: var(--winery-text-muted);
+  --color-accent: var(--winery-accent);
+  --color-accent-contrast: var(--winery-accent-contrast);
+  --color-focus: var(--winery-focus);
+  --color-danger: var(--winery-danger);
+  --color-success: var(--winery-success);
+  --color-warning: var(--winery-warning);
+  --font-display: var(--winery-font-display);
+  --font-body: var(--winery-font-body);
+  --radius-card: var(--winery-radius-card);
+  --radius-control: var(--winery-radius-control);
+  --radius-input: var(--winery-radius-input);
+  --radius-image: var(--winery-radius-image);
+}

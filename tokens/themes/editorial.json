@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "slug": "editorial",
+    "name": "编辑杂志风",
+    "nameEn": "Editorial",
+    "version": "0.1.0",
+    "theme": "light",
+    "basedOn": "stylekit editorial + style-atlas 动效节奏",
+    "description": "暖米纸上的衬线杂志版面。秩序来自字号级差、留白与一条发丝线，而不是分栏装饰；层次靠透明度与字距建立，深度靠留白与 1px 细线，不用阴影、不用圆角、不用渐变。全站唯一暖色点缀（陈玫）面积不超过一屏的 2%。",
+    "vibe": [
+      "杂志排版",
+      "衬线标题",
+      "优雅留白",
+      "网格系统",
+      "印刷感"
+    ]
+  },
+  "semantic": {
+    "color": {
+      "bg": "{color.paper.100}",
+      "surface": "{color.paper.50}",
+      "surface-alt": "{color.paper.200}",
+      "border": "rgba(28,28,28,0.10)",
+      "border-strong": "rgba(28,28,28,0.40)",
+      "text": "{color.ink.950}",
+      "text-secondary": "{color.graphite.500}",
+      "text-muted": "rgba(28,28,28,0.60)",
+      "accent": "{color.wine.600}",
+      "accent-contrast": "{color.paper.100}",
+      "focus": "{color.ink.950}",
+      "danger": "#a03c32",
+      "success": "#3f6f45",
+      "warning": "#8a6d1a"
+    },
+    "typography": {
+      "font-display": "{typography.font.serif}",
+      "font-body": "{typography.font.sans}",
+      "display": {
+        "family": "serif",
+        "weight": 400,
+        "size": "{typography.size.7xl}",
+        "lineHeight": 1.05,
+        "tracking": "-0.02em"
+      },
+      "heading-lg": {
+        "family": "serif",
+        "weight": 400,
+        "size": "{typography.size.5xl}",
+        "lineHeight": 1.1,
+        "tracking": "-0.02em"
+      },
+      "heading": {
+        "family": "serif",
+        "weight": 400,
+        "size": "{typography.size.4xl}",
+        "lineHeight": 1.2,
+        "tracking": "-0.01em"
+      },
+      "subheading": {
+        "family": "serif",
+        "weight": 400,
+        "size": "{typography.size.3xl}",
+        "lineHeight": 1.3
+      },
+      "body-lg": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "{typography.size.base}",
+        "lineHeight": 1.7
+      },
+      "body": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "{typography.size.sm}",
+        "lineHeight": 1.7
+      },
+      "label": {
+        "family": "sans-serif",
+        "weight": 500,
+        "size": "{typography.size.xs}",
+        "lineHeight": 1.4,
+        "tracking": "0.2em"
+      }
+    },
+    "spacing": {
+      "base-unit": "{spacing.2}",
+      "page-max-width": "1200px",
+      "section-gap": "{spacing.24}",
+      "card-padding": "{spacing.6}",
+      "element-gap": "{spacing.2}"
+    },
+    "radius": {
+      "card": "{radius.none}",
+      "control": "{radius.none}",
+      "input": "{radius.none}",
+      "image": "{radius.none}"
+    },
+    "shadow": {
+      "none": "none",
+      "hairline": "{shadow.hairline}"
+    },
+    "motion": {
+      "feedback": {
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.out}"
+      },
+      "navigation": {
+        "duration": "{motion.duration.normal}",
+        "easing": "{motion.easing.standard}"
+      },
+      "surface": {
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}"
+      },
+      "status": {
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.out}"
+      },
+      "underline": {
+        "duration": "{motion.duration.deliberate}",
+        "easing": "{motion.easing.emphasized}"
+      }
+    }
+  },
+  "components": {
+    "button": "主行动按钮（Contrast Lockup）：墨黑填充、纸色文字、1px 墨黑描边、直角。label 12px/500/全大写/字距 0.2em，padding 16px 32px。hover 填充与文字互换，过渡 200ms；focus-visible 2px 墨黑 outline、offset 2px。",
+    "link": "文字链接（Underline Text Link）：无填充无边框，12px 全大写 0.2em 字距。1px 下划线从右向左以 scale-x 0 起步，hover 从左展开到 1，500ms cubic-bezier(0.16,1,0.3,1)。",
+    "card": "文章卡片（Hairline Card）：顶部 1px 墨黑/10 边线，padding-top 24px，无圆角无阴影无背景。hover 边线加深到 /40（500ms），内部图片 1→1.02 慢速放大（600ms）。",
+    "section-label": "栏目标签（Section Label）：12px 全大写 0.2em 字距、石墨色，前置 24px×1px 墨黑横线，线与字间距 12px。除此之外不加任何装饰。",
+    "pull-quote": "引文（Pull Quote）：28–36px 衬线斜体、行高 1.3、左右缩进 24px、左侧 2px 墨黑竖线、上下留白 32px；引号用陈玫色，字号为正文 1.5 倍。"
+  },
+  "rules": {
+    "do": [
+      "标题用衬线、正文用无衬线，两者始终成对出现",
+      "用透明度构建灰度：文字 /60、/40，边框 /10，而不是引入新灰色",
+      "层次靠字号级差与留白；后退用石墨色，而不是缩小字号",
+      "陈玫色只用于引文标记与选中态，面积 ≤ 一屏 2%",
+      "动效只用 transform / opacity；短路径快、大容器慢；尊重 prefers-reduced-motion"
+    ],
+    "dont": [
+      "不用阴影分层（用 1px 发丝线与留白）",
+      "不用圆角与渐变",
+      "不引入第二个彩色强调",
+      "不在正文里用衬线",
+      "不用动画表达状态本身（状态用文字/图标说清）"
+    ]
+  }
+}
