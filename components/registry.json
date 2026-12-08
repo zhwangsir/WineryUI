@@ -1,0 +1,75 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "wineryui",
+  "homepage": "https://github.com/zhwangsir/wineryui",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Contrast Lockup 主行动按钮：墨黑填充、纸色文字、直角、大写 0.2em label；hover 反色（solid/outline）。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/button.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/button.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-link",
+      "type": "registry:ui",
+      "title": "TextLink",
+      "description": "Underline 文字链接：12px 大写；下划线 hover 展开 500ms emphasized。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/link.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/link.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "section-label",
+      "type": "registry:ui",
+      "title": "SectionLabel",
+      "description": "栏目标签：12px 全大写石墨色 + 前置 24px 墨黑横线。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/section-label.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/section-label.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hairline-card",
+      "type": "registry:ui",
+      "title": "HairlineCard",
+      "description": "发丝线卡片：顶部 1px 边线；hover 线加深 /10→/40，图片 1→1.02 慢速放大。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/hairline-card.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/hairline-card.css",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

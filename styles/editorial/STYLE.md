@@ -42,7 +42,7 @@
 | 即时反馈（按钮/开关） | 120–160ms | ease-out |
 | 导航与选择 | 180–240ms | standard |
 | 容器展开（抽屉/弹窗） | 240–320ms | emphasized |
-| 状态提示 | 160–220ms | ease-out |
+| 状态提示 | 160–220ms | ease-out |\n| 媒体缩放（卡片图片） | 600ms | emphasized |
 
 仅 transform/opacity；支持 prefers-reduced-motion。
 

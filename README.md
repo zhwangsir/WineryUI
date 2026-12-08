@@ -35,12 +35,16 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 
 | slug | 名称 | 状态 | 取材 |
 |---|---|---|---|
-| editorial | 编辑杂志风 | v0.1 草案 | stylekit.top/zh/styles/editorial · style-atlas |
+| editorial | 编辑杂志风 | v0.2 草案（组件配方 + 六档动效） | stylekit.top/zh/styles/editorial · style-atlas |
 
 ## 路线
 
 - [x] 资料调研（style-atlas / stylekit / uiskills / designeer / fehub / skills 生态）
 - [x] 仓库脚手架 + tokens 层 v0.1（base + editorial 主题 + 构建脚本）
-- [ ] 首个风格包定稿（用户拍板方向后打磨）
-- [ ] 核心 10 组件打样（Button 先行，React 生态起，四生态移植）
-- [ ] showcase 演示站 + rules 层
+- [x] 首个风格包：editorial v0.2（调研自主定方向，用户可低成本推翻换主题）
+- [x] showcase 演示站 + rules 层（vite + react 演示站 · 组件全状态页 · 代理规则 SKILL.md）
+- [ ] 核心 10 组件打样 — 已完成 4/10：Button / TextLink / SectionLabel / HairlineCard（React 源码 + shadcn registry 登记），四生态移植待续
+
+## 进展
+
+- 2026-12-09 · components/react 四组件 + components/registry.json + rules/SKILL.md + showcase 演示站；editorial 主题升 v0.2（motion.media 600ms emphasized）。构建：vite build ✓（37 modules）；页面渲染 OCR 目视 ✓（大写 0.2em 字距/衬线标题/发丝线卡片在位）。

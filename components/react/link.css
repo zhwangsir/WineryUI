@@ -1,0 +1,43 @@
+/* WineryUI · TextLink — editorial「Underline」配方。令牌驱动。 */
+.wui-link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-label-line-height);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wui-link--accent { color: var(--winery-accent); }
+
+.wui-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--winery-motion-underline-duration) var(--winery-motion-underline-easing);
+}
+
+.wui-link:hover::after,
+.wui-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.wui-link:focus-visible {
+  outline: 2px solid var(--winery-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-link::after { transition: none; }
+}

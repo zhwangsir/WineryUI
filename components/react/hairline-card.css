@@ -1,0 +1,55 @@
+/* WineryUI · HairlineCard — editorial 配方。令牌驱动。 */
+.wui-hairline-card {
+  border-top: 1px solid var(--winery-border);
+  padding-top: var(--winery-layout-card-padding);
+  background: transparent;
+  border-radius: var(--winery-radius-card);
+  box-shadow: var(--winery-shadow-none);
+  transition: border-top-color var(--winery-motion-underline-duration) var(--winery-motion-underline-easing);
+}
+
+.wui-hairline-card:hover {
+  border-top-color: var(--winery-border-strong);
+}
+
+.wui-hairline-card__media {
+  overflow: hidden;
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-hairline-card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--winery-radius-image);
+  transition: transform var(--winery-motion-media-duration) var(--winery-motion-media-easing);
+}
+
+.wui-hairline-card:hover .wui-hairline-card__media img {
+  transform: scale(1.02);
+}
+
+.wui-hairline-card__title {
+  font-family: var(--winery-text-subheading-family);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+  line-height: var(--winery-text-subheading-line-height);
+  color: var(--winery-text);
+  margin: 0 0 var(--winery-layout-base-unit);
+}
+
+.wui-hairline-card__meta {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+  margin: calc(var(--winery-layout-base-unit) * 2) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-hairline-card { transition: none; }
+  .wui-hairline-card__media img { transition: none; }
+  .wui-hairline-card:hover .wui-hairline-card__media img { transform: none; }
+}
