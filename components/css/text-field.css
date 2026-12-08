@@ -1,4 +1,4 @@
-/* WineryUI · TextField — editorial 配方。令牌驱动。 */
+/* WineryUI · TextField / Textarea — editorial 配方。令牌驱动。生态无关。 */
 .wui-text-field {
   display: flex;
   flex-direction: column;

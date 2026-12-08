@@ -15,7 +15,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/button.css",
+          "path": "components/css/button.css",
           "type": "registry:ui"
         }
       ]
@@ -32,7 +32,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/link.css",
+          "path": "components/css/link.css",
           "type": "registry:ui"
         }
       ]
@@ -49,7 +49,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/section-label.css",
+          "path": "components/css/section-label.css",
           "type": "registry:ui"
         }
       ]
@@ -66,7 +66,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/hairline-card.css",
+          "path": "components/css/hairline-card.css",
           "type": "registry:ui"
         }
       ]
@@ -83,7 +83,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/text-field.css",
+          "path": "components/css/text-field.css",
           "type": "registry:ui"
         }
       ]
@@ -92,7 +92,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "与 TextField 同配方的多行版（需同时拷 text-field.css + text-field-extra.css）。",
+      "description": "与 TextField 同配方的多行版。",
       "dependencies": [],
       "files": [
         {
@@ -100,7 +100,11 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/text-field-extra.css",
+          "path": "components/css/text-field.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/text-field-extra.css",
           "type": "registry:ui"
         }
       ]
@@ -117,7 +121,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/checkbox.css",
+          "path": "components/css/checkbox.css",
           "type": "registry:ui"
         }
       ]
@@ -134,7 +138,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/switch.css",
+          "path": "components/css/switch.css",
           "type": "registry:ui"
         }
       ]
@@ -151,7 +155,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/badge.css",
+          "path": "components/css/badge.css",
           "type": "registry:ui"
         }
       ]
@@ -168,7 +172,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/pull-quote.css",
+          "path": "components/css/pull-quote.css",
           "type": "registry:ui"
         }
       ]
@@ -185,7 +189,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/react/divider.css",
+          "path": "components/css/divider.css",
           "type": "registry:ui"
         }
       ]

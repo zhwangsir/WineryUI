@@ -1,4 +1,4 @@
-import "./switch.css";
+import "../css/switch.css";
 
 /**
  * WineryUI · Switch — editorial 配方：40×20 直角轨道，方形墨色滑钮。

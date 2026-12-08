@@ -1,4 +1,4 @@
-import "./divider.css";
+import "../css/divider.css";
 
 /**
  * WineryUI · Divider — editorial 配方：1px /10 发丝线。

@@ -1,4 +1,4 @@
-import "./section-label.css";
+import "../css/section-label.css";
 
 /**
  * WineryUI · SectionLabel — editorial「Section Label」配方。

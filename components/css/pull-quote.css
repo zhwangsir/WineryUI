@@ -1,4 +1,4 @@
-/* WineryUI · PullQuote — editorial 配方。令牌驱动。 */
+/* WineryUI · PullQuote — editorial 配方。令牌驱动。生态无关。 */
 .wui-pull-quote {
   margin: calc(var(--winery-layout-base-unit) * 4) 0;
   padding: calc(var(--winery-layout-base-unit) * 4) 0 calc(var(--winery-layout-base-unit) * 4) calc(var(--winery-layout-base-unit) * 3);

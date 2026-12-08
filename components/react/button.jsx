@@ -1,4 +1,4 @@
-import "./button.css";
+import "../css/button.css";
 
 /**
  * WineryUI · Button — editorial「Contrast Lockup」配方。

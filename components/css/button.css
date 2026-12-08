@@ -1,5 +1,5 @@
 /* WineryUI · Button — editorial「Contrast Lockup」配方。
-   随 tokens/dist/wineryui.css 一起拷入目标项目；数值全部来自 --winery-* 令牌。 */
+   随 tokens/dist/wineryui.css 一起拷入目标项目；数值全部来自 --winery-* 令牌。生态无关，React/Vue 共享。 */
 .wui-btn {
   --wui-btn-pad-x: calc(var(--winery-layout-base-unit) * 4);
   --wui-btn-pad-y: calc(var(--winery-layout-base-unit) * 2);

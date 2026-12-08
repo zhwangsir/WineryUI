@@ -1,4 +1,4 @@
-import "./hairline-card.css";
+import "../css/hairline-card.css";
 
 /**
  * WineryUI · HairlineCard — editorial「Hairline Card」配方。

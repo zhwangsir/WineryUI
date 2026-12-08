@@ -1,4 +1,4 @@
-/* WineryUI · HairlineCard — editorial 配方。令牌驱动。 */
+/* WineryUI · HairlineCard — editorial 配方。令牌驱动。生态无关。 */
 .wui-hairline-card {
   border-top: 1px solid var(--winery-border);
   padding-top: var(--winery-layout-card-padding);

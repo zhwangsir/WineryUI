@@ -1,4 +1,4 @@
-import "./checkbox.css";
+import "../css/checkbox.css";
 
 /**
  * WineryUI · Checkbox — editorial 配方：16px 直角方框，勾选 = 墨黑填充 + 纸色对勾。

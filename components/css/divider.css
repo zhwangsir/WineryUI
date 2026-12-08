@@ -1,4 +1,4 @@
-/* WineryUI · Divider — editorial 配方。令牌驱动。 */
+/* WineryUI · Divider — editorial 配方。令牌驱动。生态无关。 */
 .wui-divider {
   border: 0;
   border-top: 1px solid var(--winery-border);

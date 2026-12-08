@@ -43,9 +43,11 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 - [x] 仓库脚手架 + tokens 层 v0.1（base + editorial 主题 + 构建脚本）
 - [x] 首个风格包：editorial v0.2（调研自主定方向，用户可低成本推翻换主题）
 - [x] showcase 演示站 + rules 层（vite + react 演示站 · 组件全状态页 · 代理规则 SKILL.md）
-- [x] 核心组件打样 11/10：Button / TextLink / SectionLabel / HairlineCard / TextField / Textarea / Checkbox / Switch / Badge / PullQuote / Divider（React 源码 + shadcn registry 登记），四生态移植待续
+- [x] 核心组件打样 11/10：Button / TextLink / SectionLabel / HairlineCard / TextField / Textarea / Checkbox / Switch / Badge / PullQuote / Divider（React 源码 + shadcn registry 登记）
+- [ ] 四生态移植 — React ✓ / Vue ✓（SFC，共享 components/css/）/ Flutter 待 / vanilla 待
 
 ## 进展
 
 - 2026-12-09 · components/react 四组件 + components/registry.json + rules/SKILL.md + showcase 演示站；editorial 主题升 v0.2（motion.media 600ms emphasized）。构建：vite build ✓（37 modules）；页面渲染 OCR 目视 ✓（大写 0.2em 字距/衬线标题/发丝线卡片在位）。
 - 2026-12-09 · 第二批 7 组件：TextField / Textarea / Checkbox / Switch / Badge / PullQuote / Divider —— 核心组件 11/10 达成；registry 11 items；showcase 增表单区/标签区/引文区。
+- 2026-12-09 · Vue 移植层：11 个 SFC（components/vue/）；CSS 迁至生态无关的 components/css/ 共享层（React/Vue 同一份样式文件）；showcase 单页双挂载（React #root + Vue #vue-root），构建 67 modules ✓。

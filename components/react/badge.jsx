@@ -1,4 +1,4 @@
-import "./badge.css";
+import "../css/badge.css";
 
 /**
  * WineryUI · Badge — editorial 配方：1px 描边直角标签，大写 0.2em。

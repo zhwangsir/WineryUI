@@ -1,4 +1,4 @@
-/* WineryUI · Badge — editorial 配方。令牌驱动。 */
+/* WineryUI · Badge — editorial 配方。令牌驱动。生态无关。 */
 .wui-badge {
   display: inline-block;
   font-family: var(--winery-font-body);

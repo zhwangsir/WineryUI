@@ -1,4 +1,4 @@
-import "./link.css";
+import "../css/link.css";
 
 /**
  * WineryUI · TextLink — editorial「Underline Text Link」配方。

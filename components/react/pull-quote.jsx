@@ -1,4 +1,4 @@
-import "./pull-quote.css";
+import "../css/pull-quote.css";
 
 /**
  * WineryUI · PullQuote — editorial「Pull Quote」配方。
