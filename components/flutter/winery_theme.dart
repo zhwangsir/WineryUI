@@ -47,3 +47,10 @@ class WineryTypography {
 class WineryShape {
   static const BorderRadius zero = BorderRadius.zero;
 }
+
+/// 语义状态色 — editorial.json semantic color 的 Flutter 镜像（dist/wineryui.css 同源）。
+class WinerySemantic {
+  static const Color danger = Color(0xFFA03C32);
+  static const Color success = Color(0xFF3F6F45);
+  static const Color warning = Color(0xFF8A6D1A);
+}

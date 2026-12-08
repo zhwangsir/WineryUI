@@ -9,6 +9,8 @@ import Switch from "../../components/react/switch.jsx";
 import Badge from "../../components/react/badge.jsx";
 import PullQuote from "../../components/react/pull-quote.jsx";
 import Divider from "../../components/react/divider.jsx";
+import { Radio, RadioGroup } from "../../components/react/radio.jsx";
+import Alert from "../../components/react/alert.jsx";
 import { useEffect, useState } from "react";
 
 const THEMES = [
@@ -116,6 +118,31 @@ export default function App() {
           <Badge accent>Archive</Badge>
         </div>
         <Divider />
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Radio · P0 Batch</SectionLabel>
+        <div className="showcase__form">
+          <RadioGroup name="tier">
+            <Radio value="daily" label="每日" />
+            <Radio value="weekly" label="每周" defaultChecked />
+            <Radio value="monthly" label="每月" />
+          </RadioGroup>
+          <RadioGroup name="plan" vertical>
+            <Radio value="a" label="纵排组" />
+            <Radio value="b" label="禁用项" disabled />
+          </RadioGroup>
+        </div>
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Alert · Feedback</SectionLabel>
+        <div className="showcase__form">
+          <Alert title="Heads Up">Alert = 发丝边框 + 2px 色条；标题大写 label，正文石墨色。</Alert>
+          <Alert variant="success" title="Success">成功色条取 tokens 的 success 色，四生态零字面值。</Alert>
+          <Alert variant="warning" title="Warning">警告变体同配方，只换色条。</Alert>
+          <Alert variant="danger" title="Error">danger 变体带 role="alert" 供读屏。</Alert>
+        </div>
       </section>
 
       <section className="showcase__section">

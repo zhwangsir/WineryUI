@@ -8,6 +8,9 @@ import WuiCheckbox from "../../../components/vue/checkbox.vue";
 import WuiSwitch from "../../../components/vue/switch.vue";
 import WuiPullQuote from "../../../components/vue/pull-quote.vue";
 import WuiDivider from "../../../components/vue/divider.vue";
+import WuiRadio from "../../../components/vue/radio.vue";
+import WuiRadioGroup from "../../../components/vue/radio-group.vue";
+import WuiAlert from "../../../components/vue/alert.vue";
 import { ref } from "vue";
 
 const THEMES = [
@@ -72,6 +75,25 @@ setTheme(slug.value);
           <WuiCheckbox defaultChecked label="订阅周刊" />
           <WuiSwitch defaultChecked label="通知" />
         </div>
+      </div>
+    </section>
+
+    <section class="showcase__section">
+      <WuiSectionLabel>Radio · Vue</WuiSectionLabel>
+      <div class="showcase__form">
+        <WuiRadioGroup name="tier">
+          <WuiRadio value="daily" label="每日" />
+          <WuiRadio value="weekly" label="每周" checked />
+          <WuiRadio value="monthly" label="每月" />
+        </WuiRadioGroup>
+      </div>
+    </section>
+
+    <section class="showcase__section">
+      <WuiSectionLabel>Alert · Vue</WuiSectionLabel>
+      <div class="showcase__form">
+        <WuiAlert title="Heads Up">Vue 版：同一份 wui-alert CSS，variant 走 props。</WuiAlert>
+        <WuiAlert variant="success" title="Success" description="slot 与 description 属性二选一。" />
       </div>
     </section>
 

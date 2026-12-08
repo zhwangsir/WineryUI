@@ -193,6 +193,52 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio / RadioGroup",
+      "description": "圆形单选：16px 发丝圆环，选中 = 墨黑填充 + 纸色圆点；RadioGroup 经 context 下发 name，支持纵排与禁用。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/radio.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/radio.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/radio-group.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/radio.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "提示条：发丝边框 + 2px 色条；变体 info / success / warning / danger，danger 带 role=alert。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/alert.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/alert.vue",
+          "type": "registry:ui"
+        },
+          {
+          "path": "components/css/alert.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
