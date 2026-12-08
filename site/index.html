@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN" data-winery-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WineryUI · 自有组件库与设计库</title>
+  <link rel="stylesheet" href="../tokens/dist/wineryui.css" />
+  <link rel="stylesheet" href="../components/css/button.css" />
+  <link rel="stylesheet" href="../components/css/link.css" />
+  <link rel="stylesheet" href="../components/css/section-label.css" />
+  <link rel="stylesheet" href="../components/css/hairline-card.css" />
+  <link rel="stylesheet" href="../components/css/text-field.css" />
+  <link rel="stylesheet" href="../components/css/text-field-extra.css" />
+  <link rel="stylesheet" href="../components/css/checkbox.css" />
+  <link rel="stylesheet" href="../components/css/switch.css" />
+  <link rel="stylesheet" href="../components/css/radio.css" />
+  <link rel="stylesheet" href="../components/css/select.css" />
+  <link rel="stylesheet" href="../components/css/badge.css" />
+  <link rel="stylesheet" href="../components/css/pull-quote.css" />
+  <link rel="stylesheet" href="../components/css/divider.css" />
+  <link rel="stylesheet" href="../components/css/icon.css" />
+  <link rel="stylesheet" href="../components/css/tooltip.css" />
+  <link rel="stylesheet" href="../components/css/modal.css" />
+  <link rel="stylesheet" href="../components/css/message.css" />
+  <link rel="stylesheet" href="../components/css/alert.css" />
+  <link rel="stylesheet" href="../components/css/progress.css" />
+  <link rel="stylesheet" href="../components/css/tabs.css" />
+  <link rel="stylesheet" href="../components/css/skeleton.css" />
+  <link rel="stylesheet" href="../components/css/empty.css" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <span class="site-nav__brand">WineryUI</span>
+    <div class="site-nav__links">
+      <a href="#arch">架构</a>
+      <a href="#research">调研</a>
+      <a href="#styles">风格包</a>
+      <a href="#components">组件</a>
+      <a href="#philosophy">哲学</a>
+      <a href="#roadmap">路线</a>
+    </div>
+    <div class="site-nav__ext">
+      <a href="http://localhost:5199/index.html">Showcase</a>
+      <a href="http://localhost:5199/docs.html">文档</a>
+      <a href="http://localhost:5199/theme.html">定制器</a>
+    </div>
+  </nav>
+
+  <header class="site-hero">
+    <span class="wui-section-label">WineryUI · 组件库 + 设计库</span>
+    <h1 class="site-hero__title">一套令牌，四个生态，多套风格</h1>
+    <p class="site-hero__lede">不针对某个项目的自有前端风格：五层架构（tokens / styles / components / showcase / rules），React · Vue · Flutter · vanilla 四生态薄移植，shadcn 式 registry 复制粘贴。换风格只换 tokens 一层，组件零改动。</p>
+    <div class="site-hero__badges">
+      <span class="wui-badge wui-badge--accent">四生态移植层</span>
+      <span class="wui-badge wui-badge--accent">多风格包换肤</span>
+      <span class="wui-badge wui-badge--accent">token 单一真源</span>
+    </div>
+    <div class="site-hero__cta">
+      <a class="wui-btn wui-btn--solid site-hero__btn" href="#components">看 22 个组件</a>
+      <a class="wui-btn wui-btn--outline site-hero__btn" href="#research">看调研结论</a>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="site-section" id="arch">
+      <span class="wui-section-label">01 · 五层架构</span>
+      <h2 class="site-section__title">每一层只干一件事</h2>
+      <div class="site-arch">
+        <div class="site-arch__card"><h3>tokens</h3><p>base.json 原语（色板/字阶/间距/圆角/阴影/动效）+ 风格包 JSON。build-tokens.mjs 构建 → dist/wineryui.css（[data-winery-theme] 每主题一块）+ tailwind-theme.css + Figma DTCG。唯一真源。</p></div>
+        <div class="site-arch__card"><h3>styles</h3><p>STYLE.md 风格说明书：色彩表 / 字体 / 间距 / 动效 / 换肤验证。editorial 与 dark-console 各一份。</p></div>
+        <div class="site-arch__card"><h3>components</h3><p>22 组件 × 四件套：css 共享层 + react + vue SFC + flutter，组件零字面值；registry.json 22 items 支持复制粘贴安装。</p></div>
+        <div class="site-arch__card"><h3>showcase</h3><p>vite 四入口演示站：React+Vue 双挂载 showcase / vanilla 零 JS 页 / 组件文档站 / 主题定制器。</p></div>
+        <div class="site-arch__card"><h3>rules</h3><p>SKILL.md 代理规则：配方约束 + do/dont，让 AI 直接按风格写页面。</p></div>
+      </div>
+      <hr class="wui-divider wui-divider--spaced" />
+      <p class="site-note">四生态分化另建目录（react / vue / flutter / vanilla），不回退共享结构——CSS 共享层是唯一的样式真源，React 与 Vue 都 import 同一份。</p>
+    </section>
+
+    <section class="site-section" id="research">
+      <span class="wui-section-label">02 · 五站调研</span>
+      <h2 class="site-section__title">对标四大组件库 + designeer 目录（实测 grep，非宣称）</h2>
+      <table class="site-table">
+        <thead><tr><th>来源</th><th>组件页数</th><th>证据源</th><th>我们学什么</th></tr></thead>
+        <tbody>
+          <tr><td>Element Plus</td><td>83</td><td>/zh-CN/component/*</td><td>概览页信息密度 · VitePress 三段结构</td></tr>
+          <tr><td>Ant Design</td><td>72</td><td>components/*-cn</td><td>六类分类法 · 哲学章写法 · CLI+MCP</td></tr>
+          <tr><td>Arco Design</td><td>70</td><td>components/*</td><td>philosophy 章 · 设计资源包构成</td></tr>
+          <tr><td>TDesign</td><td>67</td><td>/vue/overview</td><td>双路由文档 · icons-view · Figma 入口</td></tr>
+          <tr><td>designeer 目录</td><td>109 库</td><td>aria-label「快速预览：X」</td><td>shadcn 复制模式 · 无样式基元</td></tr>
+        </tbody>
+      </table>
+      <div class="site-conclusions">
+        <div class="site-conclusion"><span class="site-conclusion__n">①</span><p>定位坐实：组件库+设计库形态（四库各 60–80 组件）；分类学 = 通用/布局/导航/数据录入/数据展示/反馈 六类（antd 页头实测）。</p></div>
+        <div class="site-conclusion"><span class="site-conclusion__n">②</span><p>registry 复制粘贴 = shadcn 模式被 designeer 目录验证——WineryUI registry.json 同型。</p></div>
+        <div class="site-conclusion"><span class="site-conclusion__n">③</span><p>差距清单 = 文档页 / 哲学章 / Figma 资源 / 图标库 / 主题定制器 / CLI / MCP——已按 P0/P1/P2 三阶段全部排程（见路线）。</p></div>
+      </div>
+    </section>
+
+    <section class="site-section" id="styles">
+      <span class="wui-section-label">03 · 风格包</span>
+      <h2 class="site-section__title">同一套组件，两个世界</h2>
+      <p class="site-note">下面两块用作用域属性 <code>data-winery-theme</code> 就地换肤——没有任何 JS，组件类名与结构完全相同，变的只是 CSS 变量。</p>
+      <div class="site-themes">
+        
+<div class="site-theme" data-winery-theme="editorial">
+  <div class="site-theme__head"><span class="wui-section-label">编辑杂志风</span><code class="site-theme__slug">data-winery-theme="editorial"</code></div>
+  <p class="site-theme__blurb">纸面 + 墨色 + 陈玫点缀；衬线大标题；圆角全 0、零阴影零渐变；灰度用透明度分层。</p>
+  <div class="site-swatches"><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-bg)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-bg</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-surface)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-surface</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-text)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-text</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-accent)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-accent</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-border)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-border</code></div></div>
+  <div class="site-demo-row">
+    <button class="wui-btn wui-btn--solid">编辑杂志风 · 按钮</button>
+    <span class="wui-badge wui-badge--accent">Badge</span>
+    <a class="wui-link" href="#styles">链接</a>
+  </div>
+  <div class="wui-text-field"><label class="wui-text-field__label">预览输入框</label><input class="wui-text-field__input" placeholder="同一份 CSS，不同变量" /></div>
+</div>
+        
+<div class="site-theme" data-winery-theme="dark-console">
+  <div class="site-theme__head"><span class="wui-section-label">暗色控制台</span><code class="site-theme__slug">data-winery-theme="dark-console"</code></div>
+  <p class="site-theme__blurb">石墨深底 + 等宽展示面；纸色发丝线；动效快一档；不用纯黑纯白、不引第二色相。</p>
+  <div class="site-swatches"><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-bg)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-bg</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-surface)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-surface</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-text)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-text</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-accent)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-accent</code></div><div class="site-swatch"><span class="site-swatch__chip" style="background: var(--winery-border)"></span><span class="site-swatch__label">undefined</span><code class="site-swatch__var">--winery-border</code></div></div>
+  <div class="site-demo-row">
+    <button class="wui-btn wui-btn--solid">暗色控制台 · 按钮</button>
+    <span class="wui-badge wui-badge--accent">Badge</span>
+    <a class="wui-link" href="#styles">链接</a>
+  </div>
+  <div class="wui-text-field"><label class="wui-text-field__label">预览输入框</label><input class="wui-text-field__input" placeholder="同一份 CSS，不同变量" /></div>
+</div>
+      </div>
+    </section>
+
+    <section class="site-section" id="components">
+      <span class="wui-section-label">04 · 组件</span>
+      <h2 class="site-section__title">22 个组件 · 四件套 · 全部活体渲染</h2>
+      <p class="site-note">以下 demo 直接引用 components/css/*.css 共享层——与 React/Vue/Flutter 用的是同一份样式。交互态（hover/focus）在浏览器里生效。</p>
+      <h3 class="site-cat">通用<span class="site-cat__count">4</span></h3>
+<div class="site-grid">
+<div class="site-cell"><div class="site-cell__demo"><div class="site-demo-row"><button class="wui-btn wui-btn--solid">主要按钮</button><button class="wui-btn wui-btn--outline">次要按钮</button></div></div><div class="site-cell__foot"><span class="site-cell__name">Button</span><code class="site-cell__code">button</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="site-demo-row"><a class="wui-link" href="#components">文字链接</a><a class="wui-link wui-link--accent" href="#components">强调链接</a></div></div><div class="site-cell__foot"><span class="site-cell__name">TextLink</span><code class="site-cell__code">link</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><span class="wui-section-label">Column 01</span></div><div class="site-cell__foot"><span class="site-cell__name">SectionLabel</span><code class="site-cell__code">section-label</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="site-demo-row"><svg class="wui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="check"><path d="M4 12 L10 18 L20 6" /></svg><svg class="wui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="search"><path d="M18 11 A7 7 0 1 1 4 11 A7 7 0 1 1 18 11 Z M16.5 16.5 L21 21" /></svg><svg class="wui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="calendar"><path d="M4 6 H20 V20 H4 Z M4 10 H20 M8 3 V6 M16 3 V6" /></svg><svg class="wui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="user"><path d="M16 8 A4 4 0 1 1 8 8 A4 4 0 1 1 16 8 Z M5 21 A7 7 0 0 1 19 21" /></svg></div></div><div class="site-cell__foot"><span class="site-cell__name">Icon</span><code class="site-cell__code">icon</code></div></div>
+</div>
+<h3 class="site-cat">布局<span class="site-cat__count">1</span></h3>
+<div class="site-grid">
+<div class="site-cell"><div class="site-cell__demo"><hr class="wui-divider wui-divider--spaced" /></div><div class="site-cell__foot"><span class="site-cell__name">Divider</span><code class="site-cell__code">divider</code></div></div>
+</div>
+<h3 class="site-cat">数据展示<span class="site-cat__count">3</span></h3>
+<div class="site-grid">
+<div class="site-cell"><div class="site-cell__demo"><article class="wui-hairline-card"><div class="wui-hairline-card__media"></div><div class="wui-hairline-card__body"><h3 class="wui-hairline-card__title">发丝线卡片</h3><p class="wui-hairline-card__meta">顶部 1px 线，hover 加深</p></div></article></div><div class="site-cell__foot"><span class="site-cell__name">HairlineCard</span><code class="site-cell__code">hairline-card</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="site-demo-row"><span class="wui-badge">New</span><span class="wui-badge wui-badge--accent">Accent</span></div></div><div class="site-cell__foot"><span class="site-cell__name">Badge</span><code class="site-cell__code">badge</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><blockquote class="wui-pull-quote"><span class="wui-pull-quote__mark" aria-hidden="true">&ldquo;</span><p class="wui-pull-quote__body">换风格只换 tokens 一层，组件零改动。</p><footer class="wui-pull-quote__cite">&mdash; WineryUI 设计哲学</footer></blockquote></div><div class="site-cell__foot"><span class="site-cell__name">PullQuote</span><code class="site-cell__code">pull-quote</code></div></div>
+</div>
+<h3 class="site-cat">数据录入<span class="site-cat__count">6</span></h3>
+<div class="site-grid">
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-text-field"><label class="wui-text-field__label" for="site-f1">Email</label><input id="site-f1" class="wui-text-field__input" type="email" placeholder="you@example.com" /><p class="wui-text-field__hint">仅底部发丝线</p></div></div><div class="site-cell__foot"><span class="site-cell__name">TextField</span><code class="site-cell__code">text-field</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-text-field"><label class="wui-text-field__label" for="site-f2">留言</label><textarea id="site-f2" class="wui-text-field__input wui-text-field__textarea" rows="3"></textarea><p class="wui-text-field__error">Error 态示例</p></div></div><div class="site-cell__foot"><span class="site-cell__name">Textarea</span><code class="site-cell__code">textarea</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><label class="wui-checkbox"><input type="checkbox" class="wui-checkbox__input" checked /><span class="wui-checkbox__box" aria-hidden="true"></span><span class="wui-checkbox__label">订阅周报</span></label></div><div class="site-cell__foot"><span class="site-cell__name">Checkbox</span><code class="site-cell__code">checkbox</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><label class="wui-switch"><input type="checkbox" role="switch" class="wui-switch__input" checked /><span class="wui-switch__track" aria-hidden="true"><span class="wui-switch__knob"></span></span><span class="wui-switch__label">深色模式</span></label></div><div class="site-cell__foot"><span class="site-cell__name">Switch</span><code class="site-cell__code">switch</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-radio-group"><label class="wui-radio"><input type="radio" name="site-radio" class="wui-radio__input" checked /><span class="wui-radio__circle" aria-hidden="true"></span><span class="wui-radio__label">编辑杂志风</span></label><label class="wui-radio"><input type="radio" name="site-radio" class="wui-radio__input" /><span class="wui-radio__circle" aria-hidden="true"></span><span class="wui-radio__label">暗色控制台</span></label></div></div><div class="site-cell__foot"><span class="site-cell__name">Radio / RadioGroup</span><code class="site-cell__code">radio</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-select"><span class="wui-select__label">城市</span><button type="button" class="wui-select__trigger"><span class="wui-select__placeholder">请选择</span><span class="wui-select__caret" aria-hidden="true"></span></button><div class="wui-select__menu"><div class="wui-select__option">福州</div><div class="wui-select__option wui-select__option--selected">深圳</div><div class="wui-select__option">中山</div></div></div></div><div class="site-cell__foot"><span class="site-cell__name">Select</span><code class="site-cell__code">select</code></div></div>
+</div>
+<h3 class="site-cat">反馈<span class="site-cat__count">7</span></h3>
+<div class="site-grid">
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-alert"><div class="wui-alert__body"><strong class="wui-alert__title">提示</strong><span class="wui-alert__desc">Alert 承载页面级说明与状态。</span></div></div></div><div class="site-cell__foot"><span class="site-cell__name">Alert</span><code class="site-cell__code">alert</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-progress"><div class="wui-progress__meta"><span class="wui-progress__label">上传中</span><span class="wui-progress__value">60%</span></div><div class="wui-progress__track"><div class="wui-progress__fill" style="width: 60%"></div></div></div></div><div class="site-cell__foot"><span class="site-cell__name">Progress</span><code class="site-cell__code">progress</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-skeleton wui-skeleton--title"></div><div class="wui-skeleton wui-skeleton--text"></div><div class="wui-skeleton wui-skeleton--text" style="width: 60%"></div></div><div class="site-cell__foot"><span class="site-cell__name">Skeleton</span><code class="site-cell__code">skeleton</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="site-demo-row"><span class="wui-tooltip"><button type="button" class="wui-btn wui-btn--outline">悬停我</button><span class="wui-tooltip__content" role="tooltip">这就是 Tooltip</span><span class="wui-tooltip__arrow" aria-hidden="true"></span></span></div></div><div class="site-cell__foot"><span class="site-cell__name">Tooltip</span><code class="site-cell__code">tooltip</code></div></div>
+<div class="site-cell site-cell--stage"><div class="site-cell__demo"><div class="wui-modal"><div class="wui-modal__dialog"><div class="wui-modal__head"><h3 class="wui-modal__title">对话框</h3><button type="button" class="wui-modal__close" aria-label="关闭">×</button></div><div class="wui-modal__body">Modal 内容区——纸面浮层，直角发丝线。</div><div class="wui-modal__foot"><button type="button" class="wui-btn wui-btn--solid">知道了</button></div></div></div></div><div class="site-cell__foot"><span class="site-cell__name">Modal</span><code class="site-cell__code">modal</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-message wui-message--success" role="status">已保存——成功消息条</div></div><div class="site-cell__foot"><span class="site-cell__name">Message</span><code class="site-cell__code">message</code></div></div>
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-empty"><span class="wui-empty__icon" aria-hidden="true">□</span><p class="wui-empty__desc">暂无数据</p><div class="wui-empty__action"><button type="button" class="wui-btn wui-btn--outline">新建条目</button></div></div></div><div class="site-cell__foot"><span class="site-cell__name">Empty</span><code class="site-cell__code">empty</code></div></div>
+</div>
+<h3 class="site-cat">导航<span class="site-cat__count">1</span></h3>
+<div class="site-grid">
+<div class="site-cell"><div class="site-cell__demo"><div class="wui-tabs"><div class="wui-tabs__list" role="tablist"><button type="button" class="wui-tabs__tab wui-tabs__tab--active" role="tab">概览</button><button type="button" class="wui-tabs__tab" role="tab">明细</button></div><div class="wui-tabs__panel" role="tabpanel">面板内容区</div></div></div><div class="site-cell__foot"><span class="site-cell__name">Tabs</span><code class="site-cell__code">tabs</code></div></div>
+</div>
+
+    </section>
+
+    <section class="site-section" id="philosophy">
+      <span class="wui-section-label">05 · 设计哲学</span>
+      <h2 class="site-section__title">五条原则（docs/philosophy.md）</h2>
+      <ol class="site-principles">
+        <li><strong>令牌单一真源</strong>——值只在一处定义；派生层与跨生态移植只做薄映射。</li>
+        <li><strong>风格 = 风格包</strong>——一个 JSON 一个风格：语义映射 + 配方文案 + do/dont 约束；加风格 = 丢一个文件。</li>
+        <li><strong>四生态等价</strong>——CSS 共享层是真源，React/Vue import 同一份，Flutter/vanilla 薄映射同一套变量。</li>
+        <li><strong>动效是节奏</strong>——六档 motion token（即时反馈/导航/容器展开/状态提示/下划线/媒体），只动 transform 与 opacity，尊重 prefers-reduced-motion。</li>
+        <li><strong>registry 复制粘贴</strong>——组件复制进代码库而非依赖安装，风格随代码走。</li>
+      </ol>
+    </section>
+
+    <section class="site-section" id="roadmap">
+      <span class="wui-section-label">06 · 路线与进展</span>
+      <h2 class="site-section__title">P0 → P1 → P2（PLAN.md 验收判据）</h2>
+      <div class="site-roadmap">
+        <div class="site-roadmap__item"><span class="wui-badge wui-badge--accent">P0 ✓</span><p>组件总清单（158 行，101 规范名，六类分级）+ 第一批 10 组件四件套 + registry 21 items。</p></div>
+        <div class="site-roadmap__item"><span class="wui-badge wui-badge--accent">P1 ✓</span><p>22 组件文档站（demo + props 表 + 设计说明）· philosophy.md · Figma DTCG 导出（双主题 71 tokens）· Icon 细线图标集 16 枚。</p></div>
+        <div class="site-roadmap__item"><span class="wui-badge wui-badge--accent">P2 ◐</span><p>主题定制器 ✓（11 控件 + 实时预览 + JSON 导出）；CLI 与 MCP server 待做；外延 charts/Pro 模板/hooks 待做。</p></div>
+      </div>
+      <hr class="wui-divider wui-divider--spaced" />
+      <p class="site-note">仓库 C:\workflow\WineryUI · git main · 18 commits（1e28e7e → 2731363）· 每一步都有构建 + dump-dom 取证 + 提交。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="wui-section-label">WineryUI</span>
+    <p>本站为纯静态页（零 JS），直接打开 site/index.html 即可；组件区样式与四生态共享同一份 CSS。</p>
+    <p class="site-footer__links"><a href="http://localhost:5199/index.html">Showcase</a> · <a href="http://localhost:5199/vanilla.html">Vanilla</a> · <a href="http://localhost:5199/docs.html">文档站</a> · <a href="http://localhost:5199/theme.html">主题定制器</a></p>
+  </footer>
+</body>
+</html>
