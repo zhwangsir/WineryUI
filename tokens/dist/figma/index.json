@@ -1,0 +1,58 @@
+{
+  "generator": "scripts/build-figma-tokens.mjs",
+  "format": "W3C DTCG ($value/$type)",
+  "collections": [
+    {
+      "file": "wineryui-dark-console.figma-tokens.json",
+      "slug": "dark-console",
+      "name": "暗色控制台",
+      "nameEn": "Dark Console",
+      "version": "0.1.0",
+      "theme": "dark",
+      "groups": [
+        "color",
+        "typography",
+        "spacing",
+        "radius",
+        "shadow",
+        "motion"
+      ],
+      "counts": {
+        "color": 14,
+        "fontFamily": 9,
+        "dimension": 19,
+        "fontWeight": 7,
+        "number": 7,
+        "shadow": 2,
+        "duration": 6,
+        "cubicBezier": 6
+      }
+    },
+    {
+      "file": "wineryui-editorial.figma-tokens.json",
+      "slug": "editorial",
+      "name": "编辑杂志风",
+      "nameEn": "Editorial",
+      "version": "0.2.0",
+      "theme": "light",
+      "groups": [
+        "color",
+        "typography",
+        "spacing",
+        "radius",
+        "shadow",
+        "motion"
+      ],
+      "counts": {
+        "color": 14,
+        "fontFamily": 9,
+        "dimension": 20,
+        "fontWeight": 7,
+        "number": 7,
+        "shadow": 2,
+        "duration": 6,
+        "cubicBezier": 6
+      }
+    }
+  ]
+}

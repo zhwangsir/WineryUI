@@ -1,0 +1,343 @@
+{
+  "$extensions": {
+    "generator": "scripts/build-figma-tokens.mjs",
+    "meta": {
+      "slug": "editorial",
+      "name": "编辑杂志风",
+      "nameEn": "Editorial",
+      "version": "0.2.0",
+      "theme": "light",
+      "basedOn": "stylekit editorial + style-atlas 动效节奏",
+      "description": "暖米纸上的衬线杂志版面。秩序来自字号级差、留白与一条发丝线，而不是分栏装饰；层次靠透明度与字距建立，深度靠留白与 1px 细线，不用阴影、不用圆角、不用渐变。全站唯一暖色点缀（陈玫）面积不超过一屏的 2%。",
+      "vibe": [
+        "杂志排版",
+        "衬线标题",
+        "优雅留白",
+        "网格系统",
+        "印刷感"
+      ]
+    }
+  },
+  "color": {
+    "bg": {
+      "$value": "#f9f8f6",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#faf9f7",
+      "$type": "color"
+    },
+    "surface-alt": {
+      "$value": "#efedea",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "rgba(28,28,28,0.10)",
+      "$type": "color"
+    },
+    "border-strong": {
+      "$value": "rgba(28,28,28,0.40)",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "#1c1c1c",
+      "$type": "color"
+    },
+    "text-secondary": {
+      "$value": "#6b7280",
+      "$type": "color"
+    },
+    "text-muted": {
+      "$value": "rgba(28,28,28,0.60)",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#816d70",
+      "$type": "color"
+    },
+    "accent-contrast": {
+      "$value": "#f9f8f6",
+      "$type": "color"
+    },
+    "focus": {
+      "$value": "#1c1c1c",
+      "$type": "color"
+    },
+    "danger": {
+      "$value": "#a03c32",
+      "$type": "color"
+    },
+    "success": {
+      "$value": "#3f6f45",
+      "$type": "color"
+    },
+    "warning": {
+      "$value": "#8a6d1a",
+      "$type": "color"
+    }
+  },
+  "typography": {
+    "font-display": {
+      "$value": "Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif SC', serif",
+      "$type": "fontFamily"
+    },
+    "font-body": {
+      "$value": "Inter, system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif",
+      "$type": "fontFamily"
+    },
+    "display": {
+      "size": {
+        "$value": "72px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.05,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "serif",
+        "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "-0.02em",
+        "$type": "dimension"
+      }
+    },
+    "heading-lg": {
+      "size": {
+        "$value": "48px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.1,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "serif",
+        "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "-0.02em",
+        "$type": "dimension"
+      }
+    },
+    "heading": {
+      "size": {
+        "$value": "36px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.2,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "serif",
+        "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "-0.01em",
+        "$type": "dimension"
+      }
+    },
+    "subheading": {
+      "size": {
+        "$value": "28px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.3,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "serif",
+        "$type": "fontFamily"
+      }
+    },
+    "body-lg": {
+      "size": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.7,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "sans-serif",
+        "$type": "fontFamily"
+      }
+    },
+    "body": {
+      "size": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.7,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "sans-serif",
+        "$type": "fontFamily"
+      }
+    },
+    "label": {
+      "size": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 500,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.4,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "sans-serif",
+        "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "0.2em",
+        "$type": "dimension"
+      }
+    }
+  },
+  "spacing": {
+    "base-unit": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "page-max-width": {
+      "$value": "1200px",
+      "$type": "dimension"
+    },
+    "section-gap": {
+      "$value": "96px",
+      "$type": "dimension"
+    },
+    "card-padding": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "element-gap": {
+      "$value": "8px",
+      "$type": "dimension"
+    }
+  },
+  "radius": {
+    "card": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "control": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "input": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "image": {
+      "$value": "0px",
+      "$type": "dimension"
+    }
+  },
+  "shadow": {
+    "none": {
+      "$value": "none",
+      "$type": "shadow"
+    },
+    "hairline": {
+      "$value": "0 0 0 1px rgba(28,28,28,0.10)",
+      "$type": "shadow"
+    }
+  },
+  "motion": {
+    "feedback": {
+      "duration": {
+        "$value": "160ms",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "ease-out",
+        "$type": "cubicBezier"
+      }
+    },
+    "navigation": {
+      "duration": {
+        "$value": "200ms",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "cubic-bezier(0.2,0,0,1)",
+        "$type": "cubicBezier"
+      }
+    },
+    "surface": {
+      "duration": {
+        "$value": "280ms",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "cubic-bezier(0.16,1,0.3,1)",
+        "$type": "cubicBezier"
+      }
+    },
+    "status": {
+      "duration": {
+        "$value": "160ms",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "ease-out",
+        "$type": "cubicBezier"
+      }
+    },
+    "underline": {
+      "duration": {
+        "$value": "500ms",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "cubic-bezier(0.16,1,0.3,1)",
+        "$type": "cubicBezier"
+      }
+    },
+    "media": {
+      "duration": {
+        "$value": "600ms",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "cubic-bezier(0.16,1,0.3,1)",
+        "$type": "cubicBezier"
+      }
+    }
+  }
+}
