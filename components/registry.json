@@ -239,6 +239,69 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "发丝下拉：底部 1px 线触发器 + caret；菜单发丝描边直角盒；外点 / Escape 关闭。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/select.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/select.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/select.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "发丝轨道 + 墨黑填充；label / 百分比可选；role=progressbar。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/progress.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/progress.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/progress.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "版面占位块：surface-alt + 透明度脉动；变体 text / title / circle。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/skeleton.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/skeleton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/skeleton.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

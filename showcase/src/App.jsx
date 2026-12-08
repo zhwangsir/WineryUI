@@ -11,6 +11,9 @@ import PullQuote from "../../components/react/pull-quote.jsx";
 import Divider from "../../components/react/divider.jsx";
 import { Radio, RadioGroup } from "../../components/react/radio.jsx";
 import Alert from "../../components/react/alert.jsx";
+import Select from "../../components/react/select.jsx";
+import Progress from "../../components/react/progress.jsx";
+import Skeleton from "../../components/react/skeleton.jsx";
 import { useEffect, useState } from "react";
 
 const THEMES = [
@@ -142,6 +145,31 @@ export default function App() {
           <Alert variant="success" title="Success">成功色条取 tokens 的 success 色，四生态零字面值。</Alert>
           <Alert variant="warning" title="Warning">警告变体同配方，只换色条。</Alert>
           <Alert variant="danger" title="Error">danger 变体带 role="alert" 供读屏。</Alert>
+        </div>
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Select · Data Entry</SectionLabel>
+        <div className="showcase__form">
+          <Select
+            label="栏目"
+            placeholder="选择栏目"
+            defaultValue="design"
+            options={[
+              { value: "design", label: "设计" },
+              { value: "code", label: "工程" },
+              { value: "ops", label: "运营" },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Progress · Skeleton</SectionLabel>
+        <div className="showcase__form">
+          <Progress label="P0 组件进度" value={5} max={10} showValue />
+          <Skeleton variant="title" />
+          <Skeleton />
         </div>
       </section>
 

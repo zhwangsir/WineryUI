@@ -11,6 +11,9 @@ import WuiDivider from "../../../components/vue/divider.vue";
 import WuiRadio from "../../../components/vue/radio.vue";
 import WuiRadioGroup from "../../../components/vue/radio-group.vue";
 import WuiAlert from "../../../components/vue/alert.vue";
+import WuiSelect from "../../../components/vue/select.vue";
+import WuiProgress from "../../../components/vue/progress.vue";
+import WuiSkeleton from "../../../components/vue/skeleton.vue";
 import { ref } from "vue";
 
 const THEMES = [
@@ -94,6 +97,31 @@ setTheme(slug.value);
       <div class="showcase__form">
         <WuiAlert title="Heads Up">Vue 版：同一份 wui-alert CSS，variant 走 props。</WuiAlert>
         <WuiAlert variant="success" title="Success" description="slot 与 description 属性二选一。" />
+      </div>
+    </section>
+
+    <section class="showcase__section">
+      <WuiSectionLabel>Select · Vue</WuiSectionLabel>
+      <div class="showcase__form">
+        <WuiSelect
+          label="栏目"
+          placeholder="选择栏目"
+          defaultValue="design"
+          :options="[
+            { value: 'design', label: '设计' },
+            { value: 'code', label: '工程' },
+            { value: 'ops', label: '运营' },
+          ]"
+        />
+      </div>
+    </section>
+
+    <section class="showcase__section">
+      <WuiSectionLabel>Progress · Vue</WuiSectionLabel>
+      <div class="showcase__form">
+        <WuiProgress label="Vue 进度" value={6} max={10} showValue />
+        <WuiSkeleton variant="title" />
+        <WuiSkeleton />
       </div>
     </section>
 
