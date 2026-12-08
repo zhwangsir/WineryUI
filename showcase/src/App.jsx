@@ -2,6 +2,13 @@ import Button from "../../components/react/button.jsx";
 import TextLink from "../../components/react/link.jsx";
 import SectionLabel from "../../components/react/section-label.jsx";
 import HairlineCard from "../../components/react/hairline-card.jsx";
+import TextField from "../../components/react/text-field.jsx";
+import Textarea from "../../components/react/textarea.jsx";
+import Checkbox from "../../components/react/checkbox.jsx";
+import Switch from "../../components/react/switch.jsx";
+import Badge from "../../components/react/badge.jsx";
+import PullQuote from "../../components/react/pull-quote.jsx";
+import Divider from "../../components/react/divider.jsx";
 
 export default function App() {
   return (
@@ -49,6 +56,36 @@ export default function App() {
       <section className="showcase__section">
         <SectionLabel>Pull Quote</SectionLabel>
         <blockquote className="showcase__quote">风格不是画出来的，是约束出来的。</blockquote>
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Form · Hairline Fields</SectionLabel>
+        <div className="showcase__form">
+          <TextField label="Email" placeholder="you@example.com" hint="底部 1px 发丝线，聚焦加深 200ms" />
+          <TextField label="Password" type="password" defaultValue="secret" error="必填" />
+          <Textarea label="Message" placeholder="写点什么…" rows={3} />
+          <div className="showcase__row">
+            <Checkbox label="订阅周刊" defaultChecked />
+            <Switch label="深色模式预告" />
+          </div>
+          <div>
+            <Button>Submit</Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Badge · Divider</SectionLabel>
+        <div className="showcase__row">
+          <Badge>New Issue</Badge>
+          <Badge accent>Archive</Badge>
+        </div>
+        <Divider />
+      </section>
+
+      <section className="showcase__section">
+        <SectionLabel>Pull Quote · Component</SectionLabel>
+        <PullQuote cite="WineryUI Rules">风格不是画出来的，是约束出来的。</PullQuote>
       </section>
 
       <footer className="showcase__footer">

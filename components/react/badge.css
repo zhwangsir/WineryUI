@@ -1,0 +1,20 @@
+/* WineryUI · Badge — editorial 配方。令牌驱动。 */
+.wui-badge {
+  display: inline-block;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-label-line-height);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text);
+  border: 1px solid var(--winery-border-strong);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) var(--winery-layout-base-unit);
+  white-space: nowrap;
+}
+
+.wui-badge--accent {
+  color: var(--winery-accent);
+  border-color: var(--winery-accent);
+}

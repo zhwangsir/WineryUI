@@ -86,3 +86,11 @@ body {
   text-transform: uppercase;
   color: var(--winery-text-muted);
 }
+
+.showcase__form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+  max-width: 420px;
+}

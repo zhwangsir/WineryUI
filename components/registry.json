@@ -70,6 +70,125 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "TextField",
+      "description": "发丝线输入框：label 12px 大写；无框仅底部 1px 线，聚焦加深；hint/error 态。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/text-field.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/text-field.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "与 TextField 同配方的多行版（需同时拷 text-field.css + text-field-extra.css）。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/textarea.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/text-field-extra.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "直角方框勾选：勾选 = 墨黑填充 + 纸色对勾；键盘焦点 outline。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/checkbox.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/checkbox.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "直角轨道开关：开 = 轨道墨黑填充、方形滑钮纸色右移 160ms。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/switch.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/switch.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "描边直角标签：大写 0.2em；accent 变体陈玫色（面积纪律同引文）。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/badge.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/badge.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pull-quote",
+      "type": "registry:ui",
+      "title": "PullQuote",
+      "description": "引文：衬线斜体、左 2px 墨黑竖线、引号陈玫 1.5 倍；可带 cite。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/pull-quote.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/pull-quote.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "发丝线分隔：1px /10，可选区块距。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/divider.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/react/divider.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,5 @@
+/* WineryUI · Textarea 增补（与 text-field.css 一同拷入）。 */
+.wui-text-field__textarea {
+  resize: vertical;
+  min-height: calc(var(--winery-layout-base-unit) * 10);
+}

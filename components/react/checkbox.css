@@ -1,0 +1,59 @@
+/* WineryUI · Checkbox — editorial 配方。令牌驱动。 */
+.wui-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+  cursor: pointer;
+  font-family: var(--winery-font-body);
+}
+
+.wui-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.wui-checkbox__box {
+  width: calc(var(--winery-layout-base-unit) * 2);
+  height: calc(var(--winery-layout-base-unit) * 2);
+  border: 1px solid var(--winery-text);
+  border-radius: var(--winery-radius-control);
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-checkbox__input:checked + .wui-checkbox__box {
+  background: var(--winery-text);
+}
+
+.wui-checkbox__input:checked + .wui-checkbox__box::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid var(--winery-accent-contrast);
+  border-bottom: 2px solid var(--winery-accent-contrast);
+  transform: rotate(45deg);
+}
+
+.wui-checkbox__input:focus-visible + .wui-checkbox__box {
+  outline: 2px solid var(--winery-text);
+  outline-offset: 2px;
+}
+
+.wui-checkbox__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-checkbox__box { transition: none; }
+}

@@ -1,0 +1,57 @@
+/* WineryUI · TextField — editorial 配方。令牌驱动。 */
+.wui-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  font-family: var(--winery-font-body);
+}
+
+.wui-text-field__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-label-line-height);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.wui-text-field__input {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  padding: calc(var(--winery-layout-base-unit) * 1) 0;
+  transition: border-bottom-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-text-field__input::placeholder {
+  color: var(--winery-text-muted);
+}
+
+.wui-text-field__input:focus,
+.wui-text-field__input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--winery-text);
+}
+
+.wui-text-field--error .wui-text-field__input,
+.wui-text-field--error .wui-text-field__input:focus {
+  border-bottom-color: var(--winery-danger);
+}
+
+.wui-text-field__error {
+  margin: 0;
+  font-size: var(--winery-text-label-size);
+  letter-spacing: 0.05em;
+  color: var(--winery-danger);
+}
+
+.wui-text-field__hint {
+  margin: 0;
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-muted);
+}

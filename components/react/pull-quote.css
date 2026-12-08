@@ -1,0 +1,34 @@
+/* WineryUI · PullQuote — editorial 配方。令牌驱动。 */
+.wui-pull-quote {
+  margin: calc(var(--winery-layout-base-unit) * 4) 0;
+  padding: calc(var(--winery-layout-base-unit) * 4) 0 calc(var(--winery-layout-base-unit) * 4) calc(var(--winery-layout-base-unit) * 3);
+  border-left: 2px solid var(--winery-text);
+  font-family: var(--winery-font-display);
+}
+
+.wui-pull-quote__mark {
+  display: block;
+  color: var(--winery-accent);
+  font-size: calc(var(--winery-text-heading-size) * 1.5);
+  line-height: 1;
+  margin-bottom: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-pull-quote__body {
+  font-style: italic;
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  line-height: var(--winery-text-heading-line-height);
+  color: var(--winery-text);
+  margin: 0;
+}
+
+.wui-pull-quote__cite {
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+  font-family: var(--winery-font-body);
+  font-style: normal;
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}

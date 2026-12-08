@@ -1,0 +1,65 @@
+/* WineryUI · Switch — editorial 配方。令牌驱动。 */
+.wui-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+  cursor: pointer;
+  font-family: var(--winery-font-body);
+}
+
+.wui-switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.wui-switch__track {
+  width: calc(var(--winery-layout-base-unit) * 5);
+  height: calc(var(--winery-layout-base-unit) * 2.5);
+  border: 1px solid var(--winery-text);
+  border-radius: var(--winery-radius-control);
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  background: transparent;
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--winery-text);
+  transition:
+    transform var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+    background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-switch__input:checked + .wui-switch__track {
+  background: var(--winery-text);
+}
+
+.wui-switch__input:checked + .wui-switch__track .wui-switch__knob {
+  transform: translateX(20px);
+  background: var(--winery-accent-contrast);
+}
+
+.wui-switch__input:focus-visible + .wui-switch__track {
+  outline: 2px solid var(--winery-text);
+  outline-offset: 2px;
+}
+
+.wui-switch__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-switch__track, .wui-switch__knob { transition: none; }
+}
