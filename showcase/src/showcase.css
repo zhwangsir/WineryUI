@@ -94,3 +94,55 @@ body {
   margin-top: calc(var(--winery-layout-base-unit) * 3);
   max-width: 420px;
 }
+
+/* 主题切换器（showcase 专用）—— 同样令牌驱动。 */
+.showcase__header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(var(--winery-layout-base-unit, 8px) * 2);
+}
+
+.showcase__theme-switch {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit, 8px) * 1);
+}
+
+.showcase__theme-btn {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size, 12px);
+  font-weight: var(--winery-text-label-weight, 500);
+  letter-spacing: var(--winery-text-label-tracking, 0.2em);
+  text-transform: uppercase;
+  padding: calc(var(--winery-layout-base-unit, 8px) * 1) calc(var(--winery-layout-base-unit, 8px) * 2);
+  border: 1px solid var(--winery-border-strong);
+  border-radius: var(--winery-radius-control, 0);
+  background: transparent;
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--winery-motion-feedback-duration, 160ms) var(--winery-motion-feedback-easing, ease-out),
+    color var(--winery-motion-feedback-duration, 160ms) var(--winery-motion-feedback-easing, ease-out),
+    border-color var(--winery-motion-feedback-duration, 160ms) var(--winery-motion-feedback-easing, ease-out);
+}
+
+.showcase__theme-btn:hover {
+  color: var(--winery-text);
+  border-color: var(--winery-text);
+}
+
+.showcase__theme-btn--active {
+  background: var(--winery-text);
+  color: var(--winery-bg);
+  border-color: var(--winery-text);
+}
+
+.showcase__theme-btn:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__theme-btn { transition: none; }
+}

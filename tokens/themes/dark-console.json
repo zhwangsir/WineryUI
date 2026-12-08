@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "slug": "dark-console",
+    "name": "暗色控制台",
+    "nameEn": "Dark Console",
+    "version": "0.1.0",
+    "theme": "dark",
+    "basedOn": "style-atlas 暗色节奏 + SmartBuilder 指挥大屏直觉",
+    "description": "近黑蓝灰上的单色控制台：等宽字体担任展示面，标题、标签与数据都像终端输出。层次靠表面明度阶梯（bg → surface → surface-alt）与发丝线建立，不用阴影；唯一暖色点缀是陈玫提亮一档（wine.400），面积不超过一屏的 2%。间距比 editorial 紧凑，动效快一档——控制台要果断。",
+    "vibe": [
+      "控制台",
+      "等宽字体",
+      "指挥大屏",
+      "暗色",
+      "紧凑"
+    ]
+  },
+  "semantic": {
+    "color": {
+      "bg": "{color.graphite.950}",
+      "surface": "{color.graphite.900}",
+      "surface-alt": "{color.graphite.800}",
+      "border": "rgba(249,248,246,0.12)",
+      "border-strong": "rgba(249,248,246,0.40)",
+      "text": "{color.paper.100}",
+      "text-secondary": "{color.paper.400}",
+      "text-muted": "rgba(249,248,246,0.55)",
+      "accent": "{color.wine.400}",
+      "accent-contrast": "{color.graphite.950}",
+      "focus": "{color.paper.100}",
+      "danger": "#e07a6a",
+      "success": "#82b58a",
+      "warning": "#d9b64d"
+    },
+    "typography": {
+      "font-display": "{typography.font.mono}",
+      "font-body": "{typography.font.sans}",
+      "display": {
+        "family": "mono",
+        "weight": 600,
+        "size": "{typography.size.5xl}",
+        "lineHeight": 1.1,
+        "tracking": "{typography.tracking.tight}"
+      },
+      "heading-lg": {
+        "family": "mono",
+        "weight": 600,
+        "size": "{typography.size.3xl}",
+        "lineHeight": 1.2,
+        "tracking": "{typography.tracking.tight}"
+      },
+      "heading": {
+        "family": "mono",
+        "weight": 500,
+        "size": "{typography.size.2xl}",
+        "lineHeight": 1.25
+      },
+      "subheading": {
+        "family": "mono",
+        "weight": 500,
+        "size": "{typography.size.xl}",
+        "lineHeight": 1.3
+      },
+      "body-lg": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "{typography.size.base}",
+        "lineHeight": 1.7
+      },
+      "body": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "{typography.size.sm}",
+        "lineHeight": 1.65
+      },
+      "label": {
+        "family": "mono",
+        "weight": 500,
+        "size": "{typography.size.xs}",
+        "lineHeight": 1.4,
+        "tracking": "{typography.tracking.wide}"
+      }
+    },
+    "spacing": {
+      "base-unit": "{spacing.2}",
+      "page-max-width": "1200px",
+      "section-gap": "{spacing.12}",
+      "card-padding": "{spacing.4}",
+      "element-gap": "{spacing.2}"
+    },
+    "radius": {
+      "card": "{radius.sm}",
+      "control": "{radius.xs}",
+      "input": "{radius.xs}",
+      "image": "{radius.xs}"
+    },
+    "shadow": {
+      "none": "none",
+      "hairline": "0 0 0 1px rgba(249,248,246,0.12)"
+    },
+    "motion": {
+      "feedback": {
+        "duration": "{motion.duration.instant}",
+        "easing": "{motion.easing.out}"
+      },
+      "navigation": {
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.standard}"
+      },
+      "surface": {
+        "duration": "{motion.duration.normal}",
+        "easing": "{motion.easing.emphasized}"
+      },
+      "status": {
+        "duration": "{motion.duration.instant}",
+        "easing": "{motion.easing.out}"
+      },
+      "underline": {
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}"
+      },
+      "media": {
+        "duration": "{motion.duration.normal}",
+        "easing": "{motion.easing.emphasized}"
+      }
+    }
+  },
+  "components": {
+    "button": "主行动按钮（Contrast Lockup · 暗色反转）：填充色 = 文字色令牌、文字色 = 背景色令牌，暗色主题下自动变成浅底深字；1px 描边随令牌。label 等宽 12px/500/全大写/0.1em 字距。hover 填充与描边态互换，160ms；focus-visible 2px 纸色 outline、offset 2px。圆角随 --winery-radius-control。",
+    "link": "文字链接：等宽 12px 全大写 0.1em 字距；下划线 hover 以 scale-x 0→1 展开 280ms emphasized；accent 变体陈玫提亮档（wine.400）。",
+    "card": "发丝线卡片：顶部 1px 边框令牌（纸色 /12），内距随 --winery-layout-card-padding（16px，比 editorial 紧一档）。hover 边线加深到 /40（280ms），图片 1→1.02（200ms）。",
+    "section-label": "栏目标签：等宽 12px 全大写 0.1em 字距、次级文字色，前置 24px×1px 横线（文字同色），线与字间距 12px。",
+    "pull-quote": "引文：展示面字族（等宽）500 字重、左 2px 陈玫竖线、缩进 24px；引号陈玫 1.5 倍字号。等宽不斜体——斜体在终端里没有好名字。"
+  },
+  "rules": {
+    "do": [
+      "等宽是展示面：标题、标签、数据全用 mono；正文用无衬线——两族始终成对出现",
+      "用表面明度阶梯构建层次：bg → surface → surface-alt，一次只升一档",
+      "灰度仍用透明度：文字 /55、次级 /40 档、边框 /12，而不是引入新灰色",
+      "陈玫提亮档（wine.400）只用于引文标记、选中态与 accent 变体，面积 ≤ 一屏 2%",
+      "动效比 editorial 快一档：反馈 120ms、下划线 280ms；只用 transform / opacity，尊重 prefers-reduced-motion"
+    ],
+    "dont": [
+      "不用衬线",
+      "不用纯黑 #000 与纯白 #fff（graphite.950 / paper.100 就是两端）",
+      "不用阴影分层（明度阶梯加发丝线足够）",
+      "正文不用大字距（0.1em 只属于标签与等宽展示）",
+      "不引入第二个色相（只有陈玫一档提亮）"
+    ]
+  }
+}

@@ -8,12 +8,44 @@ import WuiCheckbox from "../../../components/vue/checkbox.vue";
 import WuiSwitch from "../../../components/vue/switch.vue";
 import WuiPullQuote from "../../../components/vue/pull-quote.vue";
 import WuiDivider from "../../../components/vue/divider.vue";
+import { ref } from "vue";
+
+const THEMES = [
+  { slug: "editorial", name: "编辑杂志风" },
+  { slug: "dark-console", name: "暗色控制台" },
+];
+
+const stored = localStorage.getItem("winery-theme");
+const slug = ref(stored || document.documentElement.getAttribute("data-winery-theme") || "editorial");
+
+function setTheme(s) {
+  slug.value = s;
+  localStorage.setItem("winery-theme", s);
+  document.documentElement.setAttribute("data-winery-theme", s);
+}
+
+setTheme(slug.value);
 </script>
 
 <template>
   <div class="showcase showcase--vue">
     <header class="showcase__header">
-      <WuiSectionLabel>Vue 移植层 · 同一份 CSS</WuiSectionLabel>
+      <div class="showcase__header-top">
+        <WuiSectionLabel>Vue 移植层 · 同一份 CSS</WuiSectionLabel>
+        <div class="showcase__theme-switch" role="group" aria-label="主题切换">
+          <button
+            v-for="t in THEMES"
+            :key="t.slug"
+            type="button"
+            class="showcase__theme-btn"
+            :class="{ 'showcase__theme-btn--active': t.slug === slug }"
+            :aria-pressed="t.slug === slug"
+            @click="setTheme(t.slug)"
+          >
+            {{ t.name }}
+          </button>
+        </div>
+      </div>
       <h1 class="showcase__display">Vue，同一套配方</h1>
       <p class="showcase__lede">
         下方每个控件都是 Vue 3 SFC，样式与 React 版共享 components/css/ 同一份文件——

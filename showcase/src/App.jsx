@@ -9,15 +9,50 @@ import Switch from "../../components/react/switch.jsx";
 import Badge from "../../components/react/badge.jsx";
 import PullQuote from "../../components/react/pull-quote.jsx";
 import Divider from "../../components/react/divider.jsx";
+import { useEffect, useState } from "react";
+
+const THEMES = [
+  { slug: "editorial", name: "编辑杂志风", blurb: "暖米纸上的衬线杂志版面。秩序来自留白与一条发丝线，而不是分栏装饰。" },
+  { slug: "dark-console", name: "暗色控制台", blurb: "近黑蓝灰上的单色控制台。等宽担任展示面，层次靠明度阶梯与发丝线，陈玫提亮一档做唯一暖色。" },
+];
+
+function ThemeSwitcher({ slug, setSlug }) {
+  return (
+    <div className="showcase__theme-switch" role="group" aria-label="主题切换">
+      {THEMES.map((t) => (
+        <button
+          key={t.slug}
+          type="button"
+          className={"showcase__theme-btn" + (t.slug === slug ? " showcase__theme-btn--active" : "")}
+          aria-pressed={t.slug === slug}
+          onClick={() => setSlug(t.slug)}
+        >
+          {t.name}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function App() {
+  const [slug, setSlug] = useState(
+    () => localStorage.getItem("winery-theme") || document.documentElement.getAttribute("data-winery-theme") || "editorial"
+  );
+  useEffect(() => {
+    document.documentElement.setAttribute("data-winery-theme", slug);
+    localStorage.setItem("winery-theme", slug);
+  }, [slug]);
+  const current = THEMES.find((t) => t.slug === slug) || THEMES[0];
   return (
     <div className="showcase">
       <header className="showcase__header">
-        <SectionLabel>WineryUI · Style Pack v0.2 · Editorial</SectionLabel>
-        <h1 className="showcase__display">编辑杂志风</h1>
+        <div className="showcase__header-top">
+          <SectionLabel>{"WineryUI · Style Pack · " + current.name}</SectionLabel>
+          <ThemeSwitcher slug={slug} setSlug={setSlug} />
+        </div>
+        <h1 className="showcase__display">{current.name}</h1>
         <p className="showcase__lede">
-          暖米纸上的衬线杂志版面。秩序来自留白与一条发丝线，而不是分栏装饰。
+          {current.blurb}
           本页所有数值均来自 --winery-* 令牌——换 data-winery-theme 即换风格，组件零改动。
         </p>
       </header>

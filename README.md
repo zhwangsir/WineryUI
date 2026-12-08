@@ -36,6 +36,7 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 | slug | 名称 | 状态 | 取材 |
 |---|---|---|---|
 | editorial | 编辑杂志风 | v0.2 草案（组件配方 + 六档动效） | stylekit.top/zh/styles/editorial · style-atlas |
+| dark-console | 暗色控制台 | v0.1.0（等宽展示面 · 明度阶梯 · 动效快一档） | style-atlas 暗色节奏 · SmartBuilder 指挥大屏 |
 
 ## 路线
 
@@ -45,6 +46,7 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 - [x] showcase 演示站 + rules 层（vite + react 演示站 · 组件全状态页 · 代理规则 SKILL.md）
 - [x] 核心组件打样 11/10：Button / TextLink / SectionLabel / HairlineCard / TextField / Textarea / Checkbox / Switch / Badge / PullQuote / Divider（React 源码 + shadcn registry 登记）
 - [x] 四生态移植 — React ✓ / Vue ✓（SFC，共享 components/css/）/ Vanilla ✓（纯 HTML + 共享 CSS，零 JS）/ Flutter ✓（源码级 12 个 Dart 文件；本机无 SDK，编译验证待补）
+- [x] 第二风格包：dark-console v0.1.0 — tokens/themes/dark-console.json + styles/dark-console/STYLE.md；showcase 主题切换器（React/Vue 双挂载，localStorage 持久化，换 html data-winery-theme 即整页换肤）
 
 ## 进展
 
@@ -52,3 +54,4 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 - 2026-12-09 · 第二批 7 组件：TextField / Textarea / Checkbox / Switch / Badge / PullQuote / Divider —— 核心组件 11/10 达成；registry 11 items；showcase 增表单区/标签区/引文区。
 - 2026-12-09 · Vue 移植层：11 个 SFC（components/vue/）；CSS 迁至生态无关的 components/css/ 共享层（React/Vue 同一份样式文件）；showcase 单页双挂载（React #root + Vue #vue-root），构建 67 modules ✓。
 - 2026-12-09 · Vanilla + Flutter：showcase/vanilla.html 纯 HTML 页进 vite 多页构建（checkbox/switch 全靠原生 :checked，零 JS）；components/flutter/ = winery_theme.dart（token 镜像）+ 11 widget 源码级移植。四生态齐。
+- 2026-12-09 · dark-console 风格包 v0.1.0 + 主题切换器：tokens/themes/dark-console.json（graphite.950 底 / 纸色发丝线 / wine.400 陈玫提亮 / mono 展示面 / 圆角 2–4px / 动效快一档）+ styles/dark-console/STYLE.md；showcase App.jsx 与 App.vue 各挂 ThemeSwitcher（documentElement 换 data-winery-theme + localStorage 持久化），切换器样式进 showcase.css 共享层。构建与 dump-dom 验证见提交。
