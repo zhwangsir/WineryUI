@@ -10,6 +10,7 @@ export default defineConfig({
         main: "index.html",
         vanilla: "vanilla.html",
         docs: "docs.html",
+        theme: "theme.html",
       },
     },
   },
