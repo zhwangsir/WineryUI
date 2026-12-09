@@ -97,6 +97,12 @@ export default function App() {
     () => localStorage.getItem("winery-theme") || document.documentElement.getAttribute("data-winery-theme") || "editorial"
   );
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [search, setSearch] = useState("");
+  
+  const filteredComponents = COMPONENTS.filter((c) =>
+    c.t.toLowerCase().includes(search.toLowerCase()) ||
+    c.c.toLowerCase().includes(search.toLowerCase())
+  );
   
   useEffect(() => {
     const handleScroll = () => {
@@ -140,8 +146,17 @@ export default function App() {
 
       <section className="showcase__section">
         <SectionLabel>组件总览 · 22 个组件 · 6 个分类</SectionLabel>
+        <div className="showcase__search">
+          <input
+            type="text"
+            placeholder="搜索组件…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="showcase__search-input"
+          />
+        </div>
         <div className="showcase__component-grid">
-          {COMPONENTS.map((c) => (
+          {filteredComponents.map((c) => (
             <a key={c.n} href="/docs.html" className="showcase__component-card">
               <span className="showcase__component-name">{c.t}</span>
               <span className="showcase__component-cat">{c.c}</span>

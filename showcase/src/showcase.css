@@ -47,6 +47,28 @@ body {
 }
 .showcase__nav a:hover { border-bottom-color: var(--winery-text); }
 
+.showcase__search {
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}
+.showcase__search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.showcase__search-input:focus {
+  outline: none;
+  border-color: var(--winery-accent);
+}
+.showcase__search-input::placeholder {
+  color: var(--winery-text-muted);
+}
+
 .showcase__back-to-top {
   position: fixed;
   bottom: calc(var(--winery-layout-base-unit) * 4);
