@@ -1,0 +1,16 @@
+{
+  "name": "WineryUI",
+  "short_name": "WineryUI",
+  "description": "个人 UI 组件库与前端风格库",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#816D70",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
