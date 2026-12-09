@@ -11,6 +11,8 @@ export default defineConfig({
         vanilla: "vanilla.html",
         docs: "docs.html",
         theme: "theme.html",
+        motion: "motion.html",
+        ecosystem: "ecosystem.html",
       },
     },
   },

@@ -29,6 +29,53 @@ body {
   margin: 0;
 }
 
+.showcase__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+.showcase__nav a {
+  color: var(--winery-text);
+  text-decoration: none;
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.showcase__nav a:hover { border-bottom-color: var(--winery-text); }
+
+.showcase__component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+.showcase__component-card {
+  display: grid;
+  gap: var(--winery-layout-base-unit);
+  padding: calc(var(--winery-layout-card-padding));
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  text-decoration: none;
+  color: var(--winery-text);
+  transition: border-color var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+.showcase__component-card:hover { border-color: var(--winery-border-strong); }
+.showcase__component-name {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+}
+.showcase__component-cat {
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
 .showcase__section { margin-top: calc(var(--winery-layout-section-gap) * 0.7); }
 
 .showcase__row {

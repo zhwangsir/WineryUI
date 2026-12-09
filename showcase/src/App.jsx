@@ -21,6 +21,31 @@ import Tabs from "../../components/react/tabs.jsx";
 import Empty from "../../components/react/empty.jsx";
 import { useEffect, useState } from "react";
 
+const COMPONENTS = [
+  { n: "button", t: "Button", c: "通用" },
+  { n: "link", t: "TextLink", c: "通用" },
+  { n: "section-label", t: "SectionLabel", c: "通用" },
+  { n: "icon", t: "Icon", c: "通用" },
+  { n: "divider", t: "Divider", c: "布局" },
+  { n: "hairline-card", t: "HairlineCard", c: "数据展示" },
+  { n: "badge", t: "Badge", c: "数据展示" },
+  { n: "pull-quote", t: "PullQuote", c: "数据展示" },
+  { n: "text-field", t: "TextField", c: "数据录入" },
+  { n: "textarea", t: "Textarea", c: "数据录入" },
+  { n: "checkbox", t: "Checkbox", c: "数据录入" },
+  { n: "switch", t: "Switch", c: "数据录入" },
+  { n: "radio", t: "Radio / RadioGroup", c: "数据录入" },
+  { n: "select", t: "Select", c: "数据录入" },
+  { n: "alert", t: "Alert", c: "反馈" },
+  { n: "progress", t: "Progress", c: "反馈" },
+  { n: "skeleton", t: "Skeleton", c: "反馈" },
+  { n: "tooltip", t: "Tooltip", c: "反馈" },
+  { n: "modal", t: "Modal", c: "反馈" },
+  { n: "message", t: "Message", c: "反馈" },
+  { n: "empty", t: "Empty", c: "反馈" },
+  { n: "tabs", t: "Tabs", c: "导航" },
+];
+
 const THEMES = [
   { slug: "editorial", name: "编辑杂志风", blurb: "暖米纸上的衬线杂志版面。秩序来自留白与一条发丝线，而不是分栏装饰。" },
   { slug: "dark-console", name: "暗色控制台", blurb: "近黑蓝灰上的单色控制台。等宽担任展示面，层次靠明度阶梯与发丝线，陈玫提亮一档做唯一暖色。" },
@@ -87,7 +112,26 @@ export default function App() {
           {current.blurb}
           本页所有数值均来自 --winery-* 令牌——换 data-winery-theme 即换风格，组件零改动。
         </p>
+        <nav className="showcase__nav">
+          <a href="/docs.html">组件文档</a>
+          <a href="/motion.html">动效库</a>
+          <a href="/ecosystem.html">多生态</a>
+          <a href="/theme.html">主题定制器</a>
+          <a href="/vanilla.html">Vanilla</a>
+        </nav>
       </header>
+
+      <section className="showcase__section">
+        <SectionLabel>组件总览 · 22 个组件 · 6 个分类</SectionLabel>
+        <div className="showcase__component-grid">
+          {COMPONENTS.map((c) => (
+            <a key={c.n} href="/docs.html" className="showcase__component-card">
+              <span className="showcase__component-name">{c.t}</span>
+              <span className="showcase__component-cat">{c.c}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <section className="showcase__section">
         <SectionLabel>Button · Contrast Lockup</SectionLabel>

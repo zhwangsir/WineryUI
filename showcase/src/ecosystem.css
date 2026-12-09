@@ -1,0 +1,59 @@
+/* 多生态 — 全令牌驱动。 */
+.ecosystem-header { margin-bottom: calc(var(--winery-layout-section-gap) / 2); }
+.ecosystem-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-lg-size);
+  font-weight: var(--winery-text-heading-lg-weight);
+  line-height: var(--winery-text-heading-lg-line-height);
+  margin: var(--winery-layout-element-gap) 0;
+}
+.ecosystem-nav {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+}
+.ecosystem-nav a { color: var(--winery-text); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing); }
+.ecosystem-nav a:hover { border-bottom-color: var(--winery-text); }
+.ecosystem-section { margin-bottom: var(--winery-layout-section-gap); }
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-element-gap) * 2);
+}
+.ecosystem-col {
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  padding: calc(var(--winery-layout-card-padding));
+  display: grid;
+  gap: var(--winery-layout-base-unit);
+}
+.ecosystem-col__title { font-family: var(--winery-font-mono, monospace); font-size: var(--winery-text-subheading-size); font-weight: var(--winery-text-subheading-weight); }
+.ecosystem-code {
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-label-size);
+  line-height: 1.6;
+  color: var(--winery-text-secondary);
+  background: transparent;
+  border: 1px dashed var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.ecosystem-code--wide { margin-top: calc(var(--winery-layout-element-gap) * 2); }
+.ecosystem-live-section { margin-top: calc(var(--winery-layout-section-gap) / 2); }
+.ecosystem-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-element-gap) * 2);
+  padding: calc(var(--winery-layout-card-padding));
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-nav a { transition: none; }
+}
