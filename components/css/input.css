@@ -1,0 +1,19 @@
+
+/* Additional input.css polish */
+.wui-input--large {
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-input--small {
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-input--error {
+  border-color: var(--winery-error);
+}
+
+.wui-input--success {
+  border-color: var(--winery-success);
+}
