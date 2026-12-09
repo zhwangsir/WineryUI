@@ -1,0 +1,21 @@
+
+/* Additional form.css polish */
+.wui-form--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-form--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-form--inline {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  align-items: center;
+}
+
+.wui-form--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
