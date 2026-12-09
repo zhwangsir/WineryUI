@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { SectionLabel } from "../../components/react/section-label.jsx";
 import Sidebar from "./Sidebar.jsx";
 
@@ -53,6 +54,13 @@ WuiButton(
 )`;
 
 export default function Ecosystem() {
+  const [copied, setCopied] = useState(null);
+  const copyToClipboard = (text, id) => {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(id);
+      setTimeout(() => setCopied(null), 2000);
+    });
+  };
   return (
     <div className="wui-layout">
       <Sidebar active="ecosystem" />
@@ -74,14 +82,23 @@ export default function Ecosystem() {
         <div className="ecosystem-grid">
           <div className="ecosystem-col">
             <h3 className="ecosystem-col__title">React</h3>
+            <button className="ecosystem-copy" onClick={() => copyToClipboard(REACT_CODE, "react")}>
+              {copied === "react" ? "已复制" : "复制"}
+            </button>
             <pre className="ecosystem-code">{REACT_CODE}</pre>
           </div>
           <div className="ecosystem-col">
             <h3 className="ecosystem-col__title">Vue</h3>
+            <button className="ecosystem-copy" onClick={() => copyToClipboard(VUE_CODE, "vue")}>
+              {copied === "vue" ? "已复制" : "复制"}
+            </button>
             <pre className="ecosystem-code">{VUE_CODE}</pre>
           </div>
           <div className="ecosystem-col">
             <h3 className="ecosystem-col__title">Vanilla</h3>
+            <button className="ecosystem-copy" onClick={() => copyToClipboard(VANILLA_CODE, "vanilla")}>
+              {copied === "vanilla" ? "已复制" : "复制"}
+            </button>
             <pre className="ecosystem-code">{VANILLA_CODE}</pre>
           </div>
         </div>
@@ -96,6 +113,9 @@ export default function Ecosystem() {
       </section>
       <section className="ecosystem-section">
         <SectionLabel>02 · Flutter</SectionLabel>
+        <button className="ecosystem-copy" onClick={() => copyToClipboard(FLUTTER_CODE, "flutter")}>
+          {copied === "flutter" ? "已复制" : "复制"}
+        </button>
         <pre className="ecosystem-code ecosystem-code--wide">{FLUTTER_CODE}</pre>
         <p className="showcase__hint">Flutter 层无法在浏览器运行。代码与 React/Vue 同构，WineryColors/WineryMotion 映射同一套 tokens 变量。</p>
       </section>

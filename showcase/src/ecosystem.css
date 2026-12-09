@@ -57,3 +57,20 @@
 @media (prefers-reduced-motion: reduce) {
   .ecosystem-nav a { transition: none; }
 }
+
+.ecosystem-copy {
+  align-self: start;
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-label-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) var(--winery-layout-base-unit);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface-alt);
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  transition: all var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.ecosystem-copy:hover {
+  border-color: var(--winery-text);
+  color: var(--winery-text);
+}
