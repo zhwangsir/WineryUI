@@ -41,3 +41,21 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-link::after { transition: none; }
 }
+
+/* Additional link.css polish */
+.wui-link--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-link--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-link--underline {
+  text-decoration: underline;
+}
+
+.wui-link--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
