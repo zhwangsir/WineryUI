@@ -47,6 +47,14 @@ export default function Motion() {
     tier.label.toLowerCase().includes(search.toLowerCase()) ||
     tier.desc.toLowerCase().includes(search.toLowerCase())
   );
+  const filteredGlass = GLASS_DEMOS.filter((demo) =>
+    demo.label.toLowerCase().includes(search.toLowerCase()) ||
+    demo.desc.toLowerCase().includes(search.toLowerCase())
+  );
+  const filteredMicro = MICRO_DEMOS.filter((demo) =>
+    demo.label.toLowerCase().includes(search.toLowerCase()) ||
+    demo.hint.toLowerCase().includes(search.toLowerCase())
+  );
   const replay = (tier) => {
     setReplayKeys(prev => ({ ...prev, [tier]: (prev[tier] || 0) + 1 }));
   };
@@ -125,7 +133,7 @@ export default function Motion() {
         <SectionLabel>03 · 液态玻璃</SectionLabel>
         <h2 className="motion-section__title">毛玻璃质感 · backdrop-filter</h2>
         <div className="motion-glass-grid">
-          {GLASS_DEMOS.map(demo => (
+          {filteredGlass.map(demo => (
             <div key={demo.label} className="motion-glass-card">
               <div className={demo.className}>
                 <span className="motion-glass-card__title">{demo.label}</span>
@@ -139,7 +147,7 @@ export default function Motion() {
         <SectionLabel>04 · 微动效画廊</SectionLabel>
         <h2 className="motion-section__title">每一个交互都有节奏</h2>
         <div className="motion-micro-grid">
-          {MICRO_DEMOS.map(demo => (
+          {filteredMicro.map(demo => (
             <div key={demo.label} className="motion-micro">
               <span className="motion-micro__label">{demo.label}</span>
               <div className="motion-micro__demo">{demo.render()}</div>
