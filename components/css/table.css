@@ -1,0 +1,18 @@
+
+/* Additional table.css polish */
+.wui-table--striped tbody tr:nth-child(odd) {
+  background: var(--winery-surface-hover);
+}
+
+.wui-table--bordered {
+  border: 1px solid var(--winery-border);
+}
+
+.wui-table--compact {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-table--compact th,
+.wui-table--compact td {
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+}
