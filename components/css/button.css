@@ -54,3 +54,24 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-btn { transition: none; }
 }
+
+/* Additional button.css polish */
+.wui-btn--large {
+  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 3);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-btn--small {
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-btn--block {
+  display: block;
+  width: 100%;
+}
+
+.wui-btn--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
