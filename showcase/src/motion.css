@@ -281,3 +281,16 @@
   .motion-card__box { animation: none; }
   .motion-nav a { transition: none; }
 }
+
+/* 液态玻璃 gallery 内联预览 */
+.motion-glass-card .wui-glass--modal {
+  position: relative;
+  inset: auto;
+  height: 120px;
+  z-index: auto;
+}
+.motion-glass-card .wui-glass--nav {
+  position: relative;
+  top: auto;
+  z-index: auto;
+}

@@ -46,6 +46,30 @@ const COMPONENTS = [
   { name: "tabs", title: "Tabs", category: "导航" },
 ];
 
+const CODE_MAP = {
+  button: '<Button>Read Story</Button>',
+  link: '<TextLink href="#">Subscribe</TextLink>',
+  "section-label": '<SectionLabel>01 · 通用</SectionLabel>',
+  divider: '<Divider />',
+  "hairline-card": '<HairlineCard title="Card Title">Card content goes here.</HairlineCard>',
+  badge: '<Badge>NEW</Badge>',
+  "pull-quote": '<PullQuote>"Design is not just what it looks like. Design is how it works."</PullQuote>',
+  "text-field": '<TextField label="Email" placeholder="you@example.com" />',
+  textarea: '<Textarea label="Message" placeholder="Your message..." />',
+  checkbox: '<Checkbox label="Accept terms" />',
+  switch: '<Switch label="Enable notifications" />',
+  radio: '<RadioGroup name="demo"><Radio value="a" label="Option A" /><Radio value="b" label="Option B" defaultChecked /></RadioGroup>',
+  select: '<Select options={[{ value: "1", label: "Option 1" }, { value: "2", label: "Option 2" }]} />',
+  alert: '<Alert title="Heads Up">This is an info alert.</Alert>',
+  progress: '<Progress value={5} max={10} />',
+  skeleton: '<Skeleton />',
+  tooltip: '<Tooltip content="Tooltip text"><Button>Hover me</Button></Tooltip>',
+  modal: '<Modal open={open} title="Modal Title" onDismiss={() => setOpen(false)}>Modal content</Modal>',
+  message: '<Message type="success">Operation completed successfully.</Message>',
+  empty: '<Empty />',
+  tabs: '<Tabs defaultValue="tab1" tabs={[{ value: "tab1", label: "Tab 1", panel: "Panel 1" }]} />',
+};
+
 function ModalDemo() {
   const [open, setOpen] = useState(false);
   return (
@@ -85,11 +109,20 @@ const DEMO_CONTENT = {
 export default function Playground() {
   const [selected, setSelected] = useState("button");
   const [search, setSearch] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const filtered = COMPONENTS.filter(c =>
     c.title.toLowerCase().includes(search.toLowerCase()) ||
     c.category.toLowerCase().includes(search.toLowerCase())
   );
+
+  const handleCopy = () => {
+    const code = CODE_MAP[selected] || '';
+    navigator.clipboard.writeText(code).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
 
   return (
     <div className="wui-layout">
@@ -119,7 +152,12 @@ export default function Playground() {
           </div>
 
           <div className="playground__preview">
-            <div className="playground__preview-label">实时预览</div>
+            <div className="playground__preview-header">
+              <div className="playground__preview-label">实时预览</div>
+              <button className="playground__copy-btn" onClick={handleCopy}>
+                {copied ? '✓ 已复制' : '复制代码'}
+              </button>
+            </div>
             <div className="playground__preview-content">
               {DEMO_CONTENT[selected]}
             </div>

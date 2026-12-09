@@ -56,3 +56,25 @@
   justify-content: center;
   min-height: 100px;
 }
+/* 复制按钮 */
+.playground__preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.playground__copy-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--winery-color-border);
+  border-radius: 4px;
+  background: var(--winery-color-bg);
+  color: var(--winery-color-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.playground__copy-btn:hover {
+  background: var(--winery-color-bg-hover);
+}

@@ -266,3 +266,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .showcase__theme-btn { transition: none; }
 }
+
+/* 响应式断点 */
+@media (max-width: 768px) {
+  .showcase-main {
+    padding: 16px;
+  }
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .showcase-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-main {
+    padding: 12px;
+  }
+  .showcase-title {
+    font-size: 24px;
+  }
+}
