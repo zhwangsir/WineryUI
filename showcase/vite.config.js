@@ -14,6 +14,7 @@ export default defineConfig({
         motion: "motion.html",
         ecosystem: "ecosystem.html",
         playground: "playground.html",
+        guide: "guide.html",
       },
     },
   },

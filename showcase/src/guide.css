@@ -1,0 +1,65 @@
+/* WineryUI guide page — 全部令牌驱动，零字面值。 */
+.guide__section {
+  margin: calc(var(--winery-layout-base-unit) * 4) 0;
+}
+.guide__section-title {
+  font-family: var(--winery-text-heading-family);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  line-height: var(--winery-text-heading-line-height);
+  margin: 0 0 calc(var(--winery-layout-base-unit) * 2);
+}
+.guide__subsection {
+  margin: calc(var(--winery-layout-base-unit) * 3) 0;
+}
+.guide__subsection-title {
+  font-size: var(--winery-text-body-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin: 0 0 var(--winery-layout-base-unit);
+}
+.guide__code {
+  border-left: 2px solid var(--winery-text);
+  background: var(--winery-surface-alt);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  overflow-x: auto;
+  margin: var(--winery-layout-base-unit) 0;
+}
+.guide__code code {
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-body-size);
+  line-height: 1.6;
+  white-space: pre;
+  color: var(--winery-text);
+}
+.guide__toc {
+  position: sticky;
+  top: calc(var(--winery-layout-base-unit) * 2);
+}
+.guide__toc-title {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+  margin: 0 0 var(--winery-layout-base-unit);
+}
+.guide__toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide__toc-item {
+  margin: 0 0 var(--winery-layout-base-unit);
+}
+.guide__toc-link {
+  color: var(--winery-text-secondary);
+  text-decoration: none;
+  font-size: var(--winery-text-body-size);
+}
+.guide__toc-link:hover {
+  color: var(--winery-text);
+}
+.guide__toc-link--active {
+  color: var(--winery-text);
+  font-weight: 600;
+}
