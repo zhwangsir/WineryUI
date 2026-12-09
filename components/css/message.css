@@ -30,3 +30,24 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-message { animation: none; }
 }
+
+/* Additional message.css polish */
+.wui-message--large {
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-message--small {
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-message--centered {
+  text-align: center;
+}
+
+.wui-message--inline {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
