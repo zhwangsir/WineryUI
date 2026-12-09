@@ -323,3 +323,34 @@
     font-size: 12px;
   }
 }
+
+/* Additional motion page polish */
+.motion-card {
+  border: 1px solid var(--winery-border);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.motion-card:hover {
+  border-color: var(--winery-accent);
+}
+
+.motion-card__title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: var(--winery-layout-element-gap);
+}
+
+.motion-card__description {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.motion-card__duration {
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+  margin-top: var(--winery-layout-element-gap);
+}

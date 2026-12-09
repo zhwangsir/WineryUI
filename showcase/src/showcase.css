@@ -367,3 +367,40 @@ body {
 .showcase__footer a:hover {
   color: var(--winery-accent);
 }
+
+/* Additional showcase page polish */
+.showcase__component-card {
+  border: 1px solid var(--winery-border);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.showcase__component-card:hover {
+  border-color: var(--winery-accent);
+}
+
+.showcase__component-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: var(--winery-layout-element-gap);
+}
+
+.showcase__component-description {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.showcase__component-link {
+  display: inline-block;
+  margin-top: var(--winery-layout-element-gap);
+  color: var(--winery-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.showcase__component-link:hover {
+  border-bottom-color: var(--winery-accent);
+}
