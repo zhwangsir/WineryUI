@@ -18,3 +18,26 @@
   color: var(--winery-accent);
   border-color: var(--winery-accent);
 }
+
+/* Additional badge.css polish */
+.wui-badge--large {
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-badge--small {
+  padding: calc(var(--winery-layout-base-unit) * 0.25) calc(var(--winery-layout-base-unit) * 0.5);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-badge--outline {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.wui-badge--dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+}
