@@ -9,3 +9,21 @@
   margin-top: var(--winery-layout-section-gap);
   margin-bottom: var(--winery-layout-section-gap);
 }
+
+/* Additional divider.css polish */
+.wui-divider--thick {
+  height: 2px;
+}
+
+.wui-divider--dashed {
+  border-style: dashed;
+}
+
+.wui-divider--dotted {
+  border-style: dotted;
+}
+
+.wui-divider--vertical {
+  width: 1px;
+  height: 100%;
+}
