@@ -19,7 +19,7 @@ import Modal from "../../components/react/modal.jsx";
 import Message from "../../components/react/message.jsx";
 import Tabs from "../../components/react/tabs.jsx";
 import Empty from "../../components/react/empty.jsx";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Sidebar from "./Sidebar.jsx";
 
 const COMPONENTS = [
@@ -96,6 +96,19 @@ export default function App() {
   const [slug, setSlug] = useState(
     () => localStorage.getItem("winery-theme") || document.documentElement.getAttribute("data-winery-theme") || "editorial"
   );
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 300);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
   useEffect(() => {
     document.documentElement.setAttribute("data-winery-theme", slug);
     localStorage.setItem("winery-theme", slug);
@@ -281,6 +294,14 @@ export default function App() {
         <PullQuote cite="WineryUI Rules">风格不是画出来的，是约束出来的。</PullQuote>
       </section>
 
+      <button
+        className={"showcase__back-to-top" + (showBackToTop ? " showcase__back-to-top--visible" : "")}
+        onClick={scrollToTop}
+        aria-label="回到顶部"
+      >
+        ↑
+      </button>
+      
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
         <span className="showcase__footer-text">tokens · styles · components · showcase · rules</span>

@@ -47,6 +47,34 @@ body {
 }
 .showcase__nav a:hover { border-bottom-color: var(--winery-text); }
 
+.showcase__back-to-top {
+  position: fixed;
+  bottom: calc(var(--winery-layout-base-unit) * 4);
+  right: calc(var(--winery-layout-base-unit) * 4);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  z-index: 1000;
+}
+.showcase__back-to-top--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.showcase__back-to-top:hover {
+  border-color: var(--winery-accent);
+  color: var(--winery-accent);
+}
+
 .showcase__component-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
