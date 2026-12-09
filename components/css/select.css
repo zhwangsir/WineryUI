@@ -80,3 +80,23 @@
   .wui-select__trigger,
   .wui-select__option { transition: none; }
 }
+
+/* Additional select.css polish */
+.wui-select--large {
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-select--small {
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-select--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-select--multiple {
+  min-height: calc(var(--winery-layout-base-unit) * 4);
+}
