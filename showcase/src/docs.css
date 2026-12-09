@@ -208,3 +208,34 @@
   border-radius: 3px;
   font-size: 0.9em;
 }
+
+/* Additional docs page polish */
+.docs__component-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-bottom: var(--winery-layout-section-gap);
+}
+
+.docs__component-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--winery-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.docs__component-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-lg-size);
+  font-weight: var(--winery-text-heading-lg-weight);
+  line-height: var(--winery-text-heading-lg-line-height);
+}
+
+.docs__component-description {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+  margin-bottom: var(--winery-layout-section-gap);
+}
