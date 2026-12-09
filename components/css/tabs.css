@@ -45,3 +45,20 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-tabs__tab { transition: none; }
 }
+
+/* Additional tabs.css polish */
+.wui-tabs--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-tabs--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-tabs--vertical {
+  flex-direction: column;
+}
+
+.wui-tabs--vertical .wui-tabs__list {
+  flex-direction: column;
+}
