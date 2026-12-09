@@ -53,3 +53,20 @@
   .wui-hairline-card__media img { transition: none; }
   .wui-hairline-card:hover .wui-hairline-card__media img { transform: none; }
 }
+
+/* Additional hairline-card.css polish */
+.wui-hairline-card--large {
+  padding: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-hairline-card--small {
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+}
+
+.wui-hairline-card--elevated {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wui-hairline-card--bordered {
+  border: 1px solid var(--winery-border);
+}
