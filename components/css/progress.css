@@ -41,3 +41,26 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-progress__fill { transition: none; }
 }
+
+/* Additional progress.css polish */
+.wui-progress--large {
+  height: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-progress--small {
+  height: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-progress--striped .wui-progress__bar {
+  background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent);
+  background-size: 1rem 1rem;
+}
+
+.wui-progress--animated .wui-progress__bar {
+  animation: wui-progress-stripes 1s linear infinite;
+}
+
+@keyframes wui-progress-stripes {
+  0% { background-position: 1rem 0; }
+  100% { background-position: 0 0; }
+}
