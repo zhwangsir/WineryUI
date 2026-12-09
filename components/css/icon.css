@@ -4,3 +4,20 @@
   vertical-align: -0.125em;
   flex-shrink: 0;
 }
+
+/* Additional icon.css polish */
+.wui-icon--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-icon--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-icon--primary {
+  color: var(--winery-primary);
+}
+
+.wui-icon--secondary {
+  color: var(--winery-text-secondary);
+}
