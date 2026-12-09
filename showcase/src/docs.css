@@ -145,3 +145,34 @@
 .docs__usage code .attr {
   color: var(--winery-text-secondary);
 }
+
+/* Responsive design for docs page */
+@media (max-width: 768px) {
+  .docs__table {
+    font-size: 12px;
+  }
+  
+  .docs__table th,
+  .docs__table td {
+    padding: 8px 12px 8px 0;
+  }
+  
+  .docs__usage {
+    padding: 16px;
+    font-size: 12px;
+  }
+  
+  .docs__demo {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .docs__title {
+    font-size: 20px;
+  }
+  
+  .docs__desc {
+    font-size: 13px;
+  }
+}

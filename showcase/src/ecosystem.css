@@ -111,3 +111,32 @@
   border-color: var(--winery-text);
   color: var(--winery-text);
 }
+
+/* Responsive design for ecosystem page */
+@media (max-width: 768px) {
+  .ecosystem__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ecosystem__card {
+    padding: 16px;
+  }
+  
+  .ecosystem__title {
+    font-size: 16px;
+  }
+  
+  .ecosystem__description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecosystem__title {
+    font-size: 14px;
+  }
+  
+  .ecosystem__description {
+    font-size: 12px;
+  }
+}

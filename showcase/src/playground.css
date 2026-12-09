@@ -78,3 +78,38 @@
 .playground__copy-btn:hover {
   background: var(--winery-color-bg-hover);
 }
+
+/* Responsive design for playground page */
+@media (max-width: 768px) {
+  .playground__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .playground__sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--winery-border);
+  }
+  
+  .playground__main {
+    padding: 16px;
+  }
+  
+  .playground__title {
+    font-size: 16px;
+  }
+  
+  .playground__description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .playground__title {
+    font-size: 14px;
+  }
+  
+  .playground__description {
+    font-size: 12px;
+  }
+}

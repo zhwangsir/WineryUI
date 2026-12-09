@@ -288,3 +288,33 @@ body {
     font-size: 24px;
   }
 }
+
+/* Responsive design for main page */
+@media (max-width: 768px) {
+  .showcase__component-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  
+  .showcase__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .showcase__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .showcase__display {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase__display {
+    font-size: 24px;
+  }
+  
+  .showcase__lede {
+    font-size: 14px;
+  }
+}

@@ -294,3 +294,32 @@
   top: auto;
   z-index: auto;
 }
+
+/* Responsive design for motion page */
+@media (max-width: 768px) {
+  .motion__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .motion__card {
+    padding: 16px;
+  }
+  
+  .motion__title {
+    font-size: 16px;
+  }
+  
+  .motion__description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .motion__title {
+    font-size: 14px;
+  }
+  
+  .motion__description {
+    font-size: 12px;
+  }
+}
