@@ -162,6 +162,15 @@ export default function Playground() {
               {DEMO_CONTENT[selected]}
             </div>
           </div>
+
+          <div className="playground__code-editor">
+            <div className="playground__code-header">
+              <span>代码示例</span>
+            </div>
+            <div className="playground__code-content">
+              <code>{CODE_MAP[selected] || ''}</code>
+            </div>
+          </div>
         </div>
       </main>
     </div>
