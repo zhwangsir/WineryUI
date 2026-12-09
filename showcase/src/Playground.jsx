@@ -46,6 +46,18 @@ const COMPONENTS = [
   { name: "tabs", title: "Tabs", category: "导航" },
 ];
 
+function ModalDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>打开 Modal</Button>
+      <Modal open={open} title="Modal Title" onDismiss={() => setOpen(false)}>
+        Modal content goes here.
+      </Modal>
+    </>
+  );
+}
+
 const DEMO_CONTENT = {
   button: <Button>Read Story</Button>,
   link: <TextLink href="#">Subscribe</TextLink>,
@@ -58,16 +70,16 @@ const DEMO_CONTENT = {
   textarea: <Textarea label="Message" placeholder="Your message..." />,
   checkbox: <Checkbox label="Accept terms" />,
   switch: <Switch label="Enable notifications" />,
-  radio: <RadioGroup options={[{ label: "a", text: "Option A" }, { label: "b", text: "Option B" }]} />,
+  radio: <RadioGroup name="demo"><Radio value="a" label="Option A" /><Radio value="b" label="Option B" defaultChecked /></RadioGroup>,
   select: <Select options={[{ value: "1", label: "Option 1" }, { value: "2", label: "Option 2" }]} />,
-  alert: <Alert type="info">This is an info alert.</Alert>,
+  alert: <Alert title="Heads Up">This is an info alert.</Alert>,
   progress: <Progress value={5} max={10} />,
   skeleton: <Skeleton />,
   tooltip: <Tooltip content="Tooltip text"><Button>Hover me</Button></Tooltip>,
-  modal: <Modal title="Modal Title">Modal content goes here.</Modal>,
+  modal: <ModalDemo />,
   message: <Message type="success">Operation completed successfully.</Message>,
   empty: <Empty />,
-  tabs: <Tabs tabs={[{ name: "tab1", title: "Tab 1" }, { name: "tab2", title: "Tab 2" }]} />,
+  tabs: <Tabs defaultValue="tab1" tabs={[{ value: "tab1", label: "Tab 1", panel: "Panel 1 content" }, { value: "tab2", label: "Tab 2", panel: "Panel 2 content" }]} />,
 };
 
 export default function Playground() {
