@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const NAV_ITEMS = [
   { href: "/index.html", label: "首页", key: "home" },
@@ -29,12 +29,14 @@ export default function Sidebar({ active = "", showCategories = false }) {
   return (
     <aside className="wui-sidebar">
       <a href="/index.html" className="wui-sidebar__logo">WineryUI</a>
-      <nav className="wui-sidebar__nav">
+      <nav className="wui-sidebar__nav" role="navigation" aria-label="主导航">
         {NAV_ITEMS.map((item) => (
           <a
             key={item.key}
             href={item.href}
             className={"wui-sidebar__link" + (active === item.key ? " wui-sidebar__link--active" : "")}
+            aria-current={active === item.key ? "page" : undefined}
+            tabIndex={0}
           >
             {item.label}
           </a>
@@ -57,6 +59,8 @@ export default function Sidebar({ active = "", showCategories = false }) {
               type="button"
               className={"wui-sidebar__theme-btn" + (t.slug === theme ? " wui-sidebar__theme-btn--active" : "")}
               onClick={() => setTheme(t.slug)}
+              aria-pressed={t.slug === theme}
+              tabIndex={0}
             >
               {t.name}
             </button>
