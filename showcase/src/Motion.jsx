@@ -28,6 +28,12 @@ const MICRO_DEMOS = [
 
 export default function Motion() {
   const [replayKeys, setReplayKeys] = useState({});
+  const [search, setSearch] = useState("");
+  
+  const filteredTiers = MOTION_TIERS.filter((tier) =>
+    tier.label.toLowerCase().includes(search.toLowerCase()) ||
+    tier.desc.toLowerCase().includes(search.toLowerCase())
+  );
   const replay = (tier) => {
     setReplayKeys(prev => ({ ...prev, [tier]: (prev[tier] || 0) + 1 }));
   };
@@ -46,12 +52,21 @@ export default function Motion() {
           <a href="/theme.html">主题定制器</a>
           <a href="/ecosystem.html">多生态</a>
         </nav>
+        <div className="motion-search">
+          <input
+            type="text"
+            placeholder="搜索动效…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="motion-search-input"
+          />
+        </div>
       </header>
       <section className="motion-section">
         <SectionLabel>01 · 动效令牌库</SectionLabel>
         <h2 className="motion-section__title">六档节奏，各司其职</h2>
         <div className="motion-grid">
-          {MOTION_TIERS.map(tier => (
+          {filteredTiers.map(tier => (
             <div key={tier.name} className="motion-card">
               <div className="motion-card__head">
                 <span className="motion-card__name">{tier.label}</span>

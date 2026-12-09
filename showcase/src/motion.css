@@ -12,6 +12,28 @@
   gap: calc(var(--winery-layout-base-unit) * 3);
   margin-top: calc(var(--winery-layout-base-unit) * 2);
 }
+.motion-search {
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+}
+.motion-search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.motion-search-input:focus {
+  outline: none;
+  border-color: var(--winery-accent);
+}
+.motion-search-input::placeholder {
+  color: var(--winery-text-muted);
+}
+
 .motion-nav a { color: var(--winery-text); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing); }
 .motion-nav a:hover { border-bottom-color: var(--winery-text); }
 .motion-section { margin-bottom: var(--winery-layout-section-gap); }
