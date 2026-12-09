@@ -37,3 +37,20 @@
   display: flex;
   gap: calc(var(--winery-layout-base-unit) * 2);
 }
+
+/* Additional empty.css polish */
+.wui-empty--large {
+  padding: calc(var(--winery-layout-base-unit) * 4);
+}
+
+.wui-empty--small {
+  padding: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-empty--bordered {
+  border: 1px solid var(--winery-border);
+}
+
+.wui-empty--dashed {
+  border-style: dashed;
+}
