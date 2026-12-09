@@ -58,6 +58,28 @@
   .ecosystem-nav a { transition: none; }
 }
 
+.ecosystem-search {
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+}
+.ecosystem-search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.ecosystem-search-input:focus {
+  outline: none;
+  border-color: var(--winery-accent);
+}
+.ecosystem-search-input::placeholder {
+  color: var(--winery-text-muted);
+}
+
 .ecosystem-copy {
   align-self: start;
   font-family: var(--winery-font-mono, monospace);

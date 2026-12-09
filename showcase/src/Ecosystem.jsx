@@ -55,6 +55,7 @@ WuiButton(
 
 export default function Ecosystem() {
   const [copied, setCopied] = useState(null);
+  const [search, setSearch] = useState("");
   const copyToClipboard = (text, id) => {
     navigator.clipboard.writeText(text).then(() => {
       setCopied(id);
@@ -76,6 +77,15 @@ export default function Ecosystem() {
           <a href="/motion.html">动效库</a>
           <a href="/theme.html">主题定制器</a>
         </nav>
+        <div className="ecosystem-search">
+          <input
+            type="text"
+            placeholder="搜索生态…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="ecosystem-search-input"
+          />
+        </div>
       </header>
       <section className="ecosystem-section">
         <SectionLabel>01 · Web 三生态对比</SectionLabel>
