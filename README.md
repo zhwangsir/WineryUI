@@ -66,3 +66,4 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 - 2026-12-09 · P2(1/3) 主题定制器：theme.html 令牌面板（5 颜色 + 1 文本 + 5 数值滑杆，覆盖层写 documentElement style，localStorage 持久化，JSON 导出/复制）+ 实时预览区；vite 四入口。P2 验收（定制器/CLI/MCP 至少一项端到端）已满足。
 - 2026-12-09 · 独立网站 site/：纯静态零 JS 单页（架构/调研/风格包作用域换肤/22 组件活体网格/哲学/路线），组件区由 docs/manifest.json 数据驱动生成，样式引用 components/css 共享层；file:// 直开可用。
 - 2026-12-09 · P0.1 组件总清单：build-master-list.mjs 生成 COMPONENT-MASTER-LIST.md——四库并集 101（EP83/AN72/AR70/TD67 规范名去重），antd 概览页 8 类标题实测分类（通用6/布局11/导航10/数据录入29/数据展示26/反馈15/其他4），P0 四库全有 52 个，未归类 0；别名归并（dialog→modal、radio-group→radio、-v 虚拟列系→基名）。
+- 2026-12-09 · 成品组件库网站收口：动效库页（motion.html，六档令牌卡片+缓动曲线SVG+微动效画廊6件）+ 多生态页（ecosystem.html，React/Vue/Vanilla三栏代码对比+活体渲染+Flutter代码）+ 首页组件总览网格（22组件×6分类）+ 全站导航链接；vite六入口构建零警告；headless Chrome dump-dom 三页渲染断言全过。
