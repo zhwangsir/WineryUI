@@ -124,3 +124,19 @@
   .wui-sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--winery-border); }
   .wui-sidebar__nav { flex-direction: row; flex-wrap: wrap; }
 }
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--winery-text);
+  color: var(--winery-bg);
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 1000;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
