@@ -177,6 +177,26 @@
   }
 }
 
+/* Subtitle for installation guide */
+.docs__subtitle {
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin: calc(var(--winery-layout-base-unit) * 2) 0 var(--winery-layout-base-unit);
+}
+
+/* Multiple examples per component */
+.docs__example {
+  margin: calc(var(--winery-layout-base-unit) * 2) 0;
+}
+.docs__example-title {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+  margin: 0 0 var(--winery-layout-base-unit);
+}
+
 /* Getting started guide */
 .docs__getting-started {
   margin: calc(var(--winery-layout-base-unit) * 3) 0;

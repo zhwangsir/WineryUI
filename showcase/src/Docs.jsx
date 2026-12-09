@@ -55,113 +55,96 @@ function DocsModalDemo() {
   );
 }
 
-const demos = {
-  button: (
-    <div className="showcase__row">
-      <Button>Read Story</Button>
-      <Button variant="outline">Subscribe</Button>
-      <Button disabled>Disabled</Button>
-    </div>
-  ),
-  link: (
-    <div className="showcase__row">
-      <TextLink href="#" onClick={noop}>View All Stories</TextLink>
-      <TextLink accent href="#" onClick={noop}>Archive 2026</TextLink>
-    </div>
-  ),
-  "section-label": <SectionLabel>Editorial / Issue 01</SectionLabel>,
-  divider: (
-    <>
-      <p className="docs__desc">上方内容</p>
-      <Divider />
-      <p className="docs__desc">下方内容</p>
-    </>
-  ),
-  "hairline-card": (
-    <HairlineCard image="https://picsum.photos/seed/wineryui-doc/640/420" imageAlt="示意图片" title="文档示例" meta="Docs / Demo">
-      <p className="showcase__card-text">顶部 1px 发丝线，hover 从 /10 加深到 /40；图片 1.02 倍慢速放大。</p>
-    </HairlineCard>
-  ),
-  badge: (
-    <div className="showcase__row">
-      <Badge>New Issue</Badge>
-      <Badge accent>Archive</Badge>
-    </div>
-  ),
-  "pull-quote": <PullQuote cite="WineryUI Philosophy">风格不是画出来的，是约束出来的。</PullQuote>,
-  "text-field": (
-    <div className="showcase__form">
-      <TextField label="Email" placeholder="you@example.com" hint="底部 1px 发丝线，聚焦加深 200ms" />
-      <TextField label="Password" type="password" error="必填" />
-    </div>
-  ),
-  textarea: <Textarea label="Message" placeholder="写点什么…" rows={3} />,
-  checkbox: <Checkbox label="订阅周刊" defaultChecked />,
-  switch: <Switch label="深色模式预告" />,
-  radio: (
-    <RadioGroup name="doc-tier">
-      <Radio value="daily" label="每日" />
-      <Radio value="weekly" label="每周" defaultChecked />
-      <Radio value="monthly" label="每月" disabled />
-    </RadioGroup>
-  ),
-  select: (
-    <Select
-      label="栏目"
-      placeholder="选择栏目"
-      defaultValue="design"
-      options={[
-        { value: "design", label: "设计" },
-        { value: "code", label: "工程" },
-        { value: "ops", label: "运营" },
-      ]}
-    />
-  ),
-  alert: (
-    <div className="showcase__form">
-      <Alert title="Heads Up">发丝边框 + 左 2px 语义色条。</Alert>
-      <Alert variant="success" title="Success">成功色条取 tokens 的 success 色。</Alert>
-    </div>
-  ),
-  progress: <Progress value={72} label="施工进度" showValue />,
-  skeleton: (
-    <div className="docs__skel">
-      <Skeleton variant="title" />
-      <Skeleton variant="text" />
-      <Skeleton variant="circle" />
-    </div>
-  ),
-  tooltip: (
-    <Tooltip content="发丝描边浮层，hover 浮现">
-      <Button variant="outline">悬停看 Tooltip</Button>
-    </Tooltip>
-  ),
-  modal: <DocsModalDemo />,
-  message: <Message type="success" autoClose={0}>已发布 · progress=72 落 db.json</Message>,
-  tabs: (
-    <Tabs
-      defaultValue="design"
-      tabs={[
-        { value: "design", label: "设计", panel: "编辑纪律：四色板、零圆角、零阴影。" },
-        { value: "code", label: "工程", panel: "令牌单一真源；组件零字面值。" },
-      ]}
-    />
-  ),
-  empty: (
-    <Empty description="暂无数据">
-      <Button>新建条目</Button>
-    </Empty>
-  ),
-  icon: (
-    <div className="docs__icons">
-      {ICON_NAMES.map((n) => (
-        <span key={n} className="docs__icon-cell">
-          <Icon name={n} size={20} />
-          <span className="docs__icon-name">{n}</span>
-        </span>
-      ))}
-    </div>
-  ),
+// Multiple examples per component, like Element Plus
+const examples = {
+  button: [
+    { title: "基础用法", demo: <Button>Read Story</Button> },
+    { title: "Outline 变体", demo: <Button variant="outline">Subscribe</Button> },
+    { title: "禁用状态", demo: <Button disabled>Disabled</Button> },
+  ],
+  link: [
+    { title: "基础链接", demo: <TextLink href="#" onClick={noop}>View All Stories</TextLink> },
+    { title: "Accent 链接", demo: <TextLink accent href="#" onClick={noop}>Archive 2026</TextLink> },
+  ],
+  "section-label": [
+    { title: "基础用法", demo: <SectionLabel>Editorial / Issue 01</SectionLabel> },
+  ],
+  divider: [
+    { title: "默认间距", demo: <><p className="docs__desc">上方内容</p><Divider /><p className="docs__desc">下方内容</p></> },
+    { title: "大间距", demo: <><p className="docs__desc">上方内容</p><Divider spacing="large" /><p className="docs__desc">下方内容</p></> },
+  ],
+  "hairline-card": [
+    { title: "带图片卡片", demo: <HairlineCard image="https://picsum.photos/seed/wineryui-doc/640/420" imageAlt="示意图片" title="文档示例" meta="Docs / Demo"><p className="showcase__card-text">顶部 1px 发丝线，hover 从 /10 加深到 /40；图片 1.02 倍慢速放大。</p></HairlineCard> },
+  ],
+  badge: [
+    { title: "默认 Badge", demo: <Badge>New Issue</Badge> },
+    { title: "Accent Badge", demo: <Badge accent>Archive</Badge> },
+  ],
+  "pull-quote": [
+    { title: "基础用法", demo: <PullQuote cite="WineryUI Philosophy">风格不是画出来的，是约束出来的。</PullQuote> },
+  ],
+  "text-field": [
+    { title: "基础输入框", demo: <TextField label="Email" placeholder="you@example.com" /> },
+    { title: "带提示", demo: <TextField label="Email" placeholder="you@example.com" hint="底部 1px 发丝线，聚焦加深 200ms" /> },
+    { title: "错误状态", demo: <TextField label="Password" type="password" error="必填" /> },
+  ],
+  textarea: [
+    { title: "基础文本域", demo: <Textarea label="Message" placeholder="写点什么…" rows={3} /> },
+    { title: "带提示", demo: <Textarea label="Message" placeholder="写点什么…" rows={4} hint="支持 Markdown" /> },
+  ],
+  checkbox: [
+    { title: "默认未选", demo: <Checkbox label="订阅周刊" /> },
+    { title: "默认选中", demo: <Checkbox label="订阅周刊" defaultChecked /> },
+  ],
+  switch: [
+    { title: "默认关闭", demo: <Switch label="深色模式预告" /> },
+    { title: "默认开启", demo: <Switch label="深色模式预告" defaultChecked /> },
+  ],
+  radio: [
+    { title: "水平排列", demo: <RadioGroup name="doc-tier-h"><Radio value="daily" label="每日" /><Radio value="weekly" label="每周" defaultChecked /><Radio value="monthly" label="每月" disabled /></RadioGroup> },
+    { title: "垂直排列", demo: <RadioGroup name="doc-tier-v" vertical><Radio value="daily" label="每日" /><Radio value="weekly" label="每周" defaultChecked /><Radio value="monthly" label="每月" disabled /></RadioGroup> },
+  ],
+  select: [
+    { title: "带标签", demo: <Select label="栏目" placeholder="选择栏目" defaultValue="design" options={[{ value: "design", label: "设计" }, { value: "code", label: "工程" }, { value: "ops", label: "运营" }]} /> },
+    { title: "无标签", demo: <Select placeholder="选择栏目" defaultValue="design" options={[{ value: "design", label: "设计" }, { value: "code", label: "工程" }, { value: "ops", label: "运营" }]} /> },
+  ],
+  alert: [
+    { title: "默认 Alert", demo: <Alert title="Heads Up">发丝边框 + 左 2px 语义色条。</Alert> },
+    { title: "Success", demo: <Alert variant="success" title="Success">成功色条取 tokens 的 success 色。</Alert> },
+    { title: "Warning", demo: <Alert variant="warning" title="Warning">警告色条取 tokens 的 warning 色。</Alert> },
+    { title: "Error", demo: <Alert variant="error" title="Error">错误色条取 tokens 的 error 色。</Alert> },
+  ],
+  progress: [
+    { title: "基础进度条", demo: <Progress value={72} /> },
+    { title: "带标签", demo: <Progress value={72} label="施工进度" /> },
+    { title: "显示数值", demo: <Progress value={72} label="施工进度" showValue /> },
+  ],
+  skeleton: [
+    { title: "Title 骨架", demo: <Skeleton variant="title" /> },
+    { title: "Text 骨架", demo: <Skeleton variant="text" /> },
+    { title: "Circle 骨架", demo: <Skeleton variant="circle" /> },
+  ],
+  tooltip: [
+    { title: "基础 Tooltip", demo: <Tooltip content="发丝描边浮层，hover 浮现"><Button variant="outline">悬停看 Tooltip</Button></Tooltip> },
+  ],
+  modal: [
+    { title: "基础 Modal", demo: <DocsModalDemo /> },
+  ],
+  message: [
+    { title: "Success Message", demo: <Message type="success" autoClose={0}>已发布 · progress=72 落 db.json</Message> },
+    { title: "Error Message", demo: <Message type="error" autoClose={0}>发布失败 · 请重试</Message> },
+  ],
+  tabs: [
+    { title: "基础 Tabs", demo: <Tabs defaultValue="design" tabs={[{ value: "design", label: "设计", panel: "编辑纪律：四色板、零圆角、零阴影。" }, { value: "code", label: "工程", panel: "令牌单一真源；组件零字面值。" }]} /> },
+  ],
+  empty: [
+    { title: "基础 Empty", demo: <Empty description="暂无数据" /> },
+    { title: "带按钮", demo: <Empty description="暂无数据"><Button>新建条目</Button></Empty> },
+  ],
+  icon: [
+    { title: "所有图标", demo: <div className="docs__icons">{ICON_NAMES.map((n) => (<span key={n} className="docs__icon-cell"><Icon name={n} size={20} /><span className="docs__icon-name">{n}</span></span>))}</div> },
+    { title: "不同尺寸", demo: <div className="showcase__row"><Icon name="check" size={16} /><Icon name="check" size={24} /><Icon name="check" size={32} /></div> },
+  ],
 };
 
 export default function Docs() {
@@ -205,7 +188,12 @@ export default function Docs() {
           <h2 className="docs__title">{c.title}</h2>
           <p className="docs__desc">{c.description}</p>
           <p className="showcase__hint">{c.designNotes}</p>
-          <div className="docs__demo">{demos[c.name]}</div>
+          {(examples[c.name] || []).map((ex, i) => (
+            <div key={i} className="docs__example">
+              <h4 className="docs__example-title">{ex.title}</h4>
+              <div className="docs__demo">{ex.demo}</div>
+            </div>
+          ))}
           <table className="docs__table">
             <thead>
               <tr>
