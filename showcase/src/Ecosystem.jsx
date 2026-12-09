@@ -1,4 +1,5 @@
 import { SectionLabel } from "../../components/react/section-label.jsx";
+import Sidebar from "./Sidebar.jsx";
 
 const REACT_CODE = `import { Button, Checkbox, Switch, Badge } from "wineryui/react";
 
