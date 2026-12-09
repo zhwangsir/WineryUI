@@ -11,8 +11,9 @@ import "./showcase.css";
 import "./sidebar.css";
 import "./motion.css";
 import Motion from "./Motion.jsx";
+import ErrorBoundary from "./ErrorBoundary.jsx";
 
 const stored = localStorage.getItem("winery-theme");
 if (stored) document.documentElement.setAttribute("data-winery-theme", stored);
 
-createRoot(document.getElementById("root")).render(<Motion />);
+createRoot(document.getElementById("root")).render(<ErrorBoundary><Motion /></ErrorBoundary>);

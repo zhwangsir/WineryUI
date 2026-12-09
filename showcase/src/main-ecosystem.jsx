@@ -8,8 +8,9 @@ import "./showcase.css";
 import "./sidebar.css";
 import "./ecosystem.css";
 import Ecosystem from "./Ecosystem.jsx";
+import ErrorBoundary from "./ErrorBoundary.jsx";
 
 const stored = localStorage.getItem("winery-theme");
 if (stored) document.documentElement.setAttribute("data-winery-theme", stored);
 
-createRoot(document.getElementById("root")).render(<Ecosystem />);
+createRoot(document.getElementById("root")).render(<ErrorBoundary><Ecosystem /></ErrorBoundary>);

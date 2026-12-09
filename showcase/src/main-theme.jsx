@@ -4,6 +4,7 @@ import "./showcase.css";
 import "./sidebar.css";
 import "./theme-editor.css";
 import ThemeEditor from "./ThemeEditor.jsx";
+import ErrorBoundary from "./ErrorBoundary.jsx";
 
 // 读取定制配置（独立键 winery-theme-custom：{ base, overrides }）
 const initial = (() => {
@@ -15,4 +16,4 @@ const initial = (() => {
 })();
 if (initial && initial.base) document.documentElement.setAttribute("data-winery-theme", initial.base);
 
-createRoot(document.getElementById("root")).render(<ThemeEditor initial={initial} />);
+createRoot(document.getElementById("root")).render(<ErrorBoundary><ThemeEditor initial={initial} /></ErrorBoundary>);
