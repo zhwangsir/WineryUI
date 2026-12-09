@@ -318,3 +318,52 @@ body {
     font-size: 14px;
   }
 }
+
+/* Visual polish for main page */
+.showcase__hero {
+  padding: calc(var(--winery-layout-section-gap) * 1.5) 0;
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.showcase__stats {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 4);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.showcase__stat {
+  text-align: center;
+}
+
+.showcase__stat-value {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-lg-size);
+  font-weight: var(--winery-text-heading-lg-weight);
+  color: var(--winery-accent);
+}
+
+.showcase__stat-label {
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--winery-text-label-tracking);
+}
+
+.showcase__footer {
+  margin-top: calc(var(--winery-layout-section-gap) * 2);
+  padding-top: calc(var(--winery-layout-base-unit) * 3);
+  border-top: 1px solid var(--winery-border);
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+  text-align: center;
+}
+
+.showcase__footer a {
+  color: var(--winery-text);
+  text-decoration: none;
+  margin: 0 calc(var(--winery-layout-base-unit) * 1);
+}
+
+.showcase__footer a:hover {
+  color: var(--winery-accent);
+}
