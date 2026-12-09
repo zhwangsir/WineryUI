@@ -176,6 +176,11 @@ export default function Docs() {
       <Sidebar active="docs" showCategories={true} />
       <main className="wui-main">
         
+      <nav className="showcase__breadcrumbs" aria-label="面包屑导航">
+        <a href="/index.html">首页</a>
+        <span className="showcase__breadcrumbs-sep">/</span>
+        <span>组件文档</span>
+      </nav>
       <header className="showcase__header">
         <SectionLabel>{"WineryUI · Component Docs · " + manifest.count + " components"}</SectionLabel>
         <h1 className="showcase__display">组件文档</h1>

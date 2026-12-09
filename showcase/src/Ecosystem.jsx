@@ -75,6 +75,11 @@ export default function Ecosystem() {
       <Sidebar active="ecosystem" />
       <main className="wui-main">
         
+      <nav className="showcase__breadcrumbs" aria-label="面包屑导航">
+        <a href="/index.html">首页</a>
+        <span className="showcase__breadcrumbs-sep">/</span>
+        <span>多生态</span>
+      </nav>
       <header className="ecosystem-header">
         <SectionLabel>WineryUI · 多生态</SectionLabel>
         <h1 className="ecosystem-title">同一套组件，四个生态</h1>

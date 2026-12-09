@@ -102,6 +102,11 @@ export default function ThemeEditor({ initial }) {
       <Sidebar active="theme" />
       <main className="wui-main">
         
+      <nav className="showcase__breadcrumbs" aria-label="面包屑导航">
+        <a href="/index.html">首页</a>
+        <span className="showcase__breadcrumbs-sep">/</span>
+        <span>主题定制器</span>
+      </nav>
       <header className="theme-editor__header">
         <SectionLabel>WineryUI · P2 主题定制器</SectionLabel>
         <h1 className="theme-editor__title">令牌面板实时换肤</h1>
