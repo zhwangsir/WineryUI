@@ -63,3 +63,23 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-switch__track, .wui-switch__knob { transition: none; }
 }
+
+/* Additional switch.css polish */
+.wui-switch--large {
+  width: calc(var(--winery-layout-base-unit) * 6);
+  height: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-switch--small {
+  width: calc(var(--winery-layout-base-unit) * 4);
+  height: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-switch--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-switch--label-left {
+  flex-direction: row-reverse;
+}
