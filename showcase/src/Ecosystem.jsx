@@ -140,6 +140,10 @@ export default function Ecosystem() {
         <pre className="ecosystem-code ecosystem-code--wide">{FLUTTER_CODE}</pre>
         <p className="showcase__hint">Flutter 层无法在浏览器运行。代码与 React/Vue 同构，WineryColors/WineryMotion 映射同一套 tokens 变量。</p>
       </section>
+      <footer className="showcase__footer">
+        <SectionLabel>WineryUI</SectionLabel>
+        <span className="showcase__footer-text">react · vue · flutter · vanilla</span>
+      </footer>
       </main>
     </div>
   );

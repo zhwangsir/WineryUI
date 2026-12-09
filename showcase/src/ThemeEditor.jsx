@@ -225,6 +225,10 @@ export default function ThemeEditor({ initial }) {
           <Progress value={60} max={100} label="预览进度" showValue />
         </section>
       </div>
+      <footer className="showcase__footer">
+        <SectionLabel>WineryUI</SectionLabel>
+        <span className="showcase__footer-text">theme · tokens · export</span>
+      </footer>
       </main>
     </div>
   );

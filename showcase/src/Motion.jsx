@@ -116,6 +116,10 @@ export default function Motion() {
           ))}
         </div>
       </section>
+      <footer className="showcase__footer">
+        <SectionLabel>WineryUI</SectionLabel>
+        <span className="showcase__footer-text">motion · easing · micro</span>
+      </footer>
       </main>
     </div>
   );
