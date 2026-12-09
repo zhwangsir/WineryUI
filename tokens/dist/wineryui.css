@@ -148,3 +148,32 @@
   --winery-motion-media-duration: 600ms;
   --winery-motion-media-easing: cubic-bezier(0.16,1,0.3,1);
 }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .wui-sidebar {
+    display: none;
+  }
+  .wui-main {
+    margin-left: 0;
+  }
+}
+
+/* High contrast */
+@media (prefers-contrast: high) {
+  :root {
+    --winery-border: #000000;
+    --winery-text: #000000;
+  }
+}
