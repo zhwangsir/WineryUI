@@ -1,0 +1,21 @@
+
+/* Additional timeline.css polish */
+.wui-timeline--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-timeline--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-timeline--alternate {
+  position: relative;
+}
+
+.wui-timeline--alternate .wui-timeline__item:nth-child(odd) {
+  text-align: left;
+}
+
+.wui-timeline--alternate .wui-timeline__item:nth-child(even) {
+  text-align: right;
+}
