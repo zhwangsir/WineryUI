@@ -1,0 +1,17 @@
+
+/* Additional steps.css polish */
+.wui-steps--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-steps--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-steps--vertical {
+  flex-direction: column;
+}
+
+.wui-steps--vertical .wui-steps__item {
+  flex-direction: row;
+}
