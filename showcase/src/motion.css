@@ -48,6 +48,165 @@
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: calc(var(--winery-layout-base-unit) * 2);
 }
+
+/* 液态玻璃 */
+.motion-glass-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+.motion-glass-card {
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.motion-glass-card__title {
+  display: block;
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.motion-glass-card__desc {
+  display: block;
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text-muted);
+}
+
+/* Glass 效果基础 */
+.wui-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+}
+.wui-glass--card {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+.wui-glass--button {
+  display: inline-block;
+  cursor: pointer;
+  transition: all var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-glass--button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+.wui-glass--modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.wui-glass--nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+}
+
+/* 新增微动效 */
+.wui-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--winery-border);
+  border-top-color: var(--winery-accent);
+  border-radius: 50%;
+  animation: wui-spin 1s linear infinite;
+}
+@keyframes wui-spin {
+  to { transform: rotate(360deg); }
+}
+
+.wui-pulse {
+  width: 40px;
+  height: 40px;
+  background: var(--winery-accent);
+  border-radius: 50%;
+  animation: wui-pulse 2s ease-in-out infinite;
+}
+@keyframes wui-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.wui-shake-target {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.wui-shake-target:active {
+  animation: wui-shake 400ms ease-in-out;
+}
+@keyframes wui-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.wui-bounce-target {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  cursor: pointer;
+}
+.wui-bounce-target:active {
+  animation: wui-bounce 600ms ease-out;
+}
+@keyframes wui-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.wui-fade-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 300ms ease-out;
+}
+.wui-fade-btn:active {
+  opacity: 0;
+}
+
+.wui-slide-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  cursor: pointer;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wui-slide-btn:active {
+  transform: translateY(-8px);
+}
+
+/* prefers-reduced-motion 兼容 */
+@media (prefers-reduced-motion: reduce) {
+  .wui-spinner,
+  .wui-pulse,
+  .wui-shake-target:active,
+  .wui-bounce-target:active {
+    animation: none;
+  }
+  .wui-fade-btn,
+  .wui-slide-btn,
+  .wui-glass--button {
+    transition: none;
+  }
+}
+
 .motion-card {
   border: 1px solid var(--winery-border);
   border-radius: var(--winery-radius-card);

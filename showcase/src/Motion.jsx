@@ -24,6 +24,19 @@ const MICRO_DEMOS = [
   { label: "Switch", hint: "滑块 · 160ms ease-out", render: () => <label className="wui-switch"><input type="checkbox" role="switch" className="wui-switch__input" /><span className="wui-switch__track" aria-hidden="true"><span className="wui-switch__knob"></span></span><span className="wui-switch__label">切换我</span></label> },
   { label: "Card hover", hint: "边框加深 · 500ms", render: () => <article className="wui-hairline-card" style={{ padding: "16px" }}><div className="wui-hairline-card__body"><h3 className="wui-hairline-card__title">悬停我</h3></div></article> },
   { label: "Tooltip", hint: "浮现 · 160ms ease-out", render: () => <span className="wui-tooltip"><button type="button" className="wui-btn wui-btn--outline">悬停我</button><span className="wui-tooltip__content" role="tooltip">Tooltip 内容</span><span className="wui-tooltip__arrow" aria-hidden="true"></span></span> },
+  { label: "Loading spinner", hint: "旋转 · 1s linear infinite", render: () => <div className="wui-spinner" aria-label="加载中" /> },
+  { label: "Pulse", hint: "脉冲 · 2s ease-in-out infinite", render: () => <div className="wui-pulse" /> },
+  { label: "Shake", hint: "抖动 · 400ms ease-in-out", render: () => <div className="wui-shake-target">点我</div> },
+  { label: "Bounce", hint: "弹跳 · 600ms ease-out", render: () => <div className="wui-bounce-target">点我</div> },
+  { label: "Fade in", hint: "淡入 · 300ms ease-out", render: () => <button className="wui-fade-btn">点我淡入</button> },
+  { label: "Slide up", hint: "上滑 · 280ms emphasized", render: () => <button className="wui-slide-btn">点我上滑</button> },
+];
+
+const GLASS_DEMOS = [
+  { label: "Glass Card", desc: "毛玻璃卡片 · backdrop-filter blur", className: "wui-glass wui-glass--card" },
+  { label: "Glass Button", desc: "玻璃按钮 · 半透明背景", className: "wui-glass wui-glass--button" },
+  { label: "Glass Modal", desc: "玻璃模态 · 背景模糊", className: "wui-glass wui-glass--modal" },
+  { label: "Glass Nav", desc: "玻璃导航 · 固定顶部", className: "wui-glass wui-glass--nav" },
 ];
 
 export default function Motion() {
@@ -109,7 +122,21 @@ export default function Motion() {
         </div>
       </section>
       <section className="motion-section">
-        <SectionLabel>03 · 微动效画廊</SectionLabel>
+        <SectionLabel>03 · 液态玻璃</SectionLabel>
+        <h2 className="motion-section__title">毛玻璃质感 · backdrop-filter</h2>
+        <div className="motion-glass-grid">
+          {GLASS_DEMOS.map(demo => (
+            <div key={demo.label} className="motion-glass-card">
+              <div className={demo.className}>
+                <span className="motion-glass-card__title">{demo.label}</span>
+                <span className="motion-glass-card__desc">{demo.desc}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="motion-section">
+        <SectionLabel>04 · 微动效画廊</SectionLabel>
         <h2 className="motion-section__title">每一个交互都有节奏</h2>
         <div className="motion-micro-grid">
           {MICRO_DEMOS.map(demo => (
