@@ -42,3 +42,22 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-tooltip__content { transition: none; }
 }
+
+/* Additional tooltip.css polish */
+.wui-tooltip--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-tooltip--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-tooltip--primary {
+  background-color: var(--winery-primary);
+  color: var(--winery-text-inverse);
+}
+
+.wui-tooltip--secondary {
+  background-color: var(--winery-text-secondary);
+  color: var(--winery-text-inverse);
+}
