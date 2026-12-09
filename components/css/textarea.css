@@ -1,0 +1,20 @@
+
+/* Additional textarea.css polish */
+.wui-textarea--large {
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-textarea--small {
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-textarea--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-textarea--resize-none {
+  resize: none;
+}
