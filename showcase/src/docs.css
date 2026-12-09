@@ -91,3 +91,25 @@
   text-align: center;
   word-break: break-all;
 }
+
+.docs__search {
+  margin: calc(var(--winery-layout-base-unit) * 2) 0;
+}
+.docs__search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 2);
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  font-family: var(--winery-font-mono, monospace);
+  transition: border-color 200ms ease-out;
+}
+.docs__search-input:focus {
+  outline: none;
+  border-color: var(--winery-accent);
+}
+.docs__search-input::placeholder {
+  color: var(--winery-text-muted);
+}
