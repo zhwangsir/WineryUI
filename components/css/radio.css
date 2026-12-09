@@ -75,3 +75,23 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-radio__circle { transition: none; }
 }
+
+/* Additional radio.css polish */
+.wui-radio--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-radio--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-radio--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-radio--button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
