@@ -181,3 +181,32 @@
   font-size: var(--winery-text-caption-size);
   color: var(--winery-text-muted);
 }
+
+/* Theme icon toggle */
+.wui-sidebar__theme-toggle {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit));
+  padding: 0 calc(var(--winery-layout-base-unit));
+}
+.wui-sidebar__theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text-muted);
+  cursor: pointer;
+  border-radius: var(--winery-radius-control);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing), color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-sidebar__theme-icon:hover {
+  border-color: var(--winery-border-strong);
+  color: var(--winery-text);
+}
+.wui-sidebar__theme-icon--active {
+  border: 2px solid var(--winery-text);
+  color: var(--winery-text);
+}
+

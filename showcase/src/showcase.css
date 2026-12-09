@@ -404,3 +404,31 @@ body {
 .showcase__component-link:hover {
   border-bottom-color: var(--winery-accent);
 }
+
+/* Theme icon toggle */
+.showcase__theme-switch {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit));
+}
+.showcase__theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text-muted);
+  cursor: pointer;
+  border-radius: var(--winery-radius-control);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing), color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.showcase__theme-icon:hover {
+  border-color: var(--winery-border-strong);
+  color: var(--winery-text);
+}
+.showcase__theme-icon--active {
+  border: 2px solid var(--winery-text);
+  color: var(--winery-text);
+}
+
