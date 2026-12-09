@@ -1,0 +1,18 @@
+
+/* Additional transfer.css polish */
+.wui-transfer--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-transfer--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-transfer--bordered {
+  border: 1px solid var(--winery-border);
+}
+
+.wui-transfer--filterable .wui-transfer__search {
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  border-bottom: 1px solid var(--winery-border);
+}
