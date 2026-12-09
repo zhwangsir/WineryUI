@@ -165,6 +165,12 @@ const demos = {
 };
 
 export default function Docs() {
+  const [search, setSearch] = useState("");
+  const filtered = manifest.components.filter((c) =>
+    c.title.toLowerCase().includes(search.toLowerCase()) ||
+    c.category.toLowerCase().includes(search.toLowerCase()) ||
+    c.description.toLowerCase().includes(search.toLowerCase())
+  );
   return (
     <div className="wui-layout">
       <Sidebar active="docs" showCategories={true} />
@@ -177,9 +183,18 @@ export default function Docs() {
           每组件四生态（React / Vue / Flutter / vanilla）共享同一份 CSS 配方。
           props 签名核对自 components/react/*.jsx 源码；元数据由 scripts/build-docs-manifest.mjs 生成。
         </p>
+        <div className="docs__search">
+          <input
+            type="text"
+            placeholder="搜索组件…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="docs__search-input"
+          />
+        </div>
       </header>
 
-      {manifest.components.map((c) => (
+      {filtered.map((c) => (
         <section className="showcase__section" key={c.name} id={"doc-" + c.name}>
           <SectionLabel>{c.category + " · " + c.title}</SectionLabel>
           <h2 className="docs__title">{c.title}</h2>
