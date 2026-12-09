@@ -148,3 +148,45 @@
 .playground__code-content code {
   color: var(--winery-text);
 }
+
+/* Additional playground page polish */
+.playground__component-info {
+  border: 1px solid var(--winery-border);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  margin-bottom: var(--winery-layout-section-gap);
+}
+
+.playground__component-info-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: var(--winery-layout-element-gap);
+}
+
+.playground__component-info-description {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.playground__component-info-props {
+  margin-top: var(--winery-layout-element-gap);
+}
+
+.playground__component-info-prop {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.playground__component-info-prop-name {
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-accent);
+}
+
+.playground__component-info-prop-type {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+}
