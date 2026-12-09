@@ -140,3 +140,44 @@
     font-size: 12px;
   }
 }
+
+/* Additional ecosystem page polish */
+.ecosystem__framework-card {
+  border: 1px solid var(--winery-border);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.ecosystem__framework-card:hover {
+  border-color: var(--winery-accent);
+}
+
+.ecosystem__framework-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: var(--winery-layout-element-gap);
+}
+
+.ecosystem__framework-description {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.ecosystem__framework-features {
+  margin-top: var(--winery-layout-element-gap);
+}
+
+.ecosystem__framework-feature {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.ecosystem__framework-feature-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--winery-accent);
+}
