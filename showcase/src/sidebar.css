@@ -140,3 +140,44 @@
 .skip-link:focus {
   top: 0;
 }
+
+/* Additional sidebar page polish */
+.sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  border-radius: var(--winery-radius-control);
+  transition: background var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.sidebar__nav-item:hover {
+  background: var(--winery-surface-hover);
+}
+
+.sidebar__nav-item--active {
+  background: var(--winery-surface-active);
+  color: var(--winery-accent);
+}
+
+.sidebar__nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.sidebar__nav-label {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.sidebar__footer {
+  margin-top: auto;
+  padding: calc(var(--winery-layout-base-unit) * 2) 0;
+  border-top: 1px solid var(--winery-border);
+}
+
+.sidebar__footer-text {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+}
