@@ -57,3 +57,22 @@
 @media (prefers-reduced-motion: reduce) {
   .wui-checkbox__box { transition: none; }
 }
+
+/* Additional checkbox.css polish */
+.wui-checkbox--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-checkbox--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-checkbox--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-checkbox--indeterminate .wui-checkbox__box {
+  background: var(--winery-accent);
+  border-color: var(--winery-accent);
+}
