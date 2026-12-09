@@ -113,3 +113,38 @@
     font-size: 12px;
   }
 }
+
+/* Code editor for playground */
+.playground__code-editor {
+  margin-top: 1rem;
+  border: 1px solid var(--winery-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.playground__code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: var(--winery-surface);
+  border-bottom: 1px solid var(--winery-border);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--winery-text-muted);
+}
+
+.playground__code-content {
+  padding: 1rem;
+  background: var(--winery-bg);
+  font-family: var(--winery-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.playground__code-content code {
+  color: var(--winery-text);
+}
