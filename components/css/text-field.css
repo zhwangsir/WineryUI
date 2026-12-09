@@ -55,3 +55,20 @@
   font-size: var(--winery-text-label-size);
   color: var(--winery-text-muted);
 }
+
+/* Additional text-field.css polish */
+.wui-text-field--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-text-field--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-text-field--error {
+  border-color: var(--winery-error);
+}
+
+.wui-text-field--success {
+  border-color: var(--winery-success);
+}
