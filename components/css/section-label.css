@@ -19,3 +19,20 @@
   background: var(--winery-text);
   flex-shrink: 0;
 }
+
+/* Additional section-label.css polish */
+.wui-section-label--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-section-label--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-section-label--primary {
+  color: var(--winery-primary);
+}
+
+.wui-section-label--secondary {
+  color: var(--winery-text-secondary);
+}
