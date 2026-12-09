@@ -80,6 +80,21 @@
   color: var(--winery-text-muted);
 }
 
+.ecosystem-copy-all {
+  margin-top: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  cursor: pointer;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.ecosystem-copy-all:hover {
+  border-color: var(--winery-accent);
+}
+
 .ecosystem-copy {
   align-self: start;
   font-family: var(--winery-font-mono, monospace);

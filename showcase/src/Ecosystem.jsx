@@ -62,6 +62,14 @@ export default function Ecosystem() {
       setTimeout(() => setCopied(null), 2000);
     });
   };
+  
+  const copyAll = () => {
+    const allCode = [REACT_CODE, VUE_CODE, VANILLA_CODE, FLUTTER_CODE].join("\n\n");
+    navigator.clipboard.writeText(allCode).then(() => {
+      setCopied("all");
+      setTimeout(() => setCopied(null), 2000);
+    });
+  };
   return (
     <div className="wui-layout">
       <Sidebar active="ecosystem" />
@@ -86,6 +94,9 @@ export default function Ecosystem() {
             className="ecosystem-search-input"
           />
         </div>
+        <button className="ecosystem-copy-all" onClick={copyAll}>
+          {copied === "all" ? "已复制全部" : "复制全部代码"}
+        </button>
       </header>
       <section className="ecosystem-section">
         <SectionLabel>01 · Web 三生态对比</SectionLabel>
