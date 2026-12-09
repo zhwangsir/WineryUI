@@ -1,0 +1,23 @@
+
+/* Additional popover.css polish */
+.wui-popover--large {
+  min-width: 300px;
+}
+
+.wui-popover--small {
+  min-width: 150px;
+}
+
+.wui-popover--arrow {
+  position: relative;
+}
+
+.wui-popover--arrow::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--winery-border);
+}
