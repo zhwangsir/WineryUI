@@ -22,6 +22,7 @@ import { Message } from "../../components/react/message.jsx";
 import { Tabs } from "../../components/react/tabs.jsx";
 import { Empty } from "../../components/react/empty.jsx";
 import { Icon } from "../../components/react/icon.jsx";
+import Sidebar from "./Sidebar.jsx";
 
 const noop = (e) => e.preventDefault();
 
@@ -165,7 +166,10 @@ const demos = {
 
 export default function Docs() {
   return (
-    <div className="showcase">
+    <div className="wui-layout">
+      <Sidebar active="docs" showCategories={true} />
+      <main className="wui-main">
+        
       <header className="showcase__header">
         <SectionLabel>{"WineryUI · Component Docs · " + manifest.count + " components"}</SectionLabel>
         <h1 className="showcase__display">组件文档</h1>
@@ -210,6 +214,7 @@ export default function Docs() {
         <SectionLabel>WineryUI</SectionLabel>
         <span className="showcase__footer-text">docs · manifest.json · {manifest.count} components</span>
       </footer>
+      </main>
     </div>
   );
 }

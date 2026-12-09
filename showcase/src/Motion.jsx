@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { SectionLabel } from "../../components/react/section-label.jsx";
 import { Button } from "../../components/react/button.jsx";
+import Sidebar from "./Sidebar.jsx";
 
 const MOTION_TIERS = [
   { name: "feedback", label: "即时反馈", duration: "160ms", easing: "ease-out", css: "cubic-bezier(0.2, 0, 0, 1)", desc: "按钮按下、开关切换等即时响应" },
@@ -31,7 +32,10 @@ export default function Motion() {
     setReplayKeys(prev => ({ ...prev, [tier]: (prev[tier] || 0) + 1 }));
   };
   return (
-    <div className="motion-page">
+    <div className="wui-layout">
+      <Sidebar active="motion" />
+      <main className="wui-main">
+        
       <header className="motion-header">
         <SectionLabel>WineryUI · 动效库</SectionLabel>
         <h1 className="motion-title">六档动效令牌 · 微动效画廊</h1>
@@ -97,6 +101,7 @@ export default function Motion() {
           ))}
         </div>
       </section>
+      </main>
     </div>
   );
 }

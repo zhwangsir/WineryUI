@@ -8,6 +8,7 @@ import "../../components/css/switch.css";
 import "../../components/css/hairline-card.css";
 import "../../components/css/tooltip.css";
 import "./showcase.css";
+import "./sidebar.css";
 import "./motion.css";
 import Motion from "./Motion.jsx";
 

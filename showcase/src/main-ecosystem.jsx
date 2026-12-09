@@ -5,6 +5,7 @@ import "../../components/css/link.css";
 import "../../components/css/section-label.css";
 import "../../components/css/badge.css";
 import "./showcase.css";
+import "./sidebar.css";
 import "./ecosystem.css";
 import Ecosystem from "./Ecosystem.jsx";
 

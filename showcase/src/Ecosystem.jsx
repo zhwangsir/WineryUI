@@ -9,6 +9,7 @@ const REACT_CODE = `import { Button, Checkbox, Switch, Badge } from "wineryui/re
 
 const VUE_CODE = `<script setup>
 import { WuiButton, WuiCheckbox, WuiSwitch, WuiBadge } from "wineryui/vue";
+import Sidebar from "./Sidebar.jsx";
 <\/script>
 
 <WuiButton variant="solid">主要按钮</WuiButton>
@@ -52,7 +53,10 @@ WuiButton(
 
 export default function Ecosystem() {
   return (
-    <div className="ecosystem-page">
+    <div className="wui-layout">
+      <Sidebar active="ecosystem" />
+      <main className="wui-main">
+        
       <header className="ecosystem-header">
         <SectionLabel>WineryUI · 多生态</SectionLabel>
         <h1 className="ecosystem-title">同一套组件，四个生态</h1>
@@ -94,6 +98,7 @@ export default function Ecosystem() {
         <pre className="ecosystem-code ecosystem-code--wide">{FLUTTER_CODE}</pre>
         <p className="showcase__hint">Flutter 层无法在浏览器运行。代码与 React/Vue 同构，WineryColors/WineryMotion 映射同一套 tokens 变量。</p>
       </section>
+      </main>
     </div>
   );
 }

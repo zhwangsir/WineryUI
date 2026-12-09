@@ -1,0 +1,126 @@
+/* WineryUI 共享侧边栏 — 全令牌驱动 */
+.wui-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.wui-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  padding: calc(var(--winery-layout-base-unit) * 3) calc(var(--winery-layout-base-unit) * 2);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-section-gap) / 2);
+}
+
+.wui-sidebar__logo {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+  text-decoration: none;
+  color: var(--winery-text);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+}
+
+.wui-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-sidebar__link {
+  color: var(--winery-text-secondary);
+  text-decoration: none;
+  font-size: var(--winery-text-body-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit));
+  border-radius: var(--winery-radius-control);
+  transition: background var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+              color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-sidebar__link:hover {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+
+.wui-sidebar__link--active {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+  font-weight: var(--winery-text-subheading-weight);
+}
+
+.wui-sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-sidebar__section-title {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+  padding: 0 calc(var(--winery-layout-base-unit));
+  margin-bottom: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-sidebar__cat-link {
+  display: block;
+  color: var(--winery-text-secondary);
+  text-decoration: none;
+  font-size: var(--winery-text-body-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit));
+  border-radius: var(--winery-radius-control);
+  transition: background var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-sidebar__cat-link:hover {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+
+.wui-sidebar__theme-row {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit));
+  padding: 0 calc(var(--winery-layout-base-unit));
+}
+
+.wui-sidebar__theme-btn {
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  cursor: pointer;
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-sidebar__theme-btn:hover {
+  border-color: var(--winery-border-strong);
+}
+
+.wui-sidebar__theme-btn--active {
+  border: 2px solid var(--winery-text);
+  font-weight: var(--winery-text-label-weight);
+}
+
+.wui-main {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .wui-layout { flex-direction: column; }
+  .wui-sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--winery-border); }
+  .wui-sidebar__nav { flex-direction: row; flex-wrap: wrap; }
+}

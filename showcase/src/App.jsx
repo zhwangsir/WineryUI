@@ -20,6 +20,7 @@ import Message from "../../components/react/message.jsx";
 import Tabs from "../../components/react/tabs.jsx";
 import Empty from "../../components/react/empty.jsx";
 import { useEffect, useState } from "react";
+import Sidebar from "./Sidebar.jsx";
 
 const COMPONENTS = [
   { n: "button", t: "Button", c: "通用" },
@@ -101,7 +102,10 @@ export default function App() {
   }, [slug]);
   const current = THEMES.find((t) => t.slug === slug) || THEMES[0];
   return (
-    <div className="showcase">
+    <div className="wui-layout">
+      <Sidebar active="home" />
+      <main className="wui-main">
+        
       <header className="showcase__header">
         <div className="showcase__header-top">
           <SectionLabel>{"WineryUI · Style Pack · " + current.name}</SectionLabel>
@@ -281,6 +285,7 @@ export default function App() {
         <SectionLabel>WineryUI</SectionLabel>
         <span className="showcase__footer-text">tokens · styles · components · showcase · rules</span>
       </footer>
+      </main>
     </div>
   );
 }

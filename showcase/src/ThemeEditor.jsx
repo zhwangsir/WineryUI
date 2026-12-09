@@ -7,6 +7,7 @@ import { Badge } from "../../components/react/badge.jsx";
 import { Alert } from "../../components/react/alert.jsx";
 import { Progress } from "../../components/react/progress.jsx";
 import { Icon } from "../../components/react/icon.jsx";
+import Sidebar from "./Sidebar.jsx";
 
 const BASE_THEMES = [
   { slug: "editorial", name: "编辑杂志风" },
@@ -97,7 +98,10 @@ export default function ThemeEditor({ initial }) {
   const allControls = COLOR_CONTROLS.concat(TEXT_CONTROLS, NUM_CONTROLS);
 
   return (
-    <div className="theme-editor">
+    <div className="wui-layout">
+      <Sidebar active="theme" />
+      <main className="wui-main">
+        
       <header className="theme-editor__header">
         <SectionLabel>WineryUI · P2 主题定制器</SectionLabel>
         <h1 className="theme-editor__title">令牌面板实时换肤</h1>
@@ -221,6 +225,7 @@ export default function ThemeEditor({ initial }) {
           <Progress value={60} max={100} label="预览进度" showValue />
         </section>
       </div>
+      </main>
     </div>
   );
 }
