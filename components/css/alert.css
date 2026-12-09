@@ -33,3 +33,28 @@
   line-height: var(--winery-text-body-line-height);
   color: var(--winery-text-secondary);
 }
+
+/* Additional alert.css polish */
+.wui-alert--large {
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-alert--small {
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-alert--dismissible {
+  position: relative;
+}
+
+.wui-alert__close {
+  position: absolute;
+  top: calc(var(--winery-layout-base-unit) * 0.5);
+  right: calc(var(--winery-layout-base-unit) * 0.5);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--winery-text-muted);
+}
