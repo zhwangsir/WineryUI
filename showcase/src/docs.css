@@ -176,3 +176,35 @@
     font-size: 13px;
   }
 }
+
+/* Getting started guide */
+.docs__getting-started {
+  margin: calc(var(--winery-layout-base-unit) * 3) 0;
+  padding: calc(var(--winery-layout-base-unit) * 3);
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface-alt);
+}
+
+.docs__getting-started h2 {
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.docs__getting-started ol {
+  margin: 0;
+  padding-left: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.docs__getting-started li {
+  margin-bottom: var(--winery-layout-base-unit);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.docs__getting-started code {
+  font-family: var(--winery-font-mono, monospace);
+  background: var(--winery-surface);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
