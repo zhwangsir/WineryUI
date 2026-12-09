@@ -125,6 +125,11 @@ export default function App() {
       <Sidebar active="home" />
       <main className="wui-main">
         
+      <nav className="showcase__breadcrumbs" aria-label="面包屑导航">
+        <a href="/index.html">首页</a>
+        <span className="showcase__breadcrumbs-sep">/</span>
+        <span>组件总览</span>
+      </nav>
       <header className="showcase__header">
         <div className="showcase__header-top">
           <SectionLabel>{"WineryUI · Style Pack · " + current.name}</SectionLabel>
