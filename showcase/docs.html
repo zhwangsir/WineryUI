@@ -15,5 +15,10 @@
       <a href="/vanilla.html" style="margin-left: 16px;">Vanilla 版 →</a>
     </p>
     <script type="module" src="/src/main-docs.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
+      }
+    </script>
   </body>
 </html>

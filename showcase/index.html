@@ -20,5 +20,10 @@
     </p>
     <script type="module" src="/src/main.jsx"></script>
     <script type="module" src="/src/main-vue.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
+      }
+    </script>
   </body>
 </html>
