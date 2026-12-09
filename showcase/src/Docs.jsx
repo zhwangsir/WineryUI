@@ -226,9 +226,34 @@ export default function Docs() {
               ))}
             </tbody>
           </table>
-          <pre className="docs__usage"><code>{c.usage}</code></pre>
+          <pre className="docs__usage"><code dangerouslySetInnerHTML={{__html: highlightJSX(c.usage)}} /></pre>
         </section>
       ))}
+
+      <section className="showcase__section">
+        <SectionLabel>安装</SectionLabel>
+        <h2 className="docs__title">安装 WineryUI</h2>
+        <p className="docs__desc">WineryUI 提供四种生态的组件实现，共享同一份 CSS 令牌配方。</p>
+        
+        <h3 className="docs__subtitle">React</h3>
+        <pre className="docs__usage"><code>npm install wineryui-react</code></pre>
+        
+        <h3 className="docs__subtitle">Vue</h3>
+        <pre className="docs__usage"><code>npm install wineryui-vue</code></pre>
+        
+        <h3 className="docs__subtitle">Flutter</h3>
+        <pre className="docs__usage"><code>flutter pub add wineryui_flutter</code></pre>
+        
+        <h3 className="docs__subtitle">Vanilla CSS</h3>
+        <pre className="docs__usage"><code>npm install wineryui-tokens</code></pre>
+        
+        <h3 className="docs__subtitle">快速开始</h3>
+        <pre className="docs__usage"><code>{`import { Button } from 'wineryui-react';
+
+function App() {
+  return <Button>Read Story</Button>;
+}`}</code></pre>
+      </section>
 
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
@@ -237,4 +262,18 @@ export default function Docs() {
       </main>
     </div>
   );
+}
+
+// Simple syntax highlighting for JSX code
+function highlightJSX(code) {
+  return code
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/("(?:[^"\\]|\\.)*")/g, '<span class="string">$1</span>')
+    .replace(/('(?:[^'\\]|\\.)*')/g, '<span class="string">$1</span>')
+    .replace(/\b(const|let|var|function|return|import|export|from|default)\b/g, '<span class="keyword">$1</span>')
+    .replace(/\b(true|false|null|undefined)\b/g, '<span class="keyword">$1</span>')
+    .replace(/\/\/.*$/gm, '<span class="comment">$&</span>')
+    .replace(/\/\*[\s\S]*?\*\//g, '<span class="comment">$&</span>');
 }

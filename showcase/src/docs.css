@@ -113,3 +113,35 @@
 .docs__search-input::placeholder {
   color: var(--winery-text-muted);
 }
+
+/* Syntax highlighting for code blocks */
+.docs__usage code {
+  display: block;
+}
+
+/* Keyword highlighting */
+.docs__usage code .keyword {
+  color: var(--winery-accent);
+  font-weight: 600;
+}
+
+/* String highlighting */
+.docs__usage code .string {
+  color: var(--winery-success);
+}
+
+/* Comment highlighting */
+.docs__usage code .comment {
+  color: var(--winery-text-muted);
+  font-style: italic;
+}
+
+/* Tag highlighting */
+.docs__usage code .tag {
+  color: var(--winery-text);
+}
+
+/* Attribute highlighting */
+.docs__usage code .attr {
+  color: var(--winery-text-secondary);
+}
