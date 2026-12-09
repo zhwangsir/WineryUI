@@ -1,0 +1,19 @@
+
+/* Additional tree.css polish */
+.wui-tree--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-tree--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-tree--show-checkbox .wui-tree__node {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-tree--indent .wui-tree__node {
+  padding-left: calc(var(--winery-layout-base-unit) * 2);
+}
