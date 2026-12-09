@@ -1,0 +1,21 @@
+
+/* Additional drawer.css polish */
+.wui-drawer--large {
+  width: 500px;
+}
+
+.wui-drawer--small {
+  width: 300px;
+}
+
+.wui-drawer--left {
+  left: 0;
+  right: auto;
+}
+
+.wui-drawer--bottom {
+  bottom: 0;
+  top: auto;
+  height: 50%;
+  width: 100%;
+}
