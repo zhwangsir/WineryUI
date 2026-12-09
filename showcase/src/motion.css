@@ -354,3 +354,56 @@
   color: var(--winery-text-muted);
   margin-top: var(--winery-layout-element-gap);
 }
+
+/* WebGL2 液态玻璃 */
+.glass-webgl2-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.glass-webgl2-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+}
+.glass-fallback {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.glass-content {
+  position: relative;
+  z-index: 1;
+  padding: 24px;
+  text-align: center;
+  color: var(--winery-text);
+}
+.motion-glass-webgl2-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 3);
+}
+.motion-glass-webgl2-card {
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  padding: calc(var(--winery-layout-card-padding));
+  display: grid;
+  gap: var(--winery-layout-base-unit);
+}
+.motion-glass-webgl2-card__title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+}
+.motion-glass-webgl2-card__desc {
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text-muted);
+  line-height: var(--winery-text-body-line-height);
+}
+

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SectionLabel } from "../../components/react/section-label.jsx";
 import { Button } from "../../components/react/button.jsx";
 import Sidebar from "./Sidebar.jsx";
+import { GlassWebGL2 } from "./GlassWebGL2.jsx";
 
 const MOTION_TIERS = [
   { name: "feedback", label: "即时反馈", duration: "160ms", easing: "ease-out", css: "cubic-bezier(0.2, 0, 0, 1)", desc: "按钮按下、开关切换等即时响应" },
@@ -144,6 +145,28 @@ export default function Motion() {
         </div>
       </section>
       <section className="motion-section">
+        <SectionLabel>03b · 液态玻璃 WebGL2</SectionLabel>
+        <h2 className="motion-section__title">真实折射 · WebGL2 着色器</h2>
+        <div className="motion-glass-webgl2-grid">
+          <div className="motion-glass-webgl2-card">
+            <GlassWebGL2 blurAmount={8} refractionStrength={0.12}>
+              <div>
+                <h3 className="motion-glass-webgl2-card__title">WebGL2 玻璃卡片</h3>
+                <p className="motion-glass-webgl2-card__desc">实时折射背景 · 模糊 · 高光</p>
+              </div>
+            </GlassWebGL2>
+          </div>
+          <div className="motion-glass-webgl2-card">
+            <GlassWebGL2 blurAmount={12} refractionStrength={0.18} tint={[0.9, 0.95, 1, 0.15]}>
+              <div>
+                <h3 className="motion-glass-webgl2-card__title">蓝色调玻璃</h3>
+                <p className="motion-glass-webgl2-card__desc">冷色调折射 · 更强模糊</p>
+              </div>
+            </GlassWebGL2>
+          </div>
+        </div>
+      </section>
+      <section className="motion-section">
         <SectionLabel>04 · 微动效画廊</SectionLabel>
         <h2 className="motion-section__title">每一个交互都有节奏</h2>
         <div className="motion-micro-grid">
@@ -163,4 +186,4 @@ export default function Motion() {
       </main>
     </div>
   );
-}
+}
