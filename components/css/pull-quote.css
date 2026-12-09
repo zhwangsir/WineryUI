@@ -32,3 +32,20 @@
   text-transform: uppercase;
   color: var(--winery-text-secondary);
 }
+
+/* Additional pull-quote.css polish */
+.wui-pull-quote--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-pull-quote--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-pull-quote--bordered {
+  border-left: 3px solid var(--winery-primary);
+}
+
+.wui-pull-quote--centered {
+  text-align: center;
+}
