@@ -13,6 +13,7 @@ export default defineConfig({
         theme: "theme.html",
         motion: "motion.html",
         ecosystem: "ecosystem.html",
+        playground: "playground.html",
       },
     },
   },

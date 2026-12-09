@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { href: "/ecosystem.html", label: "多生态", key: "ecosystem" },
   { href: "/theme.html", label: "主题定制", key: "theme" },
   { href: "/vanilla.html", label: "Vanilla", key: "vanilla" },
+  { href: "/playground.html", label: "Playground", key: "playground" },
 ];
 
 const CATEGORIES = ["通用", "布局", "数据展示", "数据录入", "反馈", "导航"];
