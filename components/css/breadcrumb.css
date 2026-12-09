@@ -1,0 +1,17 @@
+
+/* Additional breadcrumb.css polish */
+.wui-breadcrumb--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-breadcrumb--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-breadcrumb--separator-slash .wui-breadcrumb__separator {
+  content: "/";
+}
+
+.wui-breadcrumb--separator-arrow .wui-breadcrumb__separator {
+  content: ">";
+}
