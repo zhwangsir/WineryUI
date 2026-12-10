@@ -24,6 +24,7 @@ import { Empty } from "../../components/react/empty.jsx";
 import { Icon } from "../../components/react/icon.jsx";
 import { Table } from "../../components/react/table.jsx";
 import { Form, FormItem } from "../../components/react/form.jsx";
+import { Input } from "../../components/react/input.jsx";
 import Sidebar from "./Sidebar.jsx";
 
 const noop = (e) => e.preventDefault();
@@ -178,6 +179,11 @@ const examples = {
   form: [
     { title: "基础表单", demo: <Form onSubmit={(v) => console.log(v)}><FormItem label="用户名" name="username" required><TextField placeholder="请输入用户名" /></FormItem><FormItem label="邮箱" name="email" required><TextField placeholder="请输入邮箱" /></FormItem></Form> },
     { title: "带验证", demo: <Form onSubmit={(v) => console.log(v)} onValidate={(v) => v.username && v.email}><FormItem label="用户名" name="username" required error="必填"><TextField placeholder="请输入用户名" /></FormItem></Form> },
+  ],
+  input: [
+    { title: "基础输入", demo: <Input placeholder="请输入内容" /> },
+    { title: "密码输入", demo: <Input type="password" placeholder="请输入密码" /> },
+    { title: "可清除", demo: <Input placeholder="请输入内容" clearable value="test" onChange={() => {}} /> },
   ],
   link: [
     { title: "基础链接", demo: <TextLink href="#" onClick={noop}>View All Stories</TextLink> },
