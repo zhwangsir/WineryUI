@@ -279,6 +279,7 @@ export default function Docs() {
               <div className="docs__demo">{ex.demo}</div>
             </div>
           ))}
+          <h3 className="docs__subtitle">Props</h3>
           <table className="docs__table">
             <thead>
               <tr>
@@ -299,6 +300,71 @@ export default function Docs() {
               ))}
             </tbody>
           </table>
+          {c.events && c.events.length > 0 && (
+            <>
+              <h3 className="docs__subtitle">Events</h3>
+              <table className="docs__table">
+                <thead>
+                  <tr>
+                    <th>事件</th>
+                    <th>参数</th>
+                    <th>说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.events.map((e) => (
+                    <tr key={e.name}>
+                      <td><code>{e.name}</code></td>
+                      <td><code>{e.params}</code></td>
+                      <td>{e.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          {c.slots && c.slots.length > 0 && (
+            <>
+              <h3 className="docs__subtitle">Slots</h3>
+              <table className="docs__table">
+                <thead>
+                  <tr>
+                    <th>插槽</th>
+                    <th>说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.slots.map((s) => (
+                    <tr key={s.name}>
+                      <td><code>{s.name}</code></td>
+                      <td>{s.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          {c.cssVariables && c.cssVariables.length > 0 && (
+            <>
+              <h3 className="docs__subtitle">CSS Variables</h3>
+              <table className="docs__table">
+                <thead>
+                  <tr>
+                    <th>变量</th>
+                    <th>说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.cssVariables.map((v) => (
+                    <tr key={v.name}>
+                      <td><code>{v.name}</code></td>
+                      <td>{v.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
           <div className="docs__usage-wrapper">
             <CopyButton text={c.usage} />
             <pre className="docs__usage"><code dangerouslySetInnerHTML={{__html: highlightJSX(c.usage)}} /></pre>

@@ -28,6 +28,26 @@
           "description": "透传 onClick/type 等"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "对比色"
+        },
+        {
+          "name": "--winery-radius-control",
+          "description": "控件圆角"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "description": "反馈动效时长"
+        }
+      ],
       "usage": "<Button>Read Story</Button>\n<Button variant=\"outline\">Subscribe</Button>\n<Button disabled>Disabled</Button>"
     },
     {
@@ -50,6 +70,18 @@
           "description": "透传 href/onClick 等"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-accent",
+          "description": "陈玫色"
+        },
+        {
+          "name": "--winery-motion-emphasized-duration",
+          "description": "强调动效时长"
+        }
+      ],
       "usage": "<TextLink href=\"/stories\">View All Stories</TextLink>\n<TextLink accent href=\"/archive\">Archive 2026</TextLink>"
     },
     {
@@ -66,6 +98,22 @@
           "description": "标签文字"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text-label-size",
+          "description": "标签字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "description": "标签字重"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "description": "标签字距"
+        }
+      ],
       "usage": "<SectionLabel>Editorial / Issue 01</SectionLabel>"
     },
     {
@@ -80,6 +128,18 @@
           "type": "boolean",
           "default": "true",
           "description": "是否附加区块距"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-layout-section-gap",
+          "description": "区块间距"
         }
       ],
       "usage": "<Divider />\n<Divider spacing={false} />"
@@ -122,6 +182,23 @@
           "description": "正文插槽"
         }
       ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "正文内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-motion-media-duration",
+          "description": "媒体动效时长"
+        }
+      ],
       "usage": "<HairlineCard image=\"cover.jpg\" imageAlt=\"示意图片\" title=\"第一期 · 米与墨\" meta=\"Editorial / Issue 01\">\n  <p>正文…</p>\n</HairlineCard>"
     },
     {
@@ -144,6 +221,18 @@
           "description": "标签文字"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border-strong",
+          "description": "强边框色"
+        },
+        {
+          "name": "--winery-accent",
+          "description": "陈玫色"
+        }
+      ],
       "usage": "<Badge>New Issue</Badge>\n<Badge accent>Archive</Badge>"
     },
     {
@@ -164,6 +253,23 @@
           "type": "ReactNode",
           "default": "—",
           "description": "引文"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "引文内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-accent",
+          "description": "陈玫色"
+        },
+        {
+          "name": "--winery-font-heading",
+          "description": "标题字体"
         }
       ],
       "usage": "<PullQuote cite=\"WineryUI Philosophy\">风格不是画出来的，是约束出来的。</PullQuote>"
@@ -204,6 +310,18 @@
           "type": "input 原生属性",
           "default": "—",
           "description": "placeholder/type/defaultValue 等"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "危险色"
         }
       ],
       "usage": "<TextField label=\"Email\" placeholder=\"you@example.com\" hint=\"底部 1px 发丝线\" />\n<TextField label=\"Password\" type=\"password\" error=\"必填\" />"
@@ -252,6 +370,18 @@
           "description": "placeholder 等"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "危险色"
+        }
+      ],
       "usage": "<Textarea label=\"Message\" placeholder=\"写点什么…\" rows={3} />"
     },
     {
@@ -292,6 +422,18 @@
           "description": "disabled 等"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "对比色"
+        }
+      ],
       "usage": "<Checkbox label=\"订阅周刊\" defaultChecked />"
     },
     {
@@ -330,6 +472,22 @@
           "type": "input 原生属性",
           "default": "—",
           "description": "disabled 等"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "对比色"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "description": "反馈动效时长"
         }
       ],
       "usage": "<Switch label=\"深色模式预告\" />"
@@ -378,6 +536,18 @@
           "description": "纵排"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "对比色"
+        }
+      ],
       "usage": "<RadioGroup name=\"tier\">\n  <Radio value=\"daily\" label=\"每日\" />\n  <Radio value=\"weekly\" label=\"每周\" defaultChecked />\n</RadioGroup>"
     },
     {
@@ -418,6 +588,24 @@
           "description": "字段标签"
         }
       ],
+      "events": [
+        {
+          "name": "onChange",
+          "params": "(value: string) => void",
+          "description": "选项变更时触发"
+        }
+      ],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "description": "替代表面色"
+        }
+      ],
       "usage": "<Select label=\"栏目\" placeholder=\"选择栏目\" defaultValue=\"design\"\n  options={[{ value: \"design\", label: \"设计\" }, { value: \"code\", label: \"工程\" }]} />"
     },
     {
@@ -444,6 +632,35 @@
           "type": "ReactNode",
           "default": "—",
           "description": "正文"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "正文内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "description": "替代表面色"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "危险色"
+        },
+        {
+          "name": "--winery-success",
+          "description": "成功色"
+        },
+        {
+          "name": "--winery-warning",
+          "description": "警告色"
         }
       ],
       "usage": "<Alert title=\"Heads Up\">发丝边框 + 2px 色条。</Alert>\n<Alert variant=\"success\" title=\"Success\">成功色条。</Alert>"
@@ -480,6 +697,22 @@
           "description": "显示百分比"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-motion-surface-duration",
+          "description": "表面动效时长"
+        }
+      ],
       "usage": "<Progress value={72} label=\"施工进度\" showValue />"
     },
     {
@@ -508,6 +741,14 @@
           "description": "自定义高"
         }
       ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-surface-alt",
+          "description": "替代表面色"
+        }
+      ],
       "usage": "<Skeleton variant=\"title\" />\n<Skeleton variant=\"text\" />\n<Skeleton variant=\"circle\" />"
     },
     {
@@ -534,6 +775,23 @@
           "type": "span 原生属性",
           "default": "—",
           "description": "透传"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "触发器内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-motion-status-duration",
+          "description": "状态动效时长"
         }
       ],
       "usage": "<Tooltip content=\"发丝描边浮层，hover 浮现\">\n  <Button variant=\"outline\">悬停</Button>\n</Tooltip>"
@@ -576,6 +834,33 @@
           "description": "正文"
         }
       ],
+      "events": [
+        {
+          "name": "onDismiss",
+          "params": "() => void",
+          "description": "关闭时触发"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "description": "正文内容"
+        },
+        {
+          "name": "footer",
+          "description": "底部操作区"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-motion-surface-duration",
+          "description": "表面动效时长"
+        }
+      ],
       "usage": "<Modal open={open} title=\"确认发布\" onDismiss={() => setOpen(false)}\n  footer={<Button onClick={() => setOpen(false)}>确认</Button>}>\n  正文…\n</Modal>"
     },
     {
@@ -610,6 +895,33 @@
           "description": "消息文字"
         }
       ],
+      "events": [
+        {
+          "name": "onDone",
+          "params": "() => void",
+          "description": "自动关闭时触发"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "description": "消息文字"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-success",
+          "description": "成功色"
+        },
+        {
+          "name": "--winery-warning",
+          "description": "警告色"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "危险色"
+        }
+      ],
       "usage": "<Message type=\"success\" autoClose={3000} onDone={() => setMsg(null)}>已发布</Message>"
     },
     {
@@ -638,6 +950,29 @@
           "description": "切换回调"
         }
       ],
+      "events": [
+        {
+          "name": "onChange",
+          "params": "(value: string) => void",
+          "description": "页签切换时触发"
+        }
+      ],
+      "slots": [
+        {
+          "name": "tabs[].panel",
+          "description": "每个页签的面板内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        }
+      ],
       "usage": "<Tabs defaultValue=\"design\" tabs={[{ value: \"design\", label: \"设计\", panel: \"…\" }]} />"
     },
     {
@@ -658,6 +993,23 @@
           "type": "ReactNode",
           "default": "—",
           "description": "动作插槽"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "动作插槽"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border-strong",
+          "description": "强边框色"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "description": "次要文字色"
         }
       ],
       "usage": "<Empty description=\"暂无数据\">\n  <Button>新建条目</Button>\n</Empty>"
@@ -692,6 +1044,14 @@
           "type": "svg 原生属性",
           "default": "—",
           "description": "透传"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色（继承）"
         }
       ],
       "usage": "<Icon name=\"arrow-right\" size={20} />"
