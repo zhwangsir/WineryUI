@@ -6,5 +6,8 @@
   "type": "module",
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs"
+  },
+  "dependencies": {
+    "motion": "^15.0.2"
   }
 }
