@@ -73,6 +73,50 @@ function DocsModalDemo() {
   );
 }
 
+function DocsModalNoFooter() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>无 Footer Modal</Button>
+      <Modal
+        open={open}
+        title="提示"
+        onDismiss={() => setOpen(false)}
+      >
+        这个 Modal 没有 footer，只有标题和关闭按钮。
+      </Modal>
+    </>
+  );
+}
+
+function DocsModalLong() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>长内容 Modal</Button>
+      <Modal
+        open={open}
+        title="使用说明"
+        onDismiss={() => setOpen(false)}
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setOpen(false)}>关闭</Button>
+          </>
+        }
+      >
+        <p>WineryUI 是一个编辑风格的 UI 组件库，遵循以下原则：</p>
+        <ul>
+          <li>四色板：墨黑、纸色、陈玫、石墨</li>
+          <li>零圆角：所有组件直角</li>
+          <li>零阴影：用发丝线代替阴影</li>
+          <li>单一真源：所有颜色来自 tokens</li>
+        </ul>
+        <p>组件四生态交付：React / Vue / Flutter / vanilla。</p>
+      </Modal>
+    </>
+  );
+}
+
 // Multiple examples per component, like Element Plus
 const examples = {
   button: [
@@ -83,23 +127,32 @@ const examples = {
   link: [
     { title: "基础链接", demo: <TextLink href="#" onClick={noop}>View All Stories</TextLink> },
     { title: "Accent 链接", demo: <TextLink accent href="#" onClick={noop}>Archive 2026</TextLink> },
+    { title: "无下划线", demo: <TextLink href="#" onClick={noop} style={{ textDecoration: "none" }}>Read More</TextLink> },
   ],
   "section-label": [
     { title: "基础用法", demo: <SectionLabel>Editorial / Issue 01</SectionLabel> },
+    { title: "不同文本", demo: <SectionLabel>Design / System</SectionLabel> },
+    { title: "英文大写", demo: <SectionLabel>WineryUI / Components</SectionLabel> },
   ],
   divider: [
     { title: "默认间距", demo: <><p className="docs__desc">上方内容</p><Divider /><p className="docs__desc">下方内容</p></> },
     { title: "大间距", demo: <><p className="docs__desc">上方内容</p><Divider spacing="large" /><p className="docs__desc">下方内容</p></> },
+    { title: "无间距", demo: <><p className="docs__desc">上方内容</p><Divider spacing={false} /><p className="docs__desc">下方内容</p></> },
   ],
   "hairline-card": [
     { title: "带图片卡片", demo: <HairlineCard image="https://picsum.photos/seed/wineryui-doc/640/420" imageAlt="示意图片" title="文档示例" meta="Docs / Demo"><p className="showcase__card-text">顶部 1px 发丝线，hover 从 /10 加深到 /40；图片 1.02 倍慢速放大。</p></HairlineCard> },
+    { title: "无图片卡片", demo: <HairlineCard title="纯文本卡片" meta="Docs / Demo"><p className="showcase__card-text">无图片时仅显示发丝线和内容。</p></HairlineCard> },
+    { title: "无 meta 卡片", demo: <HairlineCard image="https://picsum.photos/seed/wineryui-doc2/640/420" imageAlt="示意图片" title="无元数据"><p className="showcase__card-text">不显示 meta 信息。</p></HairlineCard> },
   ],
   badge: [
     { title: "默认 Badge", demo: <Badge>New Issue</Badge> },
     { title: "Accent Badge", demo: <Badge accent>Archive</Badge> },
+    { title: "不同文本", demo: <Badge>Coming Soon</Badge> },
   ],
   "pull-quote": [
     { title: "基础用法", demo: <PullQuote cite="WineryUI Philosophy">风格不是画出来的，是约束出来的。</PullQuote> },
+    { title: "无引用来源", demo: <PullQuote>好的设计是尽可能少的设计。</PullQuote> },
+    { title: "长引文", demo: <PullQuote cite="Dieter Rams">Good design is as little design as possible. Less, but better — because it concentrates on the essential aspects, and the products are not burdened with non-essentials.</PullQuote> },
   ],
   "text-field": [
     { title: "基础输入框", demo: <TextField label="Email" placeholder="you@example.com" /> },
@@ -109,22 +162,27 @@ const examples = {
   textarea: [
     { title: "基础文本域", demo: <Textarea label="Message" placeholder="写点什么…" rows={3} /> },
     { title: "带提示", demo: <Textarea label="Message" placeholder="写点什么…" rows={4} hint="支持 Markdown" /> },
+    { title: "错误状态", demo: <Textarea label="Bio" placeholder="介绍一下自己…" rows={3} error="至少 10 个字符" /> },
   ],
   checkbox: [
     { title: "默认未选", demo: <Checkbox label="订阅周刊" /> },
     { title: "默认选中", demo: <Checkbox label="订阅周刊" defaultChecked /> },
+    { title: "禁用状态", demo: <Checkbox label="订阅周刊" disabled /> },
   ],
   switch: [
     { title: "默认关闭", demo: <Switch label="深色模式预告" /> },
     { title: "默认开启", demo: <Switch label="深色模式预告" defaultChecked /> },
+    { title: "禁用状态", demo: <Switch label="深色模式预告" disabled /> },
   ],
   radio: [
     { title: "水平排列", demo: <RadioGroup name="doc-tier-h"><Radio value="daily" label="每日" /><Radio value="weekly" label="每周" defaultChecked /><Radio value="monthly" label="每月" disabled /></RadioGroup> },
     { title: "垂直排列", demo: <RadioGroup name="doc-tier-v" vertical><Radio value="daily" label="每日" /><Radio value="weekly" label="每周" defaultChecked /><Radio value="monthly" label="每月" disabled /></RadioGroup> },
+    { title: "全部禁用", demo: <RadioGroup name="doc-tier-d" vertical><Radio value="daily" label="每日" disabled /><Radio value="weekly" label="每周" disabled /><Radio value="monthly" label="每月" disabled /></RadioGroup> },
   ],
   select: [
     { title: "带标签", demo: <Select label="栏目" placeholder="选择栏目" defaultValue="design" options={[{ value: "design", label: "设计" }, { value: "code", label: "工程" }, { value: "ops", label: "运营" }]} /> },
     { title: "无标签", demo: <Select placeholder="选择栏目" defaultValue="design" options={[{ value: "design", label: "设计" }, { value: "code", label: "工程" }, { value: "ops", label: "运营" }]} /> },
+    { title: "更多选项", demo: <Select label="语言" placeholder="选择语言" options={[{ value: "zh", label: "中文" }, { value: "en", label: "English" }, { value: "ja", label: "日本語" }, { value: "ko", label: "한국어" }]} /> },
   ],
   alert: [
     { title: "默认 Alert", demo: <Alert title="Heads Up">发丝边框 + 左 2px 语义色条。</Alert> },
@@ -144,24 +202,33 @@ const examples = {
   ],
   tooltip: [
     { title: "基础 Tooltip", demo: <Tooltip content="发丝描边浮层，hover 浮现"><Button variant="outline">悬停看 Tooltip</Button></Tooltip> },
+    { title: "不同内容", demo: <Tooltip content="这是一个更长的提示文字，用于展示 Tooltip 的换行能力"><Button variant="outline">长文本提示</Button></Tooltip> },
+    { title: "图标提示", demo: <Tooltip content="帮助"><Button variant="outline">?</Button></Tooltip> },
   ],
   modal: [
     { title: "基础 Modal", demo: <DocsModalDemo /> },
+    { title: "无 footer", demo: <DocsModalNoFooter /> },
+    { title: "长内容", demo: <DocsModalLong /> },
   ],
   message: [
     { title: "Success Message", demo: <Message type="success" autoClose={0}>已发布 · progress=72 落 db.json</Message> },
     { title: "Error Message", demo: <Message type="error" autoClose={0}>发布失败 · 请重试</Message> },
+    { title: "Warning Message", demo: <Message type="warning" autoClose={0}>磁盘空间不足 · 请清理</Message> },
   ],
   tabs: [
     { title: "基础 Tabs", demo: <Tabs defaultValue="design" tabs={[{ value: "design", label: "设计", panel: "编辑纪律：四色板、零圆角、零阴影。" }, { value: "code", label: "工程", panel: "令牌单一真源；组件零字面值。" }]} /> },
+    { title: "更多标签", demo: <Tabs defaultValue="a" tabs={[{ value: "a", label: "标签 A", panel: "内容 A" }, { value: "b", label: "标签 B", panel: "内容 B" }, { value: "c", label: "标签 C", panel: "内容 C" }]} /> },
+    { title: "无面板", demo: <Tabs defaultValue="a" tabs={[{ value: "a", label: "标签 A" }, { value: "b", label: "标签 B" }]} /> },
   ],
   empty: [
     { title: "基础 Empty", demo: <Empty description="暂无数据" /> },
     { title: "带按钮", demo: <Empty description="暂无数据"><Button>新建条目</Button></Empty> },
+    { title: "不同描述", demo: <Empty description="搜索结果为空" /> },
   ],
   icon: [
     { title: "所有图标", demo: <div className="docs__icons">{ICON_NAMES.map((n) => (<span key={n} className="docs__icon-cell"><Icon name={n} size={20} /><span className="docs__icon-name">{n}</span></span>))}</div> },
     { title: "不同尺寸", demo: <div className="showcase__row"><Icon name="check" size={16} /><Icon name="check" size={24} /><Icon name="check" size={32} /></div> },
+    { title: "不同线宽", demo: <div className="showcase__row"><Icon name="check" size={24} strokeWidth={1} /><Icon name="check" size={24} strokeWidth={1.5} /><Icon name="check" size={24} strokeWidth={2} /></div> },
   ],
 };
 
