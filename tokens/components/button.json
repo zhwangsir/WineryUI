@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "component": "Button",
+    "version": "0.1.0",
+    "description": "Button 组件专用令牌。引用 Semantic 层，不直接写死数值。"
+  },
+  "tokens": {
+    "button-padding-x": "{semantic.spacing.md}",
+    "button-padding-y": "{semantic.spacing.sm}",
+    "button-font-size": "{semantic.typography.body.size}",
+    "button-font-weight": "{semantic.typography.body.weight}",
+    "button-border-radius": "{semantic.radius.control}",
+    "button-border-width": "1px",
+    "button-transition": "{semantic.motion.feedback.duration} {semantic.motion.feedback.easing}",
+    "button-solid-bg": "{semantic.color.text}",
+    "button-solid-text": "{semantic.color.accent-contrast}",
+    "button-outline-bg": "transparent",
+    "button-outline-text": "{semantic.color.text}",
+    "button-outline-border": "{semantic.color.border-strong}",
+    "button-disabled-opacity": "0.5",
+    "button-focus-outline": "2px solid {semantic.color.focus}",
+    "button-focus-offset": "2px"
+  }
+}

@@ -116,3 +116,68 @@
 | 1 | 无障碍键盘交互文档 | Radix / Base UI | Guide.jsx「无障碍」章节 | ✅ 已应用 |
 | 2 | 组件选择指南（何时使用/何时不使用） | Ant Design | Guide.jsx「组件选择」章节 | ✅ 已应用 |
 | 3 | 动效节奏原则 | style-atlas | Guide.jsx「动效」章节增强 | ✅ 已应用 |
+
+
+---
+
+## 2026-12-10 · 第二轮学习
+
+### 1. TDesign 设计令牌（三层架构）
+
+**学到了什么：**
+- 令牌分三层：Base（设计原语）→ Semantic（语义映射）→ Component（组件专用）
+- Component 层引用 Semantic 层，不直接写死数值
+- 换肤只换 Semantic 层，Component 层自动响应
+
+**如何应用到 WineryUI：**
+- ✅ 已有：tokens/base.json（Base 层）+ tokens/themes/（Semantic 层）+ tokens/dist/（构建产物）
+- 新增：tokens/components/button.json + tokens/components/modal.json（Component 层）
+
+### 2. shadcn/ui 注册表模式（复制代码增强）
+
+**学到了什么：**
+- 复制按钮支持多格式：JSX / HTML / CSS
+- 下拉菜单选择格式，而非单一按钮
+
+**如何应用到 WineryUI：**
+- 改进：Docs.jsx CopyButton 增加下拉菜单，支持「复制 JSX」和「复制 HTML」
+
+### 3. Base UI 焦点陷阱
+
+**学到了什么：**
+- Modal / Drawer / Popover 需要焦点陷阱：Tab 键循环在容器内
+- Escape 关闭，焦点返回触发元素
+- 首个可聚焦元素自动获得焦点
+
+**如何应用到 WineryUI：**
+- 改进：Modal 组件增加完整焦点陷阱实现
+
+### 4. Ant Design Changelog（组件变更日志）
+
+**学到了什么：**
+- 每个组件有独立的版本变更记录
+- 记录格式：版本号 + 日期 + 变更内容
+
+**如何应用到 WineryUI：**
+- 改进：CHANGELOG.md 增加「组件变更日志」章节，覆盖全部 22 个组件
+
+### 5. Arco Design 状态矩阵
+
+**学到了什么：**
+- 每个组件覆盖完整状态：default / hover / focus / active / disabled / loading / error
+- 状态矩阵表格化展示，明确每个状态的视觉和触发方式
+
+**如何应用到 WineryUI：**
+- 改进：Guide 页增加「状态矩阵」章节，覆盖 Button / TextField / Switch
+
+---
+
+## 第二轮应用记录
+
+| # | 最佳实践 | 来源 | 应用位置 | 状态 |
+|---|---------|------|---------|------|
+| 1 | 令牌三层架构（Component 层） | TDesign | tokens/components/button.json + modal.json | ✅ 已应用 |
+| 2 | 复制代码多格式下拉菜单 | shadcn/ui | Docs.jsx CopyButton | ✅ 已应用 |
+| 3 | 焦点陷阱（Tab 循环 + Escape + 焦点返回） | Base UI | components/react/modal.jsx | ✅ 已应用 |
+| 4 | 组件变更日志 | Ant Design | CHANGELOG.md | ✅ 已应用 |
+| 5 | 状态矩阵表格 | Arco Design | Guide.jsx「状态矩阵」章节 | ✅ 已应用 |

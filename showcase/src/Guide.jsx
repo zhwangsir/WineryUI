@@ -12,6 +12,7 @@ const TOC = [
   { id: "transitions", label: "动效" },
   { id: "accessibility", label: "无障碍" },
   { id: "component-guide", label: "组件选择" },
+  { id: "state-matrix", label: "状态矩阵" },
 ];
 
 export default function Guide() {
@@ -177,6 +178,49 @@ export default function Guide() {
             </ul>
           </section>
 
+          <section className="guide__section" id="state-matrix">
+            <h2 className="guide__section-title">状态矩阵</h2>
+            <p className="docs__desc">
+              每个组件覆盖完整状态：default / hover / focus / active / disabled / loading / error。（源自 Arco Design 状态矩阵）
+            </p>
+            
+            <h3 className="guide__subsection-title">Button 状态矩阵</h3>
+            <table className="guide__table">
+              <thead><tr><th>状态</th><th>视觉</th><th>触发</th></tr></thead>
+              <tbody>
+                <tr><td>default</td><td>墨黑填充 / 纸色文字</td><td>—</td></tr>
+                <tr><td>hover</td><td>反色（纸色填充 / 墨黑文字）</td><td>鼠标悬停</td></tr>
+                <tr><td>focus</td><td>2px outline offset 2px</td><td>Tab 键聚焦</td></tr>
+                <tr><td>active</td><td>透明度 0.9</td><td>鼠标按下</td></tr>
+                <tr><td>disabled</td><td>透明度 0.5，cursor not-allowed</td><td>disabled prop</td></tr>
+                <tr><td>loading</td><td>spinner 替换文字</td><td>loading prop</td></tr>
+              </tbody>
+            </table>
+            
+            <h3 className="guide__subsection-title">TextField 状态矩阵</h3>
+            <table className="guide__table">
+              <thead><tr><th>状态</th><th>视觉</th><th>触发</th></tr></thead>
+              <tbody>
+                <tr><td>default</td><td>1px 发丝线边框</td><td>—</td></tr>
+                <tr><td>hover</td><td>边框加深</td><td>鼠标悬停</td></tr>
+                <tr><td>focus</td><td>边框变为 accent 色</td><td>点击/Tab 聚焦</td></tr>
+                <tr><td>error</td><td>边框变为 danger 色 + 错误提示</td><td>error prop</td></tr>
+                <tr><td>disabled</td><td>透明度 0.5，背景灰色</td><td>disabled prop</td></tr>
+              </tbody>
+            </table>
+            
+            <h3 className="guide__subsection-title">Switch 状态矩阵</h3>
+            <table className="guide__table">
+              <thead><tr><th>状态</th><th>视觉</th><th>触发</th></tr></thead>
+              <tbody>
+                <tr><td>off</td><td>灰色轨道，滑块左侧</td><td>—</td></tr>
+                <tr><td>on</td><td>accent 色轨道，滑块右侧</td><td>点击/Space</td></tr>
+                <tr><td>disabled</td><td>透明度 0.5</td><td>disabled prop</td></tr>
+                <tr><td>focus</td><td>2px outline offset 2px</td><td>Tab 键聚焦</td></tr>
+              </tbody>
+            </table>
+          </section>
+
           <section className="guide__section" id="component-guide">
             <h2 className="guide__section-title">组件选择指南</h2>
             <p className="docs__desc">
@@ -236,7 +280,7 @@ export default function Guide() {
 
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
-        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择</span>
+        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择 · 状态矩阵</span>
       </footer>
       </main>
     </div>

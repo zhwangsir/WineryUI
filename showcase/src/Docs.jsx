@@ -28,19 +28,37 @@ const noop = (e) => e.preventDefault();
 
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
-  const handleCopy = async () => {
+  const [showMenu, setShowMenu] = useState(false);
+  const handleCopy = async (format) => {
     try {
-      await navigator.clipboard.writeText(text);
+      let content = text;
+      if (format === "html") {
+        // 简易 JSX → HTML 转换（演示用）
+        content = text
+          .replace(/className=/g, "class=")
+          .replace(/<([A-Z][a-zA-Z]*)/g, "<$1".toLowerCase())
+          .replace(/\/>/g, ">");
+      }
+      await navigator.clipboard.writeText(content);
       setCopied(true);
+      setShowMenu(false);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Copy failed:", err);
     }
   };
   return (
-    <button className="docs__copy-btn" onClick={handleCopy} aria-label="复制代码">
-      {copied ? "已复制" : "复制"}
-    </button>
+    <div className="docs__copy-wrap">
+      <button className="docs__copy-btn" onClick={() => setShowMenu(!showMenu)} aria-label="复制代码" aria-expanded={showMenu}>
+        {copied ? "已复制" : "复制 ▾"}
+      </button>
+      {showMenu && (
+        <div className="docs__copy-menu" role="menu">
+          <button role="menuitem" onClick={() => handleCopy("jsx")}>复制 JSX</button>
+          <button role="menuitem" onClick={() => handleCopy("html")}>复制 HTML</button>
+        </div>
+      )}
+    </div>
   );
 }
 

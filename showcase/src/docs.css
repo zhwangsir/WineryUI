@@ -203,6 +203,32 @@
 .docs__usage-wrapper {
   position: relative;
 }
+.docs__copy-wrap {
+  position: relative;
+  display: inline-block;
+}
+.docs__copy-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  min-width: 100px;
+}
+.docs__copy-menu button {
+  display: block;
+  width: 100%;
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1);
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: var(--winery-text-body-size);
+}
+.docs__copy-menu button:hover {
+  background: var(--winery-surface-alt);
+}
 .docs__copy-btn {
   position: absolute;
   top: calc(var(--winery-layout-base-unit) * 1);
