@@ -23,6 +23,7 @@ import { Tabs } from "../../components/react/tabs.jsx";
 import { Empty } from "../../components/react/empty.jsx";
 import { Icon } from "../../components/react/icon.jsx";
 import { Table } from "../../components/react/table.jsx";
+import { Form, FormItem } from "../../components/react/form.jsx";
 import Sidebar from "./Sidebar.jsx";
 
 const noop = (e) => e.preventDefault();
@@ -173,6 +174,10 @@ const examples = {
     { title: "基础表格", demo: <Table columns={[{ key: "name", title: "姓名" }, { key: "age", title: "年龄" }, { key: "city", title: "城市" }]} data={[{ name: "Alice", age: 28, city: "Beijing" }, { name: "Bob", age: 32, city: "Shanghai" }]} /> },
     { title: "可排序", demo: <Table columns={[{ key: "name", title: "姓名", sortable: true }, { key: "age", title: "年龄", sortable: true }]} data={[{ name: "Alice", age: 28 }, { name: "Bob", age: 32 }]} /> },
     { title: "多选", demo: <Table selectable columns={[{ key: "name", title: "姓名" }]} data={[{ name: "Alice" }, { name: "Bob" }]} /> },
+  ],
+  form: [
+    { title: "基础表单", demo: <Form onSubmit={(v) => console.log(v)}><FormItem label="用户名" name="username" required><TextField placeholder="请输入用户名" /></FormItem><FormItem label="邮箱" name="email" required><TextField placeholder="请输入邮箱" /></FormItem></Form> },
+    { title: "带验证", demo: <Form onSubmit={(v) => console.log(v)} onValidate={(v) => v.username && v.email}><FormItem label="用户名" name="username" required error="必填"><TextField placeholder="请输入用户名" /></FormItem></Form> },
   ],
   link: [
     { title: "基础链接", demo: <TextLink href="#" onClick={noop}>View All Stories</TextLink> },

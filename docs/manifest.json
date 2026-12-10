@@ -1,6 +1,6 @@
 {
   "generator": "scripts/build-docs-manifest.mjs（props 签名自 components/react/*.jsx 源码核对，2026-12-09）",
-  "count": 23,
+  "count": 24,
   "components": [
     {
       "name": "button",
