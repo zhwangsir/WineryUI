@@ -34,6 +34,7 @@ class _WuiCheckboxState extends State<WuiCheckbox> {
   Widget build(BuildContext context) {
     final hasFocus = _focusNode.hasFocus;
     final enabled = !widget.disabled && widget.onChanged != null;
+    final duration = wineryDuration(context, WineryMotion.status);
 
     return Opacity(
       opacity: widget.disabled ? 0.5 : 1.0,
@@ -44,29 +45,32 @@ class _WuiCheckboxState extends State<WuiCheckbox> {
             border: hasFocus ? Border.all(color: WineryColors.ink, width: 2) : null,
           ),
           padding: hasFocus ? const EdgeInsets.all(2) : EdgeInsets.zero,
-          child: GestureDetector(
-            onTap: enabled ? () => widget.onChanged!(!_checked) : null,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnimatedContainer(
-                  duration: WineryMotion.status,
-                  width: 16,
-                  height: 16,
-                  decoration: BoxDecoration(
-                    color: _checked ? WineryColors.ink : Colors.transparent,
-                    border: Border.all(color: WineryColors.ink, width: 1),
-                    borderRadius: WineryShape.zero,
+          child: Semantics(
+            checked: _checked,
+            child: GestureDetector(
+              onTap: enabled ? () => widget.onChanged!(!_checked) : null,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: duration,
+                    width: 16,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: _checked ? WineryColors.ink : Colors.transparent,
+                      border: Border.all(color: WineryColors.ink, width: 1),
+                      borderRadius: WineryShape.zero,
+                    ),
+                    child: _checked
+                        ? const CustomPaint(painter: _CheckPainter(), size: Size(16, 16))
+                        : null,
                   ),
-                  child: _checked
-                      ? const CustomPaint(painter: _CheckPainter(), size: Size(16, 16))
-                      : null,
-                ),
-                if (widget.label != null) ...[
-                  const SizedBox(width: 8),
-                  Text(widget.label!, style: const TextStyle(fontSize: 14, color: WineryColors.ink)),
+                  if (widget.label != null) ...[
+                    SizedBox(width: WinerySpacing.elementGap),
+                    Text(widget.label!, style: TextStyle(fontSize: WineryFontSize.body, color: WineryColors.ink)),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

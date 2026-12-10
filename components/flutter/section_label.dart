@@ -12,14 +12,14 @@ class WuiSectionLabel extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 24, height: 1, color: WineryColors.ink),
-        const SizedBox(width: 12),
+        Container(width: WinerySpacing.cardPadding, height: 1, color: WineryColors.ink),
+        SizedBox(width: WinerySpacing.cardPadding * 0.5),
         Text(
           text.toUpperCase(),
           style: const TextStyle(
             fontSize: WineryTypography.labelSize,
             letterSpacing: WineryTypography.labelTracking,
-            fontWeight: FontWeight.w500,
+            fontWeight: WineryFontWeight.label,
             color: WineryColors.graphite,
           ),
         ),

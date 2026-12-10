@@ -10,42 +10,45 @@ class WuiPullQuote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        border: Border(left: BorderSide(color: WineryColors.ink, width: 2)),
-      ),
-      padding: const EdgeInsets.only(left: 24, top: 8, bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '\u201C',
-            style: TextStyle(
-              fontSize: 28 * WineryTypography.quoteScale,
-              height: 0.8,
-              color: WineryColors.mauve,
-              fontFamily: WineryTypography.serif,
-            ),
-          ),
-          Text(
-            quote,
-            style: TextStyle(
-              fontSize: 28,
-              height: 1.4,
-              fontStyle: FontStyle.italic,
-              color: WineryColors.ink,
-              fontFamily: WineryTypography.serif,
-            ),
-          ),
-          if (cite != null) ...[
-            const SizedBox(height: 12),
+    return Semantics(
+      header: true,
+      child: Container(
+        decoration: const BoxDecoration(
+          border: Border(left: BorderSide(color: WineryColors.ink, width: 2)),
+        ),
+        padding: EdgeInsets.only(left: WinerySpacing.cardPadding, top: WinerySpacing.elementGap, bottom: WinerySpacing.elementGap),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
             Text(
-              '\u2014 $cite',
-              style: const TextStyle(fontSize: 12, color: WineryColors.graphite),
+              '\u201C',
+              style: TextStyle(
+                fontSize: WineryFontSize.subheading * WineryTypography.quoteScale,
+                height: 0.8,
+                color: WineryColors.mauve,
+                fontFamily: WineryTypography.serif,
+              ),
             ),
+            Text(
+              quote,
+              style: TextStyle(
+                fontSize: WineryFontSize.subheading,
+                height: 1.4,
+                fontStyle: FontStyle.italic,
+                color: WineryColors.ink,
+                fontFamily: WineryTypography.serif,
+              ),
+            ),
+            if (cite != null) ...[
+              SizedBox(height: WinerySpacing.baseUnit * 1.5),
+              Text(
+                '\u2014 $cite',
+                style: TextStyle(fontSize: WineryTypography.labelSize, color: WineryColors.graphite),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -12,7 +12,10 @@ class WuiBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = accent ? WineryColors.mauve : WineryColors.ink;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: EdgeInsets.symmetric(
+        horizontal: WinerySpacing.elementGap,
+        vertical: WinerySpacing.elementGap * 0.5,
+      ),
       decoration: BoxDecoration(
         border: Border.all(color: color, width: 1),
         borderRadius: WineryShape.zero,
@@ -22,7 +25,7 @@ class WuiBadge extends StatelessWidget {
         style: TextStyle(
           fontSize: WineryTypography.labelSize,
           letterSpacing: WineryTypography.labelTracking,
-          fontWeight: FontWeight.w500,
+          fontWeight: WineryFontWeight.label,
           color: color,
         ),
       ),

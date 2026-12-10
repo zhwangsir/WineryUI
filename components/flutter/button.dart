@@ -33,6 +33,7 @@ class _WuiButtonState extends State<WuiButton> {
     final inverted = _hover && !widget.disabled;
     final filled = solid != inverted; // xor：异或即反色
     final enabled = !widget.disabled && widget.onPressed != null;
+    final duration = wineryDuration(context, WineryMotion.feedback);
 
     return Semantics(
       button: true,
@@ -45,8 +46,11 @@ class _WuiButtonState extends State<WuiButton> {
         child: GestureDetector(
           onTap: enabled ? widget.onPressed : null,
           child: AnimatedContainer(
-            duration: WineryMotion.feedback,
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+            duration: duration,
+            padding: EdgeInsets.symmetric(
+              horizontal: WinerySpacing.baseUnit * 4,
+              vertical: WinerySpacing.baseUnit * 2,
+            ),
             decoration: BoxDecoration(
               color: filled ? WineryColors.ink : WineryColors.paper,
               border: Border.all(color: WineryColors.ink, width: 1),
@@ -57,7 +61,7 @@ class _WuiButtonState extends State<WuiButton> {
               style: TextStyle(
                 fontSize: WineryTypography.labelSize,
                 letterSpacing: WineryTypography.labelTracking,
-                fontWeight: FontWeight.w500,
+                fontWeight: WineryFontWeight.label,
                 color: filled ? WineryColors.paper : WineryColors.ink,
               ),
             ),

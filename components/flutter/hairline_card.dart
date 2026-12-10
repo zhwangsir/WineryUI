@@ -27,6 +27,9 @@ class _WuiHairlineCardState extends State<WuiHairlineCard> {
 
   @override
   Widget build(BuildContext context) {
+    final surfaceDuration = wineryDuration(context, WineryMotion.surface);
+    final mediaDuration = wineryDuration(context, WineryMotion.media);
+
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
@@ -35,43 +38,43 @@ class _WuiHairlineCardState extends State<WuiHairlineCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AnimatedContainer(
-            duration: WineryMotion.surface,
+            duration: surfaceDuration,
             height: 1,
             color: _hover ? WineryColors.hairlineHover : WineryColors.hairline,
           ),
           if (widget.imageUrl != null)
             ClipRect(
               child: AnimatedScale(
-                duration: WineryMotion.media,
+                duration: mediaDuration,
                 scale: _hover ? 1.02 : 1.0,
                 alignment: Alignment.center,
                 child: Image.network(widget.imageUrl!, semanticLabel: widget.imageAlt),
               ),
             ),
           Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(WinerySpacing.cardPadding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   widget.title,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
+                  style: TextStyle(
+                    fontSize: WineryFontSize.subheading,
+                    fontWeight: WineryFontWeight.subheading,
                     color: WineryColors.ink,
                     fontFamily: WineryTypography.serif,
                   ),
                 ),
                 if (widget.child != null) ...[
-                  const SizedBox(height: 8),
+                  SizedBox(height: WinerySpacing.elementGap),
                   widget.child!,
                 ],
                 if (widget.meta != null) ...[
-                  const SizedBox(height: 12),
+                  SizedBox(height: WinerySpacing.baseUnit * 1.5),
                   Text(
                     widget.meta!,
-                    style: const TextStyle(fontSize: 12, color: WineryColors.graphite),
+                    style: TextStyle(fontSize: WineryTypography.labelSize, color: WineryColors.graphite),
                   ),
                 ],
               ],

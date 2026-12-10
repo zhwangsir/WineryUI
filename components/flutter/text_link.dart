@@ -31,6 +31,7 @@ class _WuiTextLinkState extends State<WuiTextLink> with SingleTickerProviderStat
     final color = widget.accent ? WineryColors.mauve : WineryColors.ink;
     final hasFocus = _focusNode.hasFocus;
     final enabled = !widget.disabled && widget.onTap != null;
+    final reducedMotion = MediaQuery.disableAnimationsOf(context);
 
     return Opacity(
       opacity: widget.disabled ? 0.5 : 1.0,
@@ -42,8 +43,8 @@ class _WuiTextLinkState extends State<WuiTextLink> with SingleTickerProviderStat
           ),
           padding: hasFocus ? const EdgeInsets.all(2) : EdgeInsets.zero,
           child: MouseRegion(
-            onEnter: (_) { if (enabled) _controller.forward(); },
-            onExit: (_) { if (enabled) _controller.reverse(); },
+            onEnter: (_) { if (enabled && !reducedMotion) _controller.forward(); },
+            onExit: (_) { if (enabled && !reducedMotion) _controller.reverse(); },
             child: GestureDetector(
               onTap: enabled ? widget.onTap : null,
               child: Column(
@@ -55,19 +56,21 @@ class _WuiTextLinkState extends State<WuiTextLink> with SingleTickerProviderStat
                     style: TextStyle(
                       fontSize: WineryTypography.labelSize,
                       letterSpacing: WineryTypography.labelTracking,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: WineryFontWeight.label,
                       color: color,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: WinerySpacing.elementGap * 0.5),
                   // 下划线展开：ScaleTransition 水平缩放 0 → 1
                   SizedBox(
                     height: 1,
-                    child: ScaleTransition(
-                      scale: _controller,
-                      alignment: Alignment.centerLeft,
-                      child: Container(color: color),
-                    ),
+                    child: reducedMotion
+                        ? Container(color: color)
+                        : ScaleTransition(
+                            scale: _controller,
+                            alignment: Alignment.centerLeft,
+                            child: Container(color: color),
+                          ),
                   ),
                 ],
               ),

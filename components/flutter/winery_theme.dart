@@ -43,6 +43,44 @@ class WineryTypography {
       );
 }
 
+/// 间距令牌 — editorial.json spacing 的 Flutter 镜像。
+class WinerySpacing {
+  /// --winery-layout-base-unit: 8px
+  static const double baseUnit = 8.0;
+  /// --winery-layout-section-gap: 96px
+  static const double sectionGap = 96.0;
+  /// --winery-layout-card-padding: 24px
+  static const double cardPadding = 24.0;
+  /// --winery-layout-element-gap: 8px
+  static const double elementGap = 8.0;
+}
+
+/// 字号令牌 — editorial.json typography size 的 Flutter 镜像。
+class WineryFontSize {
+  /// --winery-text-heading-size: 36px
+  static const double heading = 36.0;
+  /// --winery-text-subheading-size: 28px
+  static const double subheading = 28.0;
+  /// --winery-text-body-lg-size: 16px
+  static const double bodyLg = 16.0;
+  /// --winery-text-body-size: 14px
+  static const double body = 14.0;
+  /// --winery-text-label-size: 12px（同 WineryTypography.labelSize）
+  static const double label = 12.0;
+}
+
+/// 字重令牌 — editorial.json typography weight 的 Flutter 镜像。
+class WineryFontWeight {
+  /// --winery-text-heading-weight: 400
+  static const FontWeight heading = FontWeight.w400;
+  /// --winery-text-subheading-weight: 400
+  static const FontWeight subheading = FontWeight.w400;
+  /// --winery-text-body-weight: 400
+  static const FontWeight body = FontWeight.w400;
+  /// --winery-text-label-weight: 500
+  static const FontWeight label = FontWeight.w500;
+}
+
 /// 直角纪律：圆角一律 0。
 class WineryShape {
   static const BorderRadius zero = BorderRadius.zero;
@@ -53,4 +91,9 @@ class WinerySemantic {
   static const Color danger = Color(0xFFA03C32);
   static const Color success = Color(0xFF3F6F45);
   static const Color warning = Color(0xFF8A6D1A);
+}
+
+/// reduced-motion 降级：MediaQuery.disableAnimationsOf(context) 为 true 时返回 Duration.zero。
+Duration wineryDuration(BuildContext context, Duration duration) {
+  return MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
 }

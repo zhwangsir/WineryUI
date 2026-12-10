@@ -9,13 +9,17 @@ class WuiDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (spaced) const SizedBox(height: 48),
-        const SizedBox(height: 1, width: double.infinity, child: ColoredBox(color: WineryColors.hairline)),
-        if (spaced) const SizedBox(height: 48),
-      ],
+    final halfSectionGap = WinerySpacing.sectionGap * 0.5;
+    return Semantics(
+      label: 'separator',
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (spaced) SizedBox(height: halfSectionGap),
+          const SizedBox(height: 1, width: double.infinity, child: ColoredBox(color: WineryColors.hairline)),
+          if (spaced) SizedBox(height: halfSectionGap),
+        ],
+      ),
     );
   }
 }

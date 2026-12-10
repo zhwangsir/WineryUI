@@ -34,6 +34,7 @@ class _WuiSwitchState extends State<WuiSwitch> {
   Widget build(BuildContext context) {
     final hasFocus = _focusNode.hasFocus;
     final enabled = !widget.disabled && widget.onChanged != null;
+    final duration = wineryDuration(context, WineryMotion.feedback);
 
     return Opacity(
       opacity: widget.disabled ? 0.5 : 1.0,
@@ -44,36 +45,40 @@ class _WuiSwitchState extends State<WuiSwitch> {
             border: hasFocus ? Border.all(color: WineryColors.ink, width: 2) : null,
           ),
           padding: hasFocus ? const EdgeInsets.all(2) : EdgeInsets.zero,
-          child: GestureDetector(
-            onTap: enabled ? () => widget.onChanged!(!_on) : null,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnimatedContainer(
-                  duration: WineryMotion.feedback,
-                  width: 40,
-                  height: 20,
-                  decoration: BoxDecoration(
-                    color: _on ? WineryColors.ink : Colors.transparent,
-                    border: Border.all(color: WineryColors.ink, width: 1),
-                    borderRadius: WineryShape.zero,
-                  ),
-                  child: AnimatedAlign(
-                    duration: WineryMotion.feedback,
-                    alignment: _on ? Alignment.centerRight : Alignment.centerLeft,
-                    child: Container(
-                      width: 14,
-                      height: 14,
-                      margin: const EdgeInsets.symmetric(horizontal: 2),
-                      color: _on ? WineryColors.paper : WineryColors.ink,
+          child: Semantics(
+            toggleButton: true,
+            checked: _on,
+            child: GestureDetector(
+              onTap: enabled ? () => widget.onChanged!(!_on) : null,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: duration,
+                    width: 40,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      color: _on ? WineryColors.ink : Colors.transparent,
+                      border: Border.all(color: WineryColors.ink, width: 1),
+                      borderRadius: WineryShape.zero,
+                    ),
+                    child: AnimatedAlign(
+                      duration: duration,
+                      alignment: _on ? Alignment.centerRight : Alignment.centerLeft,
+                      child: Container(
+                        width: 14,
+                        height: 14,
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        color: _on ? WineryColors.paper : WineryColors.ink,
+                      ),
                     ),
                   ),
-                ),
-                if (widget.label != null) ...[
-                  const SizedBox(width: 8),
-                  Text(widget.label!, style: const TextStyle(fontSize: 14, color: WineryColors.ink)),
+                  if (widget.label != null) ...[
+                    SizedBox(width: WinerySpacing.elementGap),
+                    Text(widget.label!, style: TextStyle(fontSize: WineryFontSize.body, color: WineryColors.ink)),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
