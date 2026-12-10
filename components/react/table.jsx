@@ -1,4 +1,4 @@
-import { useState, useMemo } from "motion/react";
+import { useState, useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import "../css/table.css";
 

@@ -1,4 +1,4 @@
-import { useState, forwardRef } from "motion/react";
+import { useState, forwardRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import "../css/input.css";
 
