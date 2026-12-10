@@ -15,6 +15,7 @@ export default defineConfig({
         ecosystem: "ecosystem.html",
         playground: "playground.html",
         guide: "guide.html",
+        changelog: "changelog.html",
       },
     },
   },

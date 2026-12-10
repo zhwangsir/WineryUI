@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/theme.html", label: "主题定制", key: "theme" },
   { href: "/vanilla.html", label: "Vanilla", key: "vanilla" },
   { href: "/playground.html", label: "Playground", key: "playground" },
+  { href: "/changelog.html", label: "变更日志", key: "changelog" },
 ];
 
 const CATEGORIES = ["通用", "布局", "数据展示", "数据录入", "反馈", "导航"];
