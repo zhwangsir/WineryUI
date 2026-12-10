@@ -1,0 +1,118 @@
+# WineryUI 学习日志
+
+> 持续学习参考网站的最佳实践，并应用到 WineryUI 官网。
+
+---
+
+## 2026-12-10 · 第一轮学习
+
+### 1. Element Plus (element-plus.org)
+
+**学到了什么：**
+- 文档结构：每个组件独立页面，包含「示例」+「API」+「设计变量」三段式
+- API 表格：Props / Events / Slots / CSS Variables 四表并列
+- 组件总览页按「通用 / 布局 / 数据展示 / 数据录入 / 反馈 / 导航」分类
+- 每个示例都有「代码 + 预览」并排展示，支持一键复制
+
+**如何应用到 WineryUI：**
+- ✅ 已有：manifest.json 含 props/events/slots/cssVariables 四表
+- ✅ 已有：Docs.jsx 按分类展示组件
+- 改进：示例页增加「设计说明」区块，解释为什么这样设计（对标 Element Plus 的 designNotes）
+
+### 2. Ant Design (ant.design)
+
+**学到了什么：**
+- 「当为 / 不为」模式：每个组件有明确的「何时使用」和「何时不使用」指南
+- 设计令牌体系：Color / Typography / Spacing / Border Radius / Motion 五类令牌
+- 组件 Changelog：每个组件有独立的版本变更记录
+- 设计规范页：全局性的设计原则（如「一致性」「反馈」「效率」「容错」）
+
+**如何应用到 WineryUI：**
+- ✅ 已有：tokens/base.json 含完整令牌体系
+- 改进：Guide 页增加「组件选择指南」，明确每个组件的适用场景
+- 改进：Guide 页增加「无障碍」章节，记录键盘交互规范
+
+### 3. TDesign (tdesign.tencent.com)
+
+**学到了什么：**
+- 设计令牌分层：Base → Semantic → Component 三层架构
+- 组件文档含「设计走查」清单：开发完成后对照检查
+- 暗色模式通过 data-theme 属性切换，令牌自动响应
+
+**如何应用到 WineryUI：**
+- ✅ 已有：tokens/base + themes/ 分层结构
+- ✅ 已有：data-winery-theme 属性切换
+
+### 4. Arco Design (arco.design)
+
+**学到了什么：**
+- 视觉设计强调「克制」：大量留白、细线边框、单一强调色
+- 组件状态完整：default / hover / focus / active / disabled / error / loading
+- 图标系统：线性图标 + 填充图标双模式
+
+**如何应用到 WineryUI：**
+- ✅ 已有：editorial-monocle 风格强调克制
+- 改进：组件文档增加「状态矩阵」展示所有状态
+
+### 5. style-atlas (weepwood.github.io/style-atlas/)
+
+**学到了什么：**
+- 动效节奏四档：120ms（即时反馈）/ 200ms（导航）/ 300ms（容器）/ 500ms（强调）
+- 缓动曲线：ease-out 用于退出，emphasized 用于进入
+- 客户端图鉴：按操作系统分类展示原生 UI 风格
+
+**如何应用到 WineryUI：**
+- ✅ 已有：Motion.jsx 含 MOTION_TIERS 六档
+- 改进：Guide 页「动效」章节增加节奏原则说明
+
+### 6. stylekit (github.com/AnxForever/stylekit)
+
+**学到了什么：**
+- 视觉风格库：开源的 CSS 变量集合，按风格分类
+- 令牌命名规范：--{category}-{property}-{variant}
+
+**如何应用到 WineryUI：**
+- ✅ 已有：--winery-{category}-{property} 命名规范
+
+### 7. shadcn/ui
+
+**学到了什么：**
+- 注册表模式：组件不是 npm 包，而是复制粘贴的源码
+- 主题通过 CSS 变量实现，无需重新构建
+- 「Blocks」概念：预组装的完整页面片段
+
+**如何应用到 WineryUI：**
+- ✅ 已有：Playground 页面支持实时预览
+- 改进：考虑增加「Blocks」概念，提供完整页面模板
+
+### 8. Radix Primitives
+
+**学到了什么：**
+- 无样式基元：只提供行为（焦点管理、键盘导航、ARIA），不提供视觉
+- 组合模式：复杂组件由简单基元组合而成
+- 键盘交互规范：每个组件有明确的键盘操作文档
+
+**如何应用到 WineryUI：**
+- 改进：Guide 页增加「无障碍」章节，记录每个交互组件的键盘操作
+- 改进：组件文档增加 ARIA 角色说明
+
+### 9. Base UI
+
+**学到了什么：**
+- 焦点管理：Modal / Dropdown / Tooltip 的焦点陷阱实现
+- 浮动 UI：Popover / Tooltip / Select 的定位策略
+- 受控 / 非受控双模式
+
+**如何应用到 WineryUI：**
+- ✅ 已有：Modal 组件含焦点管理
+- 改进：文档中明确说明受控 / 非受控用法
+
+---
+
+## 应用记录
+
+| # | 最佳实践 | 来源 | 应用位置 | 状态 |
+|---|---------|------|---------|------|
+| 1 | 无障碍键盘交互文档 | Radix / Base UI | Guide.jsx「无障碍」章节 | ✅ 已应用 |
+| 2 | 组件选择指南（何时使用/何时不使用） | Ant Design | Guide.jsx「组件选择」章节 | ✅ 已应用 |
+| 3 | 动效节奏原则 | style-atlas | Guide.jsx「动效」章节增强 | ✅ 已应用 |

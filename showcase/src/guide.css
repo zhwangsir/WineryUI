@@ -63,3 +63,27 @@
   color: var(--winery-text);
   font-weight: 600;
 }
+
+/* 表格样式 — 令牌驱动 */
+.guide__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--winery-layout-base-unit) 0;
+  font-size: var(--winery-text-body-size);
+}
+.guide__table th,
+.guide__table td {
+  border: 1px solid var(--winery-border);
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1);
+  text-align: left;
+}
+.guide__table th {
+  background: var(--winery-surface-alt);
+  font-weight: 600;
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+}
+.guide__table tr:hover td {
+  background: var(--winery-surface-alt);
+}

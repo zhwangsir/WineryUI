@@ -10,6 +10,8 @@ const TOC = [
   { id: "i18n", label: "国际化" },
   { id: "ssr", label: "SSR" },
   { id: "transitions", label: "动效" },
+  { id: "accessibility", label: "无障碍" },
+  { id: "component-guide", label: "组件选择" },
 ];
 
 export default function Guide() {
@@ -118,8 +120,19 @@ export default function Guide() {
           <section className="guide__section" id="transitions">
             <h2 className="guide__section-title">动效</h2>
             <p className="docs__desc">
-              WineryUI 内置微动效，遵循 prefers-reduced-motion 规范。
+              WineryUI 内置微动效，遵循 prefers-reduced-motion 规范。动效节奏分四档：160ms 即时反馈、200ms 导航、280ms 容器展开、500ms 强调（下划线/大容器）。缓动曲线：ease-out 用于退出，emphasized cubic-bezier(0.16, 1, 0.3, 1) 用于进入。
             </p>
+            
+            <h3 className="guide__subsection-title">节奏原则（源自 style-atlas）</h3>
+            <table className="guide__table">
+              <thead><tr><th>档位</th><th>时长</th><th>场景</th><th>缓动</th></tr></thead>
+              <tbody>
+                <tr><td>即时反馈</td><td>160ms</td><td>按钮按下、开关切换</td><td>ease-out</td></tr>
+                <tr><td>导航</td><td>200ms</td><td>页面切换、菜单展开</td><td>standard</td></tr>
+                <tr><td>容器展开</td><td>280ms</td><td>Modal、Dropdown</td><td>emphasized</td></tr>
+                <tr><td>强调</td><td>500ms</td><td>链接下划线、大容器</td><td>emphasized</td></tr>
+              </tbody>
+            </table>
             
             <h3 className="guide__subsection-title">可用动效</h3>
             <ul className="docs__desc">
@@ -129,6 +142,75 @@ export default function Guide() {
               <li>bounce - 弹跳</li>
               <li>fade - 淡入淡出</li>
               <li>slide - 滑动</li>
+            </ul>
+          </section>
+
+          <section className="guide__section" id="accessibility">
+            <h2 className="guide__section-title">无障碍</h2>
+            <p className="docs__desc">
+              WineryUI 遵循 WAI-ARIA 规范，所有交互组件支持完整键盘操作。焦点管理：Modal / Dropdown / Tooltip 实现焦点陷阱，Tab 键循环在可交互元素内。
+            </p>
+            
+            <h3 className="guide__subsection-title">键盘交互规范（源自 Radix Primitives / Base UI）</h3>
+            <table className="guide__table">
+              <thead><tr><th>组件</th><th>按键</th><th>行为</th><th>ARIA 角色</th></tr></thead>
+              <tbody>
+                <tr><td>Button</td><td>Enter / Space</td><td>触发点击</td><td>button</td></tr>
+                <tr><td>Modal</td><td>Escape</td><td>关闭</td><td>dialog</td></tr>
+                <tr><td>Modal</td><td>Tab</td><td>焦点循环在 Modal 内</td><td>dialog</td></tr>
+                <tr><td>Tabs</td><td>← / →</td><td>切换标签页</td><td>tablist / tab</td></tr>
+                <tr><td>Select</td><td>↑ / ↓</td><td>移动选项</td><td>listbox / option</td></tr>
+                <tr><td>Select</td><td>Enter</td><td>确认选择</td><td>listbox / option</td></tr>
+                <tr><td>Tooltip</td><td>Escape</td><td>隐藏</td><td>tooltip</td></tr>
+                <tr><td>Checkbox</td><td>Space</td><td>切换选中</td><td>checkbox</td></tr>
+                <tr><td>Switch</td><td>Space</td><td>切换开关</td><td>switch</td></tr>
+                <tr><td>Radio</td><td>↑ / ↓</td><td>移动选项</td><td>radiogroup / radio</td></tr>
+              </tbody>
+            </table>
+            
+            <h3 className="guide__subsection-title">焦点管理规则</h3>
+            <ul className="docs__desc">
+              <li>focus-visible：仅键盘导航时显示焦点环（2px outline offset 2px）</li>
+              <li>焦点陷阱：Modal / Dropdown 打开时，Tab 键不逃出容器</li>
+              <li>焦点返回：关闭弹层后，焦点回到触发元素</li>
+              <li>skip-link：页面顶部提供「跳到主内容」链接</li>
+            </ul>
+          </section>
+
+          <section className="guide__section" id="component-guide">
+            <h2 className="guide__section-title">组件选择指南</h2>
+            <p className="docs__desc">
+              每个组件有明确的适用场景。选错组件比不用组件更糟。（源自 Ant Design「当为/不为」模式）
+            </p>
+            
+            <h3 className="guide__subsection-title">Button</h3>
+            <ul className="docs__desc">
+              <li><strong>何时使用：</strong>主操作（solid）、次操作（outline）、需要明确触发动作的场景</li>
+              <li><strong>何时不使用：</strong>导航跳转（用 Link）、切换状态（用 Switch）、选择选项（用 Radio/Select）</li>
+            </ul>
+            
+            <h3 className="guide__subsection-title">Modal</h3>
+            <ul className="docs__desc">
+              <li><strong>何时使用：</strong>需要用户确认的破坏性操作、阻断式表单填写、重要信息展示</li>
+              <li><strong>何时不使用：</strong>非阻断提示（用 Message/Alert）、次要信息（用 Tooltip）、可内联展示的内容</li>
+            </ul>
+            
+            <h3 className="guide__subsection-title">Tabs</h3>
+            <ul className="docs__desc">
+              <li><strong>何时使用：</strong>同层级内容切换、面板式布局、减少页面滚动</li>
+              <li><strong>何时不使用：</strong>步骤流程（用 Steps）、层级导航（用面包屑）、内容少于 2 个</li>
+            </ul>
+            
+            <h3 className="guide__subsection-title">Alert</h3>
+            <ul className="docs__desc">
+              <li><strong>何时使用：</strong>页面级持久提示、表单错误汇总、需要用户注意的重要信息</li>
+              <li><strong>何时不使用：</strong>瞬时反馈（用 Message）、单个字段错误（用 TextField error）、可关闭的提示（用 Tooltip）</li>
+            </ul>
+            
+            <h3 className="guide__subsection-title">Tooltip</h3>
+            <ul className="docs__desc">
+              <li><strong>何时使用：</strong>图标/ abbreviations 的解释、辅助说明、不阻断操作的提示</li>
+              <li><strong>何时不使用：</strong>重要信息（用户可能错过）、需要交互的内容、移动端（hover 不可用）</li>
             </ul>
           </section>
 
@@ -154,7 +236,7 @@ export default function Guide() {
 
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
-        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效</span>
+        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择</span>
       </footer>
       </main>
     </div>
