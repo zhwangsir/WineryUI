@@ -13,6 +13,8 @@ const TOC = [
   { id: "accessibility", label: "无障碍" },
   { id: "component-guide", label: "组件选择" },
   { id: "state-matrix", label: "状态矩阵" },
+  { id: "style-comparison", label: "风格对比" },
+  { id: "page-templates", label: "页面模板" },
 ];
 
 export default function Guide() {
@@ -258,6 +260,66 @@ export default function Guide() {
             </ul>
           </section>
 
+          <section className="guide__section" id="style-comparison">
+            <h2 className="guide__section-title">风格对比</h2>
+            <p className="docs__desc">
+              WineryUI 支持多种视觉风格，通过令牌层切换，组件零改动。（源自 style-atlas 客户端图鉴）
+            </p>
+            
+            <h3 className="guide__subsection-title">内置风格</h3>
+            <table className="guide__table">
+              <thead><tr><th>风格</th><th>色板</th><th>字体</th><th>适用场景</th></tr></thead>
+              <tbody>
+                <tr><td>编辑杂志风（editorial）</td><td>纸色背景 / 墨黑文字 / 酒红强调</td><td>衬线标题 + 无衬线正文</td><td>内容型网站、博客、杂志</td></tr>
+                <tr><td>暗色控制台（dark-console）</td><td>深灰背景 / 亮色文字 / 蓝色强调</td><td>无衬线全局</td><td>管理后台、数据仪表盘</td></tr>
+              </tbody>
+            </table>
+            
+            <h3 className="guide__subsection-title">切换方式</h3>
+            <div className="guide__code"><code>{'<html data-winery-theme="dark-console">'}</code></div>
+            <div className="guide__code"><code>{"// 或运行时切换：document.documentElement.setAttribute('data-winery-theme', 'dark-console')"}</code></div>
+            
+            <h3 className="guide__subsection-title">自定义风格</h3>
+            <p className="docs__desc">
+              复制 tokens/themes/ 下的主题文件，修改语义层变量即可创建新风格。组件层和 Base 层无需改动。
+            </p>
+          </section>
+
+          <section className="guide__section" id="page-templates">
+            <h2 className="guide__section-title">页面模板</h2>
+            <p className="docs__desc">
+              WineryUI 提供常见页面模板的组件组合方案，帮助你快速搭建完整页面。（源自 shadcn/ui Blocks）
+            </p>
+            
+            <h3 className="guide__subsection-title">登录页</h3>
+            <ul className="docs__desc">
+              <li><strong>组件组合：</strong>Card + TextField + Button + Divider + TextLink</li>
+              <li><strong>布局：</strong>居中卡片，上下留白，表单垂直排列</li>
+              <li><strong>令牌：</strong>--winery-surface（卡片背景）、--winery-accent（按钮强调）</li>
+            </ul>
+            
+            <h3 className="guide__subsection-title">仪表盘</h3>
+            <ul className="docs__desc">
+              <li><strong>组件组合：</strong>Card + Progress + Badge + Tabs + Table</li>
+              <li><strong>布局：</strong>网格布局，卡片等宽，响应式断点</li>
+              <li><strong>令牌：</strong>--winery-layout-section-gap（卡片间距）、--winery-radius-card（卡片圆角）</li>
+            </ul>
+            
+            <h3 className="guide__subsection-title">设置页</h3>
+            <ul className="docs__desc">
+              <li><strong>组件组合：</strong>Card + Switch + Select + TextField + Button</li>
+              <li><strong>布局：</strong>列表式，每项一行，左侧标签右侧控件</li>
+              <li><strong>令牌：</strong>--winery-border（分割线）、--winery-text-muted（辅助文字）</li>
+            </ul>
+            
+            <h3 className="guide__subsection-title">使用原则</h3>
+            <ul className="docs__desc">
+              <li>模板是组件组合方案，不是预制页面——根据你的需求自由组合</li>
+              <li>所有模板共享同一套令牌，换肤时模板自动响应</li>
+              <li>模板中的组件均为独立组件，可单独使用</li>
+            </ul>
+          </section>
+
         </div>
         
         <aside className="guide__toc">
@@ -280,7 +342,7 @@ export default function Guide() {
 
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
-        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择 · 状态矩阵</span>
+        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择 · 状态矩阵 · 风格对比 · 页面模板</span>
       </footer>
       </main>
     </div>

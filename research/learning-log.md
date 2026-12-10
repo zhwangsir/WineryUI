@@ -181,3 +181,71 @@
 | 3 | 焦点陷阱（Tab 循环 + Escape + 焦点返回） | Base UI | components/react/modal.jsx | ✅ 已应用 |
 | 4 | 组件变更日志 | Ant Design | CHANGELOG.md | ✅ 已应用 |
 | 5 | 状态矩阵表格 | Arco Design | Guide.jsx「状态矩阵」章节 | ✅ 已应用 |
+
+
+---
+
+## 2026-12-10 · 第三轮学习
+
+### 1. Element Plus 主题定制（暗色/亮色无缝切换）
+
+**学到了什么：**
+- Element Plus 使用 CSS 变量 + data 属性切换主题
+- 主题切换时所有使用 CSS 变量的元素自动响应
+- 需要添加 transition 属性实现平滑过渡
+
+**如何应用到 WineryUI：**
+- ✅ 已有：data-winery-theme 属性 + CSS 变量系统
+- 改进：showcase.css 添加全局 transition，主题切换时 background/color/border/box-shadow 平滑过渡
+
+### 2. Ant Design 设计走查清单
+
+**学到了什么：**
+- 设计走查分四维度：视觉、交互、无障碍、性能
+- 每个维度有明确的检查项和通过标准
+- 走查记录应存档，确保可追溯
+
+**如何应用到 WineryUI：**
+- 新增：research/design-walkthrough.md，四维度走查清单（视觉 8 项 / 交互 8 项 / 无障碍 8 项 / 性能 7 项）
+
+### 3. TDesign 设计令牌验证
+
+**学到了什么：**
+- 验证脚本扫描组件文件，检查是否存在硬编码值
+- 硬编码模式：十六进制颜色、rgb()、px、rem、em、font-family、border-radius、box-shadow
+- 令牌模式：var(--winery-*)
+
+**如何应用到 WineryUI：**
+- 新增：scripts/validate-tokens.js，扫描 components/ 目录，报告违规
+
+### 4. style-atlas 客户端图鉴（风格对比）
+
+**学到了什么：**
+- 不同视觉风格有明确的色板、字体、适用场景
+- 风格切换只换令牌层，组件零改动
+- 风格对比表格化展示，便于选择
+
+**如何应用到 WineryUI：**
+- 改进：Guide.jsx 新增「风格对比」章节，对比 editorial / dark-console 两种内置风格
+
+### 5. shadcn/ui Blocks（页面模板）
+
+**学到了什么：**
+- Blocks 是组件组合方案，不是预制页面
+- 常见模板：登录页、仪表盘、设置页
+- 模板共享同一套令牌，换肤自动响应
+
+**如何应用到 WineryUI：**
+- 改进：Guide.jsx 新增「页面模板」章节，描述登录页/仪表盘/设置页的组件组合方案
+
+---
+
+## 第三轮应用记录
+
+| # | 最佳实践 | 来源 | 应用位置 | 状态 |
+|---|---------|------|---------|------|
+| 1 | 主题无缝切换（CSS transition） | Element Plus | showcase.css | ✅ 已应用 |
+| 2 | 设计走查清单（四维度） | Ant Design | research/design-walkthrough.md | ✅ 已应用 |
+| 3 | 令牌验证脚本 | TDesign | scripts/validate-tokens.js | ✅ 已应用 |
+| 4 | 风格对比展示区 | style-atlas | Guide.jsx「风格对比」章节 | ✅ 已应用 |
+| 5 | 页面模板概念 | shadcn/ui | Guide.jsx「页面模板」章节 | ✅ 已应用 |

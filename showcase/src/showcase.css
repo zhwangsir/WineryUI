@@ -3,6 +3,18 @@ body {
   margin: 0;
   background: var(--winery-bg);
   color: var(--winery-text);
+  transition: background var(--winery-motion-duration-normal, 200ms) var(--winery-motion-easing-standard, ease),
+              color var(--winery-motion-duration-normal, 200ms) var(--winery-motion-easing-standard, ease);
+}
+
+/* Element Plus 式主题无缝切换：所有使用 CSS 变量的元素在主题切换时平滑过渡 */
+[data-winery-theme] *,
+[data-winery-theme] *::before,
+[data-winery-theme] *::after {
+  transition: background-color var(--winery-motion-duration-normal, 200ms) var(--winery-motion-easing-standard, ease),
+              border-color var(--winery-motion-duration-normal, 200ms) var(--winery-motion-easing-standard, ease),
+              color var(--winery-motion-duration-normal, 200ms) var(--winery-motion-easing-standard, ease),
+              box-shadow var(--winery-motion-duration-normal, 200ms) var(--winery-motion-easing-standard, ease);
 }
 
 .showcase {
@@ -309,6 +321,29 @@ body {
 .showcase__hero-glass > * {
   position: relative;
   z-index: 1;
+}
+
+/* 液态玻璃 Hero 层 — WebGL2 canvas 铺满 header，内容浮于其上 */
+.glass-webgl2--hero {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  min-height: 0;
+  display: block;
+  z-index: 0;
+}
+.glass-webgl2--hero .glass-webgl2-canvas {
+  border-radius: 0;
+}
+.glass-webgl2--hero .glass-fallback {
+  border-radius: 0;
+}
+.glass-content--hero {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  text-align: left;
+  width: 100%;
 }
 
 /* Bento Grid — 不对称布局 */
