@@ -19,8 +19,9 @@ import Modal from "../../components/react/modal.jsx";
 import Message from "../../components/react/message.jsx";
 import Tabs from "../../components/react/tabs.jsx";
 import Empty from "../../components/react/empty.jsx";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import Sidebar from "./Sidebar.jsx";
+import { GlassWebGL2 } from "./GlassWebGL2.jsx";
 
 const COMPONENTS = [
   { n: "button", t: "Button", c: "通用" },
@@ -130,6 +131,21 @@ export default function App() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("showcase__fade-in--visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".showcase__fade-in").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
   
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -149,7 +165,7 @@ export default function App() {
         <span className="showcase__breadcrumbs-sep">/</span>
         <span>组件总览</span>
       </nav>
-      <header className="showcase__header">
+      <header className="showcase__header showcase__hero-glass">
         <div className="showcase__header-top">
           <SectionLabel>{"WineryUI · Style Pack · " + current.name}</SectionLabel>
           <ThemeSwitcher slug={slug} setSlug={setSlug} />
@@ -171,7 +187,7 @@ export default function App() {
         </nav>
       </header>
 
-      <section className="showcase__section">
+      <section className="showcase__section showcase__fade-in">
         <SectionLabel>组件总览 · 22 个组件 · 6 个分类</SectionLabel>
         <div className="showcase__search">
           <input
@@ -182,17 +198,26 @@ export default function App() {
             className="showcase__search-input"
           />
         </div>
-        <div className="showcase__component-grid">
-          {filteredComponents.map((c) => (
-            <a key={c.n} href="/docs.html" className="showcase__component-card">
-              <span className="showcase__component-name">{c.t}</span>
-              <span className="showcase__component-cat">{c.c}</span>
+        <div className="showcase__bento-grid">
+          {filteredComponents.map((c, i) => (
+            <a 
+              key={c.n} 
+              href="/docs.html" 
+              className={`showcase__bento-item ${
+                i === 0 ? 'showcase__bento-item--large' : 
+                i === 1 ? 'showcase__bento-item--wide' : 
+                i === 2 ? 'showcase__bento-item--tall' : ''
+              }`}
+            >
+              <span className="showcase__bento-name">{c.t}</span>
+              <span className="showcase__bento-cat">{c.c}</span>
+              {i === 0 && <span className="showcase__bento-desc">核心组件，支持所有变体与状态</span>}
             </a>
           ))}
         </div>
       </section>
 
-      <section className="showcase__section">
+      <section className="showcase__section showcase__fade-in">
         <SectionLabel>Button · Contrast Lockup</SectionLabel>
         <div className="showcase__row">
           <Button>Read Story</Button>
@@ -202,7 +227,7 @@ export default function App() {
         <p className="showcase__hint">hover 反色 200ms · focus-visible 2px outline · 大写 0.2em 字距 · 直角</p>
       </section>
 
-      <section className="showcase__section">
+      <section className="showcase__section showcase__fade-in">
         <SectionLabel>Text Link · Underline</SectionLabel>
         <div className="showcase__row">
           <TextLink href="#" onClick={(e) => e.preventDefault()}>View All Stories</TextLink>
@@ -211,7 +236,7 @@ export default function App() {
         <p className="showcase__hint">下划线 hover 展开 500ms emphasized · 陈玫色仅此处与选中态</p>
       </section>
 
-      <section className="showcase__section">
+      <section className="showcase__section showcase__fade-in">
         <SectionLabel>Hairline Card</SectionLabel>
         <div className="showcase__grid">
           <HairlineCard image="https://picsum.photos/seed/wineryui-a/640/420" imageAlt="示意图片" title="第一期 · 米与墨" meta="Editorial / Issue 01">
