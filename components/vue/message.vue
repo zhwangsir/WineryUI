@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div :class="['wui-message', type ? 'wui-message--' + type : '']" role="status" v-bind="$attrs">
+  <div :class="['wui-message', type ? 'wui-message--' + type : '']" role="status" aria-live="polite" v-bind="$attrs">
     <slot />
   </div>
 </template>
