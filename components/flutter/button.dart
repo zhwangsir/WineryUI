@@ -24,6 +24,13 @@ class WuiButton extends StatefulWidget {
 
 class _WuiButtonState extends State<WuiButton> {
   bool _hover = false;
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,28 +39,41 @@ class _WuiButtonState extends State<WuiButton> {
     final inverted = _hover && !widget.disabled;
     final filled = solid != inverted; // xor：异或即反色
     final enabled = !widget.disabled && widget.onPressed != null;
+    final hasFocus = _focusNode.hasFocus;
 
-    return MouseRegion(
-      cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        onTap: enabled ? widget.onPressed : null,
-        child: AnimatedContainer(
-          duration: WineryMotion.feedback,
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+    return Opacity(
+      opacity: widget.disabled ? 0.4 : 1.0,
+      child: Focus(
+        focusNode: _focusNode,
+        child: Container(
           decoration: BoxDecoration(
-            color: filled ? WineryColors.ink : WineryColors.paper,
-            border: Border.all(color: WineryColors.ink, width: 1),
-            borderRadius: WineryShape.zero,
+            border: hasFocus ? Border.all(color: WineryColors.ink, width: 2) : null,
           ),
-          child: Text(
-            widget.label.toUpperCase(),
-            style: TextStyle(
-              fontSize: WineryTypography.labelSize,
-              letterSpacing: WineryTypography.labelTracking,
-              fontWeight: FontWeight.w500,
-              color: filled ? WineryColors.paper : WineryColors.ink,
+          padding: hasFocus ? const EdgeInsets.all(2) : EdgeInsets.zero,
+          child: MouseRegion(
+            cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+            onEnter: (_) => setState(() => _hover = true),
+            onExit: (_) => setState(() => _hover = false),
+            child: GestureDetector(
+              onTap: enabled ? widget.onPressed : null,
+              child: AnimatedContainer(
+                duration: WineryMotion.feedback,
+                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                decoration: BoxDecoration(
+                  color: filled ? WineryColors.ink : WineryColors.paper,
+                  border: Border.all(color: WineryColors.ink, width: 1),
+                  borderRadius: WineryShape.zero,
+                ),
+                child: Text(
+                  widget.label.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: WineryTypography.labelSize,
+                    letterSpacing: WineryTypography.labelTracking,
+                    fontWeight: FontWeight.w500,
+                    color: filled ? WineryColors.paper : WineryColors.ink,
+                  ),
+                ),
+              ),
             ),
           ),
         ),

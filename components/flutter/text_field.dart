@@ -11,6 +11,7 @@ class WuiTextField extends StatelessWidget {
     this.controller,
     this.obscure = false,
     this.maxLines = 1,
+    this.enabled = true,
   });
 
   final String? label;
@@ -19,6 +20,7 @@ class WuiTextField extends StatelessWidget {
   final TextEditingController? controller;
   final bool obscure;
   final int maxLines;
+  final bool enabled;
 
   OutlineInputBorder _underline(Color color) => OutlineInputBorder(
         borderRadius: WineryShape.zero,
@@ -27,37 +29,40 @@ class WuiTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasError = error != null;
-    return TextField(
-      controller: controller,
-      obscureText: obscure,
-      maxLines: maxLines,
-      style: const TextStyle(fontSize: 16, height: 1.6, color: WineryColors.ink),
-      decoration: InputDecoration(
-        labelText: label?.toUpperCase(),
-        labelStyle: const TextStyle(
-          fontSize: WineryTypography.labelSize,
-          letterSpacing: WineryTypography.labelTracking,
-          fontWeight: FontWeight.w500,
-          color: WineryColors.graphite,
+    return Opacity(
+      opacity: enabled ? 1.0 : 0.5,
+      child: TextField(
+        controller: controller,
+        obscureText: obscure,
+        maxLines: maxLines,
+        enabled: enabled,
+        style: const TextStyle(fontSize: 16, height: 1.6, color: WineryColors.ink),
+        decoration: InputDecoration(
+          labelText: label?.toUpperCase(),
+          labelStyle: const TextStyle(
+            fontSize: WineryTypography.labelSize,
+            letterSpacing: WineryTypography.labelTracking,
+            fontWeight: FontWeight.w500,
+            color: WineryColors.graphite,
+          ),
+          floatingLabelStyle: const TextStyle(
+            fontSize: WineryTypography.labelSize,
+            letterSpacing: WineryTypography.labelTracking,
+            fontWeight: FontWeight.w500,
+            color: WineryColors.ink,
+          ),
+          hintText: hint,
+          hintStyle: const TextStyle(color: WineryColors.graphite),
+          enabledBorder: _underline(WineryColors.hairline),
+          focusedBorder: _underline(WineryColors.ink),
+          errorBorder: _underline(WineryColors.error),
+          focusedErrorBorder: _underline(WineryColors.error),
+          disabledBorder: _underline(WineryColors.hairline),
+          border: _underline(WineryColors.hairline),
+          errorText: error,
+          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+          isDense: true,
         ),
-        floatingLabelStyle: const TextStyle(
-          fontSize: WineryTypography.labelSize,
-          letterSpacing: WineryTypography.labelTracking,
-          fontWeight: FontWeight.w500,
-          color: WineryColors.ink,
-        ),
-        hintText: hint,
-        hintStyle: const TextStyle(color: WineryColors.graphite),
-        enabledBorder: _underline(WineryColors.hairline),
-        focusedBorder: _underline(WineryColors.ink),
-        errorBorder: _underline(WineryColors.error),
-        focusedErrorBorder: _underline(WineryColors.error),
-        disabledBorder: _underline(WineryColors.hairline),
-        border: _underline(WineryColors.hairline),
-        errorText: error,
-        contentPadding: const EdgeInsets.symmetric(vertical: 12),
-        isDense: true,
       ),
     );
   }
@@ -65,13 +70,14 @@ class WuiTextField extends StatelessWidget {
 
 /// 与 WuiTextField 同配方的多行版。
 class WuiTextarea extends StatelessWidget {
-  const WuiTextarea({super.key, this.label, this.hint, this.error, this.controller, this.minLines = 3});
+  const WuiTextarea({super.key, this.label, this.hint, this.error, this.controller, this.minLines = 3, this.enabled = true});
 
   final String? label;
   final String? hint;
   final String? error;
   final TextEditingController? controller;
   final int minLines;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +87,7 @@ class WuiTextarea extends StatelessWidget {
       error: error,
       controller: controller,
       maxLines: null, // 无限行，由 minLines 语义交给 KeyboardType 场景
+      enabled: enabled,
     );
   }
 }

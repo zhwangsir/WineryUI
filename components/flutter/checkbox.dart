@@ -3,11 +3,12 @@ import 'winery_theme.dart';
 
 /// 直角方框勾选：16px；勾选 = 墨黑填充 + 纸色对勾。原生 input 的 :checked 对应 checked 状态。
 class WuiCheckbox extends StatefulWidget {
-  const WuiCheckbox({super.key, this.label, this.checked = false, this.onChanged});
+  const WuiCheckbox({super.key, this.label, this.checked = false, this.onChanged, this.disabled = false});
 
   final String? label;
   final bool checked;
   final ValueChanged<bool>? onChanged;
+  final bool disabled;
 
   @override
   State<WuiCheckbox> createState() => _WuiCheckboxState();
@@ -15,6 +16,7 @@ class WuiCheckbox extends StatefulWidget {
 
 class _WuiCheckboxState extends State<WuiCheckbox> {
   late bool _checked = widget.checked;
+  final FocusNode _focusNode = FocusNode();
 
   @override
   void didUpdateWidget(covariant WuiCheckbox oldWidget) {
@@ -23,30 +25,51 @@ class _WuiCheckboxState extends State<WuiCheckbox> {
   }
 
   @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: widget.onChanged == null ? null : () => widget.onChanged!(!_checked),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedContainer(
-            duration: WineryMotion.status,
-            width: 16,
-            height: 16,
-            decoration: BoxDecoration(
-              color: _checked ? WineryColors.ink : Colors.transparent,
-              border: Border.all(color: WineryColors.ink, width: 1),
-              borderRadius: WineryShape.zero,
-            ),
-            child: _checked
-                ? const CustomPaint(painter: _CheckPainter(), size: Size(16, 16))
-                : null,
+    final hasFocus = _focusNode.hasFocus;
+    final enabled = !widget.disabled && widget.onChanged != null;
+
+    return Opacity(
+      opacity: widget.disabled ? 0.5 : 1.0,
+      child: Focus(
+        focusNode: _focusNode,
+        child: Container(
+          decoration: BoxDecoration(
+            border: hasFocus ? Border.all(color: WineryColors.ink, width: 2) : null,
           ),
-          if (widget.label != null) ...[
-            const SizedBox(width: 8),
-            Text(widget.label!, style: const TextStyle(fontSize: 14, color: WineryColors.ink)),
-          ],
-        ],
+          padding: hasFocus ? const EdgeInsets.all(2) : EdgeInsets.zero,
+          child: GestureDetector(
+            onTap: enabled ? () => widget.onChanged!(!_checked) : null,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedContainer(
+                  duration: WineryMotion.status,
+                  width: 16,
+                  height: 16,
+                  decoration: BoxDecoration(
+                    color: _checked ? WineryColors.ink : Colors.transparent,
+                    border: Border.all(color: WineryColors.ink, width: 1),
+                    borderRadius: WineryShape.zero,
+                  ),
+                  child: _checked
+                      ? const CustomPaint(painter: _CheckPainter(), size: Size(16, 16))
+                      : null,
+                ),
+                if (widget.label != null) ...[
+                  const SizedBox(width: 8),
+                  Text(widget.label!, style: const TextStyle(fontSize: 14, color: WineryColors.ink)),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
