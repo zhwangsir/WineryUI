@@ -29,15 +29,38 @@ const noop = (e) => e.preventDefault();
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
+  const [showFormatted, setShowFormatted] = useState(false);
+  
+  const formatCode = (code) => {
+    // 简易格式化：缩进 + 换行
+    const lines = code.split('\n');
+    let indent = 0;
+    return lines.map(line => {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('</')) indent = Math.max(0, indent - 1);
+      const result = '  '.repeat(indent) + trimmed;
+      if (trimmed.endsWith('>') && !trimmed.endsWith('/>') && !trimmed.startsWith('</')) indent++;
+      return result;
+    }).join('\n');
+  };
+  
+  const addLineNumbers = (code) => {
+    const lines = code.split('\n');
+    return lines.map((line, i) => `${String(i + 1).padStart(3, ' ')} | ${line}`).join('\n');
+  };
+  
   const handleCopy = async (format) => {
     try {
       let content = text;
       if (format === "html") {
-        // 简易 JSX → HTML 转换（演示用）
         content = text
           .replace(/className=/g, "class=")
           .replace(/<([A-Z][a-zA-Z]*)/g, "<$1".toLowerCase())
           .replace(/\/>/g, ">");
+      } else if (format === "formatted") {
+        content = formatCode(text);
+      } else if (format === "numbered") {
+        content = addLineNumbers(text);
       }
       await navigator.clipboard.writeText(content);
       setCopied(true);
@@ -47,6 +70,7 @@ function CopyButton({ text }) {
       console.error("Copy failed:", err);
     }
   };
+  
   return (
     <div className="docs__copy-wrap">
       <button className="docs__copy-btn" onClick={() => setShowMenu(!showMenu)} aria-label="复制代码" aria-expanded={showMenu}>
@@ -56,6 +80,8 @@ function CopyButton({ text }) {
         <div className="docs__copy-menu" role="menu">
           <button role="menuitem" onClick={() => handleCopy("jsx")}>复制 JSX</button>
           <button role="menuitem" onClick={() => handleCopy("html")}>复制 HTML</button>
+          <button role="menuitem" onClick={() => handleCopy("formatted")}>复制（格式化）</button>
+          <button role="menuitem" onClick={() => handleCopy("numbered")}>复制（带行号）</button>
         </div>
       )}
     </div>

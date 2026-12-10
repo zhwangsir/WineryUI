@@ -15,6 +15,7 @@ const TOC = [
   { id: "state-matrix", label: "状态矩阵" },
   { id: "style-comparison", label: "风格对比" },
   { id: "page-templates", label: "页面模板" },
+  { id: "responsive", label: "响应式设计" },
 ];
 
 export default function Guide() {
@@ -97,6 +98,26 @@ export default function Guide() {
             
             <h3 className="guide__subsection-title">自动检测</h3>
             <div className="guide__code"><code>{"const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark-console' : 'editorial';"}</code></div>
+            
+            <h3 className="guide__subsection-title">对比度设计原则（源自 Ant Design）</h3>
+            <table className="guide__table">
+              <thead><tr><th>元素</th><th>亮色主题</th><th>暗色主题</th><th>最低对比度</th></tr></thead>
+              <tbody>
+                <tr><td>正文文字</td><td>#1a1a1a on #fafaf8</td><td>#e8e8e6 on #1a1a1e</td><td>4.5:1 (WCAG AA)</td></tr>
+                <tr><td>次要文字</td><td>#666 on #fafaf8</td><td>#999 on #1a1a1e</td><td>4.5:1</td></tr>
+                <tr><td>强调色</td><td>#8b1a1a on #fafaf8</td><td>#e85d5d on #1a1a1e</td><td>3:1 (WCAG AA Large)</td></tr>
+                <tr><td>边框</td><td>#e0e0e0 on #fafaf8</td><td>#333 on #1a1a1e</td><td>3:1</td></tr>
+                <tr><td>禁用态</td><td>#999 on #f0f0f0</td><td>#666 on #2a2a2e</td><td>3:1</td></tr>
+              </tbody>
+            </table>
+            
+            <h3 className="guide__subsection-title">暗色模式不是颜色反转</h3>
+            <ul className="docs__desc">
+              <li>暗色主题需要重新设计语义色映射，而非简单反转亮色</li>
+              <li>强调色在暗色背景下需要提高亮度以保持可辨识度</li>
+              <li>阴影在暗色主题中改用边框或背景色差替代</li>
+              <li>图片需要添加暗色遮罩或降低亮度</li>
+            </ul>
           </section>
 
           <section className="guide__section" id="i18n">
@@ -105,9 +126,26 @@ export default function Guide() {
               WineryUI 组件本身不包含文本，所有文本由使用者提供。
             </p>
             
-            <h3 className="guide__subsection-title">推荐方案</h3>
+            <h3 className="guide__subsection-title">推荐方案（源自 Element Plus）</h3>
             <div className="guide__code"><code>{"import { useTranslation } from 'react-i18next';"}</code></div>
-            <div className="guide__code"><code>{"const { t } = useTranslation(); return <Button>{t('button.read_story')}</Button>;"}</code></div>
+            <div className="guide__code"><code>{"const { t, i18n } = useTranslation(); return <Button>{t('button.read_story')}</Button>;"}</code></div>
+            
+            <h3 className="guide__subsection-title">语言文件结构</h3>
+            <div className="guide__code"><code>{"locales/\n  zh-CN.json  # 简体中文\n  en-US.json  # English\n  ja-JP.json  # 日本語"}</code></div>
+            
+            <h3 className="guide__subsection-title">语言切换</h3>
+            <div className="guide__code"><code>{"i18n.changeLanguage('en-US'); // 切换语言"}</code></div>
+            <div className="guide__code"><code>{"i18n.on('languageChanged', (lng) => localStorage.setItem('lang', lng)); // 持久化"}</code></div>
+            
+            <h3 className="guide__subsection-title">支持语言</h3>
+            <table className="guide__table">
+              <thead><tr><th>语言</th><th>代码</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td>简体中文</td><td>zh-CN</td><td>✅ 内置</td></tr>
+                <tr><td>English</td><td>en-US</td><td>✅ 内置</td></tr>
+                <tr><td>日本語</td><td>ja-JP</td><td>✅ 内置</td></tr>
+              </tbody>
+            </table>
           </section>
 
           <section className="guide__section" id="ssr">
@@ -137,14 +175,30 @@ export default function Guide() {
               </tbody>
             </table>
             
-            <h3 className="guide__subsection-title">可用动效</h3>
+            <h3 className="guide__subsection-title">可用动效（源自 style-atlas 动效实验室）</h3>
+            <table className="guide__table">
+              <thead><tr><th>动效</th><th>CSS 实现</th><th>时长</th><th>适用场景</th></tr></thead>
+              <tbody>
+                <tr><td>spinner</td><td>rotate 360° 循环</td><td>1s linear infinite</td><td>加载状态</td></tr>
+                <tr><td>pulse</td><td>opacity 0.4 ↔ 1 循环</td><td>1.5s ease-in-out infinite</td><td>呼吸灯、提示</td></tr>
+                <tr><td>shake</td><td>translateX ±4px 循环</td><td>0.5s ease-in-out</td><td>错误提示</td></tr>
+                <tr><td>bounce</td><td>translateY 0 → -8px → 0</td><td>0.6s cubic-bezier(0.34, 1.56, 0.64, 1)</td><td>成功反馈</td></tr>
+                <tr><td>fade</td><td>opacity 0 → 1</td><td>200ms ease-out</td><td>元素出现</td></tr>
+                <tr><td>slide</td><td>translateX(100%) → 0</td><td>280ms emphasized</td><td>抽屉、面板</td></tr>
+              </tbody>
+            </table>
+            
+            <h3 className="guide__subsection-title">CSS Keyframe 示例</h3>
+            <div className="guide__code"><code>{"@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }"}</code></div>
+            <div className="guide__code"><code>{"@keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }"}</code></div>
+            <div className="guide__code"><code>{"@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }"}</code></div>
+            <div className="guide__code"><code>{"@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }"}</code></div>
+            
+            <h3 className="guide__subsection-title">无障碍门禁</h3>
             <ul className="docs__desc">
-              <li>spinner - 加载旋转</li>
-              <li>pulse - 脉冲闪烁</li>
-              <li>shake - 抖动</li>
-              <li>bounce - 弹跳</li>
-              <li>fade - 淡入淡出</li>
-              <li>slide - 滑动</li>
+              <li>所有动效遵循 prefers-reduced-motion: reduce</li>
+              <li>reduce 模式下：spinner 改为静态图标，pulse 改为静态不透明度，shake/bounce 改为无动画</li>
+              <li>动效时长不超过 500ms（强调动效）</li>
             </ul>
           </section>
 
@@ -320,6 +374,36 @@ export default function Guide() {
             </ul>
           </section>
 
+          <section className="guide__section" id="responsive">
+            <h2 className="guide__section-title">响应式设计</h2>
+            <p className="docs__desc">
+              WineryUI 采用移动优先的响应式布局系统，通过 CSS 断点和令牌驱动的间距实现。（源自 TDesign）
+            </p>
+            
+            <h3 className="guide__subsection-title">断点系统</h3>
+            <table className="guide__table">
+              <thead><tr><th>断点</th><th>宽度</th><th>典型设备</th><th>布局变化</th></tr></thead>
+              <tbody>
+                <tr><td>xs</td><td>&lt; 576px</td><td>手机竖屏</td><td>单列，全宽卡片</td></tr>
+                <tr><td>sm</td><td>≥ 576px</td><td>手机横屏</td><td>单列，容器居中</td></tr>
+                <tr><td>md</td><td>≥ 768px</td><td>平板竖屏</td><td>两列网格</td></tr>
+                <tr><td>lg</td><td>≥ 992px</td><td>平板横屏 / 小笔记本</td><td>三列网格</td></tr>
+                <tr><td>xl</td><td>≥ 1200px</td><td>桌面显示器</td><td>四列网格，侧边栏固定</td></tr>
+              </tbody>
+            </table>
+            
+            <h3 className="guide__subsection-title">令牌驱动的间距</h3>
+            <div className="guide__code"><code>{"--winery-layout-section-gap: clamp(16px, 4vw, 48px);\n--winery-layout-card-padding: clamp(12px, 2vw, 24px);\n--winery-layout-grid-columns: repeat(auto-fit, minmax(280px, 1fr));"}</code></div>
+            
+            <h3 className="guide__subsection-title">使用原则</h3>
+            <ul className="docs__desc">
+              <li>移动优先：先写小屏样式，再用 media query 增强大屏</li>
+              <li>容器查询：组件级响应式使用 @container 而非 @media</li>
+              <li>间距令牌：所有间距使用 clamp() 实现流式缩放</li>
+              <li>图片：使用 srcset + sizes 实现响应式图片</li>
+            </ul>
+          </section>
+
         </div>
         
         <aside className="guide__toc">
@@ -342,7 +426,7 @@ export default function Guide() {
 
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
-        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择 · 状态矩阵 · 风格对比 · 页面模板</span>
+        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择 · 状态矩阵 · 风格对比 · 页面模板 · 响应式设计</span>
       </footer>
       </main>
     </div>

@@ -249,3 +249,71 @@
 | 3 | 令牌验证脚本 | TDesign | scripts/validate-tokens.js | ✅ 已应用 |
 | 4 | 风格对比展示区 | style-atlas | Guide.jsx「风格对比」章节 | ✅ 已应用 |
 | 5 | 页面模板概念 | shadcn/ui | Guide.jsx「页面模板」章节 | ✅ 已应用 |
+
+---
+
+## 2026-12-10 · 第四轮学习
+
+### 1. Element Plus 国际化（i18n）
+
+**学到了什么：**
+- i18n 需要语言文件结构（zh-CN / en-US / ja-JP）
+- 语言切换需要持久化（localStorage）
+- 组件本身不包含文本，所有文本由使用者提供
+
+**如何应用到 WineryUI：**
+- 改进：Guide.jsx「国际化」章节增强，添加语言文件结构、语言切换示例、支持语言表格
+
+### 2. Ant Design 暗色模式（对比度设计）
+
+**学到了什么：**
+- 暗色模式不是颜色反转，需要重新设计语义色映射
+- 强调色在暗色背景下需要提高亮度
+- 阴影在暗色主题中改用边框或背景色差替代
+- WCAG AA 对比度要求：正文 4.5:1，大号文字 3:1
+
+**如何应用到 WineryUI：**
+- 改进：Guide.jsx「暗色模式」章节增强，添加对比度设计原则表格、暗色模式不是颜色反转原则
+
+### 3. TDesign 响应式设计
+
+**学到了什么：**
+- 移动优先：先写小屏样式，再用 media query 增强大屏
+- 断点系统：xs / sm / md / lg / xl
+- 间距令牌：使用 clamp() 实现流式缩放
+- 容器查询：组件级响应式使用 @container 而非 @media
+
+**如何应用到 WineryUI：**
+- 新增：Guide.jsx「响应式设计」章节，断点系统表格、令牌驱动间距、使用原则
+
+### 4. style-atlas 动效实验室
+
+**学到了什么：**
+- 6 种动效类型：spinner / pulse / shake / bounce / fade / slide
+- 每种动效有明确的 CSS 实现、时长、适用场景
+- 无障碍门禁：prefers-reduced-motion: reduce
+
+**如何应用到 WineryUI：**
+- 改进：Guide.jsx「动效」章节增强，添加动效类型表格、CSS Keyframe 示例、无障碍门禁
+
+### 5. shadcn/ui 代码复制增强
+
+**学到了什么：**
+- 复制按钮支持多格式：JSX / HTML / 格式化 / 带行号
+- 格式化：缩进 + 换行
+- 行号：每行前添加序号
+
+**如何应用到 WineryUI：**
+- 改进：Docs.jsx CopyButton 增加「复制（格式化）」和「复制（带行号）」选项
+
+---
+
+## 第四轮应用记录
+
+| # | 最佳实践 | 来源 | 应用位置 | 状态 |
+|---|---------|------|---------|------|
+| 1 | 国际化增强（语言文件/切换/表格） | Element Plus | Guide.jsx「国际化」章节 | ✅ 已应用 |
+| 2 | 暗色模式对比度设计 | Ant Design | Guide.jsx「暗色模式」章节 | ✅ 已应用 |
+| 3 | 响应式设计（断点/间距/原则） | TDesign | Guide.jsx「响应式设计」章节 | ✅ 已应用 |
+| 4 | 动效实验室（6种类型/CSS/门禁） | style-atlas | Guide.jsx「动效」章节 | ✅ 已应用 |
+| 5 | 代码复制增强（格式化/行号） | shadcn/ui | Docs.jsx CopyButton | ✅ 已应用 |
