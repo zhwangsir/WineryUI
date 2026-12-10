@@ -154,7 +154,10 @@ export default function App() {
           <SectionLabel>{"WineryUI · Style Pack · " + current.name}</SectionLabel>
           <ThemeSwitcher slug={slug} setSlug={setSlug} />
         </div>
-        <h1 className="showcase__display">{current.name}</h1>
+        <p className="showcase__eyebrow">— 2026 / 组件库</p>
+        <h1 className="showcase__display">
+          {current.name}<em className="showcase__display-em">，无需妥协。</em>
+        </h1>
         <p className="showcase__lede">
           {current.blurb}
           本页所有数值均来自 --winery-* 令牌——换 data-winery-theme 即换风格，组件零改动。

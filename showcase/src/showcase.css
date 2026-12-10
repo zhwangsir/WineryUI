@@ -12,13 +12,26 @@ body {
   font-family: var(--winery-font-body);
 }
 
+.showcase__eyebrow {
+  font-family: var(--winery-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+  margin: 0 0 calc(var(--winery-layout-base-unit) * 2);
+}
 .showcase__display {
   font-family: var(--winery-font-display);
-  font-size: var(--winery-text-heading-lg-size);
+  font-size: clamp(56px, 9vw, 144px);
   font-weight: var(--winery-text-heading-lg-weight);
-  line-height: var(--winery-text-heading-lg-line-height);
+  line-height: 0.95;
   letter-spacing: var(--winery-text-heading-lg-tracking);
-  margin: calc(var(--winery-layout-base-unit) * 3) 0 calc(var(--winery-layout-base-unit) * 2);
+  margin: 0 0 calc(var(--winery-layout-base-unit) * 2);
+}
+.showcase__display-em {
+  font-style: italic;
+  font-weight: normal;
+  color: var(--winery-text-secondary);
 }
 
 .showcase__lede {
