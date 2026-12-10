@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import "../css/select.css";
 
 let selectIdCounter = 0;
@@ -6,8 +7,10 @@ let selectIdCounter = 0;
 /**
  * WineryUI · Select — 发丝下拉。受控用 value + onChange，非受控用 defaultValue。
  * 无障碍：键盘导航（↑↓/Enter/Escape）、aria-activedescendant、焦点管理、aria-controls。
+ * Motion 微交互：展开时 slide-down + fade，收起时 slide-up + fade，navigation 档 200ms。
  */
 export function Select({ options = [], value, defaultValue, onChange, placeholder = "请选择", label, ...rest }) {
+  const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [inner, setInner] = useState(defaultValue);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -16,6 +19,8 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
   const triggerRef = useRef(null);
   const listboxRef = useRef(null);
   const id = useRef(`wui-select-${++selectIdCounter}`);
+  const navigation = { duration: 0.2, ease: [0.16, 1, 0.3, 1] };
+  const noAnim = { duration: 0 };
 
   const current = options.find((o) => o.value === selected);
 
@@ -108,30 +113,37 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
         </span>
         <span className="wui-select__caret" aria-hidden="true"></span>
       </button>
-      {open ? (
-        <ul
-          ref={listboxRef}
-          id={`${id.current}-listbox`}
-          className="wui-select__menu"
-          role="listbox"
-          tabIndex={0}
-          aria-activedescendant={activeIndex >= 0 ? `${id.current}-option-${activeIndex}` : undefined}
-          onKeyDown={handleListboxKeyDown}
-        >
-          {options.map((o, i) => (
-            <li
-              key={String(o.value)}
-              id={`${id.current}-option-${i}`}
-              role="option"
-              aria-selected={o.value === selected}
-              className={"wui-select__option" + (o.value === selected ? " wui-select__option--selected" : "")}
-              onClick={() => pick(o)}
-            >
-              {o.label}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <AnimatePresence>
+        {open ? (
+          <motion.ul
+            ref={listboxRef}
+            id={`${id.current}-listbox`}
+            className="wui-select__menu"
+            role="listbox"
+            tabIndex={0}
+            aria-activedescendant={activeIndex >= 0 ? `${id.current}-option-${activeIndex}` : undefined}
+            onKeyDown={handleListboxKeyDown}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={reduced ? noAnim : navigation}
+            style={{ transformOrigin: "top center" }}
+          >
+            {options.map((o, i) => (
+              <li
+                key={String(o.value)}
+                id={`${id.current}-option-${i}`}
+                role="option"
+                aria-selected={o.value === selected}
+                className={"wui-select__option" + (o.value === selected ? " wui-select__option--selected" : "")}
+                onClick={() => pick(o)}
+              >
+                {o.label}
+              </li>
+            ))}
+          </motion.ul>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
