@@ -166,6 +166,7 @@ export default function App() {
         <span>组件总览</span>
       </nav>
       <header className="showcase__header showcase__hero-glass">
+        <GlassWebGL2 variant="hero" blurAmount={10} refractionStrength={0.08}>
         <div className="showcase__header-top">
           <SectionLabel>{"WineryUI · Style Pack · " + current.name}</SectionLabel>
           <ThemeSwitcher slug={slug} setSlug={setSlug} />
@@ -185,6 +186,7 @@ export default function App() {
           <a href="/theme.html">主题定制器</a>
           <a href="/vanilla.html">Vanilla</a>
         </nav>
+        </GlassWebGL2>
       </header>
 
       <section className="showcase__section showcase__fade-in">
