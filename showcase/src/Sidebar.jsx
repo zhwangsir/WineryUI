@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import manifest from "../../docs/manifest.json";
 
 const NAV_ITEMS = [
   { href: "/index.html", label: "首页", key: "home" },
@@ -17,7 +18,7 @@ const THEMES = [
   { slug: "dark-console", name: "暗色控制台" },
 ];
 
-export default function Sidebar({ active = "", showCategories = false }) {
+export default function Sidebar({ active = "", showCategories = false, showComponents = false }) {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("winery-theme") || document.documentElement.getAttribute("data-winery-theme") || "editorial"
   );
@@ -48,6 +49,14 @@ export default function Sidebar({ active = "", showCategories = false }) {
           <div className="wui-sidebar__section-title">组件分类</div>
           {CATEGORIES.map((cat) => (
             <a key={cat} href={"/docs.html#doc-" + cat} className="wui-sidebar__cat-link">{cat}</a>
+          ))}
+        </div>
+      )}
+      {showComponents && (
+        <div className="wui-sidebar__section">
+          <div className="wui-sidebar__section-title">组件列表</div>
+          {manifest.components.map((c) => (
+            <a key={c.name} href={"/docs.html#doc-" + c.name} className="wui-sidebar__cat-link">{c.title}</a>
           ))}
         </div>
       )}

@@ -241,7 +241,7 @@ export default function Docs() {
   );
   return (
     <div className="wui-layout">
-      <Sidebar active="docs" showCategories={true} />
+      <Sidebar active="docs" showCategories={true} showComponents={true} />
       <main className="wui-main">
         
       <nav className="showcase__breadcrumbs" aria-label="面包屑导航">
