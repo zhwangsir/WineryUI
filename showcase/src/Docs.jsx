@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import manifest from "../../docs/manifest.json";
 import Button from "../../components/react/button.jsx";
 import { TextLink } from "../../components/react/link.jsx";
@@ -25,6 +25,24 @@ import { Icon } from "../../components/react/icon.jsx";
 import Sidebar from "./Sidebar.jsx";
 
 const noop = (e) => e.preventDefault();
+
+function CopyButton({ text }) {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Copy failed:", err);
+    }
+  };
+  return (
+    <button className="docs__copy-btn" onClick={handleCopy} aria-label="复制代码">
+      {copied ? "已复制" : "复制"}
+    </button>
+  );
+}
 
 const ICON_NAMES = [
   "arrow-right", "arrow-left", "arrow-up", "arrow-down",
@@ -214,7 +232,10 @@ export default function Docs() {
               ))}
             </tbody>
           </table>
-          <pre className="docs__usage"><code dangerouslySetInnerHTML={{__html: highlightJSX(c.usage)}} /></pre>
+          <div className="docs__usage-wrapper">
+            <CopyButton text={c.usage} />
+            <pre className="docs__usage"><code dangerouslySetInnerHTML={{__html: highlightJSX(c.usage)}} /></pre>
+          </div>
         </section>
       ))}
 

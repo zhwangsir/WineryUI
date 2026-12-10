@@ -198,6 +198,33 @@
 }
 
 /* Getting started guide */
+
+/* Copy button for code examples */
+.docs__usage-wrapper {
+  position: relative;
+}
+.docs__copy-btn {
+  position: absolute;
+  top: calc(var(--winery-layout-base-unit) * 1);
+  right: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1.5);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  border: 1px solid var(--winery-border);
+  cursor: pointer;
+  transition: border-color 200ms ease-out;
+}
+.docs__copy-btn:hover {
+  border-color: var(--winery-accent);
+}
+.docs__copy-btn:focus-visible {
+  outline: 2px solid var(--winery-accent);
+  outline-offset: 2px;
+}
 .docs__getting-started {
   margin: calc(var(--winery-layout-base-unit) * 3) 0;
   padding: calc(var(--winery-layout-base-unit) * 3);
