@@ -317,3 +317,67 @@
 | 3 | 响应式设计（断点/间距/原则） | TDesign | Guide.jsx「响应式设计」章节 | ✅ 已应用 |
 | 4 | 动效实验室（6种类型/CSS/门禁） | style-atlas | Guide.jsx「动效」章节 | ✅ 已应用 |
 | 5 | 代码复制增强（格式化/行号） | shadcn/ui | Docs.jsx CopyButton | ✅ 已应用 |
+
+## 第五轮学习记录
+
+### 1. Radix UI — Portal 与浮层模式
+
+**学到了什么：**
+- Modal、Tooltip、Popover、Dropdown 等浮层组件需要 React Portal 脱离父容器
+- Portal 将浮层渲染到 document.body，绕过 z-index 和 overflow 限制
+- 何时使用 Portal：需要覆盖其他元素或超出父容器边界的组件
+
+**如何应用到 WineryUI：**
+- 新增：Guide.jsx「Portal 与浮层」章节，Portal API、何时使用、WineryUI 实践
+
+### 2. Material Design 3 — 动态色彩与色调面板
+
+**学到了什么：**
+- HCT 色彩空间（Hue 色相 / Chroma 彩度 / Tone 明度）
+- 每个色相 13 个色调（0/10/20/.../100），表面变体从中选取
+- 色调差 ≥ 40 保证 WCAG AA 对比度
+
+**如何应用到 WineryUI：**
+- 新增：Guide.jsx「动态色彩」章节，色调面板结构、WineryUI 映射、对比度保证
+
+### 3. Ant Design 5 — 主题算法管道
+
+**学到了什么：**
+- 令牌管道四层：Seed → Map → Alias → Component
+- 一个种子色通过算法自动派生完整主题
+- 算法派生 vs 手动覆盖：一致性 vs 灵活性
+
+**如何应用到 WineryUI：**
+- 新增：Guide.jsx「主题算法」章节，令牌管道四层、算法派生 vs 手动覆盖
+
+### 4. Radix UI — 组合模式与 asChild
+
+**学到了什么：**
+- 复杂组件 = 多个基元的组合，每个基元只负责一个职责
+- asChild 让基元将行为合并到任意元素上，避免多余 wrapper
+- 组合 vs 单体：灵活性 vs 简单性
+
+**如何应用到 WineryUI：**
+- 新增：Guide.jsx「组合模式」章节，组合原则、asChild 模式、组合 vs 单体
+
+### 5. Material Design 3 — 状态层
+
+**学到了什么：**
+- hover / focus / pressed / dragged 使用同色半透明遮罩
+- 遮罩透明度：hover 8% / focus 12% / pressed 12% / dragged 16%
+- 状态层保持色相一致，语义清晰
+
+**如何应用到 WineryUI：**
+- 新增：Guide.jsx「状态层」章节，状态层令牌、CSS 实现、状态层 vs 颜色切换
+
+---
+
+## 第五轮应用记录
+
+| # | 最佳实践 | 来源 | 应用位置 | 状态 |
+|---|---------|------|---------|------|
+| 1 | Portal 与浮层模式 | Radix UI | Guide.jsx「Portal 与浮层」章节 | ✅ 已应用 |
+| 2 | 动态色彩与色调面板 | Material Design 3 | Guide.jsx「动态色彩」章节 | ✅ 已应用 |
+| 3 | 主题算法管道 | Ant Design 5 | Guide.jsx「主题算法」章节 | ✅ 已应用 |
+| 4 | 组合模式与 asChild | Radix UI | Guide.jsx「组合模式」章节 | ✅ 已应用 |
+| 5 | 状态层 | Material Design 3 | Guide.jsx「状态层」章节 | ✅ 已应用 |

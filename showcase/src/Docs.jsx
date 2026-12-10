@@ -441,6 +441,27 @@ function App() {
 }`}</code></pre>
       </section>
 
+      <section className="showcase__section">
+        <SectionLabel>高级用法</SectionLabel>
+        <h2 className="docs__title">高级用法</h2>
+        <p className="docs__desc">以下高级实践源自 Radix UI、Material Design 3、Ant Design 5 等生态，已在 WineryUI 中落地。</p>
+        
+        <h3 className="docs__subtitle">Portal 与浮层模式</h3>
+        <p className="docs__desc">Modal、Tooltip、Popover 等浮层组件使用 React Portal 渲染到 document.body，脱离父容器的层叠上下文和溢出裁剪。（源自 Radix UI）</p>
+        
+        <h3 className="docs__subtitle">动态色彩与色调面板</h3>
+        <p className="docs__desc">Material Design 3 使用 HCT 色彩空间从一个种子色生成完整色板，每个色相有 13 个色调，表面变体从中选取色调以保证对比度。（源自 Material Design 3）</p>
+        
+        <h3 className="docs__subtitle">主题算法管道</h3>
+        <p className="docs__desc">Ant Design 5 的令牌管道：Seed → Map → Alias → Component。一个种子色通过算法自动派生完整主题，而非手动覆盖每个变量。（源自 Ant Design 5）</p>
+        
+        <h3 className="docs__subtitle">组合模式与 asChild</h3>
+        <p className="docs__desc">Radix UI 的复杂组件由简单基元组合而成。asChild 让基元将行为合并到任意元素上，避免多余的 wrapper div。（源自 Radix UI）</p>
+        
+        <h3 className="docs__subtitle">状态层</h3>
+        <p className="docs__desc">Material Design 3 的状态层：hover / focus / pressed 在组件上方叠加同色半透明遮罩，而非切换为不同颜色。（源自 Material Design 3）</p>
+      </section>
+
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
         <span className="showcase__footer-text">docs · manifest.json · {manifest.count} components</span>

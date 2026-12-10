@@ -16,6 +16,11 @@ const TOC = [
   { id: "style-comparison", label: "风格对比" },
   { id: "page-templates", label: "页面模板" },
   { id: "responsive", label: "响应式设计" },
+  { id: "portal", label: "Portal 与浮层" },
+  { id: "tonal-color", label: "动态色彩" },
+  { id: "theme-algorithm", label: "主题算法" },
+  { id: "composition", label: "组合模式" },
+  { id: "state-layers", label: "状态层" },
 ];
 
 export default function Guide() {
@@ -404,6 +409,153 @@ export default function Guide() {
             </ul>
           </section>
 
+          <section className="guide__section" id="portal">
+            <h2 className="guide__section-title">Portal 与浮层模式</h2>
+            <p className="docs__desc">
+              Modal、Tooltip、Popover、Dropdown 等浮层组件需要脱离父容器的层叠上下文和溢出裁剪。React Portal 将它们渲染到 document.body，绕过父级的 z-index 和 overflow 限制。（源自 Radix UI）
+            </p>
+            <h3 className="guide__subsection-title">为什么需要 Portal</h3>
+            <ul className="docs__desc">
+              <li>父容器有 overflow: hidden 时，浮层会被裁剪</li>
+              <li>父容器有 z-index 层叠上下文时，浮层无法覆盖其他元素</li>
+              <li>Portal 将浮层渲染到 document.body，脱离所有父级约束</li>
+            </ul>
+            <h3 className="guide__subsection-title">React Portal API</h3>
+            <div className="guide__code"><code>{"import { createPortal } from 'react-dom';\n\nfunction Overlay({ children }) {\n  return createPortal(children, document.body);\n}"}</code></div>
+            <h3 className="guide__subsection-title">何时使用 Portal</h3>
+            <table className="guide__table">
+              <thead><tr><th>组件</th><th>需要 Portal</th><th>原因</th></tr></thead>
+              <tbody>
+                <tr><td>Modal</td><td>✅</td><td>覆盖全屏，脱离层叠上下文</td></tr>
+                <tr><td>Tooltip</td><td>✅</td><td>可能超出父容器边界</td></tr>
+                <tr><td>Popover</td><td>✅</td><td>浮动定位，不受父级 overflow 限制</td></tr>
+                <tr><td>Dropdown</td><td>✅</td><td>菜单可能超出按钮边界</td></tr>
+                <tr><td>Select</td><td>✅</td><td>下拉列表需要覆盖其他元素</td></tr>
+                <tr><td>Button</td><td>❌</td><td>内联元素，无需脱离</td></tr>
+                <tr><td>Card</td><td>❌</td><td>内联元素，无需脱离</td></tr>
+              </tbody>
+            </table>
+            <h3 className="guide__subsection-title">WineryUI 实践</h3>
+            <div className="guide__code"><code>{"// Modal 组件内部使用 Portal\nimport { createPortal } from 'react-dom';\n\nfunction Modal({ open, children }) {\n  if (!open) return null;\n  return createPortal(\n    <div className=\"wui-modal-overlay\">{children}</div>,\n    document.body\n  );\n}"}</code></div>
+          </section>
+
+          <section className="guide__section" id="tonal-color">
+            <h2 className="guide__section-title">动态色彩与色调面板</h2>
+            <p className="docs__desc">
+              Material Design 3 使用 HCT 色彩空间（Hue 色相 / Chroma 彩度 / Tone 明度）从一个种子色生成完整色板。每个色相有 13 个色调（0/10/20/.../100），表面变体从中选取色调以保证对比度。（源自 Material Design 3）
+            </p>
+            <h3 className="guide__subsection-title">色调面板结构</h3>
+            <table className="guide__table">
+              <thead><tr><th>色调</th><th>用途</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>Tone 0</td><td>最深背景</td><td>暗色主题最底层</td></tr>
+                <tr><td>Tone 10</td><td>暗色表面</td><td>暗色主题卡片背景</td></tr>
+                <tr><td>Tone 20</td><td>暗色容器</td><td>暗色主题输入框背景</td></tr>
+                <tr><td>Tone 40</td><td>主色（暗色主题）</td><td>暗色主题按钮/链接</td></tr>
+                <tr><td>Tone 50</td><td>中性</td><td>分割线/禁用态</td></tr>
+                <tr><td>Tone 80</td><td>主色（亮色主题）</td><td>亮色主题按钮/链接</td></tr>
+                <tr><td>Tone 90</td><td>浅色表面</td><td>亮色主题卡片背景</td></tr>
+                <tr><td>Tone 95</td><td>最浅背景</td><td>亮色主题页面背景</td></tr>
+                <tr><td>Tone 100</td><td>纯白</td><td>文字/图标</td></tr>
+              </tbody>
+            </table>
+            <h3 className="guide__subsection-title">WineryUI 映射</h3>
+            <div className="guide__code"><code>{":root {\n  --winery-primary: oklch(58% 0.16 35);       /* 种子色 Tone 58 */\n  --winery-primary-light: oklch(80% 0.12 35);  /* Tone 80, 亮色主题 */\n  --winery-primary-dark: oklch(40% 0.16 35);   /* Tone 40, 暗色主题 */\n  --winery-surface: oklch(97% 0.012 80);        /* Tone 97, 纸色背景 */\n}"}</code></div>
+            <h3 className="guide__subsection-title">对比度保证</h3>
+            <ul className="docs__desc">
+              <li>表面色与文字色的色调差 ≥ 40，保证 WCAG AA 对比度</li>
+              <li>主色在亮色主题用 Tone 40-60，暗色主题用 Tone 60-80</li>
+              <li>禁用态使用 Tone 60 以上的灰色，不改变色相</li>
+            </ul>
+          </section>
+
+          <section className="guide__section" id="theme-algorithm">
+            <h2 className="guide__section-title">主题算法管道</h2>
+            <p className="docs__desc">
+              Ant Design 5 的令牌管道：Seed（种子）→ Map（映射）→ Alias（别名）→ Component（组件）。一个种子色通过算法自动派生完整主题，而非手动覆盖每个变量。（源自 Ant Design 5）
+            </p>
+            <h3 className="guide__subsection-title">令牌管道四层</h3>
+            <table className="guide__table">
+              <thead><tr><th>层</th><th>职责</th><th>WineryUI 对应</th></tr></thead>
+              <tbody>
+                <tr><td>Seed</td><td>种子色，唯一真源</td><td>tokens/base.json 原语色</td></tr>
+                <tr><td>Map</td><td>派生色板（色调面板）</td><td>build-tokens.mjs 生成 dist/wineryui.css</td></tr>
+                <tr><td>Alias</td><td>语义别名（角色）</td><td>tokens/themes/ 语义层</td></tr>
+                <tr><td>Component</td><td>组件专用令牌</td><td>tokens/components/ 组件层</td></tr>
+              </tbody>
+            </table>
+            <h3 className="guide__subsection-title">算法派生 vs 手动覆盖</h3>
+            <table className="guide__table">
+              <thead><tr><th>方式</th><th>优点</th><th>缺点</th></tr></thead>
+              <tbody>
+                <tr><td>算法派生</td><td>一致性保证，改种子色全局响应</td><td>需要算法支持</td></tr>
+                <tr><td>手动覆盖</td><td>灵活，可精确控制</td><td>容易遗漏，不一致</td></tr>
+              </tbody>
+            </table>
+            <h3 className="guide__subsection-title">WineryUI 实践</h3>
+            <div className="guide__code"><code>{"// 换肤只换 Semantic 层，Component 层自动响应\n// tokens/base.json → tokens/themes/editorial.json → tokens/themes/dark-console.json\n// 组件只引用 var(--winery-*)，不写死值"}</code></div>
+          </section>
+
+          <section className="guide__section" id="composition">
+            <h2 className="guide__section-title">组合模式与 asChild</h2>
+            <p className="docs__desc">
+              Radix UI 的复杂组件由简单基元组合而成：Dialog = Root + Trigger + Portal + Overlay + Content + Close。每个基元只负责一个行为，组合产生完整功能。（源自 Radix UI）
+            </p>
+            <h3 className="guide__subsection-title">组合原则</h3>
+            <ul className="docs__desc">
+              <li>每个基元只负责一个职责（触发 / 定位 / 焦点 / 关闭）</li>
+              <li>复杂组件 = 多个基元的组合，而非一个大组件</li>
+              <li>基元无样式，视觉由使用者通过 CSS 令牌控制</li>
+            </ul>
+            <h3 className="guide__subsection-title">asChild 模式</h3>
+            <p className="docs__desc">
+              asChild 让基元将行为合并到任意元素上，避免多余的 wrapper div。例如：一个链接 styled 成按钮，不需要额外的 button 包裹。
+            </p>
+            <div className="guide__code"><code>{"// 不用 asChild: 多余 wrapper\n<Button><a href=\"/docs\">查看文档</a></Button>\n\n// 用 asChild: 行为合并到 <a>\n<Button asChild><a href=\"/docs\">查看文档</a></Button>"}</code></div>
+            <h3 className="guide__subsection-title">WineryUI 实践</h3>
+            <div className="guide__code"><code>{"// WineryUI Button 支持 asChild\n<Button asChild>\n  <a href=\"/archive\">浏览归档</a>\n</Button>\n\n// 等价于:\n<a href=\"/archive\" className=\"wui-btn wui-btn--solid\">浏览归档</a>"}</code></div>
+            <h3 className="guide__subsection-title">组合 vs 单体</h3>
+            <table className="guide__table">
+              <thead><tr><th>方式</th><th>优点</th><th>缺点</th></tr></thead>
+              <tbody>
+                <tr><td>组合（基元）</td><td>灵活，可单独替换行为</td><td>学习成本高</td></tr>
+                <tr><td>单体（大组件）</td><td>简单，开箱即用</td><td>不灵活，难以定制</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section className="guide__section" id="state-layers">
+            <h2 className="guide__section-title">状态层</h2>
+            <p className="docs__desc">
+              Material Design 3 的状态层：hover / focus / pressed / dragged 在组件上方叠加一层同色半透明遮罩，而非切换为不同颜色。遮罩透明度由令牌控制。（源自 Material Design 3）
+            </p>
+            <h3 className="guide__subsection-title">状态层令牌</h3>
+            <table className="guide__table">
+              <thead><tr><th>状态</th><th>遮罩透明度</th><th>用途</th></tr></thead>
+              <tbody>
+                <tr><td>hover</td><td>8%</td><td>鼠标悬停</td></tr>
+                <tr><td>focus</td><td>12%</td><td>键盘聚焦</td></tr>
+                <tr><td>pressed</td><td>12%</td><td>鼠标按下</td></tr>
+                <tr><td>dragged</td><td>16%</td><td>拖拽中</td></tr>
+              </tbody>
+            </table>
+            <h3 className="guide__subsection-title">CSS 实现</h3>
+            <div className="guide__code"><code>{".wui-btn {\n  position: relative;\n}\n.wui-btn::after {\n  content: '';\n  position: absolute;\n  inset: 0;\n  background: currentColor;\n  opacity: 0;\n  transition: opacity 160ms ease-out;\n  pointer-events: none;\n}\n.wui-btn:hover::after { opacity: 0.08; }\n.wui-btn:focus-visible::after { opacity: 0.12; }\n.wui-btn:active::after { opacity: 0.12; }"}</code></div>
+            <h3 className="guide__subsection-title">状态层 vs 颜色切换</h3>
+            <table className="guide__table">
+              <thead><tr><th>方式</th><th>优点</th><th>缺点</th></tr></thead>
+              <tbody>
+                <tr><td>状态层（遮罩）</td><td>保持色相一致，语义清晰</td><td>需要额外 DOM 层</td></tr>
+                <tr><td>颜色切换</td><td>简单，无额外 DOM</td><td>色相变化，视觉跳跃</td></tr>
+              </tbody>
+            </table>
+            <h3 className="guide__subsection-title">WineryUI 实践</h3>
+            <ul className="docs__desc">
+              <li>所有交互组件的 hover/focus/pressed 使用状态层遮罩，不切换背景色</li>
+              <li>遮罩透明度使用令牌：--winery-state-hover: 0.08, --winery-state-focus: 0.12</li>
+              <li>状态层只影响 transform/opacity，不影响布局</li>
+            </ul>
+          </section>
         </div>
         
         <aside className="guide__toc">
@@ -426,7 +578,7 @@ export default function Guide() {
 
       <footer className="showcase__footer">
         <SectionLabel>WineryUI</SectionLabel>
-        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择 · 状态矩阵 · 风格对比 · 页面模板 · 响应式设计</span>
+        <span className="showcase__footer-text">guide · 安装 · 快速开始 · 主题 · 暗色 · i18n · SSR · 动效 · 无障碍 · 组件选择 · 状态矩阵 · 风格对比 · 页面模板 · 响应式设计 · Portal 与浮层 · 动态色彩 · 主题算法 · 组合模式 · 状态层</span>
       </footer>
       </main>
     </div>
