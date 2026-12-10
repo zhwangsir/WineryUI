@@ -33,7 +33,7 @@ class WuiPullQuote extends StatelessWidget {
             Text(
               quote,
               style: TextStyle(
-                fontSize: WineryFontSize.subheading,
+                fontSize: WineryFontSize.heading,
                 height: 1.4,
                 fontStyle: FontStyle.italic,
                 color: WineryColors.ink,

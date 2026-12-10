@@ -61,7 +61,7 @@ class _WuiHairlineCardState extends State<WuiHairlineCard> {
                   widget.title,
                   style: TextStyle(
                     fontSize: WineryFontSize.subheading,
-                    fontWeight: WineryFontWeight.subheading,
+                    fontWeight: WineryFontWeight.label,
                     color: WineryColors.ink,
                     fontFamily: WineryTypography.serif,
                   ),

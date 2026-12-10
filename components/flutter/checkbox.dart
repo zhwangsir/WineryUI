@@ -67,7 +67,7 @@ class _WuiCheckboxState extends State<WuiCheckbox> {
                   ),
                   if (widget.label != null) ...[
                     SizedBox(width: WinerySpacing.elementGap),
-                    Text(widget.label!, style: TextStyle(fontSize: WineryFontSize.body, color: WineryColors.ink)),
+                    Text(widget.label!, style: TextStyle(fontSize: WineryTypography.labelSize, color: WineryColors.graphite)),
                   ],
                 ],
               ),
