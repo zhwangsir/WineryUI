@@ -9,7 +9,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="wui-empty" v-bind="$attrs">
+  <div class="wui-empty" role="status" aria-live="polite" v-bind="$attrs">
     <span class="wui-empty__icon" aria-hidden="true"></span>
     <span v-if="description" class="wui-empty__desc">{{ description }}</span>
     <div v-if="$slots.default" class="wui-empty__action"><slot /></div>

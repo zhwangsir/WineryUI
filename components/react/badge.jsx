@@ -12,6 +12,8 @@ export function Badge({ accent = false, children }) {
   return (
     <motion.span
       className={accent ? "wui-badge wui-badge--accent" : "wui-badge"}
+      role="status"
+      aria-live="polite"
       initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}

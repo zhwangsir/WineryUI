@@ -5,5 +5,5 @@ defineProps({ accent: Boolean });
 </script>
 
 <template>
-  <span class="wui-badge" :class="{ 'wui-badge--accent': accent }"><slot /></span>
+  <span class="wui-badge" :class="{ 'wui-badge--accent': accent }" role="status" aria-live="polite"><slot /></span>
 </template>

@@ -5,7 +5,7 @@ import "../css/empty.css";
  */
 export function Empty({ description, children }) {
   return (
-    <div className="wui-empty">
+    <div className="wui-empty" role="status" aria-live="polite">
       <span className="wui-empty__icon" aria-hidden="true"></span>
       {description ? <span className="wui-empty__desc">{description}</span> : null}
       {children ? <div className="wui-empty__action">{children}</div> : null}

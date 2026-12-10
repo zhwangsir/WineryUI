@@ -14,7 +14,9 @@ defineProps({
   <span
     :class="['wui-skeleton', 'wui-skeleton--' + variant]"
     :style="{ width, height }"
-    aria-hidden="true"
+    role="status"
+    aria-busy="true"
+    aria-label="加载中"
     v-bind="$attrs"
   ></span>
 </template>

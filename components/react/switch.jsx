@@ -7,7 +7,7 @@ import "../css/switch.css";
  * 开 = 轨道墨黑填充、滑钮纸色右移（160ms feedback）。
  * Motion 微交互：滑钮 spring 弹性位移，feedback 档。
  */
-export function Switch({ checked, defaultChecked, label, id, ...rest }) {
+export function Switch({ checked, defaultChecked, label, id, required, ...rest }) {
   const reduced = useReducedMotion();
   const [inner, setInner] = useState(!!defaultChecked);
   const isOn = checked !== undefined ? checked : inner;
@@ -24,6 +24,8 @@ export function Switch({ checked, defaultChecked, label, id, ...rest }) {
         checked={checked}
         defaultChecked={defaultChecked}
         id={id}
+        aria-checked={isOn}
+        aria-required={required}
         {...rest}
         onChange={handleChange}
       />

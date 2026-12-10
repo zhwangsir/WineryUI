@@ -8,13 +8,15 @@ import "../css/button.css";
  * Motion 微交互：hover scale 1.02 / tap 0.97，feedback 档 160ms ease-out。
  *
  * @param {"solid"|"outline"} variant
+ * @param {string} aria-label - 图标按钮必须提供
  */
-export function Button({ variant = "solid", disabled = false, children, ...rest }) {
+export function Button({ variant = "solid", disabled = false, "aria-label": ariaLabel, children, ...rest }) {
   const reduced = useReducedMotion();
   return (
     <motion.button
       className={"wui-btn wui-btn--" + variant}
       disabled={disabled}
+      aria-label={ariaLabel}
       whileHover={disabled || reduced ? undefined : { scale: 1.02 }}
       whileTap={disabled || reduced ? undefined : { scale: 0.97 }}
       transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
