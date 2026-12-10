@@ -79,7 +79,7 @@ setTheme(slug.value);
       <WuiSectionLabel>Form · Vue</WuiSectionLabel>
       <div class="showcase__form">
         <WuiTextField label="Email" placeholder="vue@example.com" hint="attrs 透传 placeholder" />
-        <WuiTextarea label="Message" placeholder="Vue 版多行输入" rows={3} />
+        <WuiTextarea label="Message" placeholder="Vue 版多行输入" :rows="3" />
         <div class="showcase__row">
           <WuiCheckbox defaultChecked label="订阅周刊" />
           <WuiSwitch defaultChecked label="通知" />
@@ -125,7 +125,7 @@ setTheme(slug.value);
     <section class="showcase__section">
       <WuiSectionLabel>Progress · Vue</WuiSectionLabel>
       <div class="showcase__form">
-        <WuiProgress label="Vue 进度" value={6} max={10} showValue />
+        <WuiProgress label="Vue 进度" :value="6" :max="10" showValue />
         <WuiSkeleton variant="title" />
         <WuiSkeleton />
       </div>

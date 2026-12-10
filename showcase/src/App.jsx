@@ -46,6 +46,9 @@ const COMPONENTS = [
   { n: "message", t: "Message", c: "反馈" },
   { n: "empty", t: "Empty", c: "反馈" },
   { n: "tabs", t: "Tabs", c: "导航" },
+  { n: "table", t: "Table", c: "数据展示" },
+  { n: "form", t: "Form", c: "数据录入" },
+  { n: "input", t: "Input", c: "数据录入" },
 ];
 
 const THEMES = [
@@ -190,7 +193,7 @@ export default function App() {
       </header>
 
       <section className="showcase__section showcase__fade-in">
-        <SectionLabel>组件总览 · 22 个组件 · 6 个分类</SectionLabel>
+        <SectionLabel>组件总览 · 25 个组件 · 6 个分类</SectionLabel>
         <div className="showcase__search">
           <input
             type="text"
