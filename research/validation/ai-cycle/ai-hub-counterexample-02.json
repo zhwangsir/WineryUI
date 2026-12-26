@@ -1,0 +1,10 @@
+{
+  "fault": "search predicate omitted in isolated copy",
+  "exitCode": 1,
+  "behaviorFailureConfirmed": true,
+  "previousAttempt": "ai-hub-counterexample.log: missing docs/manifest.json; collection failure, not behavioral RED",
+  "originalSha256": "08b9b638a00267389608acfa99a758eb44b3711b1688811662195c483a4cd5f4",
+  "mutantSha256": "d194192e1ff5506f19a666fdcea388161653cef21b16afe1a8754d4ba1eeac3e",
+  "projectSourceUnchanged": true,
+  "cleanup": "TemporaryDirectory removes only task-owned copy"
+}

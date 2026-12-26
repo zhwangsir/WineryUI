@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "component": "ModelSelector",
+    "source": "components/css/model-selector.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-model-selector-gap": "calc(var(--winery-layout-base-unit) * 1)",
+    "--wui-model-selector-pad": "calc(var(--winery-layout-base-unit) * 1.25)"
+  },
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border-strong",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-motion-feedback-duration",
+    "--winery-motion-feedback-easing",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-radius-input",
+    "--winery-shadow-overlay",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-line-height",
+    "--winery-text-caption-size",
+    "--winery-text-caption-tracking",
+    "--winery-text-label-weight",
+    "--winery-text-muted"
+  ]
+}

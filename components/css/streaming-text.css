@@ -1,0 +1,88 @@
+/* WineryUI · StreamingText — 流式文本：最小 Markdown 排版与末尾光标。令牌驱动，React/Vue 共用。 */
+.wui-streaming-text {
+  --wui-streaming-text-gap: calc(var(--winery-layout-base-unit) * 1.5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wui-streaming-text-gap);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.wui-streaming-text__paragraph {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.wui-streaming-text__heading {
+  margin: 0;
+  font-family: var(--winery-text-heading-family);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  line-height: var(--winery-text-heading-line-height);
+}
+
+.wui-streaming-text__heading--2 {
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+  line-height: var(--winery-text-subheading-line-height);
+}
+
+.wui-streaming-text__heading--3 {
+  font-size: var(--winery-text-body-lg-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.wui-streaming-text__heading--4,
+.wui-streaming-text__heading--5,
+.wui-streaming-text__heading--6 {
+  font-size: var(--winery-text-body-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.wui-streaming-text__list {
+  margin: 0;
+  padding-left: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-streaming-text__list--ordered { list-style: decimal; }
+.wui-streaming-text__list--unordered { list-style: disc; }
+
+.wui-streaming-text__list-item { margin: 0; }
+
+.wui-streaming-text__inline-code {
+  padding: 0 calc(var(--winery-layout-base-unit) * 0.25);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface-alt);
+  font-family: var(--winery-text-body-family);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-streaming-text__link {
+  color: var(--winery-accent);
+  text-decoration: underline;
+}
+
+.wui-streaming-text__link:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
+
+.wui-streaming-text__cursor {
+  display: inline-block;
+  width: calc(var(--winery-layout-base-unit) * 0.25);
+  height: calc(var(--winery-layout-base-unit) * 1);
+  margin-left: calc(var(--winery-layout-base-unit) * 0.25);
+  background: var(--winery-accent);
+  vertical-align: text-bottom;
+  animation: wui-streaming-text-cursor var(--winery-motion-status-duration) var(--winery-motion-status-easing) infinite;
+}
+
+@keyframes wui-streaming-text-cursor {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-streaming-text__cursor { animation: none; }
+}

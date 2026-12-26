@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "component": "Timeline",
+    "source": "components/css/timeline.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-danger",
+    "--winery-layout-base-unit",
+    "--winery-success",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-body-weight",
+    "--winery-text-label-size",
+    "--winery-text-muted",
+    "--winery-text-secondary"
+  ]
+}

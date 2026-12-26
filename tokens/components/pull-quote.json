@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "component": "PullQuote",
+    "source": "components/css/pull-quote.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-font-body",
+    "--winery-font-display",
+    "--winery-layout-base-unit",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-heading-line-height",
+    "--winery-text-heading-size",
+    "--winery-text-heading-weight",
+    "--winery-text-label-size",
+    "--winery-text-label-tracking",
+    "--winery-text-secondary"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-11T10:13:09+08:00",
+  "completedAt": "2026-12-11T10:14:09+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "--maxWorkers",
+    "1",
+    "/Volumes/NAS/WineryUI/tests/core-docs.test.jsx",
+    "-t",
+    "filters the directory"
+  ],
+  "exitCode": 1,
+  "wallSeconds": 59.51,
+  "runtimeSourceBefore": "5c1469be5f1421acc856c4962ca3dadbb7611576c1571d6aa2896a21f663ecb9",
+  "runtimeSourceAfter": "5c1469be5f1421acc856c4962ca3dadbb7611576c1571d6aa2896a21f663ecb9"
+}

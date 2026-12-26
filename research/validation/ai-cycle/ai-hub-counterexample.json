@@ -1,0 +1,8 @@
+{
+  "fault": "search predicate omitted in isolated copy",
+  "exitCode": 1,
+  "originalSha256": "08b9b638a00267389608acfa99a758eb44b3711b1688811662195c483a4cd5f4",
+  "mutantSha256": "aed8d250315a1a34ade1cdfeca89dedfabe447bd89113906e754b09be2acda14",
+  "projectSourceUnchanged": true,
+  "cleanup": "TemporaryDirectory removes only the task-owned copy"
+}

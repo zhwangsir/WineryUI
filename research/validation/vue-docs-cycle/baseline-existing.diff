@@ -1,0 +1,88 @@
+diff --git a/showcase/src/main-vue.js b/showcase/src/main-vue.js
+index 6a9edfc..33fac16 100644
+--- a/showcase/src/main-vue.js
++++ b/showcase/src/main-vue.js
+@@ -1,5 +1,12 @@
+ import { createApp } from "vue";
+ import App from "./vue/App.vue";
+ 
+-// wineryui.css 已由 main.jsx 全局引入，此处不重复
++import "../../tokens/dist/wineryui.css";
++import "./showcase.css";
++import "./sidebar.css";
++
++try {
++  const theme = localStorage.getItem('winery-theme');
++  if (theme === 'dark-console') document.documentElement.setAttribute('data-winery-theme', theme);
++} catch { /* Theme persistence is optional. */ }
+ createApp(App).mount("#vue-root");
+diff --git a/showcase/src/vue/App.vue b/showcase/src/vue/App.vue
+index 2c9b744..25ddecb 100644
+--- a/showcase/src/vue/App.vue
++++ b/showcase/src/vue/App.vue
+@@ -21,22 +21,10 @@ import WuiTabs from "../../../components/vue/tabs.vue";
+ import WuiEmpty from "../../../components/vue/empty.vue";
+ import { ref } from "vue";
+ 
+-const THEMES = [
+-  { slug: "editorial", name: "编辑杂志风" },
+-  { slug: "dark-console", name: "暗色控制台" },
+-];
+-
+-const stored = localStorage.getItem("winery-theme");
+-const slug = ref(stored || document.documentElement.getAttribute("data-winery-theme") || "editorial");
++// The page-level React navigation owns the theme. Vue consumes the same root
++// tokens, without a second independent theme state or storage write.
+ const modalOpen = ref(false);
+-
+-function setTheme(s) {
+-  slug.value = s;
+-  localStorage.setItem("winery-theme", s);
+-  document.documentElement.setAttribute("data-winery-theme", s);
+-}
+-
+-setTheme(slug.value);
++const messageOpen = ref(false);
+ </script>
+ 
+ <template>
+@@ -44,19 +32,7 @@ setTheme(slug.value);
+     <header class="showcase__header">
+       <div class="showcase__header-top">
+         <WuiSectionLabel>Vue 移植层 · 同一份 CSS</WuiSectionLabel>
+-        <div class="showcase__theme-switch" role="group" aria-label="主题切换">
+-          <button
+-            v-for="t in THEMES"
+-            :key="t.slug"
+-            type="button"
+-            class="showcase__theme-btn"
+-            :class="{ 'showcase__theme-btn--active': t.slug === slug }"
+-            :aria-pressed="t.slug === slug"
+-            @click="setTheme(t.slug)"
+-          >
+-            {{ t.name }}
+-          </button>
+-        </div>
++        <span class="showcase__hint">跟随页面主题</span>
+       </div>
+       <h1 class="showcase__display">Vue，同一套配方</h1>
+       <p class="showcase__lede">
+@@ -155,7 +131,8 @@ setTheme(slug.value);
+       <WuiEmpty description="暂无数据">
+         <WuiButton>新建条目</WuiButton>
+       </WuiEmpty>
+-      <WuiMessage type="success" :auto-close="0">已发布 · progress=72 落 db.json</WuiMessage>
++      <WuiButton variant="outline" @click="messageOpen = !messageOpen">{{ messageOpen ? '关闭提示' : '显示 Vue 提示' }}</WuiButton>
++      <WuiMessage v-if="messageOpen" type="success" :auto-close="3000" @done="messageOpen = false">操作成功示例 · 未执行数据写入</WuiMessage>
+     </section>
+ 
+     <WuiModal :open="modalOpen" title="确认发布" @dismiss="modalOpen = false">
+@@ -163,7 +140,7 @@ setTheme(slug.value);
+         <WuiButton variant="outline" @click="modalOpen = false">取消</WuiButton>
+         <WuiButton @click="modalOpen = false">确认</WuiButton>
+       </template>
+-      发布后，风格包写入 db.json，Showcase 同步刷新。
++      这是对话框交互示例。确认或取消仅关闭对话框，不会发布或写入任何数据。
+     </WuiModal>
+ 
+     <WuiDivider />

@@ -1,0 +1,123 @@
+{
+  "registeredAt": "2026-12-11T08:38:55+08:00",
+  "trigger": "同一定时任务08:37续接；未新增团队或调度",
+  "status": "ACTIVE-validation-only",
+  "browserExecutor": "Main",
+  "previousLease": {
+    "status": "RELEASED",
+    "date": "2026-12-11",
+    "owner": "bounded-readonly-candidate-review",
+    "startedAt": "2026-12-11T08:09:46+08:00",
+    "progressDocument": "PROGRESS.md",
+    "validationIndex": "research/validation/results.json",
+    "rule": "ACTIVE或所有权不明时只读；不能仅按时间认定释放。此记录是协作声明，不替代实际开发者/进程检查。",
+    "scopes": [
+      "记录本轮唯一一次观察前失败，浏览器动作已停止",
+      "记录方只读核对Tabs/Modal公开说明、示例及真实实现；Main只读核对TextField/复制",
+      "未确认问题及取得源码占用前不写运行源、不测试/重建；无安全改进则阻塞收口"
+    ],
+    "completedScopes": [
+      "Switch reset修复与回归",
+      "Vue15份同源SFC详情",
+      "React复制闭环",
+      "第二轮144测试与635模块10页构建",
+      "1280x960首页及Modal/Tabs真实浅深观察",
+      "五核心与有界效果来源绑定AI契约",
+      "React/Vue公开资料新生成组合真实构建与行为验证",
+      "20文件174项完整回归及648模块13入口最终复建",
+      "181规范文本镜像与兼容路径内容核对",
+      "验收分层、研究、接力与证据包同步",
+      "三页9场景浏览器恢复证据、主图SHA与排除清单合并",
+      "浏览器恢复公开元数据复建及421项HTTP与三页引用资源核对",
+      "07:37本轮：404三份同源CSS发布、恢复目标、公开来源绑定及190项/651模块/491 HTTP独立验证",
+      "08:07：一次观察前失败及限定只读复核已记录；无工程修改，阻塞交还"
+    ],
+    "currentGoal": "新版视觉现场仍阻塞；仅依据新观察条件或真实复现问题推进，不强造工程改动",
+    "remaining": [
+      "新版首页/React/Vue在375/768/1440、浅深与normal/reduce环境的真实重载、交互和新截图",
+      "404渲染/真实键盘会话、未知路径与HTTP404部署策略",
+      "其他未验原生环境或平台不因本项升级成熟度"
+    ],
+    "preview": {
+      "url": "http://127.0.0.1:5199/",
+      "mode": "production-preview",
+      "editing": false,
+      "verifiedEvidence": [
+        "research/validation/visual-refresh/round-20261211-0737-full-tests.log",
+        "research/validation/visual-refresh/round-20261211-0737-metadata-build.log",
+        "research/validation/visual-refresh/round-20261211-0737-production-http.json"
+      ],
+      "evidenceScope": "07:37 last code/build/HTTP snapshot retained; 08:07 read-only blocked, no new build",
+      "currentVisualBuildPending": false,
+      "indexRevision": "c99e15443fd10a12c6140447b2bde4dfbcbaa675b90703dc8b25e835d0897263"
+    },
+    "releasedAt": "2026-12-11T08:18:18+08:00",
+    "lastOwner": "bounded-404-resource-repair",
+    "releaseReason": "08:07同一定时轮唯一观察前超时；有界只读复核未确认安全可复现小项，无新增工程/测试/构建，按阻塞交还。",
+    "temporaryDocumentationService": {
+      "port": 5200,
+      "status": "stopped",
+      "frozenInputsRetained": true
+    },
+    "previousRelease": {
+      "releasedAt": "2026-12-11T08:05:10+08:00",
+      "releaseReason": "本轮404资源、恢复目标、公开来源与独立回归/构建/HTTP已验证；新版视觉仍阻塞。"
+    },
+    "lastReleasedReason": "本轮404资源、恢复目标、公开来源与独立回归/构建/HTTP已验证；新版视觉仍阻塞。",
+    "updatedAt": "2026-12-11T08:18:18+08:00",
+    "browserLease": "returned; all browser actions stopped this round",
+    "nextRequiredAction": "等待新的可观察条件或可复现问题后登记占用；不重复同类恢复、MCP安装、404或外围改动。",
+    "sourceWritesAllowed": false,
+    "buildsAllowed": false,
+    "dependencyChangesAllowed": false,
+    "recordOwner": "repository-handoff-recorder",
+    "roundEvidencePrefix": "research/validation/visual-refresh/round-20261211-0807-",
+    "engineeringStartedAt": null,
+    "latestEvidence": "research/validation/visual-refresh/round-20261211-0807-result.json"
+  },
+  "teamState": "无运行中原成员；本轮未唤醒或新增成员",
+  "processCheck": [
+    {
+      "pid": 91333,
+      "ppid": 1,
+      "command": "npm run preview"
+    },
+    {
+      "pid": 91355,
+      "ppid": 91333,
+      "command": "node /Volumes/NAS/WineryUI/node_modules/.bin/vite preview --host 127.0.0.1 --port 5199 --strictPort"
+    },
+    {
+      "pid": 91356,
+      "ppid": 91355,
+      "command": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild --service=0.25.12 --ping"
+    }
+  ],
+  "buildOrTestObserved": false,
+  "baseline": {
+    "record": "research/validation/visual-refresh/round-20261211-0807-fingerprints.json",
+    "sourcesMatchedBeforeRegistration": 286,
+    "drift": []
+  },
+  "browserResult": "pending-Main",
+  "sourceWritesAllowed": false,
+  "buildsAllowed": false,
+  "dependencyChangesAllowed": false,
+  "onBlocked": "先只读Button/Switch原生表单与公开事件契约、已选示例/测试；确认真实反例前不改源。没有安全小项则阻塞交还。",
+  "excludedCandidates": [
+    "上轮已排除的TextField/复制/CATALOG",
+    "404",
+    "旧alias",
+    "inert/Glass",
+    "无关样式或页面重设计"
+  ],
+  "prohibited": [
+    "新团队/调度",
+    "用户询问/接管/登录/确认",
+    "绕权限",
+    "MCP安装重试",
+    "替代浏览器控制链"
+  ],
+  "releaseBefore": "2026-12-11T09:07:00+08:00",
+  "priorEvidence": "190项/651模块/491 HTTP均为07:37历史，不当本轮新增。"
+}

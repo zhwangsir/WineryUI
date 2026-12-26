@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-11T11:46:07.113355+08:00",
+  "status": "passed",
+  "scope": "只读轮释放前完整性与所有权，不是行为/视觉验收",
+  "allowedRecordChanges": [
+    ".maintenance/active-work.json",
+    "PROGRESS.md"
+  ],
+  "actualSourceChanges": [
+    ".maintenance/active-work.json",
+    "PROGRESS.md"
+  ],
+  "unchangedNonMutableSourceCount": 284,
+  "historicalFrozenCount": 169,
+  "currentFrozenInputCount": 7,
+  "historicalFrozenShaMatches": true,
+  "currentFrozenShaMatches": true,
+  "noRuntimeTestOrPublicAiChange": true,
+  "historicalPublicationsStillArray": true,
+  "worktreeEntries": 94,
+  "rawStatusSha256": "9f123b2f89363ff7edd2cab16fccdcddf7eb3852951b91eb39f1944a44a07d78",
+  "diffCheckExit": 0,
+  "processes": [
+    {
+      "pid": 91333,
+      "executable": "npm run preview",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91355,
+      "executable": "node",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91356,
+      "executable": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "cwd": "/Volumes/NAS/WineryUI"
+    }
+  ],
+  "listener5199": "COMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    91355 winery   16u  IPv4 0x2647c6ec69900c45      0t0  TCP 127.0.0.1:5199 (LISTEN)\n",
+  "browserReturned": true,
+  "testsRun": false,
+  "buildsRun": false,
+  "localHttpChecksRun": false,
+  "releaseWriteStarted": false
+}

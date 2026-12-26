@@ -1,0 +1,16 @@
+{
+  "stage": "full-tests",
+  "startedAt": "2026-12-11T09:31:00+08:00",
+  "completedAt": "2026-12-11T09:33:10+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "/Volumes/NAS/WineryUI/tests"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 130.02,
+  "sourceSha": "5c1469be5f1421acc856c4962ca3dadbb7611576c1571d6aa2896a21f663ecb9",
+  "sourceUnchanged": true
+}

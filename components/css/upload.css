@@ -1,18 +1,87 @@
-
-/* Additional upload.css polish */
-.wui-upload--large {
+/* WineryUI · Upload — Product Studio。随 token CSS 使用。 */
+.wui-upload {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+}
+.wui-upload__dropzone {
+  border: 2px dashed var(--winery-border);
+  border-radius: var(--winery-radius-card);
   padding: calc(var(--winery-layout-base-unit) * 4);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+              background var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
-
-.wui-upload--small {
-  padding: calc(var(--winery-layout-base-unit) * 2);
+.wui-upload__dropzone:hover { border-color: var(--winery-accent); background: var(--winery-surface-alt); }
+.wui-upload__dropzone:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
 }
-
-.wui-upload--dashed {
-  border-style: dashed;
-}
-
-.wui-upload--drag-over {
+.wui-upload--dragging .wui-upload__dropzone {
   border-color: var(--winery-accent);
-  background: var(--winery-surface-hover);
+  background: var(--winery-surface-alt);
+}
+.wui-upload--disabled .wui-upload__dropzone {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.wui-upload--disabled .wui-upload__dropzone:hover {
+  border-color: var(--winery-border);
+  background: none;
+}
+.wui-upload__hint {
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-body-size);
+}
+.wui-upload__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-upload__file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1);
+  background: var(--winery-surface-alt);
+  border-radius: var(--winery-radius-control);
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text);
+}
+.wui-upload__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wui-upload__file-size {
+  color: var(--winery-text-muted);
+  flex-shrink: 0;
+}
+.wui-upload__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--winery-layout-base-unit) * 2.5);
+  min-height: calc(var(--winery-layout-base-unit) * 2.5);
+  background: none;
+  border: none;
+  color: var(--winery-text-muted);
+  cursor: pointer;
+  font-size: var(--winery-text-body-size);
+  line-height: 1;
+  padding: 0;
+  border-radius: var(--winery-radius-control);
+}
+.wui-upload__remove:hover { color: var(--winery-danger); }
+.wui-upload__remove:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wui-upload__dropzone { transition: none; }
 }

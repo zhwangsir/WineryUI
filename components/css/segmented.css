@@ -1,0 +1,81 @@
+/* WineryUI · Segmented — 分段控制器：滑动指示器。对标 antd Segmented。 */
+.wui-segmented {
+  display: inline-flex;
+  position: relative;
+  background: var(--winery-surface-alt);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-segmented__item {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 2);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--winery-text-secondary);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  border-radius: var(--winery-radius-control);
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  white-space: nowrap;
+}
+
+.wui-segmented__item--active {
+  color: var(--winery-text);
+}
+
+.wui-segmented__item--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-segmented__item:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+/* 指示器原点在容器内边距盒左上角，与选项的 offsetLeft 同一坐标系。 */
+.wui-segmented__thumb {
+  position: absolute;
+  top: calc(var(--winery-layout-base-unit) * 0.5);
+  bottom: calc(var(--winery-layout-base-unit) * 0.5);
+  left: 0;
+  background: var(--winery-surface);
+  border-radius: var(--winery-radius-control);
+  box-shadow: var(--winery-shadow-card);
+  transition:
+    transform var(--winery-motion-navigation-duration) var(--winery-motion-navigation-easing),
+    width var(--winery-motion-navigation-duration) var(--winery-motion-navigation-easing);
+}
+
+.wui-segmented--block {
+  display: flex;
+  width: 100%;
+}
+
+.wui-segmented--block .wui-segmented__item {
+  flex: 1;
+  text-align: center;
+}
+
+.wui-segmented--small .wui-segmented__item {
+  padding: calc(var(--winery-layout-base-unit) * 0.25) calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-segmented--large .wui-segmented__item {
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 3);
+  font-size: var(--winery-text-body-lg-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-segmented__thumb {
+    transition: none;
+  }
+  .wui-segmented__item {
+    transition: none;
+  }
+}

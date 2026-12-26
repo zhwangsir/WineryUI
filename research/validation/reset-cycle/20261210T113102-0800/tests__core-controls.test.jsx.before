@@ -1,0 +1,297 @@
+import { act, createElement } from 'react'
+import { cleanup, fireEvent, render, within } from '@testing-library/react'
+import { createApp, h, nextTick, shallowRef } from 'vue'
+import { Button as ReactButton } from '../components/react/button.jsx'
+import { TextField as ReactTextField } from '../components/react/text-field.jsx'
+import { Switch as ReactSwitch } from '../components/react/switch.jsx'
+import VueButton from '../components/vue/button.vue'
+import VueTextField from '../components/vue/text-field.vue'
+import VueSwitch from '../components/vue/switch.vue'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+// The project-native test command runs from the package root. CSS imports are stubbed by Vitest;
+// read source files by path without invoking Vite's new-URL asset transform.
+const buttonCss = readFileSync(resolve(process.cwd(), 'components/css/button.css'), 'utf8')
+const textFieldCss = readFileSync(resolve(process.cwd(), 'components/css/text-field.css'), 'utf8')
+const switchCss = readFileSync(resolve(process.cwd(), 'components/css/switch.css'), 'utf8')
+
+// Public contract authority: requested shared editorial controls, existing native attrs/events.
+// # | input trace | unique faulty implementation
+// 1 | default/submit/disabled Button in a form | default submit or disabled effects
+// 2 | duplicate/no-label fields -> relabel | label-derived, missing or unstable IDs
+// 3 | hint -> error -> none, with external help | stale or dangling description IDs
+// 4 | required -> value -> disabled, focus/blur callbacks | ARIA-only validation; replaced internal handler
+// 5 | explicit ID/attrs -> update | ignored caller ID/ref/attrs; replaced recipe class
+// 6 | defaultChecked -> native clicks | stale ARIA state or JS transform overriding CSS
+// 7 | controlled click -> parent commit | local mutation of parent-owned state or duplicate callbacks
+// 8 | required/disabled -> eligible click | missing native constraint or disabled effects
+// 9 | Vue modelValue + legacy checked attrs | model precedence and parent commit regressions
+// 10 | shared CSS focus/reduced-motion rules | missing visible focus or transition opt-out
+// Same traces run against real React and Vue components, without mocks or GUI.
+const components = {
+  React: { Button: ReactButton, TextField: ReactTextField, Switch: ReactSwitch },
+  Vue: { Button: VueButton, TextField: VueTextField, Switch: VueSwitch },
+}
+const vueUnmounts = []
+const flush = async () => { await act(async () => { await nextTick() }) }
+
+async function mount(framework, fixtures, wrapper = 'div', wrapperProps = {}) {
+  let current = fixtures
+  if (framework === 'React') {
+    const tree = () => createElement(wrapper, wrapperProps,
+      current.map(({ name, props = {}, text }, index) => createElement(components.React[name], { key: index, ...props }, text)))
+    const result = render(tree())
+    return {
+      host: result.container,
+      async update(index, next) {
+        current = current.map((fixture, i) => i === index ? { ...fixture, props: next } : fixture)
+        result.rerender(tree())
+        await flush()
+      },
+    }
+  }
+  const state = shallowRef(current)
+  const host = document.createElement('div')
+  document.body.append(host)
+  const app = createApp({ render: () => h(wrapper, wrapperProps,
+    state.value.map(({ name, props = {}, text }, index) => h(components.Vue[name], { key: index, ...props }, text === undefined ? undefined : { default: () => text }))) })
+  app.mount(host)
+  vueUnmounts.push(() => { app.unmount(); host.remove() })
+  await flush()
+  return {
+    host,
+    async update(index, next) {
+      state.value = state.value.map((fixture, i) => i === index ? { ...fixture, props: next } : fixture)
+      await flush()
+    },
+  }
+}
+const click = async (element) => { await act(async () => { element.click(); await nextTick() }) }
+afterEach(() => { cleanup(); vueUnmounts.splice(0).reverse().forEach((unmount) => unmount()) })
+
+for (const framework of ['React', 'Vue']) {
+  describe(`${framework} core control contract`, () => {
+    it('defaults Button to non-submit, preserves explicit submit and suppresses disabled effects', async () => {
+      const pressed = vi.fn(), blocked = vi.fn(), submit = vi.fn((event) => event.preventDefault())
+      const { host } = await mount(framework, [
+        { name: 'Button', text: '普通', props: { onClick: pressed } },
+        { name: 'Button', text: '提交', props: { type: 'submit' } },
+        { name: 'Button', text: '禁用', props: { type: 'submit', disabled: true, onClick: blocked } },
+      ], 'form', { onSubmit: submit })
+      const [normal, explicit, disabled] = within(host).getAllByRole('button')
+      expect(normal).toHaveAttribute('type', 'button')
+      await click(normal)
+      expect(pressed).toHaveBeenCalledTimes(1)
+      expect(submit).not.toHaveBeenCalled()
+      await click(explicit)
+      expect(submit).toHaveBeenCalledTimes(1)
+      expect(disabled).toBeDisabled()
+      expect(disabled).toHaveAttribute('aria-disabled', 'true')
+      await click(disabled)
+      expect(blocked).not.toHaveBeenCalled()
+      expect(submit).toHaveBeenCalledTimes(1)
+      expect(normal.style.transform).toBe('')
+    })
+
+    it('gives repeated and unlabeled TextFields independent stable IDs', async () => {
+      const { host, update } = await mount(framework, [
+        { name: 'TextField', props: { label: '姓名', hint: '提示' } },
+        { name: 'TextField', props: { label: '姓名', hint: '提示' } },
+        { name: 'TextField', props: { 'aria-label': '无可见标签', hint: '提示' } },
+      ])
+      const inputs = within(host).getAllByRole('textbox')
+      const ids = inputs.map((input) => input.id)
+      expect(ids.every(Boolean)).toBe(true)
+      expect(new Set(ids).size).toBe(3)
+      for (const input of inputs) {
+        expect(document.getElementById(input.getAttribute('aria-describedby'))).toHaveTextContent('提示')
+      }
+      expect(within(host).getAllByLabelText('姓名')).toEqual(inputs.slice(0, 2))
+      await update(0, { label: '新姓名', hint: '新提示' })
+      expect(inputs[0].id).toBe(ids[0])
+      expect(within(host).getByLabelText('新姓名')).toBe(inputs[0])
+    })
+
+    it('updates hint/error associations without dangling IDs and preserves external descriptions', async () => {
+      const note = document.createElement('p')
+      note.id = `${framework}-external-note`
+      note.textContent = '外部说明'
+      document.body.append(note)
+      try {
+        const props = { id: `${framework}-email`, label: '邮箱', hint: '工作邮箱', 'aria-describedby': note.id }
+        const { host, update } = await mount(framework, [{ name: 'TextField', props }])
+        const input = within(host).getByRole('textbox')
+        const checkDescription = (suffix) => {
+          const refs = input.getAttribute('aria-describedby').split(/\s+/)
+          expect(refs).toEqual(suffix ? [note.id, `${input.id}-${suffix}`] : [note.id])
+          refs.forEach((id) => expect(document.getElementById(id)).not.toBeNull())
+        }
+        checkDescription('hint')
+        await update(0, { ...props, error: '邮箱无效' })
+        checkDescription('error')
+        expect(input).toHaveAttribute('aria-invalid', 'true')
+        expect(within(host).queryByText('工作邮箱')).not.toBeInTheDocument()
+        await update(0, { ...props, hint: undefined })
+        checkDescription()
+        expect(input).not.toHaveAttribute('aria-invalid')
+        expect(host.querySelectorAll('.wui-text-field__hint, .wui-text-field__error')).toHaveLength(0)
+        await update(0, { ...props, hint: undefined, 'aria-describedby': undefined })
+        expect(input).not.toHaveAttribute('aria-describedby')
+      } finally { note.remove() }
+    })
+
+    it('composes TextField focus callbacks and enforces native required/disabled state', async () => {
+      const focus = vi.fn(), blur = vi.fn()
+      const props = { label: '必填', required: true, onFocus: focus, onBlur: blur }
+      const { host, update } = await mount(framework, [{ name: 'TextField', props }])
+      const input = within(host).getByRole('textbox')
+      const field = host.querySelector('.wui-text-field')
+      expect(input).toBeRequired()
+      expect(input).toHaveAttribute('aria-required', 'true')
+      expect(input.checkValidity()).toBe(false)
+      await act(async () => { input.focus(); await nextTick() })
+      expect(input).toHaveFocus()
+      expect(focus).toHaveBeenCalledTimes(1)
+      expect(field).toHaveClass('wui-text-field--focused')
+      await act(async () => { input.blur(); await nextTick() })
+      expect(blur).toHaveBeenCalledTimes(1)
+      expect(field).not.toHaveClass('wui-text-field--focused')
+      fireEvent.input(input, { target: { value: '内容' } })
+      expect(input.checkValidity()).toBe(true)
+      await update(0, { ...props, disabled: true })
+      expect(input).toBeDisabled()
+      expect(input).toHaveAttribute('aria-disabled', 'true')
+      expect(input.willValidate).toBe(false)
+      await update(0, { ...props, required: false })
+      expect(input).not.toBeRequired()
+      expect(input).not.toHaveAttribute('aria-required')
+      expect(input).not.toHaveAttribute('aria-disabled')
+    })
+
+    it('preserves input attrs, explicit IDs and shared TextField structure without framework transforms', async () => {
+      const changed = vi.fn()
+      const props = { id: 'chosen-id', label: '字段', hint: '提示', name: 'field', maxLength: 8, 'data-owned': 'caller', onInput: changed,
+        ...(framework === 'React' ? { className: 'caller-input' } : { class: 'caller-input' }) }
+      const { host, update } = await mount(framework, [{ name: 'TextField', props }])
+      const input = within(host).getByLabelText('字段')
+      expect(input).toHaveAttribute('id', 'chosen-id')
+      expect(input).toHaveAttribute('name', 'field')
+      expect(input).toHaveAttribute('maxlength', '8')
+      expect(input).toHaveAttribute('data-owned', 'caller')
+      expect(input).toHaveClass('wui-text-field__input', 'caller-input')
+      fireEvent.input(input, { target: { value: '数据' } })
+      expect(changed).toHaveBeenCalledTimes(1)
+      const field = host.querySelector('.wui-text-field')
+      expect(Array.from(field.children, (element) => element.tagName)).toEqual(['LABEL', 'INPUT', 'P'])
+      expect(field.querySelector('[style*="transform"]')).toBeNull()
+      await update(0, { ...props, id: 'updated-id' })
+      expect(within(host).getByLabelText('字段')).toHaveAttribute('id', 'updated-id')
+      expect(input).toHaveAttribute('aria-describedby', 'updated-id-hint')
+    })
+
+    it('keeps defaultChecked Switch native state and ARIA synchronized across repeated clicks', async () => {
+      const changes = []
+      const handler = vi.fn((event) => changes.push(event.target.checked))
+      const { host } = await mount(framework, [{ name: 'Switch', props: { label: '默认开', defaultChecked: true, onChange: handler, name: 'notifications', value: 'yes' } }])
+      const input = within(host).getByRole('switch', { name: '默认开' })
+      expect(input).toBeChecked()
+      expect(input).toHaveAttribute('aria-checked', 'true')
+      expect(input).toHaveAttribute('name', 'notifications')
+      expect(input).toHaveAttribute('value', 'yes')
+      const knob = host.querySelector('.wui-switch__knob')
+      expect(knob.style.transform).toBe('')
+      expect(knob.style.transition).toBe('')
+      for (const next of [false, true]) {
+        await click(input)
+        expect(input.checked).toBe(next)
+        expect(input).toHaveAttribute('aria-checked', String(next))
+      }
+      expect(changes).toEqual([false, true])
+      expect(handler).toHaveBeenCalledTimes(2)
+    })
+
+    it('requests a controlled Switch change once and only commits parent-owned checked updates', async () => {
+      const requested = []
+      const handler = vi.fn((event) => requested.push(event.target.checked))
+      const props = { label: '受控', checked: false, onChange: handler }
+      const { host, update } = await mount(framework, [{ name: 'Switch', props }])
+      const input = within(host).getByRole('switch')
+      await click(input)
+      expect(requested).toEqual([true])
+      expect(handler).toHaveBeenCalledTimes(1)
+      expect(input).not.toBeChecked()
+      expect(input).toHaveAttribute('aria-checked', 'false')
+      await update(0, { ...props, checked: true })
+      expect(input).toBeChecked()
+      expect(input).toHaveAttribute('aria-checked', 'true')
+      await click(input)
+      expect(requested).toEqual([true, false])
+      expect(input).toBeChecked()
+      expect(handler).toHaveBeenCalledTimes(2)
+    })
+
+    it('enforces native Switch required/disabled and resumes eligibility without losing attrs', async () => {
+      const change = vi.fn()
+      const props = { label: '同意', required: true, disabled: true, onChange: change, 'data-owned': 'caller',
+        ...(framework === 'React' ? { className: 'caller-switch' } : { class: 'caller-switch' }) }
+      const { host, update } = await mount(framework, [{ name: 'Switch', props }])
+      const input = within(host).getByRole('switch')
+      expect(input).toBeDisabled()
+      expect(input.required).toBe(true)
+      expect(input).toHaveAttribute('aria-required', 'true')
+      expect(input).toHaveAttribute('aria-disabled', 'true')
+      expect(input).toHaveClass('wui-switch__input', 'caller-switch')
+      expect(host.querySelector('.wui-switch')).toHaveClass('wui-switch--disabled')
+      await click(input)
+      expect(change).not.toHaveBeenCalled()
+      expect(input).not.toBeChecked()
+      await update(0, { ...props, disabled: false })
+      expect(input.checkValidity()).toBe(false)
+      expect(input).not.toHaveAttribute('aria-disabled')
+      await click(input)
+      expect(change).toHaveBeenCalledTimes(1)
+      expect(input.checkValidity()).toBe(true)
+      expect(input).toHaveAttribute('aria-checked', 'true')
+      expect(input).toHaveAttribute('data-owned', 'caller')
+    })
+  })
+}
+
+describe('Shared CSS contract (not pixel verification)', () => {
+  it.each([
+    ['Button', buttonCss, '.wui-btn:focus-visible', '.wui-btn'],
+    ['TextField', textFieldCss, '.wui-text-field__input:focus-visible', '.wui-text-field__input'],
+    ['Switch', switchCss, '.wui-switch__input:focus-visible + .wui-switch__track', '.wui-switch__knob'],
+  ])('%s declares a token-based visible focus ring and reduced-motion opt-out', (_name, css, focusSelector, animatedSelector) => {
+    const style = document.createElement('style')
+    style.textContent = css
+    document.head.append(style)
+    try {
+      const rules = Array.from(style.sheet.cssRules)
+      const focus = rules.find((rule) => rule.selectorText === focusSelector)
+      expect(focus?.style.getPropertyValue('outline')).toMatch(/solid.*var\(--winery-/)
+      expect(focus?.style.getPropertyValue('outline-offset')).toBe('2px')
+      const reduce = rules.find((rule) => rule.conditionText === '(prefers-reduced-motion: reduce)')
+      const optOut = Array.from(reduce?.cssRules ?? []).find((rule) => rule.selectorText.split(',').map((selector) => selector.trim()).includes(animatedSelector))
+      expect(optOut?.style.getPropertyValue('transition')).toBe('none')
+    } finally { style.remove() }
+  })
+})
+
+describe('Vue Switch modelValue compatibility', () => {
+  it('prioritizes modelValue, emits one request and native change, then reflects the parent commit', async () => {
+    const updateModel = vi.fn(), nativeChange = vi.fn()
+    const props = { label: '模型', modelValue: false, checked: true, defaultChecked: true, 'onUpdate:modelValue': updateModel, onChange: nativeChange }
+    const { host, update } = await mount('Vue', [{ name: 'Switch', props }])
+    const input = within(host).getByRole('switch')
+    expect(input).not.toBeChecked()
+    await click(input)
+    expect(updateModel).toHaveBeenCalledExactlyOnceWith(true)
+    expect(nativeChange).toHaveBeenCalledTimes(1)
+    expect(input).not.toBeChecked()
+    expect(input).toHaveAttribute('aria-checked', 'false')
+    await update(0, { ...props, modelValue: true })
+    expect(input).toBeChecked()
+    expect(input).toHaveAttribute('aria-checked', 'true')
+  })
+})

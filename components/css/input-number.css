@@ -1,0 +1,45 @@
+/* WineryUI · InputNumber — Product Studio。随 token CSS 使用。 */
+.wui-input-number {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  background: var(--winery-surface);
+  overflow: hidden;
+}
+.wui-input-number--disabled { opacity: 0.5; pointer-events: none; }
+.wui-input-number__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 1.5);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text);
+  text-align: center;
+  outline: none;
+}
+.wui-input-number__input:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: -2px;
+}
+.wui-input-number__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--winery-layout-base-unit) * 4);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  border: none;
+  background: var(--winery-surface-alt);
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-input-number__btn:hover:not(:disabled) { background: var(--winery-border); color: var(--winery-text); }
+.wui-input-number__btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.wui-input-number__btn:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: -2px; }
+.wui-input-number__btn--decrement { border-right: 1px solid var(--winery-border); }
+.wui-input-number__btn--increment { border-left: 1px solid var(--winery-border); }

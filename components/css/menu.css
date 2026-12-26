@@ -1,0 +1,96 @@
+/* WineryUI · Menu — Product Studio。随 token CSS 使用。 */
+.wui-menu {
+  list-style: none;
+  margin: 0;
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-menu--horizontal {
+  flex-direction: row;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+}
+.wui-menu__item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+  border-radius: var(--winery-radius-control);
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  font-size: var(--winery-text-body-size);
+  transition: background var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+              color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-menu__item:hover:not(.wui-menu__item--disabled) {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+.wui-menu__item--selected {
+  background: var(--winery-surface-alt);
+  color: var(--winery-accent);
+  font-weight: var(--winery-text-body-weight);
+}
+.wui-menu__item--disabled { opacity: 0.4; cursor: not-allowed; }
+.wui-menu__item:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+.wui-menu__icon { display: flex; align-items: center; }
+.wui-menu__label { flex: 1; }
+.wui-menu__submenu {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-menu__submenu > .wui-menu__label {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+  border-radius: var(--winery-radius-control);
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  font-size: var(--winery-text-body-size);
+}
+.wui-menu__submenu > .wui-menu__label:hover:not(.wui-menu__submenu--disabled) {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+.wui-menu__submenu > .wui-menu__label:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+/* 触发器右侧的展开指示：收起时向右，展开时向下。 */
+.wui-menu__submenu > .wui-menu__label::after {
+  content: "\203A";
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--winery-text-muted);
+  transition: transform var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-menu__submenu--open > .wui-menu__label::after {
+  transform: rotate(90deg);
+}
+/* 子菜单触发器本体（li）承担焦点，焦点环画在 li 上。 */
+.wui-menu__submenu:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+.wui-menu__submenu--disabled { opacity: 0.4; cursor: not-allowed; }
+.wui-menu__submenu-list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding-left: calc(var(--winery-layout-base-unit) * 2);
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+/* 收起态 display:none，展开态才显示子菜单。 */
+.wui-menu__submenu--open > .wui-menu__submenu-list { display: flex; }
+@media (prefers-reduced-motion: reduce) {
+  .wui-menu__item { transition: none; }
+  .wui-menu__submenu > .wui-menu__label::after { transition: none; }
+}

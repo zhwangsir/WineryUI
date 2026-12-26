@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "component": "Drawer",
+    "source": "components/css/drawer.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-drawer-width": "calc(var(--winery-layout-base-unit) * 40)",
+    "--wui-drawer-height": "50%"
+  },
+  "semanticTokens": [
+    "--winery-border",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-font-display",
+    "--winery-layout-base-unit",
+    "--winery-motion-feedback-duration",
+    "--winery-motion-feedback-easing",
+    "--winery-motion-surface-duration",
+    "--winery-motion-surface-easing",
+    "--winery-shadow-overlay",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-lg-line-height",
+    "--winery-text-body-lg-size",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-heading-line-height",
+    "--winery-text-heading-weight",
+    "--winery-text-secondary",
+    "--winery-text-subheading-size"
+  ]
+}

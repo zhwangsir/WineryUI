@@ -1,0 +1,11 @@
+/* WineryUI · Watermark — 水印：Canvas 生成重复纹理覆盖层。对标 antd Watermark。 */
+.wui-watermark {
+  position: relative;
+}
+
+.wui-watermark__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+}

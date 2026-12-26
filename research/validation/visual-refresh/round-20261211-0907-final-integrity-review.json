@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-11T09:36:58+08:00",
+  "sourceFingerprintsMatched": 286,
+  "changedAllowlistMatched": true,
+  "frozenPackageShaMatched": true,
+  "historicalPublicationsRemainsArray": true,
+  "typeCorrection": "启动closeout前已改为独立historicalCodeEvidence0737Snapshot字段，本次未出现TypeError；没有重跑收口、metadata或HTTP。",
+  "releaseOrderingNote": "本次allowlist与冻结包assert在首次RELEASED写入后执行并通过；这一次序不作为先验发布门禁的范例。本记录再次完整只读确认，不倒签为释放前执行。",
+  "diffCheckExit": 0,
+  "zipCrcVerified": true,
+  "browserValidated": false
+}

@@ -1,0 +1,66 @@
+/* WineryUI · Progress — 发丝轨道 + 墨黑填充。令牌驱动，生态无关。 */
+.wui-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--winery-layout-base-unit);
+  width: 100%;
+  font-family: var(--winery-font-body);
+}
+
+.wui-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-progress__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.wui-progress__value {
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text);
+}
+
+.wui-progress__track {
+  height: calc(var(--winery-layout-base-unit) * 1);
+  background: var(--winery-border);
+}
+
+.wui-progress__fill {
+  height: 100%;
+  background: var(--winery-text);
+  transition: width var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-progress__fill { transition: none; }
+}
+
+/* Additional progress.css polish */
+.wui-progress--large {
+  height: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-progress--small {
+  height: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-progress--striped .wui-progress__bar {
+  background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent);
+  background-size: 1rem 1rem;
+}
+
+.wui-progress--animated .wui-progress__bar {
+  animation: wui-progress-stripes 1s linear infinite;
+}
+
+@keyframes wui-progress-stripes {
+  0% { background-position: 1rem 0; }
+  100% { background-position: 0 0; }
+}

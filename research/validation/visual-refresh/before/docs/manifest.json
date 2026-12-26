@@ -1,0 +1,1538 @@
+{
+  "generator": "scripts/build-docs-manifest.mjs；五核心API来自来源绑定的React契约，其余为待复核历史元数据。Vue签名单独读取vue-core契约。",
+  "count": 22,
+  "components": [
+    {
+      "name": "button",
+      "title": "Button",
+      "category": "通用",
+      "description": "原生操作按钮：solid/outline、明确type、禁用语义与可见焦点。",
+      "designNotes": "控制文字为body-lg 16px、正常字距；最小操作高度44px。hover反色即时切换，不做文字/背景反色插值。",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'solid' | 'outline'",
+          "default": "solid",
+          "description": "只对这两个值有正式配方；React不做运行时枚举校验。"
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit' | 'reset'",
+          "default": "button",
+          "description": "覆盖浏览器button在form中的隐式submit默认；保留显式原生类型。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "写入原生disabled；aria-disabled从此值派生，false时省略。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "追加到wui-btn与wui-btn--{variant}，不替换默认类；目标为button。"
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "default": "undefined",
+          "description": "给无可见文本的按钮命名；不会自动生成。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "description": "原样渲染在button中；不得嵌套button/a/input等交互控件。"
+        },
+        {
+          "name": "ref",
+          "type": "React 19 ref<HTMLButtonElement>",
+          "default": "undefined",
+          "description": "通过rest落到实际button；不是组件实例或自定义命令对象。"
+        },
+        {
+          "name": "onClick",
+          "type": "(event: React.MouseEvent<HTMLButtonElement>) => void",
+          "default": "undefined",
+          "description": "原生button事件透传；组件不等待Promise、不节流，不自动设置disabled。"
+        },
+        {
+          "name": "...rest",
+          "type": "其余原生button属性与React DOM事件",
+          "default": "未提供",
+          "description": "包括id/name/value/form/title/style/tabIndex/data-*/aria-*以及onFocus/onBlur/onKeyDown等；最终type、className、disabled、aria-disabled、aria-label由上列组件字段覆盖。key不是可读取或透传的DOM属性。没有size/loading/icon/block组件prop。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onClick",
+          "params": "(event: React.MouseEvent<HTMLButtonElement>) => void",
+          "description": "符合原生button激活语义；disabled时用户激活不调用。一次真正激活对应一次处理，重复用户激活不去重。"
+        },
+        {
+          "name": "原生事件透传",
+          "params": "对应React button DOM事件签名，例如onFocus/onBlur(event: React.FocusEvent<HTMLButtonElement>)、onKeyDown(event: React.KeyboardEvent<HTMLButtonElement>)",
+          "description": "不包裹业务逻辑，不承诺停止传播、表单提交或请求成功。"
+        }
+      ],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-layout-base-unit",
+          "description": "最小尺寸与局部padding计算"
+        },
+        {
+          "name": "--winery-font-body",
+          "description": "正文无衬线字体"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "description": "按钮文字字号"
+        },
+        {
+          "name": "--winery-text-body-lg-line-height",
+          "description": "按钮文字行高"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "description": "按钮文字字重"
+        },
+        {
+          "name": "--winery-text",
+          "description": "实心背景/描边/焦点轮廓及outline文字"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "实心文字、solid hover背景、outline hover文字；outline默认背景透明"
+        },
+        {
+          "name": "--wui-btn-pad-x",
+          "description": "button.css局部变量，默认base-unit×2；须在实际button选择器或style上覆盖"
+        },
+        {
+          "name": "--wui-btn-pad-y",
+          "description": "button.css局部变量，默认base-unit×1；须在实际button选择器或style上覆盖"
+        }
+      ],
+      "usage": "<Button>Read Story</Button>\n<Button variant=\"outline\">Subscribe</Button>\n<Button disabled>Disabled</Button>",
+      "apiPlatform": "react",
+      "reviewStatus": "core-contract-reviewed",
+      "aiContracts": {
+        "react": "ai/contracts/react-core.json#component.button",
+        "vue": "ai/contracts/vue-core.json#component.button"
+      }
+    },
+    {
+      "name": "link",
+      "title": "TextLink",
+      "category": "通用",
+      "description": "文本链接：下划线 hover 展开。accent 变体用陈玫色。",
+      "designNotes": "下划线 scale-x 0→1，500ms emphasized（motion-underline）；陈玫是全站仅有的两处暖色之一。",
+      "props": [
+        {
+          "name": "accent",
+          "type": "boolean",
+          "default": "false",
+          "description": "陈玫色变体"
+        },
+        {
+          "name": "...rest",
+          "type": "a 原生属性",
+          "default": "—",
+          "description": "透传 href/onClick 等"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-accent",
+          "description": "陈玫色"
+        },
+        {
+          "name": "--winery-motion-emphasized-duration",
+          "description": "强调动效时长"
+        }
+      ],
+      "usage": "<TextLink href=\"/stories\">View All Stories</TextLink>\n<TextLink accent href=\"/archive\">Archive 2026</TextLink>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "section-label",
+      "title": "SectionLabel",
+      "category": "通用",
+      "description": "分区标签：12px 大写 + 前置墨黑线，仅用于编辑式章节标记，不代表表单或页签控制文字。",
+      "designNotes": "label 令牌：12px / 500 / 大写 / 0.2em；前置 24px 墨黑线，距 12px。",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "标签文字"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text-label-size",
+          "description": "标签字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "description": "标签字重"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "description": "标签字距"
+        }
+      ],
+      "usage": "<SectionLabel>Editorial / Issue 01</SectionLabel>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "divider",
+      "title": "Divider",
+      "category": "布局",
+      "description": "分隔线：1px 发丝线（/10），可带区块距。",
+      "designNotes": "spacing=true 时上下留 section-gap 令牌间距；线色 --winery-border。",
+      "props": [
+        {
+          "name": "spacing",
+          "type": "boolean",
+          "default": "true",
+          "description": "是否附加区块距"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-layout-section-gap",
+          "description": "区块间距"
+        }
+      ],
+      "usage": "<Divider />\n<Divider spacing={false} />",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "hairline-card",
+      "title": "HairlineCard",
+      "category": "数据展示",
+      "description": "发丝卡片：图片 + 标题 + meta + 正文插槽。无阴影无圆角。",
+      "designNotes": "顶部 1px /10 线，hover 加深 /40（500ms）；图片 1→1.02 慢速放大（600ms motion-media）。",
+      "props": [
+        {
+          "name": "image",
+          "type": "string",
+          "default": "—",
+          "description": "图片地址"
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "default": "''",
+          "description": "图片替代文本"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "—",
+          "description": "标题（heading 令牌）"
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "default": "—",
+          "description": "元信息行"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "正文插槽"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "正文内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-motion-media-duration",
+          "description": "媒体动效时长"
+        }
+      ],
+      "usage": "<HairlineCard image=\"cover.jpg\" imageAlt=\"示意图片\" title=\"第一期 · 米与墨\" meta=\"Editorial / Issue 01\">\n  <p>正文…</p>\n</HairlineCard>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "category": "数据展示",
+      "description": "标签徽章：1px 描边直角大写标签。",
+      "designNotes": "border-strong 描边；accent 变体陈玫色。",
+      "props": [
+        {
+          "name": "accent",
+          "type": "boolean",
+          "default": "false",
+          "description": "陈玫色变体"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "标签文字"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border-strong",
+          "description": "强边框色"
+        },
+        {
+          "name": "--winery-accent",
+          "description": "陈玫色"
+        }
+      ],
+      "usage": "<Badge>New Issue</Badge>\n<Badge accent>Archive</Badge>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "pull-quote",
+      "title": "PullQuote",
+      "category": "数据展示",
+      "description": "拉引：编辑风格的核心排印组件。",
+      "designNotes": "heading 字号衬线斜体；左 24px 缩进 + 2px 墨黑竖线；引号陈玫 1.5 倍（quoteScale）。",
+      "props": [
+        {
+          "name": "cite",
+          "type": "string",
+          "default": "—",
+          "description": "出处"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "引文"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "引文内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-accent",
+          "description": "陈玫色"
+        },
+        {
+          "name": "--winery-font-heading",
+          "description": "标题字体"
+        }
+      ],
+      "usage": "<PullQuote cite=\"WineryUI Philosophy\">风格不是画出来的，是约束出来的。</PullQuote>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "text-field",
+      "title": "TextField",
+      "category": "数据录入",
+      "description": "原生文本输入：可见标签、提示/错误关联与稳定实例ID。",
+      "designNotes": "输入底线使用text-secondary；控制文字16px、最小高度44px；错误优先并同步aria-describedby。",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode（建议非空string）",
+          "default": "undefined",
+          "description": "truthy才生成label；htmlFor指向当前inputId。无可见label时调用方必须提供aria-label或有效aria-labelledby。"
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode（建议string）",
+          "default": "undefined",
+          "description": "error为falsy且hint为truthy时显示，生成{id}-hint。"
+        },
+        {
+          "name": "error",
+          "type": "ReactNode（建议string）",
+          "default": "undefined",
+          "description": "truthy优先于hint，立即显示{id}-error并强制aria-invalid=true；不是校验函数。"
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "default": "wui-field- + useId()（id为null/undefined时）",
+          "description": "显式id更新时标签和描述ID随之更新；自动ID不因label改变而改变。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false,
+          "description": "同时设置原生required与aria-required；false时ARIA省略。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "同时设置原生disabled、ARIA和包装禁用类；原生表单规则排除disabled控件。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "追加到input的wui-text-field__input，不是外层div。"
+        },
+        {
+          "name": "onFocus",
+          "type": "(event: React.FocusEvent<HTMLInputElement>) => void",
+          "default": "undefined",
+          "description": "先将内部focused设true，再调用外部handler。"
+        },
+        {
+          "name": "onBlur",
+          "type": "(event: React.FocusEvent<HTMLInputElement>) => void",
+          "default": "undefined",
+          "description": "先将内部focused设false，再调用外部handler。"
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string | undefined",
+          "default": "仅当前hint/error ID，或undefined",
+          "description": "外部ID列表排在前，追加当前消息ID并按空白拆分去重；调用方负责外部ID真实存在。"
+        },
+        {
+          "name": "aria-invalid",
+          "type": "原生aria-invalid值",
+          "default": "error为truthy时true，否则沿用调用方值",
+          "description": "有error不能由外部false覆盖；无error时保留调用方原生ARIA取值。"
+        },
+        {
+          "name": "value",
+          "type": "原生input受控value",
+          "default": "undefined",
+          "description": "经rest透传；组件不存储输入文字，通常与onChange配对。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "原生input非受控defaultValue",
+          "default": "undefined",
+          "description": "经rest透传；不要同时使用value来混合所有权。"
+        },
+        {
+          "name": "onChange",
+          "type": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+          "default": "undefined",
+          "description": "原样透传，输入值从event.target.value读取；没有(value)回调API。"
+        },
+        {
+          "name": "type",
+          "type": "原生input type",
+          "default": "组件不设；浏览器默认text",
+          "description": "受原生类型语义约束；不要借此改造成checkbox/switch等已有专用组件。"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "组件不设；原生默认false",
+          "description": "保留原生只读能力，与disabled不是同一状态。"
+        },
+        {
+          "name": "ref",
+          "type": "React 19 ref<HTMLInputElement>",
+          "default": "undefined",
+          "description": "经rest直达原生input，不是外层div。"
+        },
+        {
+          "name": "...rest",
+          "type": "其余原生input属性与React DOM事件",
+          "default": "未提供",
+          "description": "包括name/form/placeholder/autoComplete/min/max/minLength/maxLength/pattern/inputMode/size/aria-label/aria-labelledby/data-*/style/tabIndex及onInput等。之后绑定的id、className、required、disabled、aria-invalid/describedby/required/disabled、focus/blur按上述契约处理。size仅是原生input字符宽度属性，不是视觉大小变体；没有status/clearable/rows组件prop。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "params": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+          "description": "原生输入事件透传；调用方更新value，组件不发送纯字符串。"
+        },
+        {
+          "name": "onFocus / onBlur",
+          "params": "(event: React.FocusEvent<HTMLInputElement>) => void",
+          "description": "与内部focused状态合并，外部回调不替换内部处理；焦点可见性另由共享CSS提供。"
+        },
+        {
+          "name": "其他原生事件",
+          "params": "对应React input事件，如onInput(event: React.FormEvent<HTMLInputElement>)、onKeyDown(event: React.KeyboardEvent<HTMLInputElement>)",
+          "description": "不自动执行校验、提交或阻止冒泡。"
+        }
+      ],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-layout-base-unit",
+          "description": "间距、padding和最小高度"
+        },
+        {
+          "name": "--winery-font-body",
+          "description": "标签/input/说明字体"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "description": "标签/input字号"
+        },
+        {
+          "name": "--winery-text-body-lg-line-height",
+          "description": "标签/input行高"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "description": "标签字重"
+        },
+        {
+          "name": "--winery-text",
+          "description": "label/input/hint文字、placeholder（opacity 0.7）与焦点底线"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "description": "默认输入底线"
+        },
+        {
+          "name": "--winery-focus",
+          "description": "键盘轮廓；CSS有text回退"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "错误底线/文字"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "description": "hint/error字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "description": "hint/error行高"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "description": "底线颜色transition；减少动画时none"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "description": "底线颜色transition缓动"
+        },
+        {
+          "name": "--winery-success",
+          "description": "CSS补充success类引用；没有对应公开prop，不应由AI自动使用"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "description": "CSS补充small类引用；当前tokens文件未定义，不作为可用公开定制承诺"
+        }
+      ],
+      "usage": "<TextField label=\"Email\" placeholder=\"you@example.com\" hint=\"底部 1px 发丝线\" />\n<TextField label=\"Password\" type=\"password\" error=\"必填\" />",
+      "apiPlatform": "react",
+      "reviewStatus": "core-contract-reviewed",
+      "aiContracts": {
+        "react": "ai/contracts/react-core.json#component.text-field",
+        "vue": "ai/contracts/vue-core.json#component.text-field"
+      }
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "category": "数据录入",
+      "description": "多行文本输入：与 TextField 同配方。",
+      "designNotes": "resize vertical；min-height = base-unit×10；hint/error 态同 TextField。",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "—",
+          "description": "字段标签"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "—",
+          "description": "提示文本"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "default": "—",
+          "description": "错误文本"
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "default": "4",
+          "description": "行数"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "—",
+          "description": "关联 label"
+        },
+        {
+          "name": "...rest",
+          "type": "textarea 原生属性",
+          "default": "—",
+          "description": "placeholder 等"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "危险色"
+        }
+      ],
+      "usage": "<Textarea label=\"Message\" placeholder=\"写点什么…\" rows={3} />",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "category": "数据录入",
+      "description": "复选框：16px 直角方框，原生 :checked 驱动。",
+      "designNotes": "勾选 = 墨黑填充 + 纸色对勾（::after rotate45 双 border）；focus-visible outline 2px；input 视觉隐藏保留可访问性。",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "—",
+          "description": "受控值"
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": "—",
+          "description": "非受控初值"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "—",
+          "description": "标签文字"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "—",
+          "description": "关联 label"
+        },
+        {
+          "name": "...rest",
+          "type": "input 原生属性",
+          "default": "—",
+          "description": "disabled 等"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "对比色"
+        }
+      ],
+      "usage": "<Checkbox label=\"订阅周刊\" defaultChecked />",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "category": "数据录入",
+      "description": "原生二态设置：受控父级值与非受控挂载初值明确分开。",
+      "designNotes": "原生表单默认重置后同步DOM/ARIA；尊重取消及动态form关联，不伪造change。滑块按现有反馈token位移，反色即时切换。",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean | undefined",
+          "default": "undefined",
+          "description": "只要不为undefined即受控；运行时归一为boolean，AI应传真正boolean而非null。"
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": false,
+          "description": "挂载时捕获；非受控reset恢复此初值，之后改此prop不改初值。"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode（建议非空string）",
+          "default": "undefined",
+          "description": "truthy时生成可见标签；无label必须提供原生aria-label/aria-labelledby。"
+        },
+        {
+          "name": "id",
+          "type": "string | undefined",
+          "default": "undefined",
+          "description": "传给原生input；本组件不自动生成id。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false,
+          "description": "原生required及aria-required；false时省略ARIA。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false,
+          "description": "原生disabled、aria-disabled与包装类一致；禁用点击不触发onChange。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "追加到input的wui-switch__input，不是外层label或track。"
+        },
+        {
+          "name": "onChange",
+          "type": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+          "default": "undefined",
+          "description": "非受控先更新inner，再调用；受控仅请求变化，父级不提交时checked保持props。"
+        },
+        {
+          "name": "ref",
+          "type": "React 19 ref<HTMLInputElement>",
+          "default": "undefined",
+          "description": "useImperativeHandle暴露实际input，卸载清空；不暴露自定义toggle方法。"
+        },
+        {
+          "name": "name / value / form",
+          "type": "原生checkbox属性",
+          "default": "组件不设（value未设时遵循原生checkbox默认）",
+          "description": "经rest透传；form可指向外部表单，value是表单提交值，不是checked。"
+        },
+        {
+          "name": "...rest",
+          "type": "其余原生input属性与React DOM事件",
+          "default": "未提供",
+          "description": "包括aria-label/aria-labelledby/data-*/style/tabIndex/onInput/onFocus/onBlur等；后绑定的ref/type=checkbox/role=switch/className/checked/disabled/required/id/aria-checked/aria-required/aria-disabled/onChange不能被rest覆盖。没有modelValue/v-model/children/indeterminate API。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "params": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+          "description": "读取event.target.checked作为请求值；不是onChange(boolean)。受控请求被拒绝时可见状态仍由checked决定。"
+        },
+        {
+          "name": "form.reset",
+          "params": "关联HTMLFormElement的原生reset事件（不是Switch prop）",
+          "description": "等待默认动作及全部取消机会；未取消时恢复初值或最新checked，不主动派发change；卸载后排队任务失效。"
+        },
+        {
+          "name": "其他原生事件",
+          "params": "对应React input DOM事件签名",
+          "description": "透传，不自动持久化设置或进行远端调用。"
+        }
+      ],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-layout-base-unit",
+          "description": "轨道宽×5/高×2.5、wrapper最小尺寸×5.5与label间距"
+        },
+        {
+          "name": "--winery-text",
+          "description": "描边、未选钮、选中轨道、焦点"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "选中钮"
+        },
+        {
+          "name": "--winery-font-body",
+          "description": "label字体"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "description": "label字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "description": "label字重"
+        },
+        {
+          "name": "--winery-text-body-lg-line-height",
+          "description": "label行高"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "description": "仅knob transform位移过渡时长；轨道/方钮颜色即时切换，reduce时none"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "description": "仅knob位移缓动"
+        }
+      ],
+      "usage": "<Switch label=\"深色模式预告\" />",
+      "apiPlatform": "react",
+      "reviewStatus": "core-contract-reviewed",
+      "aiContracts": {
+        "react": "ai/contracts/react-core.json#component.switch",
+        "vue": "ai/contracts/vue-core.json#component.switch"
+      }
+    },
+    {
+      "name": "radio",
+      "title": "Radio / RadioGroup",
+      "category": "数据录入",
+      "description": "单选框与单选组：16px 圆形，RadioGroup 经 context 下发 name。",
+      "designNotes": "选中 = 墨黑填充 + 6px 纸色圆点；RadioGroup vertical 变体；disabled → text-muted。",
+      "props": [
+        {
+          "name": "Radio.value",
+          "type": "string",
+          "default": "—",
+          "description": "选项值"
+        },
+        {
+          "name": "Radio.label",
+          "type": "string",
+          "default": "—",
+          "description": "选项文字"
+        },
+        {
+          "name": "Radio.checked / defaultChecked",
+          "type": "boolean",
+          "default": "—",
+          "description": "受控 / 非受控"
+        },
+        {
+          "name": "Radio.disabled",
+          "type": "boolean",
+          "default": "—",
+          "description": "禁用"
+        },
+        {
+          "name": "RadioGroup.name",
+          "type": "string",
+          "default": "—",
+          "description": "组名（context 下发）"
+        },
+        {
+          "name": "RadioGroup.vertical",
+          "type": "boolean",
+          "default": "—",
+          "description": "纵排"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "description": "对比色"
+        }
+      ],
+      "usage": "<RadioGroup name=\"tier\">\n  <Radio value=\"daily\" label=\"每日\" />\n  <Radio value=\"weekly\" label=\"每周\" defaultChecked />\n</RadioGroup>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "category": "数据录入",
+      "description": "下拉选择：触发器底部发丝线，菜单发丝描边直角。",
+      "designNotes": "hover 触发器线加深；option hover = surface-alt、选中 = weight 500；外点 / Escape 关闭；role=listbox/option。",
+      "props": [
+        {
+          "name": "options",
+          "type": "{ value, label }[]",
+          "default": "[]",
+          "description": "选项列表"
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "default": "—",
+          "description": "受控 / 非受控"
+        },
+        {
+          "name": "onChange",
+          "type": "(value) => void",
+          "default": "—",
+          "description": "变更回调"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'请选择'",
+          "description": "占位文本"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "—",
+          "description": "字段标签"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "params": "(value: string) => void",
+          "description": "选项变更时触发"
+        }
+      ],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "description": "替代表面色"
+        }
+      ],
+      "usage": "<Select label=\"栏目\" placeholder=\"选择栏目\" defaultValue=\"design\"\n  options={[{ value: \"design\", label: \"设计\" }, { value: \"code\", label: \"工程\" }]} />",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "category": "反馈",
+      "description": "内联告警：发丝边框 + 左 2px 语义色条。",
+      "designNotes": "标题 = label 令牌大写；正文 text-secondary；背景 surface-alt；danger 变体 role=\"alert\"。",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'info' | 'success' | 'warning' | 'danger'",
+          "default": "'info'",
+          "description": "语义变体"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "—",
+          "description": "标题"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "正文"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "正文内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "description": "替代表面色"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "危险色"
+        },
+        {
+          "name": "--winery-success",
+          "description": "成功色"
+        },
+        {
+          "name": "--winery-warning",
+          "description": "警告色"
+        }
+      ],
+      "usage": "<Alert title=\"Heads Up\">发丝边框 + 2px 色条。</Alert>\n<Alert variant=\"success\" title=\"Success\">成功色条。</Alert>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "category": "反馈",
+      "description": "进度条：发丝轨道 + 墨黑填充。",
+      "designNotes": "轨道 1×base-unit 高、--winery-border 色；填充 width 过渡 motion-surface；role=progressbar + aria-*；meta 行 label + 百分比。",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "0",
+          "description": "当前值"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100",
+          "description": "最大值"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "—",
+          "description": "标签"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": "显示百分比"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-text",
+          "description": "主文字色"
+        },
+        {
+          "name": "--winery-motion-surface-duration",
+          "description": "表面动效时长"
+        }
+      ],
+      "usage": "<Progress value={72} label=\"施工进度\" showValue />",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "category": "反馈",
+      "description": "骨架屏占位：surface-alt 块 + 脉冲。",
+      "designNotes": "opacity 1→0.55 脉冲 1.6s ease-in-out；text / title / circle 三变体；prefers-reduced-motion 降级为静态。",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'text' | 'title' | 'circle'",
+          "default": "'text'",
+          "description": "形态变体"
+        },
+        {
+          "name": "width",
+          "type": "string|number",
+          "default": "—",
+          "description": "自定义宽"
+        },
+        {
+          "name": "height",
+          "type": "string|number",
+          "default": "—",
+          "description": "自定义高"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-surface-alt",
+          "description": "替代表面色"
+        }
+      ],
+      "usage": "<Skeleton variant=\"title\" />\n<Skeleton variant=\"text\" />\n<Skeleton variant=\"circle\" />",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "category": "反馈",
+      "description": "文字提示：触发器上方发丝描边浮层。",
+      "designNotes": "opacity 0→1，160ms（motion-status）；hover / focus-within 触发；8px rotate45 方块箭头；reduced-motion 降级。",
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "default": "—",
+          "description": "提示文字"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "触发器"
+        },
+        {
+          "name": "...rest",
+          "type": "span 原生属性",
+          "default": "—",
+          "description": "透传"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "触发器内容"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border",
+          "description": "边框色"
+        },
+        {
+          "name": "--winery-motion-status-duration",
+          "description": "状态动效时长"
+        }
+      ],
+      "usage": "<Tooltip content=\"发丝描边浮层，hover 浮现\">\n  <Button variant=\"outline\">悬停</Button>\n</Tooltip>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "modal",
+      "title": "Modal",
+      "category": "反馈",
+      "description": "受控对话框：明确标题、关闭请求、键盘闭环和焦点恢复。",
+      "designNotes": "当前实现即时可见，没有启用fade/rise或透明入场。React footer可用ReactNode；Vue交互底部使用#footer。",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "undefined（按关闭分支返回null；无JS默认赋值）",
+          "description": "truthy挂载ModalSurface，关闭即卸载；AI应传真正boolean。"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode（建议非空string）",
+          "default": "undefined",
+          "description": "truthy时以useId关联标题；否则dialog退回aria-label='对话框'。不能依赖有意义的自动标题。"
+        },
+        {
+          "name": "onDismiss",
+          "type": "(event?: React.MouseEvent<HTMLButtonElement | HTMLDivElement>) => void",
+          "default": "undefined",
+          "description": "Escape调用无参数；关闭按钮与遮罩点击传入对应React鼠标事件。回调不自动改open，也不等待Promise。"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "default": "undefined",
+          "description": "truthy时渲染右对齐footer容器；是内容，不是render函数或内置确认按钮配置。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "description": "truthy时生成body容器；纯0/空字符串不会按普通正文渲染。"
+        },
+        {
+          "name": "原生属性透传边界",
+          "type": "不支持...rest",
+          "default": "未定义属性被忽略",
+          "description": "className/style/id/ref/aria-label/aria-describedby/onClose/width/portalContainer等不会透传到dialog；没有imperative ref API。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onDismiss",
+          "params": "Escape: () => void；close/backdrop: (event: React.MouseEvent) => void",
+          "description": "只有顶层标记dialog响应未被defaultPrevented的Escape；按钮/遮罩触发关闭请求，正文点击stopPropagation；未改变open仍保持打开。"
+        },
+        {
+          "name": "焦点生命周期（内部）",
+          "params": "无公开回调prop",
+          "description": "打开时选择首个有效可Tab元素（通常关闭按钮），否则dialog自身；Tab/Shift+Tab圈定；非顶层dialog不抢焦点；关闭时在条件允许且打开者仍连接时恢复。"
+        }
+      ],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-layout-base-unit",
+          "description": "overlay padding×4、dialog padding×3/max-width×48/max-height扣×8、close最小尺寸×5.5；480px以下overlay padding×2/max-height扣×4"
+        },
+        {
+          "name": "--winery-surface",
+          "description": "dialog背景"
+        },
+        {
+          "name": "--winery-border-strong",
+          "description": "dialog边界"
+        },
+        {
+          "name": "--winery-font-display",
+          "description": "标题字体"
+        },
+        {
+          "name": "--winery-text-heading-size",
+          "description": "标题字号"
+        },
+        {
+          "name": "--winery-text-heading-weight",
+          "description": "标题字重"
+        },
+        {
+          "name": "--winery-text-heading-line-height",
+          "description": "标题行高"
+        },
+        {
+          "name": "--winery-text",
+          "description": "标题与关闭按钮焦点/hover文字"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "description": "关闭按钮默认色与正文色"
+        },
+        {
+          "name": "--winery-font-body",
+          "description": "关闭按钮字体；modal.css正文没有单独声明font-family"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "description": "关闭按钮字号"
+        },
+        {
+          "name": "--winery-text-body-lg-line-height",
+          "description": "关闭按钮行高"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "description": "正文区域字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "description": "正文区域行高"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "description": "仅关闭按钮颜色transition，不是dialog入场动画"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "description": "关闭按钮颜色transition缓动"
+        }
+      ],
+      "usage": "<Modal open={open} title=\"确认发布\" onDismiss={() => setOpen(false)}\n  footer={<Button onClick={() => setOpen(false)}>确认</Button>}>\n  正文…\n</Modal>",
+      "apiPlatform": "react",
+      "reviewStatus": "core-contract-reviewed",
+      "aiContracts": {
+        "react": "ai/contracts/react-core.json#component.modal",
+        "vue": "ai/contracts/vue-core.json#component.modal"
+      }
+    },
+    {
+      "name": "message",
+      "title": "Message",
+      "category": "反馈",
+      "description": "吐司消息：顶部居中，左 2px 语义色。",
+      "designNotes": "slide-in（translate(-50%,-8px)→0）；type = success/warning/danger；autoClose 定时器 + onDone 回调（0 = 常显）。",
+      "props": [
+        {
+          "name": "type",
+          "type": "'success' | 'warning' | 'danger'",
+          "default": "—",
+          "description": "语义色（缺省墨黑）"
+        },
+        {
+          "name": "autoClose",
+          "type": "number",
+          "default": "3000",
+          "description": "自动关闭毫秒（0 = 常显）"
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "default": "—",
+          "description": "关闭回调"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "消息文字"
+        }
+      ],
+      "events": [
+        {
+          "name": "onDone",
+          "params": "() => void",
+          "description": "自动关闭时触发"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "description": "消息文字"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-success",
+          "description": "成功色"
+        },
+        {
+          "name": "--winery-warning",
+          "description": "警告色"
+        },
+        {
+          "name": "--winery-danger",
+          "description": "危险色"
+        }
+      ],
+      "usage": "<Message type=\"success\" autoClose={3000} onDone={() => setMsg(null)}>已发布</Message>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "category": "导航",
+      "description": "同上下文页签：键盘选择、禁用跳过、关联面板与单一roving tabindex。",
+      "designNotes": "操作文字16px；激活下划线随选中状态即时出现。React panel可用ReactNode；Vue panel为文本，无#panel插槽。",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "Array<{value: string | number, label: ReactNode, panel?: ReactNode, disabled?: boolean}>",
+          "default": [],
+          "description": "源码未做值类型/唯一性运行时校验；此契约限制AI使用稳定、唯一string/number。不要传null数组。"
+        },
+        {
+          "name": "tabs[].value",
+          "type": "string | number（契约限定）",
+          "default": "每项必需",
+          "description": "严格相等匹配；参与类型+字符串编码的ID和React key。重复值、对象值与不稳定值不安全。"
+        },
+        {
+          "name": "tabs[].label",
+          "type": "ReactNode",
+          "default": "每项应提供",
+          "description": "渲染在原生button内，禁止嵌套其它交互控件。"
+        },
+        {
+          "name": "tabs[].panel",
+          "type": "ReactNode | undefined",
+          "default": "undefined",
+          "description": "undefined不生成panel和aria-controls；null仍生成空panel容器。仅激活项渲染内容，非激活项容器hidden且内容为null。"
+        },
+        {
+          "name": "tabs[].disabled",
+          "type": "boolean",
+          "default": "未传时按false",
+          "description": "原生disabled、aria-disabled、tabIndex=-1，键盘跳过。"
+        },
+        {
+          "name": "value",
+          "type": "string | number | undefined",
+          "default": "undefined",
+          "description": "存在即受控；不可用值不会自动选中第一项，仅保留首个启用项的键盘入口。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | number | undefined",
+          "default": "首个启用项value（defaultValue为null/undefined时）",
+          "description": "只初始化inner；初始化值不可用时显示回退到首个启用项。"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string | number) => void",
+          "default": "undefined",
+          "description": "每次有效pick调用；只传value，不传DOM event。点击当前项也可能再次调用，不保证仅在值变化时通知。"
+        },
+        {
+          "name": "aria-label",
+          "type": "string | undefined",
+          "default": "标签页",
+          "description": "仅用于tablist；aria-labelledby truthy时被抑制。"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string | undefined",
+          "default": "undefined",
+          "description": "仅用于tablist；truthy时优先于aria-label，调用方负责ID存在。"
+        },
+        {
+          "name": "原生属性透传边界",
+          "type": "不支持...rest",
+          "default": "未定义属性被忽略",
+          "description": "className/style/id/ref/onKeyDown/orientation/activationMode/children不会透传。每项也没有自定义button事件或属性透传。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "params": "(value: string | number) => void",
+          "description": "点击启用项及ArrowLeft/Right/Home/End自动pick调用；受控时先请求，父级value未变则选中面板不变。没有DOM event参数。"
+        },
+        {
+          "name": "键盘导航（内部）",
+          "params": "原生button keydown，固定horizontal自动激活",
+          "description": "Left/Right循环启用项、Home/End到首尾，聚焦后pick；忽略defaultPrevented及alt/ctrl/meta组合，不单独忽略shift。不处理Up/Down/Tab；空或全禁用无操作。"
+        }
+      ],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-layout-base-unit",
+          "description": "间距、padding与tab最小高度"
+        },
+        {
+          "name": "--winery-border",
+          "description": "tablist发丝底边"
+        },
+        {
+          "name": "--winery-font-body",
+          "description": "root字体继承；tab button选择器未单独声明font-family"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "description": "tab字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "description": "tab字重"
+        },
+        {
+          "name": "--winery-text-body-lg-line-height",
+          "description": "tab行高"
+        },
+        {
+          "name": "--winery-text",
+          "description": "tab/panel文字、active边和焦点"
+        },
+        {
+          "name": "--winery-text-muted",
+          "description": "disabled文字"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "description": "panel字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "description": "panel行高"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "description": "CSS补充small类引用；当前tokens未定义且无公开size prop"
+        }
+      ],
+      "usage": "<Tabs defaultValue=\"design\" tabs={[{ value: \"design\", label: \"设计\", panel: \"…\" }]} />",
+      "apiPlatform": "react",
+      "reviewStatus": "core-contract-reviewed",
+      "aiContracts": {
+        "react": "ai/contracts/react-core.json#component.tabs",
+        "vue": "ai/contracts/vue-core.json#component.tabs"
+      }
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "category": "反馈",
+      "description": "空状态：发丝圆环 + 说明 + 可选动作。",
+      "designNotes": "圆环 10u 直径 border-strong + ::after 4u×1px 墨线；desc = text-secondary；children 为动作插槽。",
+      "props": [
+        {
+          "name": "description",
+          "type": "string",
+          "default": "—",
+          "description": "说明文字"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "—",
+          "description": "动作插槽"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "动作插槽"
+        }
+      ],
+      "cssVariables": [
+        {
+          "name": "--winery-border-strong",
+          "description": "强边框色"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "description": "次要文字色"
+        }
+      ],
+      "usage": "<Empty description=\"暂无数据\">\n  <Button>新建条目</Button>\n</Empty>",
+      "reviewStatus": "legacy-awaiting-review"
+    },
+    {
+      "name": "icon",
+      "title": "Icon",
+      "category": "通用",
+      "description": "细线图标集：16 个描边图标，方端点直角接合，继承文字色。",
+      "designNotes": "stroke = currentColor；strokeWidth 1.5；strokeLinecap square + linejoin miter——无圆角；viewBox 24；size 属性单位 px。",
+      "props": [
+        {
+          "name": "name",
+          "type": "图标名（16 种）",
+          "default": "—",
+          "description": "必填；见 docs 画廊"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "20",
+          "description": "尺寸（px）"
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "default": "1.5",
+          "description": "描边宽度"
+        },
+        {
+          "name": "...rest",
+          "type": "svg 原生属性",
+          "default": "—",
+          "description": "透传"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "cssVariables": [
+        {
+          "name": "--winery-text",
+          "description": "主文字色（继承）"
+        }
+      ],
+      "usage": "<Icon name=\"arrow-right\" size={20} />",
+      "reviewStatus": "legacy-awaiting-review"
+    }
+  ]
+}

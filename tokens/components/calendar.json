@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "component": "Calendar",
+    "source": "components/css/calendar.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-calendar-cell-size": "calc(var(--winery-layout-base-unit) * 4.5)",
+    "--wui-calendar-day-border": "calc(var(--winery-layout-base-unit) * 0.125) solid transparent"
+  },
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-accent-contrast",
+    "--winery-border",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-label-size",
+    "--winery-text-label-weight",
+    "--winery-text-muted",
+    "--winery-text-secondary"
+  ]
+}

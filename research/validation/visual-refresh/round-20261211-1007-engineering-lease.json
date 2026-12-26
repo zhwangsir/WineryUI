@@ -1,0 +1,69 @@
+{
+  "registeredAt": "2026-12-11T10:11:59+08:00",
+  "authority": "Main授权限定React文档搜索本身，先真实DOM RED后最小修改；不是已确认回归或WCAG违规",
+  "owner": "react-docs-search-escape-validation",
+  "scope": [
+    "非空React文档搜索Escape清空并保持/回到输入焦点",
+    "保留空值、输入法、已消费事件、其他键和核心预览行为",
+    "增强原搜索恢复用例；有行为RED才改运行源并同步来源闭包"
+  ],
+  "runtimeModificationConditionalOnBehaviorRed": true,
+  "reference": {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing",
+    "reading": "Main本轮完整实读；React SyntheticKeyboardEvent接口由Main定向读取本地React源核对",
+    "boundary": "isComposing为compositionstart至compositionend之间的原生事件标志；Safari部分支持，单flag或229模拟不等于全浏览器/实机IME验证。React处理器使用nativeEvent标志，不依赖未列出的合成字段。",
+    "behaviorAuthority": "本轮用户验收要求补齐/有界增强，不从缺少处理器推导WCAG违规或已知浏览器回归",
+    "imeCompatibilitySource": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event",
+      "reading": "Main定向实读keydown events with IME段",
+      "boundary": "compositionstart/end与首末keydown时序可能错位；isComposing或已废弃keyCode229仅保护已标记组合态，不证明实际IME或跨浏览器通过"
+    }
+  },
+  "before": {
+    "showcase/src/Docs.jsx": {
+      "sha256": "5c1469be5f1421acc856c4962ca3dadbb7611576c1571d6aa2896a21f663ecb9",
+      "backup": "research/validation/visual-refresh/round-20261211-1007-before-showcase__src__Docs.jsx.snapshot"
+    },
+    "tests/core-docs.test.jsx": {
+      "sha256": "46d019ef9f1e9ba164e9447a3dff1ddfcab7f626b8f92d7194a894763257bc64",
+      "backup": "research/validation/visual-refresh/round-20261211-1007-before-tests__core-docs.test.jsx.snapshot"
+    },
+    "docs/ai/contracts/react-core.json": {
+      "sha256": "e661e9f22faeab757257bc16ce6ba3cd870f920f1bc8fb2b6f09908c9c2180e6",
+      "backup": "research/validation/visual-refresh/round-20261211-1007-before-docs__ai__contracts__react-core.json.snapshot"
+    },
+    "docs/ai/verification.json": {
+      "sha256": "501713d9f4d7f0914e27ede7c4eb22f7f8468d905447e4801049a371bb325740",
+      "backup": "research/validation/visual-refresh/round-20261211-1007-before-docs__ai__verification.json.snapshot"
+    },
+    "research/validation/results.json": {
+      "sha256": "388360c83932c777a4efd0d84183034c1afdb33a9447c2eaeb215922b4f3d11f",
+      "backup": "research/validation/visual-refresh/round-20261211-1007-before-research__validation__results.json.snapshot"
+    }
+  },
+  "traces": [
+    {
+      "number": 1,
+      "input": "聚焦React目录查找组件输入→非空查询→Escape",
+      "observable": "值清空、22目录恢复、焦点留输入，hash与details开关不变",
+      "distinctFault": "缺少搜索Escape清空路径"
+    },
+    {
+      "number": 2,
+      "input": "空值Escape；非空输入法/isComposing或229、已消费Escape、其他键；核心预览内Escape",
+      "observable": "不清空非空状态、不抢焦、不额外消费事件，核心预览和导航不变",
+      "distinctFault": "过宽键盘拦截或干扰输入法/其他控件"
+    }
+  ],
+  "testPolicy": "仅增强原用例，不增加数量；程序化DOM KeyboardEvent不证明真实原生键盘/IME或浏览器",
+  "exclusions": [
+    "不改TextField接口",
+    "不重做React清空还焦/Vue目录Escape",
+    "不扩展目录关闭/全局键盘",
+    "不新增依赖/CSS/tokens或GUI/MCP动作"
+  ],
+  "releaseBefore": "2026-12-11T10:37:00+08:00",
+  "redConfirmedAt": "2026-12-11T10:14:50+08:00",
+  "redEvidence": "round-20261211-1007-search-red-execution.json",
+  "sourceModificationConditionMet": true
+}

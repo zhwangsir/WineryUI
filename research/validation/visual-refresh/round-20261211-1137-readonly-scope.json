@@ -1,0 +1,26 @@
+{
+  "registeredAt": "2026-12-11T11:40:52+08:00",
+  "scope": "首页工作台示例模式切换的原生键盘可达性与选中状态一致性",
+  "status": "readonly-review-pending",
+  "targets": [
+    "showcase/src/App.jsx",
+    "tests/home.test.jsx",
+    "实际所调用控件，仅必要callee"
+  ],
+  "question": "原生控件/角色、onClick或必要键盘处理、选中状态与可见内容是否存在可达矛盾",
+  "authority": "既有首页真实工作台与明确交互反馈要求；不新增快捷键、导航或新模式",
+  "rule": "静态缺额外快捷键不构成缺陷；没有安全新反例就只读阻塞收口，不扩散其他候选",
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "excluded": [
+    "复制",
+    "Escape",
+    "编码hash",
+    "404",
+    "MCP",
+    "inert",
+    "视觉大改"
+  ],
+  "limits": "源码/既有测试只读不等于本轮运行、原生键盘或视觉验收"
+}

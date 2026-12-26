@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "component": "Table",
+    "source": "components/css/table.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-border-strong",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-motion-feedback-duration",
+    "--winery-motion-feedback-easing",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-label-size",
+    "--winery-text-label-weight",
+    "--winery-text-muted",
+    "--winery-text-secondary"
+  ]
+}

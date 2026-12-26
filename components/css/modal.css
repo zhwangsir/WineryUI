@@ -1,4 +1,4 @@
-/* WineryUI · Modal — 墨色半透遮罩 + 发丝描边直角对话框：淡入 + 上浮 8px。令牌驱动，生态无关。 */
+/* WineryUI · Modal — Product Studio圆角表面与清晰遮罩。重要内容即时可读，两端共享配方。 */
 .wui-modal {
   position: fixed;
   inset: 0;
@@ -8,10 +8,12 @@
   justify-content: center;
   padding: calc(var(--winery-layout-base-unit) * 4);
   background: rgba(28, 28, 28, 0.4);
-  animation: wui-modal-fade var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
 }
 
 .wui-modal__dialog {
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--winery-layout-base-unit) * 8);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: calc(var(--winery-layout-base-unit) * 3);
@@ -19,8 +21,9 @@
   max-width: calc(var(--winery-layout-base-unit) * 48);
   padding: calc(var(--winery-layout-base-unit) * 3);
   background: var(--winery-surface);
-  border: 1px solid var(--winery-border-strong);
-  animation: wui-modal-rise var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  box-shadow: var(--winery-shadow-overlay);
 }
 
 .wui-modal__head {
@@ -32,24 +35,31 @@
 
 .wui-modal__title {
   font-family: var(--winery-font-display);
-  font-size: var(--winery-text-heading-size);
+  font-size: var(--winery-text-subheading-size);
   font-weight: var(--winery-text-heading-weight);
   line-height: var(--winery-text-heading-line-height);
   color: var(--winery-text);
 }
 
 .wui-modal__close {
+  box-sizing: border-box;
+  min-width: calc(var(--winery-layout-base-unit) * 5.5);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  flex-shrink: 0;
   background: transparent;
   border: none;
   cursor: pointer;
+  font-family: var(--winery-font-body);
   font-size: var(--winery-text-body-lg-size);
-  line-height: 1;
+  line-height: var(--winery-text-body-lg-line-height);
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--winery-text-secondary);
   transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
 .wui-modal__close:hover { color: var(--winery-text); }
-.wui-modal__close:focus-visible { outline: 2px solid var(--winery-text); outline-offset: 2px; }
+.wui-modal__close:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
 
 .wui-modal__body {
   font-size: var(--winery-text-body-size);
@@ -59,6 +69,7 @@
 
 .wui-modal__foot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: calc(var(--winery-layout-base-unit) * 2);
 }
@@ -71,6 +82,11 @@
 @keyframes wui-modal-rise {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .wui-modal { padding: calc(var(--winery-layout-base-unit) * 2); }
+  .wui-modal__dialog { max-height: calc(100dvh - var(--winery-layout-base-unit) * 4); }
 }
 
 @media (prefers-reduced-motion: reduce) {

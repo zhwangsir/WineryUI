@@ -1,0 +1,18 @@
+
+/* Additional upload.css polish */
+.wui-upload--large {
+  padding: calc(var(--winery-layout-base-unit) * 4);
+}
+
+.wui-upload--small {
+  padding: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-upload--dashed {
+  border-style: dashed;
+}
+
+.wui-upload--drag-over {
+  border-color: var(--winery-accent);
+  background: var(--winery-surface-hover);
+}

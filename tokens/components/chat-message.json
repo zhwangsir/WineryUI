@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "component": "ChatMessage",
+    "source": "components/css/chat-message.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-chat-message-gap": "calc(var(--winery-layout-base-unit) * 1.5)",
+    "--wui-chat-message-padding": "calc(var(--winery-layout-base-unit) * 1.5)",
+    "--wui-chat-message-avatar-size": "calc(var(--winery-layout-base-unit) * 4)"
+  },
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-accent-contrast",
+    "--winery-border",
+    "--winery-danger",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-success",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-family",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-line-height",
+    "--winery-text-caption-size",
+    "--winery-text-label-weight",
+    "--winery-text-muted",
+    "--winery-text-secondary"
+  ]
+}

@@ -1,0 +1,1938 @@
+{
+  "checkedAt": "2026-12-11T10:25:42+08:00",
+  "indexRevision": "584ff735cfc556a46c3499cc8dcc80f4babf8772af7e31c476e6934ac0d5c572",
+  "checks": 241,
+  "canonicalSources": 194,
+  "directAssets": 41,
+  "records": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 2293,
+      "sha256": "0b201eec5e427ba9dc15c1f145e1c04f03b2fa0a3a4f9387f3a588e8473b341f",
+      "contentType": "text/html",
+      "matches": "showcase/dist/index.html"
+    },
+    {
+      "route": "/docs.html",
+      "status": 200,
+      "bytes": 4509,
+      "sha256": "4e4e24ba5bf1289eb466f5f6cc3e6156bb1f0f5a6642c2de252076ef4df6931c",
+      "contentType": "text/html;charset=utf-8",
+      "matches": "showcase/dist/docs.html"
+    },
+    {
+      "route": "/vue.html",
+      "status": 200,
+      "bytes": 2170,
+      "sha256": "e0815e98f2fc99faf3ee61e9ea6393a3689b17f46ae4c26cb09e92a1aa6afc77",
+      "contentType": "text/html;charset=utf-8",
+      "matches": "showcase/dist/vue.html"
+    },
+    {
+      "route": "/assets/ErrorBoundary-DPz_WykM.js",
+      "status": 200,
+      "bytes": 719,
+      "sha256": "3e2a00f3c9b39492c6dea3659fcbcd1f5029e71e38156d3f25336619457dcae4",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/ErrorBoundary-DPz_WykM.js"
+    },
+    {
+      "route": "/assets/Sidebar-BBqkKcxA.js",
+      "status": 200,
+      "bytes": 43320,
+      "sha256": "d741bd515117046f927164084c70f5094f0728dc0177585d267de0ca146cd468",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/Sidebar-BBqkKcxA.js"
+    },
+    {
+      "route": "/assets/badge-DXGLLv7b.css",
+      "status": 200,
+      "bytes": 1011,
+      "sha256": "4bc4d8049699755c3fcca3baf5ce28ca813d451f2121aa1b3b1f0c52720d07c3",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/badge-DXGLLv7b.css"
+    },
+    {
+      "route": "/assets/button-B4yRInqO.css",
+      "status": 200,
+      "bytes": 8995,
+      "sha256": "4eb96b1df34e1aa1b839e4b2eb0531849b3f9a975699b556064a5af4db625016",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/button-B4yRInqO.css"
+    },
+    {
+      "route": "/assets/button-DOSIdH0d.js",
+      "status": 200,
+      "bytes": 223525,
+      "sha256": "fea225f37aa4f0624f6a9798f46f7e0b16ca2216113f7a9c86af2aace26f9096",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/button-DOSIdH0d.js"
+    },
+    {
+      "route": "/assets/checkbox-C8r8jhnV.css",
+      "status": 200,
+      "bytes": 1589,
+      "sha256": "4b39e9726f0eb33b8cd1a05ce2b6b0fccbefedd82d5a402e2180432ac002ba46",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/checkbox-C8r8jhnV.css"
+    },
+    {
+      "route": "/assets/core-docs-BWQizvpe.css",
+      "status": 200,
+      "bytes": 4768,
+      "sha256": "c0e08f71ce91eee0252780470a83d4290b94906410679cbd690b14f76bcc4c5e",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/core-docs-BWQizvpe.css"
+    },
+    {
+      "route": "/assets/docs-7UOHkY9z.js",
+      "status": 200,
+      "bytes": 104986,
+      "sha256": "411f6d61c77cc4d3e67bb8a777c33ef318b386c636b47bc48ddfbee4259f2116",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/docs-7UOHkY9z.js"
+    },
+    {
+      "route": "/assets/docs-Gt6qUWyy.css",
+      "status": 200,
+      "bytes": 26366,
+      "sha256": "ec28568e2c79ae00b41c51237aceb6a02b37028a2c451883ac3498a985672901",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/docs-Gt6qUWyy.css"
+    },
+    {
+      "route": "/assets/empty-C47ITOba.js",
+      "status": 200,
+      "bytes": 405,
+      "sha256": "09c5c07c2258a57ec86d7a7ecd8fd2bb52c69770b3e3add0b15edb94c88dd4d7",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/empty-C47ITOba.js"
+    },
+    {
+      "route": "/assets/empty-CMWflURK.css",
+      "status": 200,
+      "bytes": 1086,
+      "sha256": "d7ff139502ac035bdd192346cf1438b6b4f77f9b789c22153ed0aaaed8def849",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/empty-CMWflURK.css"
+    },
+    {
+      "route": "/assets/hairline-card-Bj-wVaqp.css",
+      "status": 200,
+      "bytes": 1806,
+      "sha256": "b537434ab4b88524cd64d3eade8824f77e092cd85001bf3b022b98941f857ac1",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/hairline-card-Bj-wVaqp.css"
+    },
+    {
+      "route": "/assets/icon-Dg_7ZAwq.js",
+      "status": 200,
+      "bytes": 1090,
+      "sha256": "c1eec5e67b2d796e399b496c00927ac8f8faaf000497708bd6cbc886e8e2f0be",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/icon-Dg_7ZAwq.js"
+    },
+    {
+      "route": "/assets/icon-sjnmt5qa.css",
+      "status": 200,
+      "bytes": 287,
+      "sha256": "2db8b4d62e502b511c9e722f812a5f10ef773be5553b65313c2c01bf13f08db1",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/icon-sjnmt5qa.css"
+    },
+    {
+      "route": "/assets/index-Cg0FC_hM.css",
+      "status": 200,
+      "bytes": 13728,
+      "sha256": "117e1974ae4ff0bd67af47cd8a69c92c7f1c4930a218d651e516c6ef4e08109a",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/index-Cg0FC_hM.css"
+    },
+    {
+      "route": "/assets/index-DUdD_9jz.js",
+      "status": 200,
+      "bytes": 14361,
+      "sha256": "3d47c73683f8dc377887334816d2a50c48d8ac6ec1772a2bf87c0fec07e1657f",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/index-DUdD_9jz.js"
+    },
+    {
+      "route": "/assets/link-DQZERzX3.css",
+      "status": 200,
+      "bytes": 1083,
+      "sha256": "f43ad7aa0ac05f7c69820d73cb3627b5bbbbf26e2e31161ec2ec635ab6d60286",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/link-DQZERzX3.css"
+    },
+    {
+      "route": "/assets/message-BF6mYQCl.js",
+      "status": 200,
+      "bytes": 4859,
+      "sha256": "0563e463a516e8965b8211369f76d7db054027ca8e45e7feff95757cf3d3b789",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/message-BF6mYQCl.js"
+    },
+    {
+      "route": "/assets/message-CZ7IL5Q5.css",
+      "status": 200,
+      "bytes": 4219,
+      "sha256": "443b010b57831a53fe285c63385a37ebb3b5f11d5157f5dd00d17d2b3109ce08",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/message-CZ7IL5Q5.css"
+    },
+    {
+      "route": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+      "status": 200,
+      "bytes": 711,
+      "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/modulepreload-polyfill-B5Qt9EMX.js"
+    },
+    {
+      "route": "/assets/progress-CYiS0Ajj.css",
+      "status": 200,
+      "bytes": 2827,
+      "sha256": "b760a41bdfedd203f8bb21fdf9baaff4d3699ec5f395a7beba3c9b640b566491",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/progress-CYiS0Ajj.css"
+    },
+    {
+      "route": "/assets/progress-jchx23Om.js",
+      "status": 200,
+      "bytes": 2504,
+      "sha256": "93f61e7dfc3e9063752c49063877c01b25804416163919f45765063084f2d804",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/progress-jchx23Om.js"
+    },
+    {
+      "route": "/assets/proxy-Cn3UgYr3.js",
+      "status": 200,
+      "bytes": 101180,
+      "sha256": "ce566be0b12ab4205246efa4651d66d9bfc8fd565a3c784cba4006d8107de596",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/proxy-Cn3UgYr3.js"
+    },
+    {
+      "route": "/assets/section-label-CCQn5_Cg.js",
+      "status": 200,
+      "bytes": 182,
+      "sha256": "2042b06576d1a4a2b1caac2317f89e198408c2febad4a4cde0b40d403cd25c2f",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/section-label-CCQn5_Cg.js"
+    },
+    {
+      "route": "/assets/section-label-CVHQD9GN.css",
+      "status": 200,
+      "bytes": 777,
+      "sha256": "38e604c228d25e6e20d465a4a42e5328f109e62e524c36dcb8b82163987fd14f",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/section-label-CVHQD9GN.css"
+    },
+    {
+      "route": "/assets/select-BALUwSah.js",
+      "status": 200,
+      "bytes": 8647,
+      "sha256": "cc4ddea32b0a1dd9295beeeca2b3558ee9f37328ebd0b0e0a1bdd43fcd349dff",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/select-BALUwSah.js"
+    },
+    {
+      "route": "/assets/select-Mlmhtiz3.css",
+      "status": 200,
+      "bytes": 2415,
+      "sha256": "3e5e0446deb3ba6b861c4b2abbd58f5fe483b0ca73650a3382b777b499007838",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/select-Mlmhtiz3.css"
+    },
+    {
+      "route": "/assets/showcase-pEwSka0N.css",
+      "status": 200,
+      "bytes": 17936,
+      "sha256": "b024dc834eaa866db5ab33f3b332294e5b83e3bdbb30951245592c2fad41d8f1",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/showcase-pEwSka0N.css"
+    },
+    {
+      "route": "/assets/sidebar-CucmA6QK.css",
+      "status": 200,
+      "bytes": 4806,
+      "sha256": "bb95a638161a2cf615b68aa7396db956d6f12589e65aa0db0e18a848c57d2c4e",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/sidebar-CucmA6QK.css"
+    },
+    {
+      "route": "/assets/switch-B5RpjEC8.css",
+      "status": 200,
+      "bytes": 1901,
+      "sha256": "a2f2ae16c9c3f67db62dd83b881ec613cd51381cd40dc51c3ae339e83a3f08a2",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/switch-B5RpjEC8.css"
+    },
+    {
+      "route": "/assets/switch-DfjFUOlm.js",
+      "status": 200,
+      "bytes": 1332,
+      "sha256": "380a7b9c81b358017b9c640a26825f08c23adc11b6a0b77d96e321578acab86d",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/switch-DfjFUOlm.js"
+    },
+    {
+      "route": "/assets/tabs-BXcJ87JI.js",
+      "status": 200,
+      "bytes": 78051,
+      "sha256": "4b2c2cd2b4c814c0c89920ecdbfca65c28514330f1c719b0d7d120034068d850",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/tabs-BXcJ87JI.js"
+    },
+    {
+      "route": "/assets/tabs-BpUu10J8.css",
+      "status": 200,
+      "bytes": 4388,
+      "sha256": "09e4099da5e1ff22391a12e4de0450f98f6fca3ee56d4002faa21b8e17269312",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/tabs-BpUu10J8.css"
+    },
+    {
+      "route": "/assets/tabs-D2yW2dLp.js",
+      "status": 200,
+      "bytes": 4246,
+      "sha256": "e05645d6b8a2eb68c9c148b68b14672e61ee16920f4ff6a670a17fadc29f6c13",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/tabs-D2yW2dLp.js"
+    },
+    {
+      "route": "/assets/text-field-CL0aDyu3.css",
+      "status": 200,
+      "bytes": 2075,
+      "sha256": "6c19541352c50d4323458f4a199f3d4c2315c22f60eec0efe9ad634c54f03dbe",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/text-field-CL0aDyu3.css"
+    },
+    {
+      "route": "/assets/text-field-Dq2G7GeG.js",
+      "status": 200,
+      "bytes": 1097,
+      "sha256": "31da33a6ad088adcfb07a089260ade392ae6a910cce047909520caa60313ceec",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/text-field-Dq2G7GeG.js"
+    },
+    {
+      "route": "/assets/text-field-extra-8PnE1UHS.css",
+      "status": 200,
+      "bytes": 1888,
+      "sha256": "405f518d4f5941e4bebf66ea5cc35ae439f85116ce492206201ef513a318a643",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/text-field-extra-8PnE1UHS.css"
+    },
+    {
+      "route": "/assets/theme-init-DGGzDoLg.js",
+      "status": 200,
+      "bytes": 157,
+      "sha256": "ebba94ca13d7ef330552eaa8304a175189bd89f75067af97f0661c9495c6931b",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/theme-init-DGGzDoLg.js"
+    },
+    {
+      "route": "/assets/tooltip-Bl4vnP2F.css",
+      "status": 200,
+      "bytes": 1371,
+      "sha256": "07c721e74f56400880429f6874f9a89e018f64220f0da61fb1b34c2c489ba66a",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/tooltip-Bl4vnP2F.css"
+    },
+    {
+      "route": "/assets/vue-B1H4qaOj.js",
+      "status": 200,
+      "bytes": 97569,
+      "sha256": "1f4114708ff48d01c04a9f0d7e3d737ca573a1700fcfe7dabed830c6ec5feafa",
+      "contentType": "text/javascript",
+      "matches": "showcase/dist/assets/vue-B1H4qaOj.js"
+    },
+    {
+      "route": "/assets/vue-ethYvxEt.css",
+      "status": 200,
+      "bytes": 15652,
+      "sha256": "cc00f9385916fb8f9650eb2ee1125915982a1fb300a2f5f231fee5de9668614e",
+      "contentType": "text/css",
+      "matches": "showcase/dist/assets/vue-ethYvxEt.css"
+    },
+    {
+      "route": "/ai/index.json",
+      "status": 200,
+      "bytes": 215690,
+      "sha256": "4569aa6f67bae59ba6e422c430076b9862bec59b1c7656a72a44de14913a517c",
+      "contentType": "application/json",
+      "matches": "docs/ai/index.json"
+    },
+    {
+      "route": "/ai/contracts/react-core.json",
+      "status": 200,
+      "bytes": 73934,
+      "sha256": "3b588436f2c2c1d40a15e11410977e2a196ce62ec9671bb60c2f7b9dc293656a",
+      "contentType": "application/json",
+      "matches": "docs/ai/contracts/react-core.json"
+    },
+    {
+      "route": "/ai/verification.json",
+      "status": 200,
+      "bytes": 43946,
+      "sha256": "84657c48266962b29fb8f7f72260740d2c1c187b3ba32044e8d6f7fca3bd8cee",
+      "contentType": "application/json",
+      "matches": "docs/ai/verification.json"
+    },
+    {
+      "route": "/ai/source/components/css/alert.css.txt",
+      "status": 200,
+      "bytes": 1674,
+      "sha256": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",
+      "contentType": "text/plain",
+      "matches": "components/css/alert.css"
+    },
+    {
+      "route": "/ai/source/components/css/avatar.css.txt",
+      "status": 200,
+      "bytes": 473,
+      "sha256": "bbc2e45599eb026a5fb2140afcd1e14ca0d45760e33e9c39ea73b705a1913a1f",
+      "contentType": "text/plain",
+      "matches": "components/css/avatar.css"
+    },
+    {
+      "route": "/ai/source/components/css/badge.css.txt",
+      "status": 200,
+      "bytes": 1251,
+      "sha256": "64c7dce847d23a4496c66466dcbe795fe48524f4c445d8f8d5addaa0845ad6d2",
+      "contentType": "text/plain",
+      "matches": "components/css/badge.css"
+    },
+    {
+      "route": "/ai/source/components/css/breadcrumb.css.txt",
+      "status": 200,
+      "bytes": 346,
+      "sha256": "339a344c6089c3bd1d1d5d245ff7ff654dc30dc6fab396f8a0c093ea239799fe",
+      "contentType": "text/plain",
+      "matches": "components/css/breadcrumb.css"
+    },
+    {
+      "route": "/ai/source/components/css/button.css.txt",
+      "status": 200,
+      "bytes": 2029,
+      "sha256": "1590690069fba6d0eea6e2c859be5d3a3e71d9bd3a03a74c3c4667cb0b28a1ab",
+      "contentType": "text/plain",
+      "matches": "components/css/button.css"
+    },
+    {
+      "route": "/ai/source/components/css/calendar.css.txt",
+      "status": 200,
+      "bytes": 336,
+      "sha256": "674e7bf31c38b38edf978320fed2550a499c466f966dd292a8e40bc451ca0999",
+      "contentType": "text/plain",
+      "matches": "components/css/calendar.css"
+    },
+    {
+      "route": "/ai/source/components/css/card.css.txt",
+      "status": 200,
+      "bytes": 355,
+      "sha256": "813ab2e1d770d17bea451d862971ee3ea715023c5c451b28b2f9c42e4c16d5ef",
+      "contentType": "text/plain",
+      "matches": "components/css/card.css"
+    },
+    {
+      "route": "/ai/source/components/css/carousel.css.txt",
+      "status": 200,
+      "bytes": 337,
+      "sha256": "95da29686b9130f084b99ed3d93599d17524f490d766deb6a492f2624c42ac2c",
+      "contentType": "text/plain",
+      "matches": "components/css/carousel.css"
+    },
+    {
+      "route": "/ai/source/components/css/checkbox.css.txt",
+      "status": 200,
+      "bytes": 1942,
+      "sha256": "0ae1fc4ae06f75c55b372cf85dc0ca59555c495da9aba10fee42290c3c2d7cf8",
+      "contentType": "text/plain",
+      "matches": "components/css/checkbox.css"
+    },
+    {
+      "route": "/ai/source/components/css/collapse.css.txt",
+      "status": 200,
+      "bytes": 348,
+      "sha256": "987c2a95632c6b50bc687c5608e4e67d5f355f79137284b7ad4b2fe501d2bc2a",
+      "contentType": "text/plain",
+      "matches": "components/css/collapse.css"
+    },
+    {
+      "route": "/ai/source/components/css/divider.css.txt",
+      "status": 200,
+      "bytes": 528,
+      "sha256": "b0fa629859d6d9bf1fffc514d688dea6a80d900f6b95e8902b8b27dfcdf0f374",
+      "contentType": "text/plain",
+      "matches": "components/css/divider.css"
+    },
+    {
+      "route": "/ai/source/components/css/drawer.css.txt",
+      "status": 200,
+      "bytes": 245,
+      "sha256": "c08607ab616220556a0128c7b1e276fd1821fa8d5100a6df5d8519a25ec89486",
+      "contentType": "text/plain",
+      "matches": "components/css/drawer.css"
+    },
+    {
+      "route": "/ai/source/components/css/dropdown.css.txt",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "94c46ac793feb93ea1fd467418ca14c8247dda3c65d3d751414e157c05cb2127",
+      "contentType": "text/plain",
+      "matches": "components/css/dropdown.css"
+    },
+    {
+      "route": "/ai/source/components/css/empty.css.txt",
+      "status": 200,
+      "bytes": 1358,
+      "sha256": "282eeb9915fe49ea0bf360895d92ccc34334065bec7ed567c1d86dafc372c671",
+      "contentType": "text/plain",
+      "matches": "components/css/empty.css"
+    },
+    {
+      "route": "/ai/source/components/css/form.css.txt",
+      "status": 200,
+      "bytes": 2721,
+      "sha256": "685ed38e551d0db2a5fbb807ee61c1a6230a8bded38604a9a98ba162cbebf55a",
+      "contentType": "text/plain",
+      "matches": "components/css/form.css"
+    },
+    {
+      "route": "/ai/source/components/css/hairline-card.css.txt",
+      "status": 200,
+      "bytes": 2169,
+      "sha256": "773c917cfe5eaf5192f7a9916287a74793d26091e1904f5967e494aea036933a",
+      "contentType": "text/plain",
+      "matches": "components/css/hairline-card.css"
+    },
+    {
+      "route": "/ai/source/components/css/icon.css.txt",
+      "status": 200,
+      "bytes": 470,
+      "sha256": "65273218104ce791064912e411034cf1cde6ae780fa5b0f1b8e8273d410f8021",
+      "contentType": "text/plain",
+      "matches": "components/css/icon.css"
+    },
+    {
+      "route": "/ai/source/components/css/input.css.txt",
+      "status": 200,
+      "bytes": 2031,
+      "sha256": "609ffeddba770086ba6047e28fd097b32fee473fc5edb649dc5fd512fac84706",
+      "contentType": "text/plain",
+      "matches": "components/css/input.css"
+    },
+    {
+      "route": "/ai/source/components/css/link.css.txt",
+      "status": 200,
+      "bytes": 1392,
+      "sha256": "eda0aa557e62dfc3f09d8711871edeaac0aee676db0b1c7a4077dbc82d460475",
+      "contentType": "text/plain",
+      "matches": "components/css/link.css"
+    },
+    {
+      "route": "/ai/source/components/css/message.css.txt",
+      "status": 200,
+      "bytes": 1688,
+      "sha256": "6f0412e9fa89099a098201c4bcad3ec2bcdff4cbe8393278292eca193ad29cd2",
+      "contentType": "text/plain",
+      "matches": "components/css/message.css"
+    },
+    {
+      "route": "/ai/source/components/css/modal.css.txt",
+      "status": 200,
+      "bytes": 3103,
+      "sha256": "add21230016b4208a026d16a4d3bf56cc3d19ae49215c53869bf2b965166d61d",
+      "contentType": "text/plain",
+      "matches": "components/css/modal.css"
+    },
+    {
+      "route": "/ai/source/components/css/pagination.css.txt",
+      "status": 200,
+      "bytes": 322,
+      "sha256": "fa09a7688b2b8b229d59b7f68d9d5ee08f0ff89fe770fc63917ea19d84781e9b",
+      "contentType": "text/plain",
+      "matches": "components/css/pagination.css"
+    },
+    {
+      "route": "/ai/source/components/css/popover.css.txt",
+      "status": 200,
+      "bytes": 394,
+      "sha256": "bb78e02a6d468673dd7a677c1794286aed8d64e5a323a0ed5ec1ac1aefdffa0d",
+      "contentType": "text/plain",
+      "matches": "components/css/popover.css"
+    },
+    {
+      "route": "/ai/source/components/css/progress.css.txt",
+      "status": 200,
+      "bytes": 1783,
+      "sha256": "79e4d5aede606711b3db3e155ca1fe2881f2eb332342b6cb01e06ef4d9ebc15b",
+      "contentType": "text/plain",
+      "matches": "components/css/progress.css"
+    },
+    {
+      "route": "/ai/source/components/css/pull-quote.css.txt",
+      "status": 200,
+      "bytes": 1460,
+      "sha256": "c34c6cd89f1783f99f3dcc496e036ab10deca1d67c031335b9eeaa9a0258b787",
+      "contentType": "text/plain",
+      "matches": "components/css/pull-quote.css"
+    },
+    {
+      "route": "/ai/source/components/css/radio.css.txt",
+      "status": 200,
+      "bytes": 2261,
+      "sha256": "7bd814f39a4899208ae622088c8f621e9c129d5455a0398897d7369499c73cfa",
+      "contentType": "text/plain",
+      "matches": "components/css/radio.css"
+    },
+    {
+      "route": "/ai/source/components/css/rate.css.txt",
+      "status": 200,
+      "bytes": 419,
+      "sha256": "c3e750e97b484d230beddc89600f0fdae8ad28042fc9b59901e15a87c5d7afb7",
+      "contentType": "text/plain",
+      "matches": "components/css/rate.css"
+    },
+    {
+      "route": "/ai/source/components/css/section-label.css.txt",
+      "status": 200,
+      "bytes": 1009,
+      "sha256": "d573b6150ee59ba8a664804db8539fd6b6d7dd85dc6f0643c27be5be898a5f81",
+      "contentType": "text/plain",
+      "matches": "components/css/section-label.css"
+    },
+    {
+      "route": "/ai/source/components/css/select.css.txt",
+      "status": 200,
+      "bytes": 2933,
+      "sha256": "1f112a283dc31ddd052c42e02f7649bbb396c3d392f233c8e8d49dc9b2051ee7",
+      "contentType": "text/plain",
+      "matches": "components/css/select.css"
+    },
+    {
+      "route": "/ai/source/components/css/skeleton.css.txt",
+      "status": 200,
+      "bytes": 1394,
+      "sha256": "66fc51a96e2bfdf77012306d2070bd650ccab740dc6f305c72f6230853e6704d",
+      "contentType": "text/plain",
+      "matches": "components/css/skeleton.css"
+    },
+    {
+      "route": "/ai/source/components/css/steps.css.txt",
+      "status": 200,
+      "bytes": 287,
+      "sha256": "45acf3804d27722c0181f3f4e62b1a9d495f30c34b472291b6ccef15291a9b5a",
+      "contentType": "text/plain",
+      "matches": "components/css/steps.css"
+    },
+    {
+      "route": "/ai/source/components/css/switch.css.txt",
+      "status": 200,
+      "bytes": 2439,
+      "sha256": "e8524de41758254d2540afbbaf1fbc11a4bff3d85bfc35aca5a1500e331296e8",
+      "contentType": "text/plain",
+      "matches": "components/css/switch.css"
+    },
+    {
+      "route": "/ai/source/components/css/table.css.txt",
+      "status": 200,
+      "bytes": 3271,
+      "sha256": "096e7281c751bd2178914c13c1da14d7784db142819d093a85803e3b31b9510a",
+      "contentType": "text/plain",
+      "matches": "components/css/table.css"
+    },
+    {
+      "route": "/ai/source/components/css/tabs.css.txt",
+      "status": 200,
+      "bytes": 2250,
+      "sha256": "6016c88c936f3ecaba207698309ef8d77a973b64418a1185d47c17114824df55",
+      "contentType": "text/plain",
+      "matches": "components/css/tabs.css"
+    },
+    {
+      "route": "/ai/source/components/css/text-field-extra.css.txt",
+      "status": 200,
+      "bytes": 515,
+      "sha256": "5672301e676ef07330b60ffbf16ff446766acc296878fd2f6207e506ab088563",
+      "contentType": "text/plain",
+      "matches": "components/css/text-field-extra.css"
+    },
+    {
+      "route": "/ai/source/components/css/text-field.css.txt",
+      "status": 200,
+      "bytes": 2765,
+      "sha256": "d3c89340e8b78b6f9f4b64a204a9d92036238aa0889f24d3d32304f453cf2d58",
+      "contentType": "text/plain",
+      "matches": "components/css/text-field.css"
+    },
+    {
+      "route": "/ai/source/components/css/textarea.css.txt",
+      "status": 200,
+      "bytes": 404,
+      "sha256": "a7029a3b1fe22d977afe926c23ef9f2ac07fb50ea889057f564a831531628a92",
+      "contentType": "text/plain",
+      "matches": "components/css/textarea.css"
+    },
+    {
+      "route": "/ai/source/components/css/timeline.css.txt",
+      "status": 200,
+      "bytes": 402,
+      "sha256": "ac09d5b3093686fbe1bc7a5317a6af44921f731814074e89a6d12a83ac12609a",
+      "contentType": "text/plain",
+      "matches": "components/css/timeline.css"
+    },
+    {
+      "route": "/ai/source/components/css/toast.css.txt",
+      "status": 200,
+      "bytes": 533,
+      "sha256": "b78dfe7777c01ac66130a6e3227540c573e4c76c21739ac2719e32863d84666d",
+      "contentType": "text/plain",
+      "matches": "components/css/toast.css"
+    },
+    {
+      "route": "/ai/source/components/css/tooltip.css.txt",
+      "status": 200,
+      "bytes": 1724,
+      "sha256": "7b5cfd0cd2883a8625bf81c1e801e382eb4468969ad14d3adee15c1d72570064",
+      "contentType": "text/plain",
+      "matches": "components/css/tooltip.css"
+    },
+    {
+      "route": "/ai/source/components/css/transfer.css.txt",
+      "status": 200,
+      "bytes": 406,
+      "sha256": "53d919dd96d733b7acd986910138284ec2a2ab134d450aa41db4982bd0a963f6",
+      "contentType": "text/plain",
+      "matches": "components/css/transfer.css"
+    },
+    {
+      "route": "/ai/source/components/css/tree.css.txt",
+      "status": 200,
+      "bytes": 400,
+      "sha256": "e2211955b33d55ed89ea192d9957222da57eaf2c6cfd702678bbbe8ffec15e52",
+      "contentType": "text/plain",
+      "matches": "components/css/tree.css"
+    },
+    {
+      "route": "/ai/source/components/css/upload.css.txt",
+      "status": 200,
+      "bytes": 347,
+      "sha256": "65875b6d1b0fdba3e98e6c787e0e37d5589ade808b0e8b1318a439209b69b8fd",
+      "contentType": "text/plain",
+      "matches": "components/css/upload.css"
+    },
+    {
+      "route": "/ai/source/components/flutter/alert.dart.txt",
+      "status": 200,
+      "bytes": 2070,
+      "sha256": "3b39c5c0e62d11137459300f1b86a9daf7201479e5c4370dbc607e525d3d6c06",
+      "contentType": "text/plain",
+      "matches": "components/flutter/alert.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/badge.dart.txt",
+      "status": 200,
+      "bytes": 1046,
+      "sha256": "a04a8ce94de66285dba1338d55257b43b10951ce8b23aaf0ce87195308d5ac72",
+      "contentType": "text/plain",
+      "matches": "components/flutter/badge.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/button.dart.txt",
+      "status": 200,
+      "bytes": 2449,
+      "sha256": "54a9145af595b7b1df5f0792f67af7f49957e923dcd06f4ee71ebec38f2bdf95",
+      "contentType": "text/plain",
+      "matches": "components/flutter/button.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/checkbox.dart.txt",
+      "status": 200,
+      "bytes": 3384,
+      "sha256": "cf11888474411e4cd24a07dda4973e8108e066488f8e92872434fced7cae4e00",
+      "contentType": "text/plain",
+      "matches": "components/flutter/checkbox.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/divider.dart.txt",
+      "status": 200,
+      "bytes": 746,
+      "sha256": "c562f0110b7a47b31cffc4886295f1df1c856befe50aa479a047814c72d8ec49",
+      "contentType": "text/plain",
+      "matches": "components/flutter/divider.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/empty.dart.txt",
+      "status": 200,
+      "bytes": 1153,
+      "sha256": "bba32685de5bd7317af5864871a68a2dee8a53af28b69d9aee1ab3012d87a571",
+      "contentType": "text/plain",
+      "matches": "components/flutter/empty.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/hairline_card.dart.txt",
+      "status": 200,
+      "bytes": 2800,
+      "sha256": "8776cd77fa4f6879f5b7c0cbfb076afe97aa0202755886fe14f0aa0fb72b35ff",
+      "contentType": "text/plain",
+      "matches": "components/flutter/hairline_card.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/message.dart.txt",
+      "status": 200,
+      "bytes": 1268,
+      "sha256": "422402f8613c9f60af373dabdfaf92c0e6d0f57b539ea73906aaac80c0f6bcef",
+      "contentType": "text/plain",
+      "matches": "components/flutter/message.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/modal.dart.txt",
+      "status": 200,
+      "bytes": 2815,
+      "sha256": "9bbdd885e57f244bd31567934de0e8dcb3421ef7d3d58ef7a236b7a748d926b7",
+      "contentType": "text/plain",
+      "matches": "components/flutter/modal.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/progress.dart.txt",
+      "status": 200,
+      "bytes": 1789,
+      "sha256": "7a4d3a475cd0a56968f094a8a9c1986cd65719fc6994d88455077e324d74018b",
+      "contentType": "text/plain",
+      "matches": "components/flutter/progress.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/pull_quote.dart.txt",
+      "status": 200,
+      "bytes": 1816,
+      "sha256": "3553ade18e769277967d61cdd88b9e714ffd52b17fd8e57e3712d232e0acd427",
+      "contentType": "text/plain",
+      "matches": "components/flutter/pull_quote.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/radio.dart.txt",
+      "status": 200,
+      "bytes": 4152,
+      "sha256": "b6a852e9168e3a608b0203326c827309420a5de5cb70b077ab05cdaeb7bf6464",
+      "contentType": "text/plain",
+      "matches": "components/flutter/radio.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/section_label.dart.txt",
+      "status": 200,
+      "bytes": 883,
+      "sha256": "b27b137998635b3187c212bb67efd76f0fb9a941cbb5bf1141af8bd6c63ea542",
+      "contentType": "text/plain",
+      "matches": "components/flutter/section_label.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/select.dart.txt",
+      "status": 200,
+      "bytes": 4076,
+      "sha256": "b0bf7a075d6f290cea7c203c743671a57cbbd905cee75ad0556d340fac61df99",
+      "contentType": "text/plain",
+      "matches": "components/flutter/select.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/skeleton.dart.txt",
+      "status": 200,
+      "bytes": 1772,
+      "sha256": "73dca718ae919fabb73d9f2b87be4421b6d3dd7c66e478be1773f9f637f91a93",
+      "contentType": "text/plain",
+      "matches": "components/flutter/skeleton.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/switch_widget.dart.txt",
+      "status": 200,
+      "bytes": 3041,
+      "sha256": "ef05087f11b266f83bbedbd409a8163190220b90802fc253294975775b58c473",
+      "contentType": "text/plain",
+      "matches": "components/flutter/switch_widget.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/tabs.dart.txt",
+      "status": 200,
+      "bytes": 2250,
+      "sha256": "81b65b85444dd15219dd520a4f8fe3550d4dacb11df39299dc740817de8246c2",
+      "contentType": "text/plain",
+      "matches": "components/flutter/tabs.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/text_field.dart.txt",
+      "status": 200,
+      "bytes": 2973,
+      "sha256": "1e75050a2735098ad351cd9815497d5af567a4bc9afe68b22479f7f9019fed55",
+      "contentType": "text/plain",
+      "matches": "components/flutter/text_field.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/tooltip.dart.txt",
+      "status": 200,
+      "bytes": 1677,
+      "sha256": "feffb1db98da3ebff5e4898fba0b71bdd97e16be4478607b7e8eabacd7277a3d",
+      "contentType": "text/plain",
+      "matches": "components/flutter/tooltip.dart"
+    },
+    {
+      "route": "/ai/source/components/flutter/winery_theme.dart.txt",
+      "status": 200,
+      "bytes": 4024,
+      "sha256": "2832c57594ef0b1dcfbd4d0f983fdaa0ad1ad6d8e50b9c7c620611790f0fe207",
+      "contentType": "text/plain",
+      "matches": "components/flutter/winery_theme.dart"
+    },
+    {
+      "route": "/ai/source/components/react/alert.jsx.txt",
+      "status": 200,
+      "bytes": 1297,
+      "sha256": "10378f9d6360327c908fe558d41685992487cf20e41a3a8500b50a363e13a416",
+      "contentType": "text/plain",
+      "matches": "components/react/alert.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/badge.jsx.txt",
+      "status": 200,
+      "bytes": 866,
+      "sha256": "c49774660d062354a17399825cee710f37a524e078816b837b58983cc2920a7e",
+      "contentType": "text/plain",
+      "matches": "components/react/badge.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/button.jsx.txt",
+      "status": 200,
+      "bytes": 877,
+      "sha256": "1b3b0681aa423d37798b7ba124caf5653e10aabae03dc2ebbd3e03668e00a699",
+      "contentType": "text/plain",
+      "matches": "components/react/button.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/carousel.jsx.txt",
+      "status": 200,
+      "bytes": 2895,
+      "sha256": "4352c6aa6a81f9d9cfe9fbde4696ff6851aab37d449169db9f819294c6f3e3a6",
+      "contentType": "text/plain",
+      "matches": "components/react/carousel.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/checkbox.jsx.txt",
+      "status": 200,
+      "bytes": 1896,
+      "sha256": "82fa93195ea5871dab6675132f4a04fd32400ba1a44d129903705a534b01298b",
+      "contentType": "text/plain",
+      "matches": "components/react/checkbox.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/collapse.jsx.txt",
+      "status": 200,
+      "bytes": 2236,
+      "sha256": "6fc13058efc2cdd5f97e33ed71ce8d8a41c59cad1ed1f233baf4e900d113ab93",
+      "contentType": "text/plain",
+      "matches": "components/react/collapse.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/divider.jsx.txt",
+      "status": 200,
+      "bytes": 263,
+      "sha256": "83ac88bdc567b6376caf19ca600a43dabe3b17d449321b127146559026294ca5",
+      "contentType": "text/plain",
+      "matches": "components/react/divider.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/drawer.jsx.txt",
+      "status": 200,
+      "bytes": 2144,
+      "sha256": "b18051aa01da37179cf8d648fa933c7bd5012571233de865946b8d30b75df404",
+      "contentType": "text/plain",
+      "matches": "components/react/drawer.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/dropdown.jsx.txt",
+      "status": 200,
+      "bytes": 3023,
+      "sha256": "269368adc0af71c2f53833391c223938a4a5e3f68498f6df3aabfc616b829892",
+      "contentType": "text/plain",
+      "matches": "components/react/dropdown.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/empty.jsx.txt",
+      "status": 200,
+      "bytes": 508,
+      "sha256": "cd23ef18a3795126994f93a9a15f299ec3005a143143ab53709f211097223fd2",
+      "contentType": "text/plain",
+      "matches": "components/react/empty.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/form.jsx.txt",
+      "status": 200,
+      "bytes": 2927,
+      "sha256": "0da214aa985be1607ea7d38a836dfce3e84ea371046d0d29265306849994dc55",
+      "contentType": "text/plain",
+      "matches": "components/react/form.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/hairline-card.jsx.txt",
+      "status": 200,
+      "bytes": 1114,
+      "sha256": "a5769b4396585b234cb621a8d44ad2c51c03de9df37ce9308035993663876c70",
+      "contentType": "text/plain",
+      "matches": "components/react/hairline-card.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/icon.jsx.txt",
+      "status": 200,
+      "bytes": 1512,
+      "sha256": "83af9feb9f385e00d5d076809c7259c5a10a601209b99e7702a51d9bc0ec778c",
+      "contentType": "text/plain",
+      "matches": "components/react/icon.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/input.jsx.txt",
+      "status": 200,
+      "bytes": 2280,
+      "sha256": "1469bbfc30088db42c84db939268580903fc5fc20b99c7c34f2e0ffcd343435f",
+      "contentType": "text/plain",
+      "matches": "components/react/input.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/link.jsx.txt",
+      "status": 200,
+      "bytes": 516,
+      "sha256": "f9d150a48f7507f893550028e0c6617c36c4f6cd61c7b4d19e29f7e6259ca3a9",
+      "contentType": "text/plain",
+      "matches": "components/react/link.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/message.jsx.txt",
+      "status": 200,
+      "bytes": 658,
+      "sha256": "e493de3bf06f72a8855495962f887fc6703361df91969f866108a2b9e7d8c711",
+      "contentType": "text/plain",
+      "matches": "components/react/message.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/modal.jsx.txt",
+      "status": 200,
+      "bytes": 4516,
+      "sha256": "981a6e0e9f647fbbb7fa08f01445123511fce2ea498630e415e1471742bc4531",
+      "contentType": "text/plain",
+      "matches": "components/react/modal.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/pagination.jsx.txt",
+      "status": 200,
+      "bytes": 2076,
+      "sha256": "448415bc6438b2748bb9d60e27c191fefc1e3029ba96ec1ba7dfd6da65dcffee",
+      "contentType": "text/plain",
+      "matches": "components/react/pagination.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/progress.jsx.txt",
+      "status": 200,
+      "bytes": 1328,
+      "sha256": "d64e959d510145c926488108aaac3ba78c3489a6e5fa60169ec66cd325fb136c",
+      "contentType": "text/plain",
+      "matches": "components/react/progress.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/pull-quote.jsx.txt",
+      "status": 200,
+      "bytes": 583,
+      "sha256": "bdc4ed0d85b7ce8db43acf6c012a5999ce299477dd1fdcdb524c0c361a6d99d9",
+      "contentType": "text/plain",
+      "matches": "components/react/pull-quote.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/radio.jsx.txt",
+      "status": 200,
+      "bytes": 1350,
+      "sha256": "bb77cf6dc8a481d65debd5b7a680e2729b3c581b43cbe92146b9a450671aa508",
+      "contentType": "text/plain",
+      "matches": "components/react/radio.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/section-label.jsx.txt",
+      "status": 200,
+      "bytes": 312,
+      "sha256": "2271083ca9ff215654f22c385e0a176546d47f7afa69c247314d6fe464ba33cb",
+      "contentType": "text/plain",
+      "matches": "components/react/section-label.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/select.jsx.txt",
+      "status": 200,
+      "bytes": 4882,
+      "sha256": "ce85c4b41a1ff6f442c1122de14637d9a85353fef2f72770a9e24e8817e7d668",
+      "contentType": "text/plain",
+      "matches": "components/react/select.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/skeleton.jsx.txt",
+      "status": 200,
+      "bytes": 437,
+      "sha256": "2795214acf42cbb993028c35b0a233036d662727d2cdf5e0a6c5bf83827eab13",
+      "contentType": "text/plain",
+      "matches": "components/react/skeleton.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/switch.jsx.txt",
+      "status": 200,
+      "bytes": 3033,
+      "sha256": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+      "contentType": "text/plain",
+      "matches": "components/react/switch.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/table.jsx.txt",
+      "status": 200,
+      "bytes": 5151,
+      "sha256": "06e560ac1d8d5e9e966506866d8bf213cad29c2a80b8ff26b956084e8ecbc983",
+      "contentType": "text/plain",
+      "matches": "components/react/table.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/tabs.jsx.txt",
+      "status": 200,
+      "bytes": 3428,
+      "sha256": "daca878f5c1f9742efe0a468f9f4867cf7c2bebda6ed3b898db8e64b63d2e69e",
+      "contentType": "text/plain",
+      "matches": "components/react/tabs.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/text-field.jsx.txt",
+      "status": 200,
+      "bytes": 2099,
+      "sha256": "73c23da00c09846c583b8441fbc8d4e141d2ff2bfb47b11b266bd34985f06d93",
+      "contentType": "text/plain",
+      "matches": "components/react/text-field.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/textarea.jsx.txt",
+      "status": 200,
+      "bytes": 3050,
+      "sha256": "29a303b5b887f2385feee6965b0d2df3e5304f4273f9df3a12d2f32e9bc8262e",
+      "contentType": "text/plain",
+      "matches": "components/react/textarea.jsx"
+    },
+    {
+      "route": "/ai/source/components/react/tooltip.jsx.txt",
+      "status": 200,
+      "bytes": 1548,
+      "sha256": "b383dcbe4c90d9226fe4dfcee4375b503a94f8b8c323c74c2c1583e6f7c849b8",
+      "contentType": "text/plain",
+      "matches": "components/react/tooltip.jsx"
+    },
+    {
+      "route": "/ai/source/components/registry.json.txt",
+      "status": 200,
+      "bytes": 22033,
+      "sha256": "36dd6832c8680c3748d2902690a69678053da6dbafb0d819da6e900ab42c7e65",
+      "contentType": "text/plain",
+      "matches": "components/registry.json"
+    },
+    {
+      "route": "/ai/source/components/vanilla/patterns.html.txt",
+      "status": 200,
+      "bytes": 3353,
+      "sha256": "c4c4a69b56d8d9fd042df6ac26cc76562c7e0379a51f8affa46ae5107416c0b4",
+      "contentType": "text/plain",
+      "matches": "components/vanilla/patterns.html"
+    },
+    {
+      "route": "/ai/source/components/vue/Form.vue.txt",
+      "status": 200,
+      "bytes": 950,
+      "sha256": "2c0c0698d5ee3fe677c0c86f808484389bef7d1c6746d97c9acc8e0026e9465b",
+      "contentType": "text/plain",
+      "matches": "components/vue/Form.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/Input.vue.txt",
+      "status": 200,
+      "bytes": 1776,
+      "sha256": "5a14749f6cec4bc8fa6bfa6bbd335a8eccbaed4f8b522fd55b10321880cb1d06",
+      "contentType": "text/plain",
+      "matches": "components/vue/Input.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/Table.vue.txt",
+      "status": 200,
+      "bytes": 4020,
+      "sha256": "5aa14d22a60885d3dcdc7e2448e4d1a5ce46952718c657875df3789788607310",
+      "contentType": "text/plain",
+      "matches": "components/vue/Table.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/alert.vue.txt",
+      "status": 200,
+      "bytes": 611,
+      "sha256": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
+      "contentType": "text/plain",
+      "matches": "components/vue/alert.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/badge.vue.txt",
+      "status": 200,
+      "bytes": 227,
+      "sha256": "0781b957bac2f709ee9fa165292eab0450f05a4ca243e0144567a52ba5101e4c",
+      "contentType": "text/plain",
+      "matches": "components/vue/badge.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/button.vue.txt",
+      "status": 200,
+      "bytes": 715,
+      "sha256": "6dd5f8bc4662f6007bdfee77281d77c464f033eb1a0a54877cc062f4a7cf3efe",
+      "contentType": "text/plain",
+      "matches": "components/vue/button.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/checkbox.vue.txt",
+      "status": 200,
+      "bytes": 468,
+      "sha256": "304bfb28566fb7e7ce7ae14b5686fc15cc4fba34e5eaf06442962c7d9f856a34",
+      "contentType": "text/plain",
+      "matches": "components/vue/checkbox.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/divider.vue.txt",
+      "status": 200,
+      "bytes": 212,
+      "sha256": "618ccf57589f16855132cadfa26260032d44c0ecdf1ff3b02135750b5f450897",
+      "contentType": "text/plain",
+      "matches": "components/vue/divider.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/empty.vue.txt",
+      "status": 200,
+      "bytes": 454,
+      "sha256": "9cc40dc57ed94e1c83224cc7ea7fc2809b9c0aacfc9b2503c7a4c98937a7ace2",
+      "contentType": "text/plain",
+      "matches": "components/vue/empty.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/hairline-card.vue.txt",
+      "status": 200,
+      "bytes": 581,
+      "sha256": "375cb8b5b8d8daea47a71c67eff04453688bfecfd532a3bc3919f65ff83cfa3a",
+      "contentType": "text/plain",
+      "matches": "components/vue/hairline-card.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/icon.vue.txt",
+      "status": 200,
+      "bytes": 1539,
+      "sha256": "ebbd457ee3160b20974f3fbfadc4d60ac3dafdc6796760682c6f68b8c26e1a19",
+      "contentType": "text/plain",
+      "matches": "components/vue/icon.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/link.vue.txt",
+      "status": 200,
+      "bytes": 236,
+      "sha256": "47e50d740238f330000e26bc7eae92e71cc1d41d1513afac82e4c08be2e1f752",
+      "contentType": "text/plain",
+      "matches": "components/vue/link.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/message.vue.txt",
+      "status": 200,
+      "bytes": 724,
+      "sha256": "03de319ef9da99baa628a390fab4cdc846dfaa9643542f749a8698033c983dc5",
+      "contentType": "text/plain",
+      "matches": "components/vue/message.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/modal.vue.txt",
+      "status": 200,
+      "bytes": 4403,
+      "sha256": "48aa567ed076ca84c9ab3efe1b75200f016340584b4e037cb612eec9c4bbf018",
+      "contentType": "text/plain",
+      "matches": "components/vue/modal.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/progress.vue.txt",
+      "status": 200,
+      "bytes": 936,
+      "sha256": "afc29cf7c443e28351c6d2e8c0c0725385b01e77a47f31fd9cb9644ad5dd40e8",
+      "contentType": "text/plain",
+      "matches": "components/vue/progress.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/pull-quote.vue.txt",
+      "status": 200,
+      "bytes": 370,
+      "sha256": "ad41d122d1db868a43304b39896f7746482e6209d0089909eefb512ddff4e467",
+      "contentType": "text/plain",
+      "matches": "components/vue/pull-quote.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/radio-group.vue.txt",
+      "status": 200,
+      "bytes": 423,
+      "sha256": "6e17b8b8594af97c2fff7b7e02ba1d6ef618f8be18829c7f56d092faa7c89079",
+      "contentType": "text/plain",
+      "matches": "components/vue/radio-group.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/radio.vue.txt",
+      "status": 200,
+      "bytes": 692,
+      "sha256": "bb2dc029b927bd4cd17e88cb0b96abc7c50299376595c0506d01bfca0f4ab70f",
+      "contentType": "text/plain",
+      "matches": "components/vue/radio.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/section-label.vue.txt",
+      "status": 200,
+      "bytes": 134,
+      "sha256": "8d8c720ec891cf2d322d493db3bce91878b4d7d22e4eebd16e76f19e0c81b344",
+      "contentType": "text/plain",
+      "matches": "components/vue/section-label.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/select.vue.txt",
+      "status": 200,
+      "bytes": 3866,
+      "sha256": "d181aabc2baf9f72e797057d8c4efb41f4936f458d65a2a8b3005d50925a6e32",
+      "contentType": "text/plain",
+      "matches": "components/vue/select.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/skeleton.vue.txt",
+      "status": 200,
+      "bytes": 434,
+      "sha256": "0638253855240c53125315d031e7103ac6bf58418c7414899d8a4fcb4d82d86a",
+      "contentType": "text/plain",
+      "matches": "components/vue/skeleton.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/switch.vue.txt",
+      "status": 200,
+      "bytes": 2894,
+      "sha256": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+      "contentType": "text/plain",
+      "matches": "components/vue/switch.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/tabs.vue.txt",
+      "status": 200,
+      "bytes": 3385,
+      "sha256": "92c43adfa40714d72fd3a4778833dc0723de3eaa16cf751912da0e9d4eef0dd6",
+      "contentType": "text/plain",
+      "matches": "components/vue/tabs.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/text-field.vue.txt",
+      "status": 200,
+      "bytes": 1873,
+      "sha256": "c23eceb5e7e833348154278e538797dc3c64c3b96dfea0260d487cec831ffdd9",
+      "contentType": "text/plain",
+      "matches": "components/vue/text-field.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/textarea.vue.txt",
+      "status": 200,
+      "bytes": 1140,
+      "sha256": "04e7c26b4ee4f3aca623e5071f0cdbc07c9bf8c08535ef18e50cc6e681dc6692",
+      "contentType": "text/plain",
+      "matches": "components/vue/textarea.vue"
+    },
+    {
+      "route": "/ai/source/components/vue/tooltip.vue.txt",
+      "status": 200,
+      "bytes": 378,
+      "sha256": "4e53eeca1841194784113000cc17633bc905ce009fe3f37f906f3c3e7a02686d",
+      "contentType": "text/plain",
+      "matches": "components/vue/tooltip.vue"
+    },
+    {
+      "route": "/ai/source/docs/ai/generated-compositions.json.txt",
+      "status": 200,
+      "bytes": 1680,
+      "sha256": "49bc8c1919e72ea6b0d132d398ffc3b51f6308a5aeca0596c1f812889dc54854",
+      "contentType": "text/plain",
+      "matches": "docs/ai/generated-compositions.json"
+    },
+    {
+      "route": "/ai/source/docs/manifest.json.txt",
+      "status": 200,
+      "bytes": 55528,
+      "sha256": "50c51e2ca020789d71bfaa26011cfced44d4a8c47d078107abc1ee643f82e43d",
+      "contentType": "text/plain",
+      "matches": "docs/manifest.json"
+    },
+    {
+      "route": "/ai/source/package.json.txt",
+      "status": 200,
+      "bytes": 1092,
+      "sha256": "8b9e46b9c473dcd06046a97456cc9d70ec9e16408e02906402d813d0a76fa603",
+      "contentType": "text/plain",
+      "matches": "package.json"
+    },
+    {
+      "route": "/ai/source/scripts/ai-public-assets.mjs.txt",
+      "status": 200,
+      "bytes": 3281,
+      "sha256": "63e3bf87a61339819225a5116642507c1446845eeeadcdfc5be582514031f80c",
+      "contentType": "text/plain",
+      "matches": "scripts/ai-public-assets.mjs"
+    },
+    {
+      "route": "/ai/source/showcase/404.html.txt",
+      "status": 200,
+      "bytes": 646,
+      "sha256": "8b6bf779ee7387496faa05b332d70a6969b2ded9eaf9d50fdcc0a526e966ee0a",
+      "contentType": "text/plain",
+      "matches": "showcase/404.html"
+    },
+    {
+      "route": "/ai/source/showcase/ai-react.html.txt",
+      "status": 200,
+      "bytes": 576,
+      "sha256": "9276a4ab95022d644e65d0af711b6ff2e6af075e571ea8a860b226f64834e184",
+      "contentType": "text/plain",
+      "matches": "showcase/ai-react.html"
+    },
+    {
+      "route": "/ai/source/showcase/ai-vue.html.txt",
+      "status": 200,
+      "bytes": 579,
+      "sha256": "5682af85c9c8ab5e47191ed66ec1a5468a936d17be36f0621bc47b9a14a005ff",
+      "contentType": "text/plain",
+      "matches": "showcase/ai-vue.html"
+    },
+    {
+      "route": "/ai/source/showcase/ai.html.txt",
+      "status": 200,
+      "bytes": 630,
+      "sha256": "f61b15d5cc1f28d15beb5a88362c429c397f22264cc7c773929a98906b78cbec",
+      "contentType": "text/plain",
+      "matches": "showcase/ai.html"
+    },
+    {
+      "route": "/ai/source/showcase/changelog.html.txt",
+      "status": 200,
+      "bytes": 1066,
+      "sha256": "4e54800d17f32f42290d2c1b5167f648f3387ee5d4cac1841c4398702fb3e8b9",
+      "contentType": "text/plain",
+      "matches": "showcase/changelog.html"
+    },
+    {
+      "route": "/ai/source/showcase/docs.html.txt",
+      "status": 200,
+      "bytes": 1842,
+      "sha256": "c5be7ecd8ec1d7dacec84916dd89e21f96ecfef8a75a87a58edaa8e4dbd64daf",
+      "contentType": "text/plain",
+      "matches": "showcase/docs.html"
+    },
+    {
+      "route": "/ai/source/showcase/ecosystem.html.txt",
+      "status": 200,
+      "bytes": 1609,
+      "sha256": "32c60bc5c036561b471b5d3000238f5cce2dc8857391fb9eff07ba0ccdbbf120",
+      "contentType": "text/plain",
+      "matches": "showcase/ecosystem.html"
+    },
+    {
+      "route": "/ai/source/showcase/guide.html.txt",
+      "status": 200,
+      "bytes": 1535,
+      "sha256": "87ef791deb316346a2acd98730c229224a5aed8c1216a3459302986b3ff9b60b",
+      "contentType": "text/plain",
+      "matches": "showcase/guide.html"
+    },
+    {
+      "route": "/ai/source/showcase/index.html.txt",
+      "status": 200,
+      "bytes": 702,
+      "sha256": "d739db7381d2407ab93f87427d03734fd36a1e69a672e6843f06c7d53a2bded0",
+      "contentType": "text/plain",
+      "matches": "showcase/index.html"
+    },
+    {
+      "route": "/ai/source/showcase/motion.html.txt",
+      "status": 200,
+      "bytes": 1600,
+      "sha256": "23619c6e0a50fd3b3bf31becbfdec0447c95f4b760256f868478ca96f17d29ae",
+      "contentType": "text/plain",
+      "matches": "showcase/motion.html"
+    },
+    {
+      "route": "/ai/source/showcase/playground.html.txt",
+      "status": 200,
+      "bytes": 955,
+      "sha256": "46961a7d9bf4f60092eb35f2f89d4df6227da916045c653e5f67178ca987430e",
+      "contentType": "text/plain",
+      "matches": "showcase/playground.html"
+    },
+    {
+      "route": "/ai/source/showcase/public/404.html.txt",
+      "status": 200,
+      "bytes": 1548,
+      "sha256": "c70556f50373898179a4abb9fc14060c51e333be061cd53e7b102910ba25d649",
+      "contentType": "text/plain",
+      "matches": "showcase/public/404.html"
+    },
+    {
+      "route": "/ai/source/showcase/src/AiGeneratedVue.vue.txt",
+      "status": 200,
+      "bytes": 4082,
+      "sha256": "a234c9fa21293fd404df43e39deb2bf6a551b8c07575c916df8af2ea0395dfb6",
+      "contentType": "text/plain",
+      "matches": "showcase/src/AiGeneratedVue.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/App.jsx.txt",
+      "status": 200,
+      "bytes": 14774,
+      "sha256": "7373097d65a3245288cc61fbf6c961eca048dfcec5ad054337eb237aa643dd88",
+      "contentType": "text/plain",
+      "matches": "showcase/src/App.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/CoreExamples.jsx.txt",
+      "status": 200,
+      "bytes": 9845,
+      "sha256": "823019be7f6fa64422ab226d8654b0b3520e48ee304eab8764373be8d54743f0",
+      "contentType": "text/plain",
+      "matches": "showcase/src/CoreExamples.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/Docs.jsx.txt",
+      "status": 200,
+      "bytes": 28233,
+      "sha256": "1d5ce7b2e9849ad303aae5ac0764e2beae4e5c6b86a2518ee66357b29259da32",
+      "contentType": "text/plain",
+      "matches": "showcase/src/Docs.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/ErrorBoundary.jsx.txt",
+      "status": 200,
+      "bytes": 915,
+      "sha256": "c029907f0ff951c2e1a2ea34f32d1f53a5854f496f8a0dd63bc2fa8e3efcb19c",
+      "contentType": "text/plain",
+      "matches": "showcase/src/ErrorBoundary.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/GlassWebGL2.jsx.txt",
+      "status": 200,
+      "bytes": 17973,
+      "sha256": "1d8ff9d77e4376607862ec4ce88ff40beef67f28b329b4d0ceb1186825a13341",
+      "contentType": "text/plain",
+      "matches": "showcase/src/GlassWebGL2.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/Motion.jsx.txt",
+      "status": 200,
+      "bytes": 9982,
+      "sha256": "507ee5a38b0338e7f75213cdd3df6fce869c9b555d6992beb871f4e4625918c5",
+      "contentType": "text/plain",
+      "matches": "showcase/src/Motion.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/Sidebar.jsx.txt",
+      "status": 200,
+      "bytes": 5633,
+      "sha256": "cd2e1cf9dea13580bca07ad13ff8afbeae56e40dcd6664b8bb27ac35757cd887",
+      "contentType": "text/plain",
+      "matches": "showcase/src/Sidebar.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/ai-generated-react.jsx.txt",
+      "status": 200,
+      "bytes": 4202,
+      "sha256": "037edec8551527e74668f50c6dead879aa9aec018878bad961f79243c6dc3aa5",
+      "contentType": "text/plain",
+      "matches": "showcase/src/ai-generated-react.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/ai.css.txt",
+      "status": 200,
+      "bytes": 3863,
+      "sha256": "c3d62c3adaaebfac567445ffed14293e51137658144a842d4c0e107508621d84",
+      "contentType": "text/plain",
+      "matches": "showcase/src/ai.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/core-docs.css.txt",
+      "status": 200,
+      "bytes": 5255,
+      "sha256": "7a4dcf2303ccb3eb29d469eb952457652127aa5acacd255690dbb3c7d40d0c63",
+      "contentType": "text/plain",
+      "matches": "showcase/src/core-docs.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/core-examples.jsx.txt",
+      "status": 200,
+      "bytes": 8257,
+      "sha256": "86e0b33ee4e363fc29d69d2b71637932104384872589a98f206ed78fa2c75ebb",
+      "contentType": "text/plain",
+      "matches": "showcase/src/core-examples.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/docs-refresh.css.txt",
+      "status": 200,
+      "bytes": 14364,
+      "sha256": "72799d663aa07cb2a081cb535f4e0b4889032cd8cbd5983b7e35916c835921df",
+      "contentType": "text/plain",
+      "matches": "showcase/src/docs-refresh.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/docs.css.txt",
+      "status": 200,
+      "bytes": 8397,
+      "sha256": "2391029781e56220e2597340889930ee9a444d29c0b80c430be17b464b6dbeff",
+      "contentType": "text/plain",
+      "matches": "showcase/src/docs.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/home-motion.js.txt",
+      "status": 200,
+      "bytes": 1059,
+      "sha256": "8114b7f692185d3882bc8faaa8905a2f970d154b9265ce53ce2122f193613042",
+      "contentType": "text/plain",
+      "matches": "showcase/src/home-motion.js"
+    },
+    {
+      "route": "/ai/source/showcase/src/home-refresh.css.txt",
+      "status": 200,
+      "bytes": 16051,
+      "sha256": "bd01d0ba61009c2444df1c74f222c388c9c43c4e7bf18d0f4e5d30ee322a274f",
+      "contentType": "text/plain",
+      "matches": "showcase/src/home-refresh.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-ai-react.jsx.txt",
+      "status": 200,
+      "bytes": 289,
+      "sha256": "2b0b6152583e8045f15f0740947a7938f9f1f2953ad769f387b64a9ae1a83aef",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-ai-react.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-ai-vue.js.txt",
+      "status": 200,
+      "bytes": 237,
+      "sha256": "87c7ffd38db9483e52848d0ac11636dad803db7bdd0993d5dac30381c74cd2e2",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-ai-vue.js"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-ai.jsx.txt",
+      "status": 200,
+      "bytes": 331,
+      "sha256": "86cfd2748f24b321b92102fefa49f75154b19253a07d613f2d69dc4816383ba2",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-ai.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-changelog.jsx.txt",
+      "status": 200,
+      "bytes": 499,
+      "sha256": "3c21bcd85bd699aab650602cd6c26a8c805c860953ec6f45dd32ebd7565fd88a",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-changelog.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-docs.jsx.txt",
+      "status": 200,
+      "bytes": 358,
+      "sha256": "8afb12f3f0311f9fc7f0c178bcdce2022d2e134c720712d8b2cd6a2dda264c13",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-docs.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-ecosystem.jsx.txt",
+      "status": 200,
+      "bytes": 674,
+      "sha256": "f799d490e73a153a97c0ea3c962dd0028ad3162d88bd76c81ce96f4e6342a455",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-ecosystem.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-guide.jsx.txt",
+      "status": 200,
+      "bytes": 232,
+      "sha256": "6d3aab7926192b78f24f806835bf5ebb66eae4f797fc871d41efef34b585dbe1",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-guide.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-motion.jsx.txt",
+      "status": 200,
+      "bytes": 802,
+      "sha256": "752ac57932d94b7cc9e5e8d386404cea530c581da2482595b8c47b14a8d25361",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-motion.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-playground.jsx.txt",
+      "status": 200,
+      "bytes": 477,
+      "sha256": "97e5154fa061d1dab969e40549e51469d494856c1ac86750d1297a63beed3fb9",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-playground.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-theme.jsx.txt",
+      "status": 200,
+      "bytes": 731,
+      "sha256": "2e0749e04ab9a6a0dbd0d8139449ad298246239272a7f4fca99fba8a6aef7654",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-theme.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/main-vue.js.txt",
+      "status": 200,
+      "bytes": 401,
+      "sha256": "eaf82e1804f6f41242d18d3b371f6da8115787cacf03bb50ddcf66b20d45846f",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main-vue.js"
+    },
+    {
+      "route": "/ai/source/showcase/src/main.jsx.txt",
+      "status": 200,
+      "bytes": 490,
+      "sha256": "7048e614022fbad77d1f3d35c7c03b99c70a7007855ba392f0fab34699b49cf3",
+      "contentType": "text/plain",
+      "matches": "showcase/src/main.jsx"
+    },
+    {
+      "route": "/ai/source/showcase/src/motion-catalog.js.txt",
+      "status": 200,
+      "bytes": 8608,
+      "sha256": "79ac1ed26789a92dcf45733d0a4fab72772ac4ecafad2c2f4a9a007d9c0213af",
+      "contentType": "text/plain",
+      "matches": "showcase/src/motion-catalog.js"
+    },
+    {
+      "route": "/ai/source/showcase/src/motion.css.txt",
+      "status": 200,
+      "bytes": 12314,
+      "sha256": "ad789b6c1b922598f927bd94dcf1e32b3ece09031f62d3bc3f81afacfc948bef",
+      "contentType": "text/plain",
+      "matches": "showcase/src/motion.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/showcase.css.txt",
+      "status": 200,
+      "bytes": 21080,
+      "sha256": "83bb3816f92dbad693da75c7892d1fc5394fd05c22f31fcdf2f4be28b50c1db5",
+      "contentType": "text/plain",
+      "matches": "showcase/src/showcase.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/sidebar.css.txt",
+      "status": 200,
+      "bytes": 5460,
+      "sha256": "bbba61b306fa23770f5c74f8bff903f5595bc9e94515857d3c01778feab78fce",
+      "contentType": "text/plain",
+      "matches": "showcase/src/sidebar.css"
+    },
+    {
+      "route": "/ai/source/showcase/src/theme-init.js.txt",
+      "status": 200,
+      "bytes": 414,
+      "sha256": "fffdbab38d435a7630716879ff1fde3028c19618c386b8498f52e1d29649bfd7",
+      "contentType": "text/plain",
+      "matches": "showcase/src/theme-init.js"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/App.vue.txt",
+      "status": 200,
+      "bytes": 12336,
+      "sha256": "d120a895f9aabf62b3dbfb2724b958a38496f5bdf741116ab5ecf0867cfce0d8",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/App.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/LegacyExamples.vue.txt",
+      "status": 200,
+      "bytes": 6239,
+      "sha256": "42924aaea47ac81a91f59ae2c593cc9d4509cec5c62f8c8a6b4937cea5a66d08",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/LegacyExamples.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/SourceExample.vue.txt",
+      "status": 200,
+      "bytes": 3556,
+      "sha256": "bc084dfd3b0e61d37e541149dd75f681e9b7f4ee60c4753246ce2687164e0085",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/SourceExample.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/core-catalog.js.txt",
+      "status": 200,
+      "bytes": 5863,
+      "sha256": "28562345425d6c9110895fcd293581f8e4c35025fac8d862047968a88a5b805e",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/core-catalog.js"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/ButtonAction.vue.txt",
+      "status": 200,
+      "bytes": 379,
+      "sha256": "a5faa85bbd41f556bf6f1c7a187196c286f0b8e684eb09ed0d80a39e3b92c627",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/ButtonAction.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/ButtonForm.vue.txt",
+      "status": 200,
+      "bytes": 620,
+      "sha256": "dc4fb39721b9024137bf61748008ba089968f056702a1d9e77cc2f1a39198026",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/ButtonForm.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/ButtonVariants.vue.txt",
+      "status": 200,
+      "bytes": 529,
+      "sha256": "e3443ded58104e0c218ebbcdd9fc83df1eb37a0edd0fc4a2d8d1dce90707c354",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/ButtonVariants.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/ModalConfirm.vue.txt",
+      "status": 200,
+      "bytes": 939,
+      "sha256": "d770699c3a4fc5f95cb3e073faa4c7cd50e4a9ef4f00ab098c2774b659462635",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/ModalConfirm.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/ModalForm.vue.txt",
+      "status": 200,
+      "bytes": 891,
+      "sha256": "5dd9221634b6ddc10f0bf80d01bdd4730f3fa4f79d165f8b8dc6312738f02686",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/ModalForm.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/ModalInfo.vue.txt",
+      "status": 200,
+      "bytes": 623,
+      "sha256": "4c4b2c74b0b56c48fd20e9f56bed21eff056819eada59d03918e56e557161dba",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/ModalInfo.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/SwitchControlled.vue.txt",
+      "status": 200,
+      "bytes": 363,
+      "sha256": "923afcfe1b55962254b9b01106f807073d396452ded7c882ebb3c265b2e97aaf",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/SwitchControlled.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/SwitchDisabled.vue.txt",
+      "status": 200,
+      "bytes": 318,
+      "sha256": "0df63dda838b65ebd75ab8c9b49c785f87350be255bcbc7f650dd1f49bab0335",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/SwitchDisabled.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/SwitchUncontrolled.vue.txt",
+      "status": 200,
+      "bytes": 432,
+      "sha256": "f9e2e9242d73ddfb5d881f742a026f555950af44a81620cade20ee4b1dc36ebd",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/SwitchUncontrolled.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/TabsBasic.vue.txt",
+      "status": 200,
+      "bytes": 427,
+      "sha256": "5653788a28ad089304c139518db5694c4fc00a7bf587f613e5d75406c08c82cf",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/TabsBasic.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/TabsControlled.vue.txt",
+      "status": 200,
+      "bytes": 774,
+      "sha256": "30a50a6df9fcd75259652eb866260613ea3854c2ef46bf20d1f696dd0b91c65e",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/TabsControlled.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/TabsDisabled.vue.txt",
+      "status": 200,
+      "bytes": 448,
+      "sha256": "d3fade46d8464bc69abb96f4b0094ed46072fe9a29bb463f3baed3ca83df5bb7",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/TabsDisabled.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/TextFieldEdit.vue.txt",
+      "status": 200,
+      "bytes": 459,
+      "sha256": "3285717ca08da4043d6b280df0a35ea5d62d3ad2193b31286b0b9239798496ce",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/TextFieldEdit.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/TextFieldStates.vue.txt",
+      "status": 200,
+      "bytes": 363,
+      "sha256": "d59806db11e257af06cbc6d647095d7a9898a5d2ee57e7dbcb8970633e9d1ad6",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/TextFieldStates.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/examples/TextFieldValidation.vue.txt",
+      "status": 200,
+      "bytes": 806,
+      "sha256": "49ed135f3fd65b271095c0acf4b66f7bcc95a447354e6b106dfd4c573a474ce4",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/examples/TextFieldValidation.vue"
+    },
+    {
+      "route": "/ai/source/showcase/src/vue/vue-docs.css.txt",
+      "status": 200,
+      "bytes": 17518,
+      "sha256": "f60f22c80fac4de47dcf9223fbbdd2fc4c542032fd23e271d0f15731b9364985",
+      "contentType": "text/plain",
+      "matches": "showcase/src/vue/vue-docs.css"
+    },
+    {
+      "route": "/ai/source/showcase/theme.html.txt",
+      "status": 200,
+      "bytes": 1595,
+      "sha256": "c4839bd0100dfabfd72f26d9ecc0a743cb6e1a2fd2ef9337f021257dd51e7225",
+      "contentType": "text/plain",
+      "matches": "showcase/theme.html"
+    },
+    {
+      "route": "/ai/source/showcase/vanilla.html.txt",
+      "status": 200,
+      "bytes": 6549,
+      "sha256": "4254b87924c6d24d6debcb4e524aaa7d5efa06df65bb0e111f28d40abc7dc9a6",
+      "contentType": "text/plain",
+      "matches": "showcase/vanilla.html"
+    },
+    {
+      "route": "/ai/source/showcase/vue.html.txt",
+      "status": 200,
+      "bytes": 682,
+      "sha256": "7e64e49b68124fc8ef77a2c978f9501a2bc6bb29d6c3b1db5a727789c40c92d9",
+      "contentType": "text/plain",
+      "matches": "showcase/vue.html"
+    },
+    {
+      "route": "/ai/source/tokens/dist/wineryui.css.txt",
+      "status": 200,
+      "bytes": 8401,
+      "sha256": "9c5d9a4e527497397af6109de39561aecd277c5b2a2380ae039b254d4c954dce",
+      "contentType": "text/plain",
+      "matches": "tokens/dist/wineryui.css"
+    }
+  ],
+  "scope": "三页HTML与直接资产、AI index/React契约/verification、全部规范源码镜像字节与类型；不含兼容alias/404专项，不是页面执行。"
+}

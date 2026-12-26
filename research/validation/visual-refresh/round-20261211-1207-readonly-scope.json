@@ -1,0 +1,27 @@
+{
+  "registeredAt": "2026-12-11T12:10:40+08:00",
+  "scope": "Vue TextField标签、提示/错误与原生输入框的关联一致性",
+  "status": "readonly-review-pending",
+  "targets": [
+    "components/vue/text-field.vue",
+    "showcase/src/vue实际TextField示例",
+    "docs/ai/contracts/vue-core.json",
+    "相关既有测试"
+  ],
+  "question": "label for/input id、hint/error描述ID及错误状态是否沿真实调用一致，有无可达新反例",
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "rule": "仅此项；静态差异不当真实浏览器/读屏缺陷，无安全新反例则不改不测、短阻塞收口",
+  "excluded": [
+    "首页Tabs",
+    "hash",
+    "复制",
+    "Escape",
+    "404",
+    "MCP",
+    "inert",
+    "Glass"
+  ],
+  "limits": "只读实现/契约/既有断言不等于本轮运行或辅助技术验收"
+}

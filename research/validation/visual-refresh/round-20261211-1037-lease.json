@@ -1,0 +1,16 @@
+{
+  "registeredAt": "2026-12-11T10:38:43+08:00",
+  "owner": "main-browser-verification",
+  "recordOwner": "repository-handoff-recorder",
+  "browserLease": "exclusive-Main-one-supported-observation-pending",
+  "sourceWritesAllowed": false,
+  "buildsAllowed": false,
+  "dependencyChangesAllowed": false,
+  "scope": "10:37先Main唯一受支持观察；其他人不操作浏览器、不构建改变页面输入；失败且无恢复依据即停",
+  "baseline": "round-20261211-1037-baseline.json",
+  "releaseBefore": "2026-12-11T11:07:00+08:00",
+  "previousRelease": {
+    "at": "2026-12-11T10:25:52+08:00",
+    "owner": "react-docs-search-escape-fix"
+  }
+}

@@ -3,37 +3,11 @@
   "format": "W3C DTCG ($value/$type)",
   "collections": [
     {
-      "file": "wineryui-dark-console.figma-tokens.json",
-      "slug": "dark-console",
-      "name": "暗色控制台",
-      "nameEn": "Dark Console",
-      "version": "0.1.0",
-      "theme": "dark",
-      "groups": [
-        "color",
-        "typography",
-        "spacing",
-        "radius",
-        "shadow",
-        "motion"
-      ],
-      "counts": {
-        "color": 14,
-        "fontFamily": 9,
-        "dimension": 19,
-        "fontWeight": 7,
-        "number": 7,
-        "shadow": 2,
-        "duration": 6,
-        "cubicBezier": 6
-      }
-    },
-    {
-      "file": "wineryui-editorial.figma-tokens.json",
-      "slug": "editorial",
-      "name": "编辑杂志风",
-      "nameEn": "Editorial",
-      "version": "0.2.0",
+      "file": "wineryui-cool-blue.figma-tokens.json",
+      "slug": "cool-blue",
+      "name": "冷蓝灰",
+      "nameEn": "Cool Blue",
+      "version": "0.3.0",
       "theme": "light",
       "groups": [
         "color",
@@ -45,11 +19,115 @@
       ],
       "counts": {
         "color": 14,
-        "fontFamily": 9,
-        "dimension": 20,
-        "fontWeight": 7,
-        "number": 7,
-        "shadow": 2,
+        "fontFamily": 10,
+        "dimension": 25,
+        "fontWeight": 8,
+        "number": 8,
+        "shadow": 4,
+        "duration": 6,
+        "cubicBezier": 6
+      }
+    },
+    {
+      "file": "wineryui-dark-console.figma-tokens.json",
+      "slug": "dark-console",
+      "name": "Studio 深色",
+      "nameEn": "Studio Dark",
+      "version": "0.3.0",
+      "theme": "dark",
+      "groups": [
+        "color",
+        "typography",
+        "spacing",
+        "radius",
+        "shadow",
+        "motion"
+      ],
+      "counts": {
+        "color": 14,
+        "fontFamily": 10,
+        "dimension": 25,
+        "fontWeight": 8,
+        "number": 8,
+        "shadow": 4,
+        "duration": 6,
+        "cubicBezier": 6
+      }
+    },
+    {
+      "file": "wineryui-editorial.figma-tokens.json",
+      "slug": "editorial",
+      "name": "Studio 浅色",
+      "nameEn": "Studio Light",
+      "version": "0.3.0",
+      "theme": "light",
+      "groups": [
+        "color",
+        "typography",
+        "spacing",
+        "radius",
+        "shadow",
+        "motion"
+      ],
+      "counts": {
+        "color": 14,
+        "fontFamily": 10,
+        "dimension": 25,
+        "fontWeight": 8,
+        "number": 8,
+        "shadow": 4,
+        "duration": 6,
+        "cubicBezier": 6
+      }
+    },
+    {
+      "file": "wineryui-minimal-mono.figma-tokens.json",
+      "slug": "minimal-mono",
+      "name": "极简单色",
+      "nameEn": "Minimal Mono",
+      "version": "0.3.0",
+      "theme": "light",
+      "groups": [
+        "color",
+        "typography",
+        "spacing",
+        "radius",
+        "shadow",
+        "motion"
+      ],
+      "counts": {
+        "color": 14,
+        "fontFamily": 10,
+        "dimension": 25,
+        "fontWeight": 8,
+        "number": 8,
+        "shadow": 4,
+        "duration": 6,
+        "cubicBezier": 6
+      }
+    },
+    {
+      "file": "wineryui-warm-amber.figma-tokens.json",
+      "slug": "warm-amber",
+      "name": "暖琥珀",
+      "nameEn": "Warm Amber",
+      "version": "0.3.0",
+      "theme": "light",
+      "groups": [
+        "color",
+        "typography",
+        "spacing",
+        "radius",
+        "shadow",
+        "motion"
+      ],
+      "counts": {
+        "color": 14,
+        "fontFamily": 10,
+        "dimension": 25,
+        "fontWeight": 8,
+        "number": 8,
+        "shadow": 4,
         "duration": 6,
         "cubicBezier": 6
       }

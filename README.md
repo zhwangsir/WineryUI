@@ -1,8 +1,12 @@
 # WineryUI
 
-属于自己的个人 UI 组件库与前端风格库。不针对某个项目，服务于所有 Winery 系作品与日常前端。
+AI 优先的跨平台设计与实现系统：用自研设计令牌、真实组件、动效和组合契约，让人和 AI 能检索、选型、组合、生成，再以运行证据验证。最新方向为参考站驱动的 Product Studio 视觉：自研tokens、统一无衬线与产品型页面；旧editorial-monocle只作历史，不把展示截图或资料数量当成成熟度。
 
-**核心主张：风格 = 令牌 + 规则 + 配方，全部机器可读，人和 AI 照着做就不漂移。**
+**从 [AI 使用入口](docs/ai/README.md) 或 `llms.txt` 开始。** 机器索引与人读目录由真实 registry、manifest、动效目录和同源示例生成；实际支持端、生成复现与未验证环境见 `docs/ai/verification.json`，不能从源码存在推断四端完成。
+
+当前主线：React/Vue 的 Button、TextField、Switch、Modal、Tabs 及有界高价值效果。其余登记项明确待复核；Vanilla 以真实模板能力为限，Flutter 尚无本机编译运行证据。下面旧路线/进展保留为历史，不是当前验收。
+
+资料校验：`node scripts/build-ai-index.mjs --check`。它只验证来源与派生产物一致，不能替代生成用例、行为测试和真实页面。当前完整证据与接力状态见 `PROGRESS.md`。
 
 ## 架构（五层）
 
@@ -21,9 +25,18 @@ WineryUI/
 
 ## 命令
 
+所有依赖在仓库根目录安装，不在 `showcase/` 安装，也不要跨操作系统复制 `node_modules`。本轮统一使用 Vite 6；实际版本以根 `package-lock.json` 为准。
+
 ```bash
-node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JSON）
+npm ci                      # 根目录还原锁定依赖
+npm run dev                 # http://127.0.0.1:5199，仅本机访问
+npm test                    # React / Vue 与生命周期回归
+npm run build               # 构建 showcase/dist
+npm run preview             # 预览生产构建（与 dev 共用端口，不同时启动）
+node scripts/build-tokens.mjs
 ```
+
+当前改进状态、真实验证结果与下一轮目标见 `PROGRESS.md`；周期巡检先读取 `.maintenance/active-work.json`，ACTIVE 或所有权不明时仅只读，不与开发并发写入。历史路线勾选不代表本轮验收。
 
 ## 使用方式（目标项目）
 
@@ -35,8 +48,8 @@ node scripts/build-tokens.mjs   # 从 tokens/ 生成 dist/（CSS + Tailwind + JS
 
 | slug | 名称 | 状态 | 取材 |
 |---|---|---|---|
-| editorial | 编辑杂志风 | v0.2 草案（组件配方 + 六档动效） | stylekit.top/zh/styles/editorial · style-atlas |
-| dark-console | 暗色控制台 | v0.1.0（等宽展示面 · 明度阶梯 · 动效快一档） | style-atlas 暗色节奏 · SmartBuilder 指挥大屏 |
+| editorial（兼容slug） | Studio 浅色 | v0.3.0，自研冷中性表面与蓝色操作强调 | Arco首页、Element Plus/shadcn预览与源码组织 |
+| dark-console（兼容slug） | Studio 深色 | v0.3.0，与浅色保持同布局和无衬线层级 | 同一Product Studio配方，不再终端风 |
 
 ## 路线
 

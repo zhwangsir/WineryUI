@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "component": "ToolCallCard",
+    "source": "components/css/tool-call-card.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-tool-call-card-gap": "calc(var(--winery-layout-base-unit) * 1)",
+    "--wui-tool-call-card-pad": "calc(var(--winery-layout-base-unit) * 1.5)",
+    "--wui-tool-call-card-radius": "var(--winery-radius-card)",
+    "--wui-tool-call-card-mono-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-danger",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-motion-feedback-duration",
+    "--winery-motion-feedback-easing",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-success",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-line-height",
+    "--winery-text-caption-size",
+    "--winery-text-caption-tracking",
+    "--winery-text-label-weight",
+    "--winery-text-muted",
+    "--winery-text-secondary"
+  ]
+}

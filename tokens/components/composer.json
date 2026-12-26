@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "component": "Composer",
+    "source": "components/css/composer.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-composer-gap": "calc(var(--winery-layout-base-unit) * 1)",
+    "--wui-composer-padding": "calc(var(--winery-layout-base-unit) * 1.5)",
+    "--wui-composer-min-height": "calc(var(--winery-layout-base-unit) * 2)"
+  },
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-accent-contrast",
+    "--winery-border",
+    "--winery-border-strong",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-line-height",
+    "--winery-text-caption-size",
+    "--winery-text-muted"
+  ]
+}

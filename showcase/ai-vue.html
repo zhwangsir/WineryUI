@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-winery-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WineryUI · Vue AI生成复现</title>
+  <meta name="description" content="仅按公开组件契约新生成的Vue设置草稿组合；精确使用input事件、布尔v-model与footer插槽，不连接远端服务。" />
+</head>
+<body>
+  <a href="#main" class="ai-case-skip">跳到主内容</a>
+  <div id="root"></div>
+  <script type="module" src="/src/main-ai-vue.js"></script>
+    <script>
+      // 兜底：入口脚本或样式没加载成功时 #root 会一直是空的，给一句明确提示，而不是留一片空白。
+      setTimeout(function () {
+        var root = document.getElementById("root") || document.getElementById("vue-root");
+        if (!root || root.childElementCount > 0) return;
+        var note = document.createElement("p");
+        note.setAttribute("role", "alert");
+        note.style.cssText = "margin:48px auto;max-width:560px;padding:16px 20px;border:1px solid var(--winery-border, #d9d2cf);border-radius:var(--winery-radius-card, 8px);font-size:var(--winery-text-body-size, 14px);line-height:var(--winery-text-body-line-height, 1.6);color:var(--winery-bg, #2b2523);background:var(--winery-surface, #faf7f6)";
+        note.textContent = "页面资源未能加载（脚本或样式缺失）。请确认已执行 npm run build 后刷新；仍有问题请查看浏览器控制台。";
+        root.parentNode.insertBefore(note, root.nextSibling); // 不放进 #root，避免影响框架挂载
+      }, 4000);
+    </script>
+</body>
+</html>

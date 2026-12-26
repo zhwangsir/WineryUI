@@ -1,0 +1,97 @@
+/* WineryUI · Radio — editorial 配方：16px 发丝圆环，选中 = 墨黑填充 + 纸色圆点。令牌驱动，生态无关。 */
+.wui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+  cursor: pointer;
+  font-family: var(--winery-font-body);
+}
+
+.wui-radio__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.wui-radio__circle {
+  width: calc(var(--winery-layout-base-unit) * 2);
+  height: calc(var(--winery-layout-base-unit) * 2);
+  border: 1px solid var(--winery-text);
+  border-radius: 50%;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-radio__input:checked + .wui-radio__circle {
+  background: var(--winery-text);
+}
+
+.wui-radio__input:checked + .wui-radio__circle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--winery-accent-contrast);
+}
+
+.wui-radio__input:focus-visible + .wui-radio__circle {
+  outline: 2px solid var(--winery-text);
+  outline-offset: 2px;
+}
+
+.wui-radio__input:disabled + .wui-radio__circle {
+  border-color: var(--winery-text-muted);
+}
+
+.wui-radio__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.wui-radio__input:disabled ~ .wui-radio__label {
+  color: var(--winery-text-muted);
+}
+
+.wui-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--winery-layout-base-unit) * 4);
+}
+
+.wui-radio-group--vertical {
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-radio__circle { transition: none; }
+}
+
+/* Additional radio.css polish */
+.wui-radio--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-radio--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-radio--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-radio--button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}

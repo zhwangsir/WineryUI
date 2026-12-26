@@ -1,0 +1,72 @@
+{
+  "capturedAt": "2026-12-10T20:40:52.270947+00:00",
+  "basis": "HTTP public documentation only; no implementation source endpoint was fetched for generation",
+  "generationScope": "new React and Vue settings-draft compositions; five core controls plus CSS link underline",
+  "limitation": "The author participated in earlier implementation. This is a bounded documentation-consumption reproduction, not independent third-party blind evaluation.",
+  "resources": [
+    {
+      "url": "http://127.0.0.1:5200/llms.txt",
+      "path": "/llms.txt",
+      "bytes": 1101,
+      "sha256": "543ace1a16100591f70970f8251fbcebce924eb8f1aeaa5ddf1c099540af33bc",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:5200/ai/README.md",
+      "path": "/ai/README.md",
+      "bytes": 7834,
+      "sha256": "c8c0b263073b8a0811c2a4257e0142e3f0df4212f4dd61e442b0cffe196939e2",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:5200/ai/index.json",
+      "path": "/ai/index.json",
+      "bytes": 139247,
+      "sha256": "92b01fcb8ca61a742ebf41d53480efeae0e846a26d9eb68359bfbe4104c782a1",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:5200/ai/contract-schema.json",
+      "path": "/ai/contract-schema.json",
+      "bytes": 2462,
+      "sha256": "13420575db20bc54e0037f642533ff3824b0b5652f7d5f0b2f6a23c745e459b2",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:5200/ai/contracts/react-core.json",
+      "path": "/ai/contracts/react-core.json",
+      "bytes": 68171,
+      "sha256": "e2b164109b36489634b3542c89366caac9078ebf50f6183418b96492eef9b731",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:5200/ai/contracts/vue-core.json",
+      "path": "/ai/contracts/vue-core.json",
+      "bytes": 50306,
+      "sha256": "edd250884ac208b991a3fb22ac8c2b22c0d056d811c6c413d6705f1a4d120bbc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:5200/ai/contracts/effects.json",
+      "path": "/ai/contracts/effects.json",
+      "bytes": 43038,
+      "sha256": "52a1e9301bdc8812781e336c99512aab3f4abdf429900f4c5d4d956115a8a24e",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "http://127.0.0.1:5200/ai/verification.json",
+      "path": "/ai/verification.json",
+      "bytes": 1200,
+      "sha256": "71f012b47c71a44ffc0857380efe032ab74ca91fb7b6eda345435f3ab891227a",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    }
+  ]
+}

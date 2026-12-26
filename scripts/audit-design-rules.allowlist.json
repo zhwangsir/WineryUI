@@ -1,0 +1,26 @@
+{
+  "WUI-007": {
+    "showcase/src/Ecosystem.jsx": {
+      "count": 1,
+      "reason": "展示站生态页既有的 01/02 章节序号编排；仅存量保留，新增页面与区块禁用装饰编号眉题。"
+    },
+    "showcase/src/Motion.jsx": {
+      "count": 1,
+      "reason": "动效展示页既有的 01–05 章节序号编排；仅存量保留，新增展示区块禁用装饰编号眉题。"
+    },
+    "showcase/src/Playground.jsx": {
+      "count": 1,
+      "reason": "Playground 既有的步骤序号标识；仅存量保留，新增页面禁用。"
+    }
+  },
+  "WUI-009": {
+    "components/react/form.jsx": {
+      "count": 1,
+      "reason": "存量 Form 内置提交按钮默认文本为「提交」，改动需走 Form 契约评审；新组件与业务调用须显式传「动词 + 对象」。"
+    },
+    "components/vue/form.vue": {
+      "count": 1,
+      "reason": "与 React Form 同源的存量内置提交按钮默认文本「提交」；新组件与业务调用须显式传「动词 + 对象」。"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "phase": "targeted-final",
+  "cwd": "/Volumes/NAS/WineryUI",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "tests/core-controls.test.jsx",
+    "--no-cache",
+    "--configLoader",
+    "runner",
+    "--maxWorkers",
+    "2",
+    "--reporter",
+    "verbose"
+  ],
+  "started_at": "2026-12-10T11:40:39.031330-08:00",
+  "source_sha256_before": {
+    "components/react/switch.jsx": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+    "components/vue/switch.vue": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+    "tests/core-controls.test.jsx": "e9ac61d4a209d6fd23d073c4bdfec8510c7b8a047f01078a527bfb398f4a1514"
+  },
+  "finished_at": "2026-12-10T11:41:27.357152-08:00",
+  "elapsed_seconds": 48.28259070799686,
+  "exit_code": 0,
+  "source_sha256_after": {
+    "components/react/switch.jsx": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+    "components/vue/switch.vue": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+    "tests/core-controls.test.jsx": "e9ac61d4a209d6fd23d073c4bdfec8510c7b8a047f01078a527bfb398f4a1514"
+  },
+  "log": "/Volumes/NAS/WineryUI/research/validation/reset-cycle/20261210T113102-0800/targeted-final.log"
+}

@@ -1,0 +1,130 @@
+/* WineryUI · Table — editorial「Data Grid」配方。
+   随 tokens/dist/wineryui.css 一起拷入目标项目；数值全部来自 --winery-* 令牌。生态无关，React/Vue 共享。 */
+.wui-table {
+  width: 100%;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-base);
+  overflow: hidden;
+}
+
+.wui-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.wui-table__head {
+  background: var(--winery-surface-alt);
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.wui-table__th {
+  padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
+  text-align: left;
+  font-weight: var(--winery-text-label-weight);
+  font-size: var(--winery-text-label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--winery-text-secondary);
+  user-select: none;
+}
+
+.wui-table__th--sortable {
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.wui-table__th--sortable:hover {
+  background: var(--winery-surface);
+}
+
+.wui-table__sort-icon {
+  margin-left: calc(var(--winery-layout-base-unit) * 1);
+  opacity: 0.6;
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-table__row {
+  border-bottom: 1px solid var(--winery-border);
+  transition: background-color 160ms ease;
+}
+
+.wui-table__row:last-child {
+  border-bottom: none;
+}
+
+.wui-table__td {
+  padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
+  color: var(--winery-text);
+  vertical-align: middle;
+}
+
+.wui-table__th--checkbox,
+.wui-table__td--checkbox {
+  width: calc(var(--winery-layout-base-unit) * 5);
+  text-align: center;
+}
+
+.wui-table__th--checkbox input,
+.wui-table__td--checkbox input {
+  cursor: pointer;
+  accent-color: var(--winery-accent);
+}
+
+.wui-table__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  padding: calc(var(--winery-layout-base-unit) * 3);
+  border-top: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+}
+
+.wui-table__page-btn {
+  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 3);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--winery-text);
+  background: transparent;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-base);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.wui-table__page-btn:hover:not(:disabled) {
+  background: var(--winery-surface-alt);
+  border-color: var(--winery-border-strong);
+}
+
+.wui-table__page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wui-table__page-info {
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text-secondary);
+}
+
+/* Focus visible */
+.wui-table__th--sortable:focus-visible,
+.wui-table__page-btn:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wui-table__th--sortable,
+  .wui-table__row,
+  .wui-table__page-btn {
+    transition: none;
+  }
+}

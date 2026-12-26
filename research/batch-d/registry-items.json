@@ -1,0 +1,44 @@
+[
+  {
+    "name": "row",
+    "type": "registry:ui",
+    "title": "Row",
+    "description": "flex 行基元：justify / align / gap / wrap 控制主轴与交叉轴，weights 按子元素顺序分配 flex-grow。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/row.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/row.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/row.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "column",
+    "type": "registry:ui",
+    "title": "Column",
+    "description": "flex 列基元：justify / align / gap / wrap 控制主轴与交叉轴，weights 按子元素顺序分配 flex-grow。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/column.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/column.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/column.vue",
+        "type": "registry:ui"
+      }
+    ]
+  }
+]

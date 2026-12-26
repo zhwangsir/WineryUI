@@ -1,0 +1,124 @@
+diff --git a/components/react/switch.jsx b/components/react/switch.jsx
+index ce097e1..f1df71a 100644
+--- a/components/react/switch.jsx
++++ b/components/react/switch.jsx
+@@ -1,41 +1,40 @@
+ import { useState } from "react";
+-import { motion, useReducedMotion } from "motion/react";
+ import "../css/switch.css";
+ 
+ /**
+- * WineryUI · Switch — editorial 配方：40×20 直角轨道，方形墨色滑钮。
+- * 开 = 轨道墨黑填充、滑钮纸色右移（160ms feedback）。
+- * Motion 微交互：滑钮 spring 弹性位移，feedback 档。
++ * WineryUI · Switch — editorial 方形轨道配方，状态与动效由原生 checked + 共享 CSS 驱动。
++ * checked 已提供时由父级持有状态；否则 defaultChecked 仅初始化一次，随后由组件持有。
++ * onChange 保持原生 change event 契约；父级不提交新 checked 时受控状态不改变。
+  */
+-export function Switch({ checked, defaultChecked, label, id, required, ...rest }) {
+-  const reduced = useReducedMotion();
+-  const [inner, setInner] = useState(!!defaultChecked);
+-  const isOn = checked !== undefined ? checked : inner;
+-  const handleChange = (e) => {
+-    if (checked === undefined) setInner(e.target.checked);
+-    rest.onChange?.(e);
++export function Switch({
++  checked, defaultChecked = false, label, id, required = false, disabled = false,
++  className = "", onChange, ...rest
++}) {
++  const [inner, setInner] = useState(() => !!defaultChecked);
++  const isOn = checked !== undefined ? !!checked : inner;
++  const handleChange = (event) => {
++    if (disabled) return;
++    if (checked === undefined) setInner(event.target.checked);
++    onChange?.(event);
+   };
+   return (
+-    <label className="wui-switch">
++    <label className={"wui-switch" + (disabled ? " wui-switch--disabled" : "")}>
+       <input
++        {...rest}
+         type="checkbox"
+         role="switch"
+-        className="wui-switch__input"
+-        checked={checked}
+-        defaultChecked={defaultChecked}
++        className={["wui-switch__input", className].filter(Boolean).join(" ")}
++        checked={isOn}
++        disabled={disabled}
++        required={required}
+         id={id}
+         aria-checked={isOn}
+-        aria-required={required}
+-        {...rest}
++        aria-required={required || undefined}
++        aria-disabled={disabled || undefined}
+         onChange={handleChange}
+       />
+       <span className="wui-switch__track" aria-hidden="true">
+-        <motion.span
+-          className="wui-switch__knob"
+-          style={{ transition: "none" }}
+-          animate={{ x: isOn ? 20 : 0 }}
+-          transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 30 }}
+-        />
++        <span className="wui-switch__knob" />
+       </span>
+       {label ? <span className="wui-switch__label">{label}</span> : null}
+     </label>
+diff --git a/components/vue/switch.vue b/components/vue/switch.vue
+index 338208f..93017e0 100644
+--- a/components/vue/switch.vue
++++ b/components/vue/switch.vue
+@@ -1,14 +1,47 @@
+ <script setup>
++import { computed, ref } from "vue";
+ import "../css/switch.css";
+ 
+ defineOptions({ inheritAttrs: false });
+-
+-defineProps({ label: String, id: String, required: Boolean });
++const props = defineProps({
++  label: String, id: String, required: Boolean, disabled: Boolean,
++  // Explicit modelValue takes precedence; checked remains compatible with existing native attrs.
++  modelValue: { type: Boolean, default: undefined },
++  checked: { type: Boolean, default: undefined },
++  defaultChecked: { type: Boolean, default: false },
++});
++const emit = defineEmits(["update:modelValue", "change"]);
++const inner = ref(!!props.defaultChecked);
++const controlled = computed(() => props.modelValue !== undefined || props.checked !== undefined);
++const isOn = computed(() => props.modelValue !== undefined ? props.modelValue : props.checked !== undefined ? props.checked : inner.value);
++function handleChange(event) {
++  if (props.disabled) { event.target.checked = isOn.value; return; }
++  const next = event.target.checked;
++  if (!controlled.value) inner.value = next;
++  emit("update:modelValue", next);
++  // Preserve the existing @change native Event API and the proposed checked state during the callback.
++  emit("change", event);
++  // The DOM toggles before change. A controlled parent must commit the new value explicitly.
++  event.target.checked = isOn.value;
++}
+ </script>
+ 
+ <template>
+-  <label class="wui-switch">
+-    <input type="checkbox" role="switch" class="wui-switch__input" :id="id" :aria-required="required" v-bind="$attrs" />
++  <label class="wui-switch" :class="{ 'wui-switch--disabled': disabled }">
++    <input
++      v-bind="$attrs"
++      type="checkbox"
++      role="switch"
++      class="wui-switch__input"
++      :id="id"
++      :checked="isOn"
++      :required="required"
++      :disabled="disabled"
++      :aria-checked="isOn"
++      :aria-required="required || undefined"
++      :aria-disabled="disabled || undefined"
++      @change="handleChange"
++    />
+     <span class="wui-switch__track" aria-hidden="true">
+       <span class="wui-switch__knob"></span>
+     </span>

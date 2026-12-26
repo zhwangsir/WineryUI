@@ -1,0 +1,79 @@
+/* WineryUI · Anchor — Product Studio。1:1 对标 antd/Element Anchor。 */
+.wui-anchor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-anchor--horizontal { flex-direction: row; gap: calc(var(--winery-layout-base-unit) * 2); }
+.wui-anchor--affix { position: sticky; top: calc(var(--winery-layout-base-unit) * 2); }
+
+/* Entry groups a link with its nested sub-links. */
+.wui-anchor__entry {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-anchor--horizontal .wui-anchor__entry {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+/* Link */
+.wui-anchor__link {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  min-height: calc(var(--winery-layout-base-unit) * 4.5);
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  color: var(--winery-text-secondary);
+  text-decoration: none;
+  font-size: var(--winery-text-body-size);
+  border-left: 2px solid transparent;
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+              border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-anchor--horizontal .wui-anchor__link { border-left: none; border-bottom: 2px solid transparent; }
+.wui-anchor__link:hover { color: var(--winery-text); }
+.wui-anchor__link:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
+.wui-anchor__link--active { color: var(--winery-accent); border-left-color: var(--winery-accent); font-weight: 600; }
+.wui-anchor--horizontal .wui-anchor__link--active { border-left-color: transparent; border-bottom-color: var(--winery-accent); }
+
+/* Indicator (vertical line showing current position) */
+.wui-anchor__indicator {
+  position: absolute;
+  left: 0;
+  width: 2px;
+  background: var(--winery-accent);
+  transition: top var(--winery-motion-surface-duration) var(--winery-motion-surface-easing),
+              height var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+  border-radius: 1px;
+}
+.wui-anchor--horizontal .wui-anchor__indicator {
+  left: auto;
+  bottom: 0;
+  width: auto;
+  height: 2px;
+  transition: left var(--winery-motion-surface-duration) var(--winery-motion-surface-easing),
+              width var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+/* Sub-links (nested) */
+.wui-anchor__sub {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.25);
+  padding-left: calc(var(--winery-layout-base-unit) * 2);
+}
+.wui-anchor--horizontal .wui-anchor__sub {
+  padding-left: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wui-anchor__link,
+  .wui-anchor__indicator {
+    transition: none;
+  }
+}

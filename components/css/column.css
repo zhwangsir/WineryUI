@@ -1,0 +1,77 @@
+/* WineryUI · Column — flex 列基元。justify / align / gap / wrap 全部由修饰类驱动。 */
+.wui-column {
+  --wui-column-gap: calc(var(--winery-layout-base-unit) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wui-column-gap);
+}
+
+/* justify-content 取值。stretch 在 flex 主轴上没有对应取值，回退为 flex-start。 */
+.wui-column--justify-start {
+  justify-content: flex-start;
+}
+
+.wui-column--justify-center {
+  justify-content: center;
+}
+
+.wui-column--justify-end {
+  justify-content: flex-end;
+}
+
+.wui-column--justify-space-between {
+  justify-content: space-between;
+}
+
+.wui-column--justify-space-around {
+  justify-content: space-around;
+}
+
+.wui-column--justify-space-evenly {
+  justify-content: space-evenly;
+}
+
+/* stretch 没有对应的 justify-content，回退为 flex-start。 */
+.wui-column--justify-stretch {
+  justify-content: flex-start;
+}
+
+/* align-items 取值。 */
+.wui-column--align-start {
+  align-items: flex-start;
+}
+
+.wui-column--align-center {
+  align-items: center;
+}
+
+.wui-column--align-end {
+  align-items: flex-end;
+}
+
+.wui-column--align-stretch {
+  align-items: stretch;
+}
+
+/* 换行。 */
+.wui-column--wrap {
+  flex-wrap: wrap;
+}
+
+/* gap 预设档位，单位来自 --winery-layout-base-unit。 */
+.wui-column--gap-sm {
+  --wui-column-gap: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-column--gap-md {
+  --wui-column-gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-column--gap-lg {
+  --wui-column-gap: calc(var(--winery-layout-base-unit) * 3);
+}
+
+/* flex 子项默认 min-width:auto，内容过长会撑破容器；归零避免溢出。 */
+.wui-column__item {
+  min-width: 0;
+}

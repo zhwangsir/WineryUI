@@ -1,0 +1,41 @@
+/* WineryUI · Sparkline — 迷你趋势折线，SVG 自研，仅使用现有令牌。 */
+.wui-sparkline {
+  --wui-sparkline-color: var(--winery-accent);
+  --wui-sparkline-area-opacity: 0.14;
+  display: inline-flex;
+  align-items: center;
+  color: var(--wui-sparkline-color);
+  vertical-align: middle;
+  font-family: var(--winery-font-body);
+}
+
+.wui-sparkline__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wui-sparkline__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wui-sparkline__area {
+  fill: currentColor;
+  opacity: var(--wui-sparkline-area-opacity);
+  stroke: none;
+}
+
+.wui-sparkline__dot {
+  fill: var(--winery-surface);
+  stroke: currentColor;
+}
+
+.wui-sparkline__empty {
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+}

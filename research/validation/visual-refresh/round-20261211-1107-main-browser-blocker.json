@@ -1,0 +1,18 @@
+{
+  "reportedAt": "2026-12-11T11:09:45+08:00",
+  "reportedBy": "Main",
+  "attempts": 1,
+  "callScope": "import aha_browser_use + snapshot(outline, viewport, 3200)",
+  "error": "BrowserUse sending window binding timed out",
+  "stage": "before-code-output-page-or-action-progress",
+  "returnedObservations": 0,
+  "returnedProgress": false,
+  "navigation": false,
+  "reload": false,
+  "screenshot": false,
+  "resync": false,
+  "cause": "unknown",
+  "recoveryBasis": null,
+  "browserReturned": true,
+  "mcp": "独立停步骤2，未启动；未使用私有链或桌面替代"
+}

@@ -1,0 +1,86 @@
+/* C 批动效在 /motion.html 的展示外壳。
+   只负责卡片排版，不改动 motion-extra.css 里的效果实现；
+   颜色、圆角与间距一律引用 tokens/dist/wineryui.css 已有的 --winery-*。 */
+
+.motion-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--winery-layout-base-unit) * 35), 1fr));
+  gap: var(--winery-layout-card-padding);
+}
+
+.motion-extra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--winery-layout-element-gap);
+  padding: var(--winery-layout-card-padding);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  background: var(--winery-surface);
+}
+
+.motion-extra__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
+.motion-extra__demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--winery-layout-base-unit) * 12);
+  padding: var(--winery-layout-element-gap);
+  border: 1px dashed var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  overflow: hidden;
+}
+
+.motion-extra__slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.motion-extra__desc {
+  margin: 0;
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+}
+
+.motion-extra__hint {
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-secondary);
+}
+
+.motion-extra__note {
+  margin: 0;
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-muted);
+}
+
+.motion-extra__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--winery-layout-element-gap);
+  width: 100%;
+}
+
+.motion-extra__reveal-item {
+  padding: var(--winery-layout-element-gap);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface-alt);
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text);
+}
+
+.motion-extra__ticker {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+}

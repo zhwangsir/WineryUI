@@ -1,0 +1,44 @@
+{
+  "registeredAt": "2026-12-11T09:41:39+08:00",
+  "trigger": "同一定时任务09:37轮",
+  "status": "ACTIVE",
+  "owner": "main-browser-verification",
+  "recordOwner": "repository-handoff-recorder",
+  "releaseBefore": "2026-12-11T10:07:00+08:00",
+  "baseline": "round-20261211-0907-fingerprints.json",
+  "baselineSourcesMatched": 286,
+  "sourceDrift": [],
+  "priorMembers": "当前无运行中子任务；未创建或唤醒团队",
+  "processMetadata": [
+    {
+      "pid": 91333,
+      "ppid": 1,
+      "executable": "npm run preview",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91355,
+      "ppid": 91333,
+      "executable": "node",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91356,
+      "ppid": 91355,
+      "executable": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "cwd": "/Volumes/NAS/WineryUI"
+    }
+  ],
+  "sourceWritesAllowed": false,
+  "buildsAllowed": false,
+  "dependencyChangesAllowed": false,
+  "browserByRecorderAllowed": false,
+  "scope": "Main独占一次受支持当前页面观察并只读核对基线/HTTP；记录方不操作浏览器。后备仅Vue组件目录Escape关闭/还焦候选的只读核对。",
+  "stopRule": "同类观察前超时且无新恢复依据即停止；确定需求与DOM反例前不改运行源，无真实证据短收口。",
+  "exclusions": [
+    "不重做React清空还焦",
+    "不扩展全站导航/inert/Glass/任意功能",
+    "不重试MCP安装或猜配置",
+    "不重复交付0907成果"
+  ]
+}

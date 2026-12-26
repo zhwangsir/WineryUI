@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "component": "Collapse",
+    "source": "components/css/collapse.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-motion-feedback-duration",
+    "--winery-motion-feedback-easing",
+    "--winery-motion-surface-duration",
+    "--winery-motion-surface-easing",
+    "--winery-radius-card",
+    "--winery-text",
+    "--winery-text-body-lg-line-height",
+    "--winery-text-body-lg-size",
+    "--winery-text-body-lg-tracking",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-label-weight",
+    "--winery-text-muted",
+    "--winery-text-secondary"
+  ]
+}

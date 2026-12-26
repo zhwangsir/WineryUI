@@ -1,0 +1,58 @@
+{
+  "status": "ACTIVE",
+  "date": "2026-12-11",
+  "owner": "current-interactive-development",
+  "startedAt": "2026-12-11T06:49:28+08:00",
+  "progressDocument": "PROGRESS.md",
+  "validationIndex": "research/validation/results.json",
+  "rule": "ACTIVE或所有权不明时只读；不能仅按时间认定释放。此记录是协作声明，不替代实际开发者/进程检查。",
+  "scopes": [
+    "新视觉tokens与五核心配方",
+    "首页信息架构与移动导航",
+    "React/Vue文档展示和真实源码区",
+    "适用回归、构建与当前页面验证"
+  ],
+  "completedScopes": [
+    "Switch reset修复与回归",
+    "Vue15份同源SFC详情",
+    "React复制闭环",
+    "第二轮144测试与635模块10页构建",
+    "1280x960首页及Modal/Tabs真实浅深观察",
+    "五核心与有界效果来源绑定AI契约",
+    "React/Vue公开资料新生成组合真实构建与行为验证",
+    "20文件174项完整回归及648模块13入口最终复建",
+    "181规范文本镜像与兼容路径内容核对",
+    "验收分层、研究、接力与证据包同步",
+    "三页9场景浏览器恢复证据、主图SHA与排除清单合并",
+    "浏览器恢复公开元数据复建及421项HTTP与三页引用资源核对"
+  ],
+  "currentGoal": "参考站驱动的首页与React/Vue五核心文档视觉重做；不再保留editorial视觉硬约束",
+  "remaining": [
+    "全站首页/组件详情的本轮全量视觉回归未执行",
+    "未覆盖所有尺寸、主题、媒体状态组合",
+    "未验证真实移动设备、触屏、读屏、跨浏览器、GPU或Flutter",
+    "媒体模拟下交互可用，不代表所有动效、滚动、过渡均已逐项验收",
+    "未宣称Modal增加背景inert、滚动锁、Portal/Teleport等此前未实现能力",
+    "未扩展其余17组件/16效果，也不是独立第三方AI盲测",
+    "旧public/404开发样式引用未修复或验收",
+    "Modal inert已安全暂停，未写入运行源码、未增加测试或helper，能力仍未验收"
+  ],
+  "preview": {
+    "url": "http://127.0.0.1:5199/",
+    "mode": "production-preview",
+    "editing": true,
+    "verifiedEvidence": "research/validation/ai-cycle/browser-recovery-http.json"
+  },
+  "releasedAt": null,
+  "lastOwner": "current-interactive-development",
+  "releaseReason": "已合并三页9场景浏览器恢复事实并同步公开元数据；必要复建、HTTP和来源一致性通过，无活跃写入",
+  "temporaryDocumentationService": {
+    "port": 5200,
+    "status": "stopped",
+    "frozenInputsRetained": true
+  },
+  "previousRelease": {
+    "releasedAt": "2026-12-11T05:44:00+08:00",
+    "releaseReason": "本轮测试/构建/公开资料与接力写入完成；浏览器现场受阻已明确交接，不宣称全库完成"
+  }
+}

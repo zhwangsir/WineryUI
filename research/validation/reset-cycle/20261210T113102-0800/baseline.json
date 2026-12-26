@@ -1,0 +1,10 @@
+{
+  "captured_at": "2026-12-10T11:31:24.357631-08:00",
+  "repo": "/Volumes/NAS/WineryUI",
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "files": {
+    "components/react/switch.jsx": "b0aac88bca754baa1177206146ac22368e543a1105652d28a71e70cc7ef38ddd",
+    "components/vue/switch.vue": "1baa502852a36d9ba5abe760c8815c2abe5491897fa43f91f601452e8f075309",
+    "tests/core-controls.test.jsx": "1f11a3f7c808151f64494a3cee77bb35e621325bec85cd0b4675194a9e22cfdf"
+  }
+}

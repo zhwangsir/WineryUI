@@ -1,0 +1,43 @@
+{
+  "recordedAt": "2026-12-11T07:23:20+08:00",
+  "status": "blocked-before-page-observation",
+  "scope": "Product Studio首页、React五核心文档、Vue五核心文档",
+  "attempts": [
+    {
+      "result": "binding timed out before observation"
+    },
+    {
+      "result": "resync binding timed out before observation"
+    },
+    {
+      "action": "Observe after successful 651-module production build",
+      "result": "window binding timed out before page observation",
+      "pageObserved": false,
+      "navigationIssued": false
+    }
+  ],
+  "screenshots": [],
+  "viewportMatrix": [],
+  "requestedAxes": {
+    "pages": [
+      "index.html",
+      "docs.html",
+      "vue.html"
+    ],
+    "widths": [
+      375,
+      768,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "reducedMotion": [
+      false,
+      true
+    ]
+  },
+  "note": "未取得新版页面观察；根因未确认，不归因于权限或页面缺陷。旧图仅before；静态对比度、DOM测试、编译和HTTP均不能替代视觉/原生行为验收。",
+  "userInterventionRequested": false
+}

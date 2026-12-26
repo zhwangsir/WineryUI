@@ -1,0 +1,1443 @@
+{
+  "$schema": "../contract-schema.json",
+  "schemaVersion": 1,
+  "platform": "vue",
+  "reviewedAt": "2026-12-19T17:45:00+08:00",
+  "reviewedRevision": "E2 批源码复核；身份以 reviewedSourceHashes 为准",
+  "entries": [
+    {
+      "id": "component.badge",
+      "kind": "component",
+      "name": "Badge",
+      "title": "Badge",
+      "description": "Vue 3 状态徽标 SFC：默认导出，1px 描边大写标签，支持 accent 变体与根节点 attrs 透传，无 JS 入场动画。",
+      "sourceFiles": [
+        "components/vue/badge.vue",
+        "components/css/badge.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 模板中展示短状态文本（如 <WuiBadge>New</WuiBadge>）。",
+        "需要通过 accent 布尔 prop 切换强调色描边与文字。",
+        "需要把 class、style、id、data-* 或原生事件直接透传到根 span。"
+      ],
+      "avoidWhen": [
+        "需要 small/large/outline/dot 尺寸或形态时不要使用；CSS 预留类未接线。",
+        "需要可关闭或彩色填充的分类标签时改用 components/vue/tag.vue。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC：import WuiBadge from '../components/vue/badge.vue'；自动引入 ../css/badge.css。",
+        "未设置 defineOptions({ inheritAttrs: false })，非 prop 属性（class/style/id/data-*/@click）自动合并到根 <span>。",
+        "defineProps({ accent: Boolean })，未传时默认 false。",
+        "根节点固定 role=\"status\" aria-live=\"polite\"，CSS 含 text-transform: uppercase。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiBadge from '../components/vue/badge.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/badge.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup 与默认 attrs 透传"
+        },
+        {
+          "path": "components/css/badge.css",
+          "moduleSpecifier": "../css/badge.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Badge renders default slot with status semantics and no motion inline style",
+          "minimal": true,
+          "scenario": "最小可用：<WuiBadge>New</WuiBadge>"
+        },
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Badge applies accent class and merges fallthrough attrs onto root span",
+          "minimal": false,
+          "scenario": "<WuiBadge accent class=\"extra\">Vue 3</WuiBadge>"
+        },
+        {
+          "path": "showcase/src/vue/LegacyExamples.vue",
+          "exportName": "LegacyExamples WuiBadge (lines 48-49)",
+          "minimal": false,
+          "scenario": "showcase 中默认与 accent 徽标示例"
+        }
+      ],
+      "props": [
+        {
+          "name": "accent",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "为 true 时通过 :class 追加 wui-badge--accent。"
+        },
+        {
+          "name": "$attrs（class / style / id / data-* / onClick 等）",
+          "type": "原生 span 属性与监听器",
+          "default": "未提供",
+          "notes": "inheritAttrs 保持默认 true，自动落到根 <span class=\"wui-badge\"> 并与基础类合并。"
+        }
+      ],
+      "events": [
+        {
+          "name": "原生 click 等事件（经 $attrs）",
+          "signature": "(event: MouseEvent) => void",
+          "notes": "未声明 defineEmits；父级 @click 作为原生监听器透传到根 span。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "notes": "默认插槽 <slot />，渲染徽标文本或内联节点。"
+        }
+      ],
+      "stateContract": [
+        "无内部响应式状态；无 motion 依赖与挂载动画，根节点不带内联 opacity/transform。",
+        "accent 为真时追加 wui-badge--accent 类。"
+      ],
+      "composition": [
+        "可与 WuiButton、WuiCard 等并排放在 flex 行内。",
+        "源码无「直角」样式，实际圆角为 --winery-radius-control（8px）。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-font-body",
+          "usage": ".wui-badge 字体族"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": ".wui-badge 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": ".wui-badge 字重"
+        },
+        {
+          "name": "--winery-text-label-line-height",
+          "usage": ".wui-badge 行高"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": ".wui-badge 字距"
+        },
+        {
+          "name": "--winery-text",
+          "usage": ".wui-badge 默认文字色"
+        },
+        {
+          "name": "--winery-border-strong",
+          "usage": ".wui-badge 1px 描边色"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": ".wui-badge 圆角"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": ".wui-badge 内边距基数"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": ".wui-badge--accent 文字与描边色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "badge.css 预留的 .wui-badge--large 字号（组件未接线）"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "badge.css 预留的 .wui-badge--small 字号（组件未接线）"
+        }
+      ],
+      "customization": [
+        "可直接通过 class / style 属性扩展根节点样式，无需 className prop。",
+        "组件未定义 --wui-badge-* 局部变量；CSS 预留的 large/small/outline/dot 类未接线。"
+      ],
+      "prohibited": [
+        "不要传 size=\"large\" 或 variant=\"dot\" 期望切换形态；当前仅支持 accent 布尔 prop。",
+        "不要在 <WuiBadge> 内放置交互按钮或长文本；它是 nowrap 的 status 徽标。",
+        "不要假设 Vue 版与 React 版一样有入场缩放动画；Vue 版无任何 JS 动画。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；与 React 版差异：无 motion 入场动画，且原生 attrs 自动透传到根 span。",
+        "Ecosystem.jsx 中展示的 'wineryui/vue' 包导入仅为示意，当前仓库为源码分发，请按真实相对路径导入。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/badge.vue:1-9",
+            "components/css/badge.css:1-43"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e2a-display.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e2a-display.test.jsx",
+          "scope": "E2a 全批 33 条用例（React 19 + Vue 14）；Badge 覆盖默认渲染、status 语义、无内联动画样式、accent 类名与 class/attrs 合并。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "未验证真实浏览器视觉与读屏朗读。"
+        ]
+      }
+    },
+    {
+      "id": "component.tag",
+      "kind": "component",
+      "name": "Tag",
+      "title": "Tag",
+      "description": "Vue 3 分类标签 SFC：默认导出，支持颜色/尺寸变体、className 与 $attrs 合并，closable 时通过 close 事件抛出原生 MouseEvent。",
+      "sourceFiles": [
+        "components/vue/tag.vue",
+        "components/css/tag.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要带语义底色的分类标签（default / accent / success / warning / danger）与 small/medium/large 尺寸。",
+        "需要 closable 关闭按钮，并监听 @close 获取原生 MouseEvent 后由父级移除标签。"
+      ],
+      "avoidWhen": [
+        "需要 v-model 或点击关闭自动消失时不要使用；组件不持有可见性状态。",
+        "需要禁用关闭按钮时不要用 disabled 属性：它会落到根 span，内部 button 仍可点击。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC：import WuiTag from '../components/vue/tag.vue'；自动引入 ../css/tag.css。",
+        "defineOptions({ inheritAttrs: false }) + 根节点 v-bind=\"$attrs\"，属性与监听器落在根 span 上。",
+        "同时传入 className prop 与模板 class 属性时，两者都会合并到根 span。",
+        "defineEmits(['close']) 使 @close 成为组件事件（原生 MouseEvent），不会重复透传到根 span。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiTag from '../components/vue/tag.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/tag.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup、defineEmits 与 $attrs 透传"
+        },
+        {
+          "path": "components/css/tag.css",
+          "moduleSpecifier": "../css/tag.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Tag renders variant/size classes, merges className with $attrs.class, and forwards attrs",
+          "minimal": true,
+          "scenario": "最小可用：<WuiTag>设计</WuiTag>"
+        },
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Tag closable button emits native MouseEvent via close without auto-removing",
+          "minimal": false,
+          "scenario": "<WuiTag closable @close=\"onClose\">可关闭</WuiTag>"
+        }
+      ],
+      "props": [
+        {
+          "name": "color",
+          "type": "String",
+          "default": "\"default\"",
+          "notes": "拼接为 wui-tag--<color>；CSS 支持 default / accent / success / warning / danger。"
+        },
+        {
+          "name": "closable",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "为 true 时渲染 <button type=\"button\" class=\"wui-tag__close\" aria-label=\"关闭标签\">×</button>。"
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "default": "\"medium\"",
+          "notes": "拼接为 wui-tag--<size>；CSS 支持 small / medium / large。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 span 的类数组末尾；与模板传入的 class（$attrs.class）合并共存。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 span 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 位于根 <span> 上（:class 之前）。"
+        }
+      ],
+      "events": [
+        {
+          "name": "close",
+          "signature": "(event: MouseEvent) => void",
+          "notes": "点击关闭按钮时 emit('close', $event)，$event 为原生 MouseEvent（非 React 合成事件）；组件不会自动隐藏标签。"
+        },
+        {
+          "name": "原生 click 等事件（经 $attrs）",
+          "signature": "(event: MouseEvent) => void",
+          "notes": "透传到根 span；点击关闭按钮会冒泡触发根 span 的 @click。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "notes": "默认插槽 <slot />，位于关闭按钮之前。"
+        }
+      ],
+      "stateContract": [
+        "无内部可见性状态；点击关闭按钮只 emit('close', MouseEvent)。",
+        "父级必须在 @close 处理函数中更新数据以移除标签。",
+        "关闭按钮支持 focus-visible 轮廓与 prefers-reduced-motion 下禁用 opacity 过渡。"
+      ],
+      "composition": [
+        "与筛选栏、列表组合时由父级维护标签数组并在 @close 中移除对应项。",
+        "关闭按钮默认 16×16px（2× base-unit），小于 44px 设计触点目标。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "根节点 gap/padding、small/large padding 与关闭按钮 2× 最小尺寸"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": "根节点与关闭按钮圆角"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "根节点与 medium 尺寸字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "根节点字重"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": "default 变体背景"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "default 变体文字色"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": "accent 变体背景"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "usage": "accent / success / warning / danger 变体文字色"
+        },
+        {
+          "name": "--winery-success",
+          "usage": "success 变体背景"
+        },
+        {
+          "name": "--winery-warning",
+          "usage": "warning 变体背景"
+        },
+        {
+          "name": "--winery-danger",
+          "usage": "danger 变体背景"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "small 尺寸字号"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "large 尺寸与关闭按钮 × 字号"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "关闭按钮 opacity 过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "关闭按钮 opacity 过渡缓动"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "关闭按钮 focus-visible 轮廓色"
+        }
+      ],
+      "customization": [
+        "通过 class 或 className 追加自定义样式，通过 $attrs 传 id、style、data-*。",
+        "组件未定义 --wui-tag-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要假设点击关闭按钮会自动移除标签；必须在 @close 中由父级更新状态。",
+        "不要把 @close 回调参数当作 React SyntheticEvent；它是原生 MouseEvent。",
+        "不要传 :disabled=\"true\" 期望禁用关闭按钮；该属性只会落到根 span 上。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；与 React 版差异：React 为命名导出且 onClose 收 React 合成事件，Vue 为 @close 抛原生 MouseEvent。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/tag.vue:1-31",
+            "components/css/tag.css:1-50"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e2a-display.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e2a-display.test.jsx",
+          "scope": "E2a 全批 33 条用例；Tag 覆盖变体/尺寸类、className 与 $attrs.class 合并、原生 MouseEvent close 回调及不自动移除。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "无 disabled 支持，保持源码原样；未验证真实读屏与触屏焦点。"
+        ]
+      }
+    },
+    {
+      "id": "component.avatar",
+      "kind": "component",
+      "name": "Avatar",
+      "title": "Avatar",
+      "description": "Vue 3 头像 SFC：默认导出，支持 src 图片或默认插槽、预设/数值尺寸与圆形/方形；无图片加载失败回退。",
+      "sourceFiles": [
+        "components/vue/avatar.vue",
+        "components/css/avatar.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 中展示头像图片或默认插槽（首字母/图标）。",
+        "需要 small/medium/large 预设类或 :size=\"48\" 数值像素尺寸。"
+      ],
+      "avoidWhen": [
+        "需要图片加载失败自动回退到插槽内容时不要使用；组件未绑定 img error 处理。",
+        "需要头像组、在线状态点或内置点击交互时不要使用。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC：import WuiAvatar from '../components/vue/avatar.vue'；自动引入 ../css/avatar.css。",
+        "defineOptions({ inheritAttrs: false })，根节点先 v-bind=\"$attrs\" 再绑定 :class 与 :style=\"customStyle\"。",
+        "typeof size === 'number' 时 customStyle 生成带 px 单位的 width/height/fontSize（Math.round(size/2.6)），在 style 合并中覆盖 $attrs.style 的同名字段。",
+        "src 非空时渲染 <img v-if=\"src\">，否则渲染 <slot v-else />；alt 默认为 \"\"。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiAvatar from '../components/vue/avatar.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/avatar.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup、computed 与 $attrs 透传"
+        },
+        {
+          "path": "components/css/avatar.css",
+          "moduleSpecifier": "../css/avatar.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Avatar renders slot, numeric px style, and img without onError fallback",
+          "minimal": true,
+          "scenario": "默认插槽 + :size=\"48\" 数值尺寸 + src 图片无回退边界"
+        }
+      ],
+      "props": [
+        {
+          "name": "src",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "非空时渲染 <img :src=\"src\" :alt=\"alt\" class=\"wui-avatar__img\" /> 并隐藏默认插槽；无 onError 回退。"
+        },
+        {
+          "name": "alt",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "内部 img 的 alt；默认空字符串（装饰图），信息性头像应显式传入。"
+        },
+        {
+          "name": "size",
+          "type": "[String, Number]",
+          "default": "\"medium\"",
+          "notes": "字符串拼接 wui-avatar--<size>（small/medium/large）；number 时输出内联 width/height=\"<n>px\"、fontSize=\"<round(n/2.6)>px\"。"
+        },
+        {
+          "name": "shape",
+          "type": "String",
+          "default": "\"circle\"",
+          "notes": "拼接 wui-avatar--<shape>；CSS 支持 circle 与 square。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 span 类数组；与模板 class（$attrs.class）合并。"
+        },
+        {
+          "name": "$attrs（style / id / data-* / 监听器）",
+          "type": "原生 span 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 在 :style 之前；数值 size 时 customStyle 覆盖 $attrs.style 的 width/height/fontSize，预设尺寸时 customStyle 为 null，$attrs.style 保留。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件 emit）",
+          "signature": "—",
+          "notes": "未声明 defineEmits，未处理图片加载失败；原生事件经 $attrs 透传到根 span。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "notes": "仅在 src 为空时渲染（<slot v-else />）。"
+        }
+      ],
+      "stateContract": [
+        "无内部响应式加载状态；custom、sizeClass、customStyle 为 computed。",
+        "图片加载失败（error 事件）后 DOM 保持 <img> 不变，不会回退到默认插槽。",
+        "根节点 overflow: hidden，img object-fit: cover 填满容器。"
+      ],
+      "composition": [
+        "可与 WuiCard、列表项组合；如需失败回退需调用方自行监听错误或在外层捕获后清空 src。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-surface-alt",
+          "usage": ".wui-avatar 背景色"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": ".wui-avatar 文字色"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": ".wui-avatar--square 圆角"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "small(4×) / medium(6×) / large(8×) 宽高基数"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": ".wui-avatar--small 字号"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": ".wui-avatar--medium 字号"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "usage": ".wui-avatar--large 字号"
+        }
+      ],
+      "customization": [
+        "通过 :size=\"number\" 自定义尺寸，或传 class / style 扩展根节点。",
+        "组件未定义 --wui-avatar-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要假设 src 404 或触发 error 事件后会自动显示默认插槽；当前没有错误回退逻辑。",
+        "不要在有 src 时依赖默认插槽同时渲染；v-if/v-else 二者互斥。",
+        "不要在数值 size 模式下用 style 覆盖 width/height/fontSize；customStyle 在合并中优先生效。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；与 React 版差异：内联尺寸带 px 字符串，透传走 v-bind=\"$attrs\"。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/avatar.vue:1-31",
+            "components/css/avatar.css:1-32"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e2a-display.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e2a-display.test.jsx",
+          "scope": "E2a 全批 33 条用例；Avatar 覆盖默认插槽、数值尺寸 px 内联样式、square 类、$attrs.class 合并、src 渲染 img、alt 默认空及 error 事件后无回退。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "缺少加载失败回退机制，已记录未改源码；未在真实浏览器加载图片验证。"
+        ]
+      }
+    },
+    {
+      "id": "component.card",
+      "kind": "component",
+      "name": "Card",
+      "title": "Card",
+      "description": "Vue 3 内容卡片 SFC：默认导出，String 类型的 title/description 头部、默认插槽 body 与 #meta 命名插槽（位于 body 之后）。",
+      "sourceFiles": [
+        "components/vue/card.vue",
+        "components/css/card.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 中渲染带标题/描述头部的卡片容器。",
+        "需要通过 #meta 插槽在卡片底部（.wui-card__body 之外）渲染元信息区域。",
+        "需要 bordered / hoverable 视觉开关与根节点 attrs 透传。"
+      ],
+      "avoidWhen": [
+        "需要在 title / description 中传入富文本 VNode 时不要使用；二者仅声明为 String（React 版支持 ReactNode）。",
+        "需要导入独立的 CardMeta 子组件时不要使用；Vue 版仅默认导出 Card SFC，meta 通过 #meta 插槽提供。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC：import WuiCard from '../components/vue/card.vue'；自动引入 ../css/card.css。",
+        "defineOptions({ inheritAttrs: false })，根节点 v-bind=\"$attrs\"。",
+        "title 或 description 非空字符串时渲染 .wui-card__header；.wui-card__body 始终包裹默认插槽。",
+        "#meta 插槽渲染为 <div v-if=\"$slots.meta\" class=\"wui-card__meta\">，是 .wui-card__body 的直接后继兄弟节点。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiCard from '../components/vue/card.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/card.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup、$slots 与 $attrs"
+        },
+        {
+          "path": "components/css/card.css",
+          "moduleSpecifier": "../css/card.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Card renders String header props, body slot, and forwards attrs",
+          "minimal": true,
+          "scenario": "最小可用：<WuiCard title=\"标题\" description=\"描述\">正文</WuiCard>"
+        },
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Card renders #meta slot as direct sibling after .wui-card__body",
+          "minimal": false,
+          "scenario": "<template #meta>...</template> 渲染在 body 之后"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "非空时渲染 <div class=\"wui-card__title\">{{ title }}</div>。"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "非空时渲染 <div class=\"wui-card__description\">{{ description }}</div>。"
+        },
+        {
+          "name": "bordered",
+          "type": "Boolean",
+          "default": "true",
+          "notes": "为 true 时追加 wui-card--bordered。"
+        },
+        {
+          "name": "hoverable",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "为 true 时追加 wui-card--hoverable（纯 CSS 悬浮阴影与位移）。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 div 类数组，与模板 class 合并。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 div 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 位于根 <div> 上（:class 之前）。"
+        }
+      ],
+      "events": [
+        {
+          "name": "原生 click 等事件（经 $attrs）",
+          "signature": "(event: MouseEvent) => void",
+          "notes": "未声明 defineEmits；hoverable 仅为 CSS 类，不附带键盘/焦点交互。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "notes": "渲染在 <div class=\"wui-card__body\"><slot /></div> 内。"
+        },
+        {
+          "name": "meta",
+          "notes": "存在时渲染 <div class=\"wui-card__meta\"><slot name=\"meta\" /></div>，位于 body 之后；不会自动生成 meta-title / meta-description 子节点。"
+        }
+      ],
+      "stateContract": [
+        "无内部响应式状态。",
+        "hoverable 过渡使用 --winery-motion-surface-duration / --winery-motion-surface-easing；prefers-reduced-motion 下关闭过渡与 hover 位移。"
+      ],
+      "composition": [
+        "DOM 结构为 .wui-card > (.wui-card__header?) + .wui-card__body + (.wui-card__meta?)。",
+        "与 React 差异：React 把 <CardMeta> 写在 children 里会落入 body 内部，而 Vue 的 #meta 在 body 外部，两端结构与间距表现不同。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-surface",
+          "usage": ".wui-card 背景色"
+        },
+        {
+          "name": "--winery-radius-card",
+          "usage": ".wui-card 圆角"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "bordered 边框、header 底边与 meta 顶边分隔线"
+        },
+        {
+          "name": "--winery-shadow-card",
+          "usage": "hoverable 默认阴影"
+        },
+        {
+          "name": "--winery-shadow-overlay",
+          "usage": "hoverable:hover 悬浮阴影"
+        },
+        {
+          "name": "--winery-motion-surface-duration",
+          "usage": "hoverable 阴影与位移动画时长"
+        },
+        {
+          "name": "--winery-motion-surface-easing",
+          "usage": "hoverable 动画缓动"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "header/body/meta padding 与 description 间距基数"
+        },
+        {
+          "name": "--winery-font-display",
+          "usage": "header 字体族"
+        },
+        {
+          "name": "--winery-text-subheading-size",
+          "usage": "header 字号"
+        },
+        {
+          "name": "--winery-text-subheading-weight",
+          "usage": "header 字重"
+        },
+        {
+          "name": "--winery-text-subheading-line-height",
+          "usage": "title 行高"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "header 与 meta-title 文字色"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "description 字体族"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "description 与 meta-description 字号"
+        },
+        {
+          "name": "--winery-text-body-weight",
+          "usage": "description 与 meta-title 字重"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "meta-title 字号"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "description 与 meta-description 文字色"
+        }
+      ],
+      "customization": [
+        "通过 class / style 与 $attrs 扩展根容器；#meta 插槽内容完全由调用方决定。",
+        "组件未定义 --wui-card-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要从 components/vue/card.vue 导入命名导出 CardMeta；该文件仅默认导出 Card。",
+        "不要给 title / description 传 VNode 或 HTML 字符串期望富文本渲染；prop 类型为 String，模板使用 {{ }} 文本插值。",
+        "不要把 hoverable 当作可聚焦/可键盘操作的交互卡片。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；与 React 版在导出方式、title/description 类型和 meta 区域 DOM 层级上均不同，迁移时需调整结构。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/card.vue:1-32",
+            "components/css/card.css:1-55"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e2a-display.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e2a-display.test.jsx",
+          "scope": "E2a 全批 33 条用例；Card 覆盖默认/带头部渲染、hoverable/bordered 类、$attrs 透传、默认插槽与 #meta 作为 body 后继兄弟节点的真实层级。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "与 React 版 meta 层级不一致，已记录未改源码；未验证真实浏览器 hover 视觉效果。"
+        ]
+      }
+    },
+    {
+      "id": "component.divider",
+      "kind": "component",
+      "name": "Divider",
+      "title": "Divider",
+      "description": "Vue 3 水平分隔线 SFC：默认导出，基于 <hr> 的 1px 分隔线，spacing 布尔值控制上下区块间距，attrs 自动透传。",
+      "sourceFiles": [
+        "components/vue/divider.vue",
+        "components/css/divider.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 页面区块之间插入 1px 水平分隔线。",
+        "需要默认区块间距或 :spacing=\"false\" 无间距模式。"
+      ],
+      "avoidWhen": [
+        "需要多档间距（如 large）、虚线、点线、加粗或垂直分隔线时不要使用；对应 CSS 类未接线。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC：import WuiDivider from '../components/vue/divider.vue'；自动引入 ../css/divider.css。",
+        "defineProps({ spacing: { type: Boolean, default: true } })。",
+        "inheritAttrs 默认 true，class/style/id/data-* 自动合并到根 <hr>。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiDivider from '../components/vue/divider.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/divider.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup 与默认 attrs 透传"
+        },
+        {
+          "path": "components/css/divider.css",
+          "moduleSpecifier": "../css/divider.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Divider renders spaced hr by default and merges fallthrough attrs",
+          "minimal": true,
+          "scenario": "最小可用：<WuiDivider />"
+        },
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Divider omits spaced class when spacing is false",
+          "minimal": false,
+          "scenario": "<WuiDivider :spacing=\"false\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "spacing",
+          "type": "Boolean",
+          "default": "true",
+          "notes": "为 true 时追加 wui-divider--spaced（上下 --winery-layout-section-gap）；false 时 margin: 0。"
+        },
+        {
+          "name": "$attrs（class / style / id / data-*）",
+          "type": "原生 hr 属性",
+          "default": "未提供",
+          "notes": "inheritAttrs 未关闭，自动落到根 <hr>。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "纯展示 <hr>。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "<hr> 为 void 元素，不渲染插槽。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态；输出 <hr class=\"wui-divider\" :class=\"{ 'wui-divider--spaced': spacing }\">。",
+        "隐式 ARIA role=\"separator\"，无显式 role 属性。"
+      ],
+      "composition": [
+        "可置于 WuiCard、表单或页面区块之间。",
+        "与 React 差异：Vue 声明了 Boolean 类型，写 spacing=\"large\" 会在开发环境产生 prop 类型警告（值仍转为 true）；React 版则静默按真值处理。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-border",
+          "usage": ".wui-divider 顶部 1px 边线颜色"
+        },
+        {
+          "name": "--winery-layout-section-gap",
+          "usage": ".wui-divider--spaced 上下外边距"
+        }
+      ],
+      "customization": [
+        "通过 class / style 透传扩展；thick/dashed/dotted/vertical 预留 CSS 类未接线。"
+      ],
+      "prohibited": [
+        "不要写 <WuiDivider spacing=\"large\" />；Vue Boolean prop 会报类型警告，且不存在大间距档位。",
+        "不要传 vertical / dashed 等 prop 期望切换方向或线型；当前未实现。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；支持根节点 attrs 透传，React 版不透传额外属性。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/divider.vue:1-9",
+            "components/css/divider.css:1-29"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e2a-display.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e2a-display.test.jsx",
+          "scope": "E2a 全批 33 条用例；Divider 覆盖默认 spaced 类、attrs/class 合并与 :spacing=\"false\" 去除间距类。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "未验证真实浏览器与读屏表现。"
+        ]
+      }
+    },
+    {
+      "id": "component.icon",
+      "kind": "component",
+      "name": "Icon",
+      "title": "Icon",
+      "description": "Vue 3 细线图标 SFC：默认导出，内置与 React 同源的 16 条 path 数据（模块私有，不导出常量），默认 aria-hidden 装饰。",
+      "sourceFiles": [
+        "components/vue/icon.vue",
+        "components/css/icon.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 中使用内置 16 枚 24×24 细线图标并继承 currentColor。",
+        "需要通过 size（Number）与 strokeWidth（Number）调整尺寸和线宽。"
+      ],
+      "avoidWhen": [
+        "需要从组件模块导入 ICON_NAMES 或 ICON_PATHS 遍历时不要使用；二者是 <script setup> 内部私有常量，未导出。",
+        "需要未知名称占位或自定义 path 插槽时不要使用；未命中渲染空注释节点。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC：import WuiIcon from '../components/vue/icon.vue'；自动引入 ../css/icon.css。",
+        "defineOptions({ inheritAttrs: false })，<svg> 末尾 v-bind=\"$attrs\"。",
+        "name 为 required String；缺失时 Vue 发出 prop 警告且不渲染 svg。",
+        "$attrs 位于 aria-hidden=\"true\" 之后，可覆盖 aria-hidden 并追加 role=\"img\" / aria-label。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiIcon from '../components/vue/icon.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/icon.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup 与 $attrs 末尾覆盖"
+        },
+        {
+          "path": "components/css/icon.css",
+          "moduleSpecifier": "../css/icon.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Icon renders svg with path, supports attrs override, and renders nothing for unknown name",
+          "minimal": true,
+          "scenario": "最小可用：<WuiIcon name=\"check\" />"
+        },
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Icon module does not export ICON_PATHS or ICON_NAMES",
+          "minimal": false,
+          "scenario": "验证 Vue 模块仅默认导出 SFC"
+        },
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Icon renders the exact same 16 path d values as React ICON_PATHS",
+          "minimal": false,
+          "scenario": "逐一核对 16 枚图标与 React ICON_PATHS 完全一致"
+        }
+      ],
+      "props": [
+        {
+          "name": "name",
+          "type": "String",
+          "default": "必填（required: true）",
+          "notes": "查表内部 ICON_PATHS[props.name]；未命中时 v-if 为 false，不渲染 svg。"
+        },
+        {
+          "name": "size",
+          "type": "Number",
+          "default": "20",
+          "notes": "绑定到 svg 的 width 与 height 属性。"
+        },
+        {
+          "name": "strokeWidth",
+          "type": "Number",
+          "default": "1.5",
+          "notes": "绑定到 svg 的 stroke-width 属性。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 svg 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 在 svg 属性末尾，覆盖 class、aria-hidden、role、aria-label 等。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onClick 等原生事件（经 $attrs）",
+          "signature": "(event: MouseEvent) => void",
+          "notes": "透传到 svg；交互语义应由外层 <button> 提供。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "固定渲染 <path :d=\"ICON_PATHS[props.name]\" />。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态；未知名称不渲染 svg。",
+        "默认 aria-hidden=\"true\" focusable=\"false\"；仅传 aria-label 而不覆盖 aria-hidden 对读屏无效。",
+        "stroke=\"currentColor\" 继承父级文字颜色。"
+      ],
+      "composition": [
+        "与 React 版共享完全相同的 16 个 path d 值（已由测试逐一比对）。",
+        "若需在 Vue 中遍历图标列表，调用方需自行维护名称数组，不能从 SFC 导入 ICON_NAMES。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-text-body-size",
+          "usage": "icon.css 预留的 .wui-icon--large 字号（组件未接线）"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "icon.css 预留的 .wui-icon--small 字号（组件未接线）"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": "icon.css 预留的 .wui-icon--primary 颜色（组件未接线）"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "icon.css 预留的 .wui-icon--secondary 颜色（组件未接线）"
+        }
+      ],
+      "customization": [
+        "通过父级 color 或 style 控制描边颜色。",
+        "基础 .wui-icon 不引用 --winery-* 变量；--large/--small/--primary/--secondary 修饰类未接线。"
+      ],
+      "prohibited": [
+        "不要尝试 import { ICON_NAMES } from '../components/vue/icon.vue'；Vue 版未导出该常量。",
+        "不要传 name=\"未知图标\" 期望显示兜底图形；会直接渲染为空。",
+        "不要只传 aria-label 而保留默认 aria-hidden=\"true\"；独立图标需同时传 aria-hidden=\"false\" role=\"img\"。",
+        "不要传 class 并期望一定保留 wui-icon；$attrs 在末尾展开，class 会覆盖默认类。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；与 React 版最大差异是不导出 ICON_PATHS / ICON_NAMES，且 name 在 Vue 中为 required。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/icon.vue:1-51",
+            "components/css/icon.css:1-23"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e2a-display.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e2a-display.test.jsx",
+          "scope": "E2a 全批 33 条用例；Icon 覆盖 svg 属性、attrs 覆盖可访问性、未知名称为空、模块无 ICON_PATHS/ICON_NAMES 导出及与 React 16 条路径完全一致。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "未验证真实浏览器与读屏表现。"
+        ]
+      }
+    },
+    {
+      "id": "component.empty",
+      "kind": "component",
+      "name": "Empty",
+      "title": "Empty",
+      "description": "Vue 3 空状态 SFC：默认导出，固定装饰圆环 + description 文本 + 默认插槽操作区，支持 $attrs 透传到根节点。",
+      "sourceFiles": [
+        "components/vue/empty.vue",
+        "components/css/empty.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在无数据列表、搜索结果下方展示居中空状态说明。",
+        "需要通过默认插槽放置「新建条目」等操作按钮。"
+      ],
+      "avoidWhen": [
+        "需要自定义插画/图标、尺寸变体或虚线边框时不要使用；组件未提供对应 props。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC：import WuiEmpty from '../components/vue/empty.vue'；自动引入 ../css/empty.css。",
+        "defineOptions({ inheritAttrs: false })，根节点 v-bind=\"$attrs\"。",
+        "defineProps({ description: String })；根节点固定 role=\"status\" aria-live=\"polite\"。",
+        "默认插槽存在时包裹在 <div class=\"wui-empty__action\"> 内。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiEmpty from '../components/vue/empty.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/empty.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup、$slots 与 $attrs"
+        },
+        {
+          "path": "components/css/empty.css",
+          "moduleSpecifier": "../css/empty.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Empty renders description, decorative icon, and forwards attrs to root",
+          "minimal": true,
+          "scenario": "最小可用：<WuiEmpty description=\"暂无数据\" />"
+        },
+        {
+          "path": "tests/batch-e2a-display.test.jsx",
+          "exportName": "Vue Empty wraps default slot inside .wui-empty__action",
+          "minimal": false,
+          "scenario": "<WuiEmpty description=\"暂无数据\"><WuiButton>新建条目</WuiButton></WuiEmpty>"
+        },
+        {
+          "path": "showcase/src/vue/LegacyExamples.vue",
+          "exportName": "LegacyExamples WuiEmpty (lines 130-132)",
+          "minimal": false,
+          "scenario": "showcase 中 Empty + Button 组合"
+        }
+      ],
+      "props": [
+        {
+          "name": "description",
+          "type": "String",
+          "default": "undefined",
+          "notes": "非空时渲染 <span v-if=\"description\" class=\"wui-empty__desc\">{{ description }}</span>。"
+        },
+        {
+          "name": "$attrs（class / style / id / data-*）",
+          "type": "原生 div 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 位于根 <div class=\"wui-empty\"> 上。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "交互事件由默认插槽内的按钮处理。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "notes": "存在时渲染 <div v-if=\"$slots.default\" class=\"wui-empty__action\"><slot /></div>。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态；始终渲染 <span class=\"wui-empty__icon\" aria-hidden=\"true\"></span> 装饰圆环（纯 CSS，不可替换）。",
+        "description 与 $slots.default 分别控制说明文本与操作区渲染。"
+      ],
+      "composition": [
+        "与 WuiButton 组合用于空列表或搜索无结果场景。",
+        "empty.css 预留的 .wui-empty--large / --small / --bordered / --dashed 均未接线。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "根节点 gap/padding、图标 10× 尺寸与内横线 4× 宽度、action gap"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "根节点字体族"
+        },
+        {
+          "name": "--winery-border-strong",
+          "usage": "装饰圆环 1px 描边色"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "装饰圆环内横线背景色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "description 字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": "description 行高"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "description 文字色"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "empty.css 预留的 .wui-empty--bordered 边框色（组件未接线）"
+        }
+      ],
+      "customization": [
+        "通过 description、默认插槽与 $attrs.class/style 定制。",
+        "组件未定义 --wui-empty-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要传 icon / image / size / bordered props 期望替换图形或切换尺寸；当前未实现。",
+        "不要省略 description 并期望组件提供默认文案；缺省时仅渲染圆环和可选插槽。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；与 React 版差异：支持 $attrs 透传到根节点，description 限定为 String。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/empty.vue:1-17",
+            "components/css/empty.css:1-56"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e2a-display.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e2a-display.test.jsx",
+          "scope": "E2a 全批 33 条用例；Empty 覆盖 status 语义、装饰图标、$attrs 透传、无插槽时不渲染 action 及默认插槽按钮点击。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "未验证真实浏览器视觉与读屏播报。"
+        ]
+      }
+    }
+  ],
+  "reviewedSourceHashes": {
+    "components/vue/badge.vue": "0781b957bac2f709ee9fa165292eab0450f05a4ca243e0144567a52ba5101e4c",
+    "components/css/badge.css": "64c7dce847d23a4496c66466dcbe795fe48524f4c445d8f8d5addaa0845ad6d2",
+    "components/vue/tag.vue": "3d4b4b9f93775eeade00fc976bdb50aeb69484649f3bb23c556a30257afffd66",
+    "components/css/tag.css": "8d8ed8777ccac90e5a090f30ca664223eace1f7ab61e1d46e23a29ec2ce878cc",
+    "components/vue/avatar.vue": "32c138a39a807249398456f973a737177a0d71d1f27c186908383cddd6d93fe0",
+    "components/css/avatar.css": "90fddcaa5a6cf86503e1321c3bb9054ca025e0e8bdcc341558df0bc8d0726cff",
+    "components/vue/card.vue": "811565789c6e09486385ba1b1f286c7c9a6621133017f1aedc874475af8101dd",
+    "components/css/card.css": "aedb9bcfec6844e6752de2620e7532bc84682bbf22ad98841d3e68b2d22c17a0",
+    "components/vue/divider.vue": "618ccf57589f16855132cadfa26260032d44c0ecdf1ff3b02135750b5f450897",
+    "components/css/divider.css": "b0fa629859d6d9bf1fffc514d688dea6a80d900f6b95e8902b8b27dfcdf0f374",
+    "components/vue/icon.vue": "ebbd457ee3160b20974f3fbfadc4d60ac3dafdc6796760682c6f68b8c26e1a19",
+    "components/css/icon.css": "b13c26af5f748113074afc9e4055bbfbdee9ce3cd756e719d015529af2c775b7",
+    "components/vue/empty.vue": "9cc40dc57ed94e1c83224cc7ea7fc2809b9c0aacfc9b2503c7a4c98937a7ace2",
+    "components/css/empty.css": "282eeb9915fe49ea0bf360895d92ccc34334065bec7ed567c1d86dafc372c671",
+    "tokens/dist/wineryui.css": "af6e7939548d6536b961f0b10e5acd0e42987e882ed4b7857e73e56b21f14744"
+  }
+}

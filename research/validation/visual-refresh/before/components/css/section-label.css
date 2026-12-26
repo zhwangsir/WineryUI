@@ -1,0 +1,38 @@
+/* WineryUI · SectionLabel — editorial 配方。令牌驱动。生态无关。 */
+.wui-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-label-line-height);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.wui-section-label::before {
+  content: "";
+  width: calc(var(--winery-layout-base-unit) * 3);
+  height: 1px;
+  background: var(--winery-text);
+  flex-shrink: 0;
+}
+
+/* Additional section-label.css polish */
+.wui-section-label--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-section-label--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-section-label--primary {
+  color: var(--winery-primary);
+}
+
+.wui-section-label--secondary {
+  color: var(--winery-text-secondary);
+}

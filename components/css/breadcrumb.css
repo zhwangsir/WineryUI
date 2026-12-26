@@ -1,17 +1,52 @@
-
-/* Additional breadcrumb.css polish */
-.wui-breadcrumb--large {
+/* WineryUI · Breadcrumb — Product Studio。随 token CSS 使用。 */
+.wui-breadcrumb {
+  font-family: var(--winery-font-body);
   font-size: var(--winery-text-body-size);
+  color: var(--winery-text-secondary);
 }
-
-.wui-breadcrumb--small {
-  font-size: var(--winery-text-caption-size);
+.wui-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-
-.wui-breadcrumb--separator-slash .wui-breadcrumb__separator {
-  content: "/";
+.wui-breadcrumb__item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
 }
-
-.wui-breadcrumb--separator-arrow .wui-breadcrumb__separator {
-  content: ">";
+.wui-breadcrumb__link {
+  color: var(--winery-text-secondary);
+  text-decoration: none;
+  border-radius: var(--winery-radius-control);
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-breadcrumb__link:hover { color: var(--winery-accent); }
+.wui-breadcrumb__link:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+.wui-breadcrumb__current {
+  color: var(--winery-text);
+  font-weight: var(--winery-text-body-weight);
+}
+.wui-breadcrumb__separator {
+  color: var(--winery-text-muted);
+  line-height: 1;
+  user-select: none;
+}
+.wui-breadcrumb__separator-text { display: inline-block; }
+/* 根节点变体决定分隔符字形：条目仍输出同一字形文本，但被本规则隐藏，
+   字形改由伪元素绘制，避免重复渲染。 */
+.wui-breadcrumb--separator-slash .wui-breadcrumb__separator-text,
+.wui-breadcrumb--separator-arrow .wui-breadcrumb__separator-text { display: none; }
+.wui-breadcrumb--separator-slash .wui-breadcrumb__separator::before { content: "/"; }
+.wui-breadcrumb--separator-arrow .wui-breadcrumb__separator::before { content: ">"; }
+/* 末项不显示分隔符。 */
+.wui-breadcrumb__item:last-child .wui-breadcrumb__separator { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wui-breadcrumb__link { transition: none; }
 }

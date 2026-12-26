@@ -1,0 +1,69 @@
+import { render, screen, fireEvent, within, cleanup, waitFor } from '@testing-library/react';
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
+import Docs from '../showcase/src/Docs.jsx';
+import { exampleSource } from '../showcase/src/CoreExamples.jsx';
+
+// Traces / distinct faults:
+// 1. Button action + copy -> observable count + exact rendered demo source.
+//    Rejects static previews and the previous lossy JSX-to-HTML copy conversion.
+// 2. Clipboard rejection -> visible recovery and selectable source remain.
+// 3. Hash change -> real TextField validation and Switch state, one detail at a time.
+const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+beforeEach(() => {
+  window.history.replaceState(null, '', '#doc-button');
+  localStorage.clear();
+  vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() })));
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  if (clipboardDescriptor) Object.defineProperty(navigator, 'clipboard', clipboardDescriptor);
+  else delete navigator.clipboard;
+  window.history.replaceState(null, '', '/');
+});
+function go(name) {
+  window.history.replaceState(null, '', `#doc-${name}`);
+  fireEvent(window, new HashChangeEvent('hashchange'));
+}
+describe('core component manual integration', () => {
+  it('renders a real button demo and copies its actual source rather than fabricated HTML', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    render(<Docs />);
+    expect(screen.getByRole('heading', { name: 'Button', level: 2 })).toBeInTheDocument();
+    const example = screen.getByRole('region', { name: '真实操作反馈' });
+    fireEvent.click(within(example).getByRole('button', { name: '记录一次操作' }));
+    expect(example).toHaveTextContent('已记录 1 次操作');
+    fireEvent.click(within(example).getByRole('button', { name: '复制真实操作反馈代码' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(exampleSource('button-action')));
+    expect(example).toHaveTextContent('export function ButtonAction');
+    expect(screen.queryByText('复制 HTML')).not.toBeInTheDocument();
+    expect(screen.queryByText('npm install wineryui-react')).not.toBeInTheDocument();
+  });
+  it('keeps source visible and reports copy failure without false success', async () => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockRejectedValue(new Error('denied')) } });
+    render(<Docs />);
+    const example = screen.getByRole('region', { name: '真实操作反馈' });
+    fireEvent.click(within(example).getByRole('button', { name: '复制真实操作反馈代码' }));
+    await waitFor(() => expect(example).toHaveTextContent('未能复制，请从下方代码中手动选择。'));
+    expect(example.querySelector('pre')).toHaveTextContent('export function ButtonAction');
+    expect(example).not.toHaveTextContent('已复制当前示例源代码');
+  });
+  it('follows component anchors and exercises validation and switch state in the real page', async () => {
+    render(<Docs />);
+    go('text-field');
+    expect(screen.queryByRole('heading', { name: 'Button', level: 2 })).not.toBeInTheDocument();
+    const example = screen.getByRole('region', { name: '从提示到错误' });
+    fireEvent.click(within(example).getByRole('button', { name: '检查署名' }));
+    expect(within(example).getByRole('textbox', { name: /署名/ })).toHaveAttribute('aria-invalid', 'true');
+    await waitFor(() => expect(example).toHaveTextContent('署名不能为空'));
+    fireEvent.change(within(example).getByRole('textbox', { name: /署名/ }), { target: { value: 'Winery' } });
+    expect(example).toHaveTextContent('署名检查通过');
+    go('switch');
+    const control = screen.getByRole('switch', { name: '接收编辑周报' });
+    expect(control).not.toBeChecked();
+    fireEvent.click(control);
+    expect(control).toBeChecked();
+    expect(screen.getByRole('region', { name: '受控设置' })).toHaveTextContent('周报：已开启');
+  });
+});

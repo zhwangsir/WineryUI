@@ -1,0 +1,53 @@
+/* WineryUI · Message — 顶部居中吐司：发丝描边 + 左侧 2px 语义色。令牌驱动，生态无关。 */
+.wui-message {
+  position: fixed;
+  top: calc(var(--winery-layout-base-unit) * 4);
+  left: 50%;
+  z-index: 60;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 3);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border-strong);
+  border-left: 2px solid var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  animation: wui-message-in var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+.wui-message--success { border-left-color: var(--winery-success); }
+.wui-message--warning { border-left-color: var(--winery-warning); }
+.wui-message--danger { border-left-color: var(--winery-danger); }
+
+@keyframes wui-message-in {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-message { animation: none; }
+}
+
+/* Additional message.css polish */
+.wui-message--large {
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-message--small {
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-message--centered {
+  text-align: center;
+}
+
+.wui-message--inline {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}

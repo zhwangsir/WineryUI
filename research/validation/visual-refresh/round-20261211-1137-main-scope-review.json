@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-11T11:44:11+08:00",
+  "reviewer": "Main",
+  "mode": "readonly; no tests or builds",
+  "scope": "首页工作台Tabs切换",
+  "sourceLocators": [
+    "showcase/src/App.jsx:46-95",
+    "components/react/tabs.jsx:25-39,43-74",
+    "tests/home.test.jsx:179-191",
+    "tests/tabs.test.jsx:18-115"
+  ],
+  "conclusion": "Main已实读相同入口、真实Tabs接线及既有断言，未确认新反例；不因首页没有重复keydown或新增测试造缺陷/补功能。",
+  "firstPartyReference": {
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+    "reportedFreshlyReadBy": "Main",
+    "reportedPrinciples": [
+      "即时panel适合自动激活",
+      "横向列表保留上下滚动",
+      "Home/End可选",
+      "文本panel应可Tab进入"
+    ],
+    "applicableBoundary": "支持沿用现有真实Tabs，不证明当前原生浏览器、触屏/读屏或视觉通过"
+  },
+  "supplementaryReadonlyObservation": "Main另实读Button原生button默认type=button/onClick透传，Switch原生checkbox与checked同源，所读入口未见分歧；不作为新增候选或修复。"
+}

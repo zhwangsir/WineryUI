@@ -1,0 +1,18 @@
+
+/* Additional calendar.css polish */
+.wui-calendar--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-calendar--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-calendar--bordered {
+  border: 1px solid var(--winery-border);
+}
+
+.wui-calendar--disabled .wui-calendar__day {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

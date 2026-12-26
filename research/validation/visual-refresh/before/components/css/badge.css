@@ -1,0 +1,43 @@
+/* WineryUI · Badge — editorial 配方。令牌驱动。生态无关。 */
+.wui-badge {
+  display: inline-block;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-label-line-height);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text);
+  border: 1px solid var(--winery-border-strong);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) var(--winery-layout-base-unit);
+  white-space: nowrap;
+}
+
+.wui-badge--accent {
+  color: var(--winery-accent);
+  border-color: var(--winery-accent);
+}
+
+/* Additional badge.css polish */
+.wui-badge--large {
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-badge--small {
+  padding: calc(var(--winery-layout-base-unit) * 0.25) calc(var(--winery-layout-base-unit) * 0.5);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-badge--outline {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.wui-badge--dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+}

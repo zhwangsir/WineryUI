@@ -1,0 +1,128 @@
+[
+  {
+    "name": "space",
+    "type": "registry:ui",
+    "title": "Space",
+    "description": "间距容器：flex gap 控制水平或垂直间距，支持对齐、换行与分隔元素。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/space.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/space.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/space.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "grid",
+    "type": "registry:ui",
+    "title": "Grid",
+    "description": "24 栅格：Grid 为行、GridItem 为列，支持 span、offset、gutter、justify 与 align。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/grid.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/grid.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/grid.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "time-picker",
+    "type": "registry:ui",
+    "title": "TimePicker",
+    "description": "时间选择：三列可键盘操作的面板，不使用原生 input[type=time]。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/time-picker.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/time-picker.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/time-picker.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "calendar",
+    "type": "registry:ui",
+    "title": "Calendar",
+    "description": "月视图日历：月份切换、今天按钮、当前月高亮与禁用日期。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/calendar.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/calendar.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/calendar.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "tree-select",
+    "type": "registry:ui",
+    "title": "TreeSelect",
+    "description": "树选择：自带节点渲染，支持单选多选、展开收起、搜索与勾选联动半选态。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/tree-select.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/tree-select.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/tree-select.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "popconfirm",
+    "type": "registry:ui",
+    "title": "PopConfirm",
+    "description": "气泡确认：绝对定位气泡，支持四个方位、外部点击与 Esc 关闭及焦点管理。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/popconfirm.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/popconfirm.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/popconfirm.vue",
+        "type": "registry:ui"
+      }
+    ]
+  }
+]

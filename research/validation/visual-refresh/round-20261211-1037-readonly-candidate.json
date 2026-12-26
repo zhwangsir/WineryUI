@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-11T10:40:54+08:00",
+  "candidate": "Vue文档搜索对已标记组合态Escape的保护",
+  "status": "static-path-confirmed-contract-and-behavior-validation-pending",
+  "scope": [
+    "showcase/src/vue/App.vue:57-59 clearSearch",
+    "showcase/src/vue/App.vue:130-134 搜索keydown.esc",
+    "components/vue/text-field.vue:28-39 原生input属性/事件透传",
+    "tests/vue-docs.test.js:427-461 filter recovery既有用例"
+  ],
+  "observed": "现有.esc直接clearSearch，清空query并focus输入；静态未见组合标记保护，现有搜索用例只测普通Escape",
+  "contractBasis": "MDN输入法保护策略前轮已有来源，此处未冒充本轮新fetch；等待本轮只读来源校核，不能仅因缺处理器宣称WCAG或真实IME故障",
+  "candidateTrace": "非空Tabs查询并聚焦搜索→派发带isComposing或229的原生Escape→应保留查询/焦点，普通Escape及按钮恢复原行为不变",
+  "testsRun": false,
+  "runtimeModified": false,
+  "excluded": [
+    "Vue目录Escape",
+    "React清空与搜索Escape",
+    "404",
+    "全局键盘及其他组件"
+  ],
+  "limits": "type=search原生默认行为与真实IME/Safari仍需现场，不由JSDOM预先证明"
+}

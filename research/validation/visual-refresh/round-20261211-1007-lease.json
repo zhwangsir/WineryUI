@@ -1,0 +1,16 @@
+{
+  "registeredAt": "2026-12-11T10:09:02+08:00",
+  "owner": "main-browser-verification",
+  "recordOwner": "repository-handoff-recorder",
+  "browserLease": "exclusive-Main-one-supported-observation-pending",
+  "sourceWritesAllowed": false,
+  "buildsAllowed": false,
+  "dependencyChangesAllowed": false,
+  "scope": "10:07先Main唯一受支持观察；无结果/恢复依据即停，后备只有独立真实反例才登记工程",
+  "baseline": "round-20261211-1007-baseline.json",
+  "releaseBefore": "2026-12-11T10:37:00+08:00",
+  "previousRelease": {
+    "at": "2026-12-11T09:56:13+08:00",
+    "owner": "vue-directory-escape-fix"
+  }
+}

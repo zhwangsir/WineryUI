@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "component": "Toast",
+    "source": "components/css/toast.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-danger",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-motion-surface-duration",
+    "--winery-motion-surface-easing",
+    "--winery-radius-control",
+    "--winery-shadow-overlay",
+    "--winery-success",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-lg-size",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-warning"
+  ]
+}

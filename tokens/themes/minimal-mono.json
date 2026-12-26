@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "slug": "minimal-mono",
+    "name": "极简单色",
+    "nameEn": "Minimal Mono",
+    "version": "0.3.0",
+    "theme": "light",
+    "basedOn": "无彩色系，纯黑/白/灰，无强调色",
+    "description": "极简主义：纯黑白灰，无装饰，内容至上。适合文档、阅读型产品。",
+    "vibe": [
+      "极简",
+      "无彩色",
+      "内容至上",
+      "克制",
+      "专注"
+    ]
+  },
+  "semantic": {
+    "color": {
+      "bg": "#ffffff",
+      "surface": "#f5f5f5",
+      "surface-alt": "#e8e8e8",
+      "border": "rgba(0,0,0,0.12)",
+      "border-strong": "rgba(0,0,0,0.40)",
+      "text": "#111111",
+      "text-secondary": "#555555",
+      "text-muted": "rgba(0,0,0,0.45)",
+      "accent": "#111111",
+      "accent-contrast": "#ffffff",
+      "focus": "#111111",
+      "danger": "#cc0000",
+      "success": "#2d7a2d",
+      "warning": "#b8860b"
+    },
+    "typography": {
+      "font-display": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "font-body": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "display": {
+        "family": "sans-serif",
+        "weight": 650,
+        "size": "52px",
+        "lineHeight": 1.12,
+        "tracking": "-0.035em"
+      },
+      "heading-lg": {
+        "family": "sans-serif",
+        "weight": 650,
+        "size": "32px",
+        "lineHeight": 1.25,
+        "tracking": "-0.025em"
+      },
+      "heading": {
+        "family": "sans-serif",
+        "weight": 600,
+        "size": "24px",
+        "lineHeight": 1.35,
+        "tracking": "-0.02em"
+      },
+      "subheading": {
+        "family": "sans-serif",
+        "weight": 600,
+        "size": "20px",
+        "lineHeight": 1.4,
+        "tracking": "-0.01em"
+      },
+      "body-lg": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "16px",
+        "lineHeight": 1.5,
+        "tracking": "0"
+      },
+      "body": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "15px",
+        "lineHeight": 1.6,
+        "tracking": "0"
+      },
+      "label": {
+        "family": "sans-serif",
+        "weight": 600,
+        "size": "12px",
+        "lineHeight": 1.5,
+        "tracking": "0.02em"
+      },
+      "caption": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "12px",
+        "lineHeight": 1.5,
+        "tracking": "0"
+      }
+    },
+    "spacing": {
+      "base-unit": "{spacing.2}",
+      "page-max-width": "1280px",
+      "section-gap": "64px",
+      "card-padding": "24px",
+      "element-gap": "{spacing.2}",
+      "density-scale": "{density.scale.default}",
+      "density-control-height": "{density.control-height.default}",
+      "density-row-height": "{density.row-height.default}",
+      "density-card-padding": "{density.card-padding.default}"
+    },
+    "radius": {
+      "card": "12px",
+      "control": "8px",
+      "input": "8px",
+      "image": "10px",
+      "nested": "{radius.nested}",
+      "nested-card": "{radius.nested-card}"
+    },
+    "shadow": {
+      "none": "none",
+      "hairline": "{shadow.hairline}",
+      "card": "0 4px 20px rgba(0,0,0,0.04)",
+      "overlay": "0 24px 72px rgba(0,0,0,0.12)"
+    },
+    "motion": {
+      "feedback": {
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.out}"
+      },
+      "navigation": {
+        "duration": "{motion.duration.normal}",
+        "easing": "{motion.easing.standard}"
+      },
+      "surface": {
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}"
+      },
+      "status": {
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.out}"
+      },
+      "underline": {
+        "duration": "{motion.duration.deliberate}",
+        "easing": "{motion.easing.emphasized}"
+      },
+      "media": {
+        "duration": "{motion.duration.linger}",
+        "easing": "{motion.easing.emphasized}"
+      }
+    }
+  },
+  "components": {
+    "button": "纯黑主操作与灰色描边次操作，8px radius-control，最小44px操作高度；无彩色强调。",
+    "link": "文字链接：无填充无边框，下划线hover展开。",
+    "card": "卡片：1px边线，无阴影无背景色差异，内容至上。",
+    "section-label": "栏目标签：12px全大写0.2em字距、灰色，前置横线。",
+    "pull-quote": "引文：28–36px衬线斜体、左侧2px黑色竖线。",
+    "text-field": "全边框输入面，radius-input，16px输入文字。",
+    "switch": "44×26px胶囊轨道与18px旋钮，黑白配色。",
+    "modal": "12px内容面板、边框与overlay阴影。",
+    "tabs": "浅表面分段容器、独立选中面与黑色下划线。"
+  },
+  "rules": {
+    "do": [
+      "无彩色系，内容至上",
+      "黑白灰建立层级",
+      "无装饰动效",
+      "最小化视觉噪音"
+    ],
+    "dont": [
+      "不引入任何彩色强调",
+      "不使用阴影或渐变装饰",
+      "不添加玻璃或纹理效果"
+    ]
+  }
+}

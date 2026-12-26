@@ -1,0 +1,101 @@
+/* WineryUI · AutoComplete — 自动完成：输入框 + 过滤下拉。对标 antd AutoComplete / Element Plus el-autocomplete。 */
+.wui-autocomplete {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.wui-autocomplete__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-lg-size);
+  line-height: var(--winery-text-body-lg-line-height);
+  color: var(--winery-text);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border-strong);
+  border-radius: var(--winery-radius-input);
+  outline: none;
+}
+
+.wui-autocomplete__input:focus {
+  border-color: var(--winery-focus);
+}
+
+.wui-autocomplete__input:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 1px;
+}
+
+.wui-autocomplete__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-autocomplete__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: calc(var(--winery-layout-base-unit) * 0.5) 0 0;
+  padding: calc(var(--winery-layout-base-unit) * 0.5) 0;
+  list-style: none;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  box-shadow: var(--winery-shadow-overlay);
+  max-height: 256px;
+  overflow-y: auto;
+  animation: wui-autocomplete-enter var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+.wui-autocomplete__option {
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+  cursor: pointer;
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.wui-autocomplete__option:hover,
+.wui-autocomplete__option--active {
+  background: var(--winery-surface-alt);
+}
+
+.wui-autocomplete__option--active {
+  box-shadow: inset 2px 0 0 var(--winery-accent);
+}
+
+.wui-autocomplete__option--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-autocomplete__option--disabled:hover {
+  background: none;
+}
+
+.wui-autocomplete__empty {
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-body-size);
+}
+
+@keyframes wui-autocomplete-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--winery-layout-base-unit) * -0.5));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-autocomplete__dropdown {
+    animation: none;
+  }
+}

@@ -14,7 +14,7 @@ defineProps({
     <div v-if="image" class="wui-hairline-card__media">
       <img :src="image" :alt="imageAlt" loading="lazy" />
     </div>
-    <div class="wui-hairline-card__body">
+    <div>
       <h3 v-if="title" class="wui-hairline-card__title">{{ title }}</h3>
       <slot />
       <p v-if="meta" class="wui-hairline-card__meta">{{ meta }}</p>

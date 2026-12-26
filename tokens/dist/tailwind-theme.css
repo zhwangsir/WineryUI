@@ -20,4 +20,6 @@
   --radius-control: var(--winery-radius-control);
   --radius-input: var(--winery-radius-input);
   --radius-image: var(--winery-radius-image);
+  --radius-nested: var(--winery-radius-nested);
+  --radius-nested-card: var(--winery-radius-nested-card);
 }

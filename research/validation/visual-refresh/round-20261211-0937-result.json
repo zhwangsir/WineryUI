@@ -1,0 +1,115 @@
+{
+  "releasedAt": "2026-12-11T09:56:13+08:00",
+  "trigger": "WineryUI进展巡检与持续优化",
+  "scheduledRound": "2026-12-11 09:37",
+  "status": "bounded-vue-directory-escape-verified-browser-blocked",
+  "occupation": "RELEASED",
+  "engineering": {
+    "status": "bounded-dom-verified-browser-blocked",
+    "runtimeFiles": [
+      "showcase/src/vue/App.vue"
+    ],
+    "testFiles": [
+      "tests/vue-docs.test.js"
+    ],
+    "newTestsAdded": 0,
+    "red": {
+      "failed": 1,
+      "skipped": 13,
+      "observed": "Escape后aria-expanded仍true",
+      "log": "research/validation/visual-refresh/round-20261211-0937-directory-red.log",
+      "sourceUnchanged": true
+    },
+    "green": {
+      "files": 1,
+      "tests": 14,
+      "exitCode": 0,
+      "log": "research/validation/visual-refresh/round-20261211-0937-directory-green.log"
+    },
+    "sourceSha": "d120a895f9aabf62b3dbfb2724b958a38496f5bdf741116ab5ecf0867cfce0d8",
+    "testSha": "882d09440c99fe62b1181308d44aafdbc9cb7a90ee6db86387a9383c8341a376",
+    "reference": {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/",
+      "reading": "Main本轮完整实读",
+      "boundary": "目录内展开时Esc关闭并还焦控制按钮；保留nav/a，无menu/menubar和可选箭头/Home/End；不以示例认定本站违反WCAG1.4.13，不证明读屏/触控。"
+    },
+    "fullRegression": {
+      "command": "npm test -- --no-cache /Volumes/NAS/WineryUI/tests",
+      "files": 20,
+      "tests": 190,
+      "exitCode": 0,
+      "durationSeconds": 110.53,
+      "wallDurationSeconds": 120.16,
+      "log": "research/validation/visual-refresh/round-20261211-0937-full-tests.log",
+      "scope": "09:37本轮实际重跑190项；增强既有Vue目录用例，不新增用例数量，不是原生浏览器证明。"
+    },
+    "codeBuild": {
+      "command": "npm run build",
+      "modules": 651,
+      "htmlEntries": 13,
+      "additionalStaticPublicHtml": 1,
+      "exitCode": 0,
+      "durationSeconds": 51.06,
+      "wallDurationSeconds": 61.97,
+      "log": "research/validation/visual-refresh/round-20261211-0937-production-build.log",
+      "note": "09:37实际运行源构建；后续只验收元数据复建，单列证据。"
+    },
+    "verifiedScope": [
+      "受控matchMedia在820px条件，展开目录内链接Escape关闭并还焦",
+      "同一路径转821px后不折叠/不抢焦",
+      "已关闭目录不消费Escape",
+      "目录外搜索Escape仍独立清空还焦",
+      "原hash导航、关闭与目标焦点保留"
+    ],
+    "limits": [
+      "matchMedia是受控边界，不是真实视口/像素验收",
+      "程序化KeyboardEvent不证明原生键盘、读屏或触控",
+      "保留nav/a，不新增menu角色、箭头/Home/End或全局Escape，不据此断言WCAG1.4.13违规"
+    ]
+  },
+  "metadataPublication": {
+    "stage": "metadata-build",
+    "startedAt": "2026-12-11T09:54:44+08:00",
+    "completedAt": "2026-12-11T09:55:48+08:00",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 64.19
+  },
+  "checkAi": {
+    "stage": "check-ai",
+    "startedAt": "2026-12-11T09:55:48+08:00",
+    "completedAt": "2026-12-11T09:55:52+08:00",
+    "command": [
+      "npm",
+      "run",
+      "check:ai"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 4.73
+  },
+  "http": {
+    "indexRevision": "498863db3ff233383ea2bba7ed01e8b61f7a867e527f9c98a8c7b305e230ade9",
+    "checks": 241,
+    "canonicalSources": 194,
+    "directAssets": 41,
+    "scope": "三页HTML与直接资产、AI index/Vue契约/verification、全部规范源码镜像字节与类型；不含兼容alias/404专项，不是页面执行。"
+  },
+  "preReleaseGate": "research/validation/visual-refresh/round-20261211-0937-pre-release-gate.json",
+  "gateCompletedAt": "2026-12-11T09:56:13+08:00",
+  "browserRecord": "research/validation/visual-refresh/round-20261211-0937-main-browser-blocker.json",
+  "mainBaseline": "research/validation/visual-refresh/round-20261211-0937-main-baseline.json",
+  "mcp": "独立停步骤2，未重试；不是本轮绑定失败根因结论",
+  "runtimeSourceChanges": [
+    "showcase/src/vue/App.vue"
+  ],
+  "testChanges": [
+    "tests/vue-docs.test.js"
+  ],
+  "dependenciesChanged": false,
+  "visualValidated": false,
+  "fingerprints": "research/validation/visual-refresh/round-20261211-0937-fingerprints.json"
+}

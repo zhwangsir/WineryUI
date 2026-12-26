@@ -1,0 +1,18 @@
+{
+  "stage": "search-green",
+  "startedAt": "2026-12-11T10:15:57+08:00",
+  "completedAt": "2026-12-11T10:16:54+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "--maxWorkers",
+    "1",
+    "/Volumes/NAS/WineryUI/tests/core-docs.test.jsx"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 57.01,
+  "sourceSha": "1d5ce7b2e9849ad303aae5ac0764e2beae4e5c6b86a2518ee66357b29259da32",
+  "sourceUnchanged": true
+}

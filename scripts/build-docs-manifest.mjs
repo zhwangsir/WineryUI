@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // WineryUI docs manifest: 21 组件元数据（props 签名自 components/react/*.jsx 源码核对）-> docs/manifest.json
 // docs 页（showcase/src/docs.jsx）消费：分类/描述/设计说明/props 表/用法片段。
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,7 +37,7 @@ const components = [
   },
   {
     name: "section-label", title: "SectionLabel", category: "通用",
-    description: "分区标签：12px 大写 + 前置墨黑线。分区、表单 label、页签共用同一令牌。",
+    description: "分区标签：12px 大写 + 前置墨黑线，仅用于编辑式章节标记，不代表表单或页签控制文字。",
     designNotes: "label 令牌：12px / 500 / 大写 / 0.2em；前置 24px 墨黑线，距 12px。",
     props: [P("children", "ReactNode", "—", "标签文字")],
     events: [],
@@ -237,12 +237,198 @@ const components = [
   },
 ];
 
+// The array above is the legacy catalog, not a fresh all-component API audit.
+// Core metadata must come from the current reviewed platform contract. Fail closed
+// if the bundle is absent, rather than restoring old animation or 12px claims.
+const coreBundle = JSON.parse(readFileSync(join(outDir, "ai/contracts/react-core.json"), "utf8"));
+const descriptions = {
+  button: ["原生操作按钮：solid/outline、明确type、禁用语义与可见焦点。", "Product Studio主次操作：16px正常字距、8px控件圆角与44px最小目标；accent主操作与surface次操作即时反馈。"],
+  "text-field": ["原生文本输入：可见标签、提示/错误关联与稳定实例ID。", "完整strong边框与8px圆角输入面；16px文字、44px最小目标；错误优先并同步aria-describedby。"],
+  switch: ["原生二态设置：受控父级值与非受控挂载初值明确分开。", "原生表单默认重置后同步DOM/ARIA；尊重取消及动态form关联，不伪造change。44×26px胶囊轨道、18px圆形滑块按反馈token位移；颜色即时切换。"],
+  modal: ["受控对话框：明确标题、关闭请求、键盘闭环和焦点恢复。", "12px圆角表面与overlay层次阴影，即时可见；没有启用透明入场。React footer可用ReactNode；Vue交互底部使用#footer。"],
+  tabs: ["同上下文页签：键盘选择、禁用跳过、关联面板与单一roving tabindex。", "分段表面与16px操作文字；选中项surface与accent下划线即时出现。React panel可用ReactNode；Vue panel为文本，无#panel插槽。"],
+};
+for (const [name, [description, designNotes]] of Object.entries(descriptions)) {
+  const item = components.find(c => c.name === name);
+  const contract = coreBundle.entries.find(c => c.id === `component.${name}`);
+  if (!contract) throw new Error(`Missing current core contract: ${name}`);
+  Object.assign(item, { description, designNotes,
+    props: contract.props.map(p => P(p.name, p.type, p.default, p.notes || p.description || "")),
+    events: contract.events.map(e => E(e.name, e.signature, e.notes || e.description || "")),
+    slots: (contract.slots || []).map(s => typeof s === "string" ? S(s, "See platform contract") : S(s.name, s.notes || s.description || "")),
+    cssVariables: contract.tokens.map(token => V(token.name, token.usage || token.notes || "")),
+    apiPlatform: "react", reviewStatus: "core-contract-reviewed",
+    aiContracts: { react: `ai/contracts/react-core.json#component.${name}`, vue: `ai/contracts/vue-core.json#component.${name}` },
+  });
+}
+// —— 源码派生条目 ——
+// registry 已登记、但手写目录未覆盖的组件，在这里从真实源码派生文档条目：
+// 属性取自 React 导出签名（名称与默认值，类型按默认值推断），事件取自 on* 属性，
+// 设计变量取自对应 CSS 的 var() 引用。这些条目标记为 generated-from-source，
+// 不等同于五核心那种逐项人工复核的契约，文档页会如实显示该状态。
+const CATEGORY = {
+  button: '通用', link: '通用', 'section-label': '通用', icon: '通用',
+  divider: '布局', layout: '布局', affix: '布局',
+  'hairline-card': '数据展示', card: '数据展示', table: '数据展示', list: '数据展示',
+  descriptions: '数据展示', statistic: '数据展示', timeline: '数据展示', tree: '数据展示',
+  avatar: '数据展示', image: '数据展示', tag: '数据展示', 'pull-quote': '数据展示',
+  badge: '数据展示', 'qr-code': '数据展示', watermark: '数据展示', typography: '数据展示',
+  'text-field': '数据录入', textarea: '数据录入', input: '数据录入', 'input-number': '数据录入',
+  checkbox: '数据录入', radio: '数据录入', switch: '数据录入', select: '数据录入',
+  cascader: '数据录入', 'date-picker': '数据录入', autocomplete: '数据录入', mentions: '数据录入',
+  rate: '数据录入', slider: '数据录入', upload: '数据录入', form: '数据录入',
+  'color-picker': '数据录入', transfer: '数据录入',
+  alert: '反馈', message: '反馈', notification: '反馈', modal: '反馈', drawer: '反馈',
+  tooltip: '反馈', popover: '反馈', progress: '反馈', skeleton: '反馈', spin: '反馈',
+  empty: '反馈', result: '反馈', toast: '反馈',
+  tabs: '导航', menu: '导航', breadcrumb: '导航', steps: '导航', pagination: '导航',
+  anchor: '导航', dropdown: '导航', collapse: '导航', carousel: '导航', segmented: '导航',
+  space: '布局', grid: '布局', row: '布局', column: '布局',
+  'time-picker': '数据录入', calendar: '数据录入', 'tree-select': '数据录入',
+  popconfirm: '反馈',
+  'code-block': '数据展示',
+  conversation: 'AI 对话', 'chat-message': 'AI 对话', composer: 'AI 对话',
+  'streaming-text': 'AI 对话', 'message-actions': 'AI 对话',
+  'thinking-block': 'AI 对话', 'tool-call-card': 'AI 对话', 'citation-list': 'AI 对话',
+  'model-selector': 'AI 对话', 'agent-timeline': 'AI 对话', 'approval-card': 'AI 对话',
+  sparkline: '数据可视化', 'line-chart': '数据可视化', 'bar-chart': '数据可视化', 'donut-chart': '数据可视化',
+};
+const PROP_NOTES = {
+  className: '追加到组件根类，不替换默认类。',
+  style: '透传到组件根节点的内联样式。',
+  children: '组件内容。',
+  disabled: '禁用态。',
+  size: '尺寸变体。',
+  value: '受控值；与 defaultValue 互斥。',
+  defaultValue: '非受控初始值。',
+  onChange: '值变化回调。',
+  placeholder: '占位提示。',
+  title: '标题。',
+  open: '受控展开/打开状态。',
+  data: '数据：数值数组或 { label, value, color? } 对象数组，见组件说明。',
+  series: '多系列数据：{ name, data: number[], color? } 数组。',
+  labels: 'X 轴标签数组；缺省时不绘制 X 轴文字。',
+  orientation: '柱状朝向：vertical 或 horizontal。',
+  width: 'SVG viewBox 宽度（无单位数值，显示随容器缩放）。',
+  height: 'SVG viewBox 高度（无单位数值，显示随容器缩放）。',
+  size: '环形图 SVG 边长（无单位数值）。',
+  thickness: '环形图环宽（无单位数值）。',
+  gap: '环形图分段间隙（角度，0–45）。',
+  strokeWidth: '迷你折线线宽（无单位数值）。',
+  area: '是否填充折线下方面积。',
+  smooth: '是否使用平滑曲线。',
+  showGrid: '是否显示网格与数值刻度。',
+  showLegend: '是否显示图例。',
+  showTooltip: '是否启用提示框。',
+  showPoints: '是否显示数据点标记。',
+  yMin: '数值轴下界；缺省按数据自动计算。',
+  yMax: '数值轴上界；缺省按数据自动计算。',
+  min: '数值轴下界；缺省自动包含 0。',
+  max: '数值轴上界；缺省自动包含 0。',
+  yTicks: '数值轴刻度间隔数。',
+  formatValue: '数值格式化函数 (value) => string。',
+  emptyText: '无数据时的空态文案。',
+  ariaLabel: '可访问名称；缺省自动概述数据。',
+  centerValue: '环形图中心主文本；缺省显示总量，传 null 隐藏。',
+  centerLabel: '环形图中心副文本。',
+  color: '主色覆盖（CSS 颜色或令牌 var(--winery-*)）。',
+};
+const inferType = (raw) => {
+  if (raw === undefined) return '—';
+  const v = raw.trim();
+  if (/^(['"`])/.test(v)) return 'string';
+  if (/^-?\d+(\.\d+)?$/.test(v)) return 'number';
+  if (v === 'true' || v === 'false') return 'boolean';
+  if (v.startsWith('[')) return 'array';
+  if (v.startsWith('{')) return 'object';
+  if (v.startsWith('(') || v.startsWith('function') || v.startsWith('async')) return 'function';
+  if (v === 'null' || v === 'undefined') return '—';
+  return '—';
+};
+// 读取 React 导出签名里的解构参数；签名不是解构对象时返回 null（文档标注见源码）。
+const readReactProps = (source) => {
+  const match = source.match(/export function \w+\(\s*\{([\s\S]*?)\}\s*\)/);
+  if (!match) return null;
+  const body = match[1];
+  const props = [];
+  let depth = 0, current = '';
+  const parts = [];
+  for (const ch of body) {
+    if (ch === '{' || ch === '[' || ch === '(') depth += 1;
+    if (ch === '}' || ch === ']' || ch === ')') depth -= 1;
+    if (ch === ',' && depth === 0) { parts.push(current); current = ''; continue; }
+    current += ch;
+  }
+  if (current.trim()) parts.push(current);
+  for (const part of parts) {
+    const text = part.trim();
+    if (!text) continue;
+    if (text.startsWith('...')) { props.push({ name: text.replace('^...', '').trim(), type: 'rest', default: '—', description: '透传原生属性。' }); continue; }
+    const eq = text.indexOf('=');
+    const name = (eq === -1 ? text : text.slice(0, eq)).trim();
+    if (!/^[A-Za-z_$][\w$]*$/.test(name)) continue;
+    const raw = eq === -1 ? undefined : text.slice(eq + 1).trim();
+    props.push({
+      name,
+      type: inferType(raw),
+      default: raw === undefined ? '—' : raw,
+      description: PROP_NOTES[name] || '见源码。',
+    });
+  }
+  return props;
+};
+const readCssVariables = (cssPath) => {
+  if (!existsSync(cssPath)) return [];
+  const css = readFileSync(cssPath, 'utf8');
+  const names = [...new Set([...css.matchAll(/var\((--winery-[\w-]+)/g)].map(m => m[1]))];
+  return names.map(name => V(name, '组件实际引用的语义令牌。'));
+};
+const registryForDocs = JSON.parse(readFileSync(join(root, 'components', 'registry.json'), 'utf8'));
+const covered = new Set(components.map(c => c.name));
+for (const item of registryForDocs.items) {
+  const reactFile = item.files.find(f => /^components\/react\/.*\.jsx$/.test(f.path))?.path;
+  if (!reactFile) continue;
+  const name = reactFile.split('/').pop().replace(/\.jsx$/, '');
+  if (covered.has(name)) continue;
+  const source = readFileSync(join(root, reactFile), 'utf8');
+  const props = readReactProps(source);
+  const cssPath = join(root, 'components', 'css', name + '.css');
+  components.push({
+    name,
+    title: item.title || name,
+    category: CATEGORY[name] || '其他',
+    description: item.description || '',
+    designNotes: '属性、事件与设计变量由源码派生，未经逐项人工复核；类型列为按默认值推断，实际类型以源码为准。',
+    props: props || [P('（签名非解构对象）', '—', '—', '请直接阅读组件源码。')],
+    events: (props || []).filter(p => /^on[A-Z]/.test(p.name)).map(p => E(p.name, '—', PROP_NOTES[p.name] || '回调；参数见源码。')),
+    slots: [],
+    cssVariables: readCssVariables(cssPath),
+    reviewStatus: 'generated-from-source',
+  });
+  covered.add(name);
+}
+for (const item of components) item.reviewStatus ||= "legacy-awaiting-review";
 const doc = {
-  generator: "scripts/build-docs-manifest.mjs（props 签名自 components/react/*.jsx 源码核对，2026-12-09）",
+  generator: "scripts/build-docs-manifest.mjs；五核心API来自来源绑定的React契约，其余为待复核历史元数据。Vue签名单独读取vue-core契约。",
   count: components.length,
   components,
 };
 writeFileSync(join(outDir, "manifest.json"), JSON.stringify(doc, null, 2) + "\n", "utf8");
+
+// Keep existing registration, normalize real Vue presence, and attach explicit AI metadata.
+const registryPath = join(root, "components/registry.json");
+const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+for (const item of registry.items) {
+  const reactFile = item.files.find(f => /^components\/react\/.*\.jsx$/.test(f.path))?.path;
+  const name = reactFile?.split("/").pop().replace(/\.jsx$/, "") || item.name;
+  const vuePath = `components/vue/${name}.vue`;
+  if (existsSync(join(root, vuePath)) && !item.files.some(f => f.path === vuePath)) item.files.push({ path: vuePath, type: "registry:ui" });
+  if (descriptions[name]) item.description = descriptions[name].join(" ");
+  item.meta = { ...item.meta, ai: { id: `component.${name}`, status: descriptions[name] ? "core-contract-reviewed" : "legacy-awaiting-contract",
+    platforms: { react: reactFile ? "source-present" : "unsupported", vue: existsSync(join(root, vuePath)) ? "source-present" : "unsupported" },
+    entrypoint: "docs/ai/index.json", distribution: "repository-source; framework and tokens required; no AI execution inferred" } };
+}
+writeFileSync(registryPath, JSON.stringify(registry, null, 2) + "\n", "utf8");
 console.log("docs/manifest.json: " + components.length + " components");
 const cats = {};
 for (const c of components) cats[c.category] = (cats[c.category] || 0) + 1;

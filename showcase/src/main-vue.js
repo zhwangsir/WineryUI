@@ -1,5 +1,12 @@
 import { createApp } from "vue";
 import App from "./vue/App.vue";
 
-// wineryui.css 已由 main.jsx 全局引入，此处不重复
+import "../../tokens/dist/wineryui.css";
+import "./showcase.css";
+import "./sidebar.css";
+
+try {
+  const theme = localStorage.getItem('winery-theme');
+  if (theme === 'dark-console') document.documentElement.setAttribute('data-winery-theme', theme);
+} catch { /* Theme persistence is optional. */ }
 createApp(App).mount("#vue-root");

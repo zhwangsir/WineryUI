@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-11T10:53:16+08:00",
+  "scope": "本轮首轮RED/GREEN、首次失败全量、最终全量、首次代码构建、before快照及当前记录的释放前冻结；不覆盖或替换任何首次证据",
+  "files": {
+    "round-20261211-1037-ai-generate-execution.json": "159fd7d2b6d6971ee84895c9db6f834cc709fa3024659eb5c4a615968269499b",
+    "round-20261211-1037-ai-generate.log": "4bc7d11083f2727a888695519d01435cc6b88fc4aa22fb4e723f03f6156dde2b",
+    "round-20261211-1037-baseline.json": "cdfbbee1d5ac2aaceda1901a49ae6653efe823478ad8349af0d72e3c45f23163",
+    "round-20261211-1037-before-docs__ai__contracts__vue-core.json.snapshot": "08ccb15be93bb5609dba1d9a3c6eae75126c86b0bd92653a871633d0b10f2883",
+    "round-20261211-1037-before-docs__ai__verification.json.snapshot": "84657c48266962b29fb8f7f72260740d2c1c187b3ba32044e8d6f7fca3bd8cee",
+    "round-20261211-1037-before-research__validation__results.json.snapshot": "157095d37c1540c9f872c0cc86d337b014c5a4a3939f0205e6e8186939567176",
+    "round-20261211-1037-before-showcase__src__vue__App.vue.snapshot": "d120a895f9aabf62b3dbfb2724b958a38496f5bdf741116ab5ecf0867cfce0d8",
+    "round-20261211-1037-before-tests__vue-docs.test.js.snapshot": "882d09440c99fe62b1181308d44aafdbc9cb7a90ee6db86387a9383c8341a376",
+    "round-20261211-1037-closeout.py": "10b33bd4ae9f70173c639afc71d0745de9d38bf20b3e75b8b73489c6a7545800",
+    "round-20261211-1037-engineering-lease.json": "bcf635b811939792af4a481c98a076a9ea740a9d3c02137841ddb951d9f8aad4",
+    "round-20261211-1037-full-tests-execution.json": "407988adbc5d7a67d88030ef43bc1820c8635accf4ac474260ee69f8861cb1be",
+    "round-20261211-1037-full-tests-final-execution.json": "a9decaea41b3f54e5f3d790ca178ef79919fb64b62d60127ca8b685395634e6c",
+    "round-20261211-1037-full-tests-final.log": "7ef2abdc6fd904b23e5ff433b6005bb7e9734e3c6e3342acc836c357dfbdc59c",
+    "round-20261211-1037-full-tests.log": "6d6d51defd6e7f65ed0494ff93a1f28d0f40db748780805eaa2cdebce93dd3a6",
+    "round-20261211-1037-ime-green-execution.json": "253b2f79abd28b07b72f7ce58ceac200de10e051f4d7c0233dffd11c618019b7",
+    "round-20261211-1037-ime-green.log": "969661dd66327dc4744cf1fc7f403053d7ab812e6eb08700aa4ad4bfbcfa0350",
+    "round-20261211-1037-ime-red-execution.json": "a2b53d48dfeced4ac5fecaef38d3facb65ff3f05c4be8aae0913e76197e48955",
+    "round-20261211-1037-ime-red.log": "1f2dec8733b394d2d8f5fbb61c5ae6939b92cc0560326dcefcec36470f5eb0e6",
+    "round-20261211-1037-lease.json": "390b0429715eaa03f71e18af5228fdd9384d432aac03c1cc86d0fe53a79e3ebe",
+    "round-20261211-1037-main-baseline.json": "0697bbe0f7087fc3e6de7bcb8ee0876196cd519b819af6198f55cd5bbc865449",
+    "round-20261211-1037-main-browser-blocker.json": "a367e0ab4c4e951d94cfd0e1f6460fc2f5efd6b10b438c107cae46a4f6e1c2f5",
+    "round-20261211-1037-production-build-execution.json": "7c4d9e5b9ac3dd81e2bfbc4e2c27e29b6c4b8b1f97f6850cb6521f7781aee977",
+    "round-20261211-1037-production-build.log": "8c82c6611bec8f06429a4239f549085bda725b1089dd76570bc8c3eb3ff2a589",
+    "round-20261211-1037-readonly-candidate.json": "ff41547dae9ca34e3234f817a5323f7401f1ab3eb92665334b36ecce44d30e76",
+    "round-20261211-1037-validation-order-correction.json": "194736acf2b4d733caf893421fde432b87932b3458cd75569d9238ee4e97bf93"
+  }
+}

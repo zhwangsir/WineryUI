@@ -1,0 +1,100 @@
+{
+  "registeredAt": "2026-12-11T08:09:46+08:00",
+  "trigger": "同一定时任务08:07续接；未新建任务",
+  "status": "ACTIVE-validation-only",
+  "browserExecutor": "Main",
+  "previousLease": {
+    "status": "RELEASED",
+    "date": "2026-12-11",
+    "owner": "bounded-404-resource-repair",
+    "startedAt": "2026-12-11T07:42:09+08:00",
+    "progressDocument": "PROGRESS.md",
+    "validationIndex": "research/validation/results.json",
+    "rule": "ACTIVE或所有权不明时只读；不能仅按时间认定释放。此记录是协作声明，不替代实际开发者/进程检查。",
+    "scopes": [
+      "404静态页、令牌公开资源、必要来源闭包及定向测试",
+      "本轮RED/回归/适用构建/HTTP与接力记录"
+    ],
+    "completedScopes": [
+      "Switch reset修复与回归",
+      "Vue15份同源SFC详情",
+      "React复制闭环",
+      "第二轮144测试与635模块10页构建",
+      "1280x960首页及Modal/Tabs真实浅深观察",
+      "五核心与有界效果来源绑定AI契约",
+      "React/Vue公开资料新生成组合真实构建与行为验证",
+      "20文件174项完整回归及648模块13入口最终复建",
+      "181规范文本镜像与兼容路径内容核对",
+      "验收分层、研究、接力与证据包同步",
+      "三页9场景浏览器恢复证据、主图SHA与排除清单合并",
+      "浏览器恢复公开元数据复建及421项HTTP与三页引用资源核对",
+      "07:37本轮：404三份同源CSS发布、恢复目标、公开来源绑定及190项/651模块/491 HTTP独立验证"
+    ],
+    "currentGoal": "参考站驱动的新版界面/文档；本轮404工程已收口，视觉验收尚未完成",
+    "remaining": [
+      "新版首页/React/Vue在375/768/1440、浅深与normal/reduce环境的真实重载、交互和新截图",
+      "404渲染/真实键盘会话、未知路径与HTTP404部署策略",
+      "其他未验原生环境或平台不因本项升级成熟度"
+    ],
+    "preview": {
+      "url": "http://127.0.0.1:5199/",
+      "mode": "production-preview",
+      "editing": false,
+      "verifiedEvidence": [
+        "research/validation/visual-refresh/round-20261211-0737-full-tests.log",
+        "research/validation/visual-refresh/round-20261211-0737-metadata-build.log",
+        "research/validation/visual-refresh/round-20261211-0737-production-http.json"
+      ],
+      "evidenceScope": "current-round-code-build-http; visual-blocked",
+      "currentVisualBuildPending": false,
+      "indexRevision": "c99e15443fd10a12c6140447b2bde4dfbcbaa675b90703dc8b25e835d0897263"
+    },
+    "releasedAt": "2026-12-11T08:05:10+08:00",
+    "lastOwner": "current-interactive-development",
+    "releaseReason": "本轮404资源、恢复目标、公开来源与独立回归/构建/HTTP已验证；新版视觉仍阻塞。",
+    "temporaryDocumentationService": {
+      "port": 5200,
+      "status": "stopped",
+      "frozenInputsRetained": true
+    },
+    "previousRelease": {
+      "releasedAt": "2026-12-11T07:30:21+08:00",
+      "releaseReason": "Product Studio运行源、回归、公开闭包及本地构建/HTTP收口；新视觉现场仍因观察前连接超时未验收。"
+    },
+    "lastReleasedReason": "已合并三页9场景浏览器恢复事实并同步公开元数据；必要复建、HTTP和来源一致性通过，无活跃写入",
+    "updatedAt": "2026-12-11T08:05:10+08:00",
+    "browserLease": "returned-by-Main; no additional browser actions this round",
+    "nextRequiredAction": "先确认可观察浏览器条件并登记验证占用，再补新版页面现场；不重复本轮404资源修复，不回到旧主线。",
+    "sourceWritesAllowed": false,
+    "buildsAllowed": false,
+    "dependencyChangesAllowed": false,
+    "recordOwner": "repository-handoff-recorder",
+    "roundEvidencePrefix": "research/validation/visual-refresh/round-20261211-0737-",
+    "engineeringStartedAt": "2026-12-11T07:46:23+08:00",
+    "latestEvidence": "research/validation/visual-refresh/round-20261211-0737-result.json"
+  },
+  "teamState": "原团队无运行中任务；本轮未唤醒或新增成员",
+  "processCheck": {
+    "buildOrTestObserved": false,
+    "remaining": "原5199 npm/Vite preview及既有esbuild辅助进程"
+  },
+  "baseline": {
+    "record": "research/validation/visual-refresh/round-20261211-0737-fingerprints.json",
+    "sourcePathsComparedBeforeLease": 286,
+    "allMatched": true,
+    "drift": [],
+    "note": "PROGRESS/active-work此后仅因本轮授权登记变化"
+  },
+  "actionsNotTaken": [
+    "运行源码修改",
+    "测试/构建",
+    "依赖安装",
+    "记录方浏览器动作",
+    "新团队或并行浏览器链",
+    "404重做"
+  ],
+  "browserResult": "pending-Main",
+  "failurePolicy": "同类绑定前超时且无新依据则本轮停止，不重复resync或MCP安装。工程必须等Main新反馈，优先五核心文档/AI路径真实问题。",
+  "priorRoundCounts": "190项/651模块/491 HTTP均为07:37已交付证据，不当本轮新增。",
+  "mcpState": "第2步仍阻塞，未确认安装成功或功能恢复。"
+}

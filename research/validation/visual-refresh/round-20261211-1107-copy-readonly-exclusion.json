@@ -1,0 +1,12 @@
+{
+  "source": "Main本轮只读检查，未重跑",
+  "files": [
+    "showcase/src/vue/SourceExample.vue",
+    "showcase/src/CoreExamples.jsx",
+    "tests/core-docs.test.jsx:305-330",
+    "tests/vue-docs.test.js:228-278"
+  ],
+  "conclusion": "两端既有同步in-flight、await成功提示、失败源码恢复与重试；Vue已有卸载隔离，React未写alive不直接构成可见缺陷；未形成新反例，不选为后备，不改不测",
+  "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText",
+  "referenceReading": "Main本轮实读；Promise更新后resolve、拒绝/安全上下文限制；本地替身不证明系统剪贴板权限"
+}

@@ -1,0 +1,26 @@
+
+/* Additional rate.css polish */
+.wui-rate--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-rate--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-rate--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-rate--half .wui-rate__star {
+  position: relative;
+}
+
+.wui-rate--half .wui-rate__star::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  width: 50%;
+  overflow: hidden;
+}

@@ -1,0 +1,33 @@
+{
+  "reportedBy": "Main",
+  "checkedAt": "2026-12-11T09:40:30+08:00",
+  "trigger": "同一定时任务09:37轮",
+  "repository": "/Volumes/NAS/WineryUI",
+  "gitRootVerified": true,
+  "branch": "main",
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "worktreeEntries": 94,
+  "diffCheckExit": 0,
+  "node": "v22.23.2",
+  "repositoryProcesses": [
+    {"pid": 91333, "executable": "npm preview"},
+    {"pid": 91355, "executable": "node"},
+    {"pid": 91356, "executable": "esbuild"}
+  ],
+  "previewListener": {"port": 5199, "pid": 91355},
+  "testOrBuildProcesses": [],
+  "sourceBaseline": "round-20261211-0907-fingerprints.json",
+  "excludedMutableRecords": ["PROGRESS.md", ".maintenance/active-work.json"],
+  "nonMutableSourcesChecked": 284,
+  "sourceDrift": [],
+  "pages": [
+    {"route": "/", "status": 200, "matchesDist": true, "sha256ReportedAbbreviated": "0b201eec…341f"},
+    {"route": "/docs.html", "status": 200, "matchesDist": true, "sha256ReportedAbbreviated": "3fa9986a…b357"},
+    {"route": "/vue.html", "status": 200, "matchesDist": true, "sha256ReportedAbbreviated": "d6527f51…38d3"}
+  ],
+  "hashNote": "摘要保留Main实际提供的SHA缩写，不推断或拼接完整值。",
+  "testsRun": false,
+  "buildsRun": false,
+  "pageObserved": false,
+  "scope": "Main本轮只读身份与HTTP字节核对，不是新构建、页面或视觉验收，也不是MCP功能测试。"
+}

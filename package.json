@@ -5,16 +5,41 @@
   "description": "WineryUI — 个人 UI 组件库与前端风格库（tokens · styles · components · showcase · rules）",
   "type": "module",
   "scripts": {
-    "build:tokens": "node scripts/build-tokens.mjs"
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:docs": "node scripts/build-docs-manifest.mjs",
+    "build:ai": "node scripts/build-ai-index.mjs",
+    "check:ai": "node scripts/build-ai-index.mjs --check",
+    "build:design": "node scripts/build-design-md.mjs",
+    "check:design": "node scripts/build-design-md.mjs --check && node scripts/check-design-md.mjs",
+    "build:selection": "node scripts/build-selection-index.mjs",
+    "check:selection": "node scripts/build-selection-index.mjs --check",
+    "build:component-tokens": "node scripts/build-component-tokens.mjs",
+    "check:component-tokens": "node scripts/build-component-tokens.mjs --check",
+    "check:tokens": "node scripts/validate-tokens.js",
+    "evals": "node scripts/run-evals.mjs",
+    "mcp": "node mcp/server.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5199 --strictPort",
+    "build": "node scripts/build-site.mjs",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "preview": "node scripts/verify-dist.mjs && vite preview --host 127.0.0.1 --port 5199 --strictPort",
+    "test": "vitest run",
+    "check": "npm test && npm run check:tokens && npm run check:design && npm run check:rules && npm run check:selection && npm run check:component-tokens && npm run build",
+    "check:rules": "node scripts/audit-design-rules.mjs"
   },
   "dependencies": {
-    "motion": "^15.0.2"
+    "motion": "15.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vue": "3.5.47"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^8.0.0",
-    "@testing-library/react": "^16.3.3",
-    "@vitejs/plugin-react": "^6.3.1",
-    "jsdom": "^31.0.1",
-    "vitest": "^5.1.2"
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "@vitejs/plugin-vue": "5.2.4",
+    "jsdom": "26.1.0",
+    "jsqr": "^1.4.0",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
   }
 }

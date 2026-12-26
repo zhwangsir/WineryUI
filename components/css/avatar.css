@@ -1,19 +1,32 @@
-
-/* Additional avatar.css polish */
-.wui-avatar--large {
-  width: calc(var(--winery-layout-base-unit) * 8);
-  height: calc(var(--winery-layout-base-unit) * 8);
+/* WineryUI · Avatar — Product Studio。随 token CSS 使用。 */
+.wui-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--winery-surface-alt);
+  color: var(--winery-text-secondary);
+  font-weight: 600;
 }
-
+.wui-avatar--circle { border-radius: 50%; }
+.wui-avatar--square { border-radius: var(--winery-radius-control); }
 .wui-avatar--small {
   width: calc(var(--winery-layout-base-unit) * 4);
   height: calc(var(--winery-layout-base-unit) * 4);
+  font-size: var(--winery-text-caption-size);
 }
-
-.wui-avatar--square {
-  border-radius: var(--winery-radius-control);
+.wui-avatar--medium {
+  width: calc(var(--winery-layout-base-unit) * 6);
+  height: calc(var(--winery-layout-base-unit) * 6);
+  font-size: var(--winery-text-body-size);
 }
-
-.wui-avatar--group .wui-avatar:not(:first-child) {
-  margin-left: calc(var(--winery-layout-base-unit) * -1);
+.wui-avatar--large {
+  width: calc(var(--winery-layout-base-unit) * 8);
+  height: calc(var(--winery-layout-base-unit) * 8);
+  font-size: var(--winery-text-body-lg-size);
+}
+.wui-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

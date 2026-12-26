@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "scope": "本轮新生成组合，与既有手写示例分开。这里只登记输入与源码；执行状态以verification.json为准。",
+  "intake": "research/validation/ai-cycle/public-intake/intake-manifest.json",
+  "generationMode": "bounded-public-document-consumption; not independent third-party blind evaluation",
+  "entries": [
+    {
+      "id": "recipe.ai-react-settings",
+      "kind": "recipe",
+      "name": "AI生成 · React设置草稿",
+      "platform": "react",
+      "status": "ai-generated-composition",
+      "route": "/ai-react.html",
+      "sourceFiles": ["showcase/src/ai-generated-react.jsx", "showcase/src/main-ai-react.jsx", "showcase/ai-react.html", "showcase/src/ai.css"],
+      "contractIds": ["component.button", "component.text-field", "component.switch", "component.modal", "component.tabs", "effects-link-underline"],
+      "note": "新生成，不调用旧示例函数；必填、受控状态、确认/取消、页签与真实CSS链接。浏览器和测试边界单列。"
+    },
+    {
+      "id": "recipe.ai-vue-settings",
+      "kind": "recipe",
+      "name": "AI生成 · Vue设置草稿",
+      "platform": "vue",
+      "status": "ai-generated-composition",
+      "route": "/ai-vue.html",
+      "sourceFiles": ["showcase/src/AiGeneratedVue.vue", "showcase/src/main-ai-vue.js", "showcase/ai-vue.html", "showcase/src/ai.css"],
+      "contractIds": ["component.button", "component.text-field", "component.switch", "component.modal", "component.tabs", "effects-link-underline"],
+      "note": "精确使用value/input、布尔v-model、无参dismiss与真实footer插槽；Tabs只提供文本面板。"
+    }
+  ]
+}

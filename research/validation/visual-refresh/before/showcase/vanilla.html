@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" data-winery-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WineryUI · Vanilla</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="../tokens/dist/wineryui.css" />
+  <link rel="stylesheet" href="../components/css/button.css" />
+  <link rel="stylesheet" href="../components/css/link.css" />
+  <link rel="stylesheet" href="../components/css/section-label.css" />
+  <link rel="stylesheet" href="../components/css/hairline-card.css" />
+  <link rel="stylesheet" href="../components/css/text-field.css" />
+  <link rel="stylesheet" href="../components/css/text-field-extra.css" />
+  <link rel="stylesheet" href="../components/css/checkbox.css" />
+  <link rel="stylesheet" href="../components/css/switch.css" />
+  <link rel="stylesheet" href="../components/css/badge.css" />
+  <link rel="stylesheet" href="../components/css/pull-quote.css" />
+  <link rel="stylesheet" href="../components/css/divider.css" />
+  <link rel="stylesheet" href="/src/showcase.css" />
+  <link rel="stylesheet" href="/src/sidebar.css" />
+  <meta name="description" content="WineryUI Vanilla - 纯HTML/CSS/JS组件库，无需框架">
+  <meta property="og:title" content="WineryUI - vanilla">
+  <meta property="og:description" content="WineryUI Vanilla - 纯HTML/CSS/JS组件库，无需框架">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://127.0.0.1:5199/vanilla.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WineryUI - vanilla">
+  <meta name="twitter:description" content="WineryUI Vanilla - 纯HTML/CSS/JS组件库，无需框架">
+  <link rel="canonical" href="http://127.0.0.1:5199/vanilla.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "WineryUI",
+  "description": "企业级组件库，25个组件，支持React/Vue/Flutter/Vanilla四种框架",
+  "url": "http://127.0.0.1:5199/vanilla.html"
+}
+</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳到主内容</a>
+  <div class="wui-layout">
+    <aside class="wui-sidebar">
+      <a href="/index.html" class="wui-sidebar__logo">WineryUI</a>
+      <nav class="wui-sidebar__nav">
+        <a href="/index.html" class="wui-sidebar__link">首页</a>
+        <a href="/docs.html" class="wui-sidebar__link">组件文档</a>
+        <a href="/motion.html" class="wui-sidebar__link">动效库</a>
+        <a href="/ecosystem.html" class="wui-sidebar__link">多生态</a>
+        <a href="/theme.html" class="wui-sidebar__link">主题定制</a>
+        <a href="/vanilla.html" class="wui-sidebar__link wui-sidebar__link--active">Vanilla</a>
+      </nav>
+      <div class="wui-sidebar__section">
+        <div class="wui-sidebar__section-title">主题</div>
+        <div class="wui-sidebar__theme-row">
+          <button type="button" class="wui-sidebar__theme-btn" onclick="document.documentElement.setAttribute('data-winery-theme','editorial');localStorage.setItem('winery-theme','editorial')">编辑杂志风</button>
+          <button type="button" class="wui-sidebar__theme-btn" onclick="document.documentElement.setAttribute('data-winery-theme','dark-console');localStorage.setItem('winery-theme','dark-console')">暗色控制台</button>
+        </div>
+      </div>
+    </aside>
+    <main class="wui-main">
+    <div class="showcase">
+    <header class="showcase__header">
+      <span class="wui-section-label">Vanilla · 零框架</span>
+      <h1 class="showcase__display">Vanilla，零依赖</h1>
+      <p class="showcase__lede">
+        下面没有一个组件框架、没有一行 JS——纯 HTML + components/css/ 共享样式 +
+        原生 <code>:checked</code>。交互全靠 CSS 选择器，这就是共享样式层的底气。
+      </p>
+      <p><a class="wui-link" href="/index.html">← React / Vue 双区</a></p>
+    </header>
+
+    <section class="showcase__section">
+      <span class="wui-section-label">Controls · Vanilla</span>
+      <div class="showcase__row">
+        <button class="wui-btn wui-btn--solid">Read Story</button>
+        <button class="wui-btn wui-btn--outline">Subscribe</button>
+        <span class="wui-badge">New</span>
+        <span class="wui-badge wui-badge--accent">Vanilla</span>
+      </div>
+    </section>
+
+    <section class="showcase__section">
+      <span class="wui-section-label">Form · Vanilla</span>
+      <div class="showcase__form">
+        <div class="wui-text-field">
+          <label class="wui-text-field__label" for="v-email">Email</label>
+          <input id="v-email" class="wui-text-field__input" type="email" placeholder="vanilla@example.com" />
+          <p class="wui-text-field__hint">原生 input，聚焦发丝线加深 200ms</p>
+        </div>
+        <div class="wui-text-field">
+          <label class="wui-text-field__label" for="v-msg">Message</label>
+          <textarea id="v-msg" class="wui-text-field__input wui-text-field__textarea" rows="3" placeholder="零 JS 多行输入"></textarea>
+        </div>
+        <div class="showcase__row">
+          <label class="wui-checkbox">
+            <input type="checkbox" class="wui-checkbox__input" checked />
+            <span class="wui-checkbox__box" aria-hidden="true"></span>
+            <span class="wui-checkbox__label">订阅周刊（原生 checked）</span>
+          </label>
+          <label class="wui-switch">
+            <input type="checkbox" role="switch" class="wui-switch__input" checked />
+            <span class="wui-switch__track" aria-hidden="true"><span class="wui-switch__knob"></span></span>
+            <span class="wui-switch__label">通知（点一下试试）</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <hr class="wui-divider wui-divider--spaced" />
+
+    <blockquote class="wui-pull-quote">
+      <span class="wui-pull-quote__mark" aria-hidden="true">&ldquo;</span>
+      <p class="wui-pull-quote__body">样式与生态解耦，框架只是消费者。</p>
+      <footer class="wui-pull-quote__cite">&mdash; WineryUI Rules</footer>
+    </blockquote>
+  </div>
+    </main>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "registeredAt": "2026-12-11T12:40:14+08:00",
+  "scope": "Vue文档本地主题偏好存取失败时的初始化及切换降级",
+  "status": "readonly-review-pending",
+  "targets": [
+    "showcase/vue.html主题入口",
+    "showcase/src/vue/App.vue主题状态与事件",
+    "主题实际callee",
+    "相关既有测试"
+  ],
+  "question": "既有主题控制在存储读取/写入异常时是否因未处理异常失去初始化或切换能力",
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "rule": "仅此项；存储不可用不是产品缺陷本身，只有真实可达行为反例才考虑单独工程授权；无新反例短阻塞收口",
+  "excluded": [
+    "TextField关联",
+    "首页Tabs",
+    "hash",
+    "复制",
+    "Escape",
+    "404",
+    "MCP",
+    "inert",
+    "Glass"
+  ],
+  "limits": "只读实现或受控存储异常不等于真实浏览器策略、持久化成功或主题像素验收"
+}

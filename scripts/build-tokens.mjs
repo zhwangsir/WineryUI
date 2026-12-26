@@ -87,7 +87,10 @@ for (const f of themeFiles) {
   writeFileSync(join(outDir, "semantic." + theme.meta.slug + ".json"), JSON.stringify({ meta: theme.meta, semantic: theme.semantic, components: theme.components, rules: theme.rules }, null, 2) + "\n");
   console.log("built tokens/dist/semantic." + theme.meta.slug + ".json");
 }
-writeFileSync(join(outDir, "wineryui.css"), themes.map(themeCss).join("\n"));
+// Preserve existing runtime compatibility rules as an explicit source input.
+// They previously lived only in dist and were lost on regeneration.
+const compatibility = readFileSync(join(root, "tokens", "compatibility.css"), "utf8");
+writeFileSync(join(outDir, "wineryui.css"), themes.map(themeCss).join("\n") + compatibility);
 writeFileSync(join(outDir, "tailwind-theme.css"), tailwindCss(themes));
 console.log("built tokens/dist/wineryui.css (" + themes.length + " theme(s))");
 console.log("built tokens/dist/tailwind-theme.css");

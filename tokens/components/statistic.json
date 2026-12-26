@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "component": "Statistic",
+    "source": "components/css/statistic.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-font-display",
+    "--winery-layout-base-unit",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-display-size",
+    "--winery-text-heading-weight",
+    "--winery-text-secondary"
+  ]
+}

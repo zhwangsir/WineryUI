@@ -1,0 +1,10 @@
+{
+  "reportedAt": "2026-12-11T11:18:12+08:00",
+  "recordedAt": "2026-12-11T11:20:19+08:00",
+  "reviewer": "Main",
+  "mode": "只读差异/RED日志审查；未运行测试或构建",
+  "runtimeSourceSha": "68e78e6d58e05d4da0cc4203fe8dc6adbf29cc105129c4ce9556fee26e1d39a0",
+  "testSha": "70440db489ff5c225b54ff6c63b22cd1bc88b2b1ffe0ba8613e240c619f4fec2",
+  "conclusion": "运行源只有一行已知解码ID的activeHash同步，不写location/history、不扩大knownAnchors、不改变catch/reveal或旧Escape；原用例增强，未见范围外改动",
+  "redObserved": "目标doc-tabs已获焦，React href缺少#doc-tabs；RED前后源和测试SHA一致"
+}

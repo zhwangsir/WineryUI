@@ -1,17 +1,58 @@
-
-/* Additional steps.css polish */
-.wui-steps--large {
+/* WineryUI · Steps — Product Studio。随 token CSS 使用。 */
+.wui-steps {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+.wui-steps--horizontal { flex-direction: row; }
+.wui-steps--vertical { flex-direction: column; }
+.wui-steps--small { gap: calc(var(--winery-layout-base-unit) * 1); }
+.wui-steps--small .wui-step { gap: calc(var(--winery-layout-base-unit) * 1); }
+.wui-step {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+}
+.wui-step__indicator {
+  width: calc(var(--winery-layout-base-unit) * 4);
+  height: calc(var(--winery-layout-base-unit) * 4);
+  border-radius: 50%;
+  border: 2px solid var(--winery-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: var(--winery-text-caption-size);
+  font-weight: var(--winery-text-body-weight);
+  color: var(--winery-text-muted);
+}
+.wui-step--finish .wui-step__indicator {
+  border-color: var(--winery-success);
+  background: var(--winery-success);
+  color: var(--winery-accent-contrast);
+}
+.wui-step--process .wui-step__indicator {
+  border-color: var(--winery-accent);
+  background: var(--winery-accent);
+  color: var(--winery-accent-contrast);
+}
+.wui-step--wait .wui-step__indicator {
+  border-color: var(--winery-border);
+  color: var(--winery-text-muted);
+}
+.wui-step--error .wui-step__indicator {
+  border-color: var(--winery-danger);
+  background: var(--winery-danger);
+  color: var(--winery-accent-contrast);
+}
+.wui-step__content { flex: 1; }
+.wui-step__title {
+  font-weight: var(--winery-text-body-weight);
+  color: var(--winery-text);
   font-size: var(--winery-text-body-size);
 }
-
-.wui-steps--small {
-  font-size: var(--winery-text-caption-size);
-}
-
-.wui-steps--vertical {
-  flex-direction: column;
-}
-
-.wui-steps--vertical .wui-steps__item {
-  flex-direction: row;
+.wui-step--wait .wui-step__title { color: var(--winery-text-muted); }
+.wui-step__description {
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-label-size);
+  margin-top: calc(var(--winery-layout-base-unit) * 0.5);
 }

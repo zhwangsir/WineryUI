@@ -1,0 +1,589 @@
+{
+  "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "A2UI Basic Catalog v1 × WineryUI",
+  "source": {
+    "repo": "https://github.com/a2ui-project/a2ui",
+    "license": "Apache-2.0",
+    "files": [
+      "catalogs/basic/v1/catalog.json",
+      "specification/v1_0/json/common_types.json"
+    ],
+    "readAt": "2026-12-12",
+    "note": "组件名、属性名、函数名与返回类型取自官方目录；实现全部自写，未复制官方代码。"
+  },
+  "counts": {
+    "components": 18,
+    "functions": 14,
+    "mapped": 8,
+    "partial": 8,
+    "unsupported": 2,
+    "iconNames": 59,
+    "iconMapped": 15
+  },
+  "components": {
+    "Text": {
+      "status": "mapped",
+      "winery": "typography",
+      "target": "TypographyText",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toText",
+      "a2uiProps": [
+        "text",
+        "variant",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "text"
+      ],
+      "gaps": [
+        "variant=caption 无对应字号，降级为正文"
+      ]
+    },
+    "Image": {
+      "status": "mapped",
+      "winery": "image",
+      "target": "Image",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toImage",
+      "a2uiProps": [
+        "description",
+        "fit",
+        "url",
+        "variant",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "url"
+      ],
+      "gaps": [
+        "variant（icon / avatar / smallFeature / mediumFeature / largeFeature / header）无对应，尺寸由宿主容器决定"
+      ]
+    },
+    "Icon": {
+      "status": "partial",
+      "winery": "icon",
+      "target": "Icon",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toIcon",
+      "a2uiProps": [
+        "name",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "name"
+      ],
+      "gaps": [
+        "name 枚举只映射一部分，其余渲染为空",
+        "name 的 svgPath 形式不支持"
+      ]
+    },
+    "Video": {
+      "status": "unsupported",
+      "winery": null,
+      "target": null,
+      "adapter": "docs/ai/a2ui/adapters.mjs#toVideo",
+      "a2uiProps": [
+        "posterUrl",
+        "url",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "url"
+      ],
+      "gaps": [
+        "WineryUI 没有视频组件"
+      ]
+    },
+    "AudioPlayer": {
+      "status": "unsupported",
+      "winery": null,
+      "target": null,
+      "adapter": "docs/ai/a2ui/adapters.mjs#toAudioPlayer",
+      "a2uiProps": [
+        "description",
+        "url",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "url"
+      ],
+      "gaps": [
+        "WineryUI 没有音频播放组件"
+      ]
+    },
+    "Row": {
+      "status": "partial",
+      "winery": "row",
+      "target": "Row",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toRow",
+      "a2uiProps": [
+        "align",
+        "children",
+        "justify",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "children"
+      ],
+      "gaps": [
+        "children 为数据模板时需要渲染器按 template 逐项展开",
+        "子组件 weight 需要渲染器提供 ctx.childNode(id) 才能解析成 weights"
+      ]
+    },
+    "Column": {
+      "status": "partial",
+      "winery": "column",
+      "target": "Column",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toColumn",
+      "a2uiProps": [
+        "align",
+        "children",
+        "justify",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "children"
+      ],
+      "gaps": [
+        "children 为数据模板时需要渲染器按 template 逐项展开",
+        "子组件 weight 需要渲染器提供 ctx.childNode(id) 才能解析成 weights"
+      ]
+    },
+    "List": {
+      "status": "partial",
+      "winery": "list",
+      "target": "List",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toList",
+      "a2uiProps": [
+        "align",
+        "children",
+        "direction",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "children"
+      ],
+      "gaps": [
+        "direction=horizontal 无对应",
+        "align 无对应"
+      ]
+    },
+    "Card": {
+      "status": "mapped",
+      "winery": "card",
+      "target": "Card",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toCard",
+      "a2uiProps": [
+        "child",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "child"
+      ],
+      "gaps": []
+    },
+    "Tabs": {
+      "status": "mapped",
+      "winery": "tabs",
+      "target": "Tabs",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toTabs",
+      "a2uiProps": [
+        "tabs",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "tabs"
+      ],
+      "gaps": [
+        "tabs[].child 需要渲染器用 hydrateTabs 换成已渲染节点"
+      ]
+    },
+    "Modal": {
+      "status": "mapped",
+      "winery": "modal",
+      "target": "Modal",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toModal",
+      "a2uiProps": [
+        "content",
+        "trigger",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "content",
+        "trigger"
+      ],
+      "gaps": [
+        "trigger + content 需要渲染器用 createModalState 持有开关状态"
+      ]
+    },
+    "Divider": {
+      "status": "partial",
+      "winery": "divider",
+      "target": "Divider",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toDivider",
+      "a2uiProps": [
+        "axis",
+        "weight"
+      ],
+      "a2uiRequired": [],
+      "gaps": [
+        "axis=vertical 无对应，只有水平发丝线"
+      ]
+    },
+    "Button": {
+      "status": "partial",
+      "winery": "button",
+      "target": "Button",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toButton",
+      "a2uiProps": [
+        "action",
+        "child",
+        "variant",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "action",
+        "child"
+      ],
+      "gaps": [
+        "variant=borderless 降级为 outline"
+      ]
+    },
+    "TextField": {
+      "status": "mapped",
+      "winery": "text-field / textarea",
+      "target": "TextField | Textarea",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toTextField",
+      "a2uiProps": [
+        "label",
+        "placeholder",
+        "value",
+        "variant",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "label",
+        "value"
+      ],
+      "gaps": [
+        "@checks 里出现 required 时会同时打开原生 required"
+      ]
+    },
+    "CheckBox": {
+      "status": "mapped",
+      "winery": "checkbox",
+      "target": "Checkbox",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toCheckBox",
+      "a2uiProps": [
+        "label",
+        "value",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "label",
+        "value"
+      ],
+      "gaps": []
+    },
+    "ChoicePicker": {
+      "status": "partial",
+      "winery": "radio / segmented / checkbox / autocomplete",
+      "target": "RadioGroup | Segmented | Group | AutoComplete",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toChoicePicker",
+      "a2uiProps": [
+        "displayStyle",
+        "filterable",
+        "label",
+        "options",
+        "value",
+        "variant",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "options",
+        "value"
+      ],
+      "gaps": [
+        "filterable + multipleSelection 无对应，降级为 Checkbox 组",
+        "displayStyle=chips + multipleSelection 无对应，降级为 Checkbox 组"
+      ]
+    },
+    "Slider": {
+      "status": "mapped",
+      "winery": "slider",
+      "target": "Slider",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toSlider",
+      "a2uiProps": [
+        "label",
+        "max",
+        "min",
+        "steps",
+        "value",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "max",
+        "value"
+      ],
+      "gaps": [
+        "steps（把区间切成几份）换算成 step（每次走多少）"
+      ]
+    },
+    "DateTimeInput": {
+      "status": "partial",
+      "winery": "date-picker / time-picker",
+      "target": "DatePicker | TimePicker | Group",
+      "adapter": "docs/ai/a2ui/adapters.mjs#toDateTimeInput",
+      "a2uiProps": [
+        "enableDate",
+        "enableTime",
+        "label",
+        "max",
+        "min",
+        "value",
+        "weight"
+      ],
+      "a2uiRequired": [
+        "value"
+      ],
+      "gaps": [
+        "同时启用日期与时间时拆成两个控件，写回同一个 ISO 字段"
+      ]
+    }
+  },
+  "functions": {
+    "required": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "validationResult",
+      "args": [
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "regex": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "validationResult",
+      "args": [
+        "pattern",
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "length": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "validationResult",
+      "args": [
+        "max",
+        "min",
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "numeric": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "validationResult",
+      "args": [
+        "max",
+        "min",
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "email": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "validationResult",
+      "args": [
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "formatString": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "string",
+      "args": [
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "formatNumber": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "string",
+      "args": [
+        "decimals",
+        "grouping",
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "formatCurrency": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "string",
+      "args": [
+        "currency",
+        "decimals",
+        "grouping",
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "formatDate": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "string",
+      "args": [
+        "format",
+        "value"
+      ],
+      "requiresUserActivation": false
+    },
+    "pluralize": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "string",
+      "args": [
+        "few",
+        "many",
+        "one",
+        "other",
+        "two",
+        "value",
+        "zero"
+      ],
+      "requiresUserActivation": false
+    },
+    "openUrl": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "void",
+      "args": [
+        "url"
+      ],
+      "requiresUserActivation": true
+    },
+    "and": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "boolean",
+      "args": [
+        "values"
+      ],
+      "requiresUserActivation": false
+    },
+    "or": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "boolean",
+      "args": [
+        "values"
+      ],
+      "requiresUserActivation": false
+    },
+    "not": {
+      "implemented": true,
+      "file": "docs/ai/a2ui/functions.mjs",
+      "returnType": "boolean",
+      "args": [
+        "value"
+      ],
+      "requiresUserActivation": false
+    }
+  },
+  "icon": {
+    "wineryIcons": 16,
+    "a2uiNames": [
+      "accountCircle",
+      "add",
+      "arrowBack",
+      "arrowForward",
+      "attachFile",
+      "calendarToday",
+      "call",
+      "camera",
+      "check",
+      "close",
+      "delete",
+      "download",
+      "edit",
+      "event",
+      "error",
+      "fastForward",
+      "favorite",
+      "favoriteOff",
+      "folder",
+      "help",
+      "home",
+      "info",
+      "locationOn",
+      "lock",
+      "lockOpen",
+      "mail",
+      "menu",
+      "moreVert",
+      "moreHoriz",
+      "notificationsOff",
+      "notifications",
+      "pause",
+      "payment",
+      "person",
+      "phone",
+      "photo",
+      "play",
+      "print",
+      "refresh",
+      "rewind",
+      "search",
+      "send",
+      "settings",
+      "share",
+      "shoppingCart",
+      "skipNext",
+      "skipPrevious",
+      "star",
+      "starHalf",
+      "starOff",
+      "stop",
+      "upload",
+      "visibility",
+      "visibilityOff",
+      "volumeDown",
+      "volumeMute",
+      "volumeOff",
+      "volumeUp",
+      "warning"
+    ],
+    "mapped": {
+      "accountCircle": "user",
+      "add": "plus",
+      "arrowBack": "arrow-left",
+      "arrowForward": "arrow-right",
+      "calendarToday": "calendar",
+      "check": "check",
+      "close": "close",
+      "error": "warning",
+      "event": "calendar",
+      "help": "info",
+      "info": "info",
+      "menu": "menu",
+      "person": "user",
+      "search": "search",
+      "warning": "warning"
+    },
+    "approximate": [
+      "error",
+      "event",
+      "help"
+    ],
+    "svgPath": "unsupported"
+  },
+  "notes": [
+    "所有组件都带 weight（flex 权重），官方目录规定只有 Row / Column 的直接子组件才能设置；渲染器提供 ctx.childNode(id) 时由容器的 weights 消费，否则适配层给出警告。",
+    "@accessibility 的 label / description / live 直接落到 aria-* 属性；hidden 只影响辅助技术。",
+    "@checks 由 createResolver().check 求值，TextField 把失败消息接到 error，其余组件只标记 data-a2ui-invalid。"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-11T10:49:04+08:00",
+  "classification": "generated-index-stale-at-first-full-regression",
+  "firstFull": {
+    "exitCode": 1,
+    "passed": 189,
+    "failed": 1,
+    "log": "round-20261211-1037-full-tests.log",
+    "execution": "round-20261211-1037-full-tests-execution.json",
+    "logSha": "6d6d51defd6e7f65ed0494ff93a1f28d0f40db748780805eaa2cdebce93dd3a6"
+  },
+  "failure": "AI source mirror is stale: showcase/src/vue/App.vue",
+  "cause": "运行源与Vue契约已同步，但预定AI索引生成排在全量之后；既有发布镜像守卫正确阻止过期来源，不是新增404产品故障。",
+  "beforeIndexRevision": "584ff735cfc556a46c3499cc8dcc80f4babf8772af7e31c476e6934ac0d5c572",
+  "beforeIndexVueSourceSha": "d120a895f9aabf62b3dbfb2724b958a38496f5bdf741116ab5ecf0867cfce0d8",
+  "actualVueSourceSha": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+  "testSha": "bd98c1ba6daab750915a02d62a3b8058577821c613a15fbbd3b66c0bd3eb8d17",
+  "resolution": "保留首次全量日志；先执行既定build:ai，再同一源码/测试全量补跑full-tests-final，之后首次运行源构建。没有改测试、放宽断言、屏蔽守卫或重启服务。"
+}

@@ -1,77 +1,36 @@
-/* WineryUI · Button — editorial「Contrast Lockup」配方。
-   随 tokens/dist/wineryui.css 一起拷入目标项目；数值全部来自 --winery-* 令牌。生态无关，React/Vue 共享。 */
+/* WineryUI · Button — Product Studio。随token CSS使用，React/Vue共用。 */
 .wui-btn {
-  --wui-btn-pad-x: calc(var(--winery-layout-base-unit) * 4);
-  --wui-btn-pad-y: calc(var(--winery-layout-base-unit) * 2);
+  --wui-btn-pad-x: calc(var(--winery-layout-base-unit) * 2);
+  --wui-btn-pad-y: calc(var(--winery-layout-base-unit) * 1);
+  box-sizing: border-box;
+  min-width: calc(var(--winery-layout-base-unit) * 5.5);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: calc(var(--winery-layout-base-unit) * 1.5);
   font-family: var(--winery-font-body);
-  font-size: var(--winery-text-label-size);
+  font-size: var(--winery-text-body-lg-size);
   font-weight: var(--winery-text-label-weight);
-  line-height: var(--winery-text-label-line-height);
-  letter-spacing: var(--winery-text-label-tracking);
-  text-transform: uppercase;
+  line-height: var(--winery-text-body-lg-line-height);
+  letter-spacing: 0;
+  text-transform: none;
   padding: var(--wui-btn-pad-y) var(--wui-btn-pad-x);
   border-radius: var(--winery-radius-control);
-  border: 1px solid var(--winery-text);
+  border: 1px solid var(--winery-accent);
   cursor: pointer;
   user-select: none;
-  transition:
-    background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
-    color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  /* 前景/背景同拍切换，不经过低对比中间态。 */
+  transition: none;
 }
-
-.wui-btn--solid {
-  background: var(--winery-text);
-  color: var(--winery-accent-contrast);
-}
-.wui-btn--solid:hover:not(:disabled) {
-  background: var(--winery-accent-contrast);
-  color: var(--winery-text);
-}
-
-.wui-btn--outline {
-  background: transparent;
-  color: var(--winery-text);
-}
-.wui-btn--outline:hover:not(:disabled) {
-  background: var(--winery-text);
-  color: var(--winery-accent-contrast);
-}
-
-.wui-btn:focus-visible {
-  outline: 2px solid var(--winery-text);
-  outline-offset: 2px;
-}
-
-.wui-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wui-btn { transition: none; }
-}
-
-/* Additional button.css polish */
-.wui-btn--large {
-  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 3);
-  font-size: var(--winery-text-body-size);
-}
-
-.wui-btn--small {
-  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1);
-  font-size: var(--winery-text-caption-size);
-}
-
-.wui-btn--block {
-  display: block;
-  width: 100%;
-}
-
-.wui-btn--disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+.wui-btn--solid { background: var(--winery-accent); color: var(--winery-accent-contrast); }
+.wui-btn--solid:hover:not(:disabled) { filter: brightness(0.93); }
+.wui-btn--outline { background: var(--winery-surface); color: var(--winery-text); border-color: var(--winery-border-strong); }
+.wui-btn--outline:hover:not(:disabled) { background: var(--winery-surface-alt); border-color: var(--winery-accent); }
+.wui-btn:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
+.wui-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .wui-btn { transition: none; } }
+.wui-btn--large { padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 3); font-size: var(--winery-text-body-lg-size); }
+.wui-btn--small { padding: calc(var(--winery-layout-base-unit) * 0.5) var(--winery-layout-base-unit); font-size: var(--winery-text-body-lg-size); }
+.wui-btn--block { display: block; width: 100%; }
+.wui-btn--disabled { opacity: 0.5; cursor: not-allowed; }

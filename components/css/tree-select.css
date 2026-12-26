@@ -1,0 +1,174 @@
+/* WineryUI · TreeSelect — 树选择：触发器 + 面板，勾选联动含半选态。自带节点渲染。 */
+.wui-tree-select {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.wui-tree-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  width: 100%;
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wui-tree-select__trigger:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.25);
+}
+
+.wui-tree-select__trigger--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-tree-select__value {
+  color: var(--winery-text);
+}
+
+.wui-tree-select__placeholder {
+  color: var(--winery-text-muted);
+}
+
+.wui-tree-select__clear {
+  border: 0;
+  background: none;
+  color: var(--winery-text-muted);
+  cursor: pointer;
+  font-size: var(--winery-text-body-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  border-radius: var(--winery-radius-control);
+}
+
+.wui-tree-select__clear:hover {
+  color: var(--winery-text);
+}
+
+.wui-tree-select__clear:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.125);
+}
+
+.wui-tree-select__panel {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + var(--winery-layout-base-unit) * 0.5);
+  left: 0;
+  width: 100%;
+  max-height: calc(var(--winery-layout-base-unit) * 40);
+  overflow-y: auto;
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  box-shadow: var(--winery-shadow-overlay);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-tree-select__search {
+  width: 100%;
+  margin-bottom: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-tree-select__search:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.125);
+}
+
+.wui-tree-select__node {
+  outline: none;
+  border-radius: var(--winery-radius-control);
+}
+
+.wui-tree-select__node:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * -0.25);
+}
+
+.wui-tree-select__node-content {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  cursor: pointer;
+  border-radius: var(--winery-radius-control);
+}
+
+.wui-tree-select__node-content:hover {
+  background: var(--winery-surface-alt);
+}
+
+.wui-tree-select__node--selected > .wui-tree-select__node-content {
+  background: var(--winery-surface-alt);
+  box-shadow: inset 2px 0 0 var(--winery-accent);
+}
+
+.wui-tree-select__node--disabled > .wui-tree-select__node-content {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-tree-select__switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--winery-layout-base-unit) * 2);
+  height: calc(var(--winery-layout-base-unit) * 2);
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  color: var(--winery-text-secondary);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  cursor: pointer;
+}
+
+.wui-tree-select__switcher--leaf {
+  cursor: default;
+}
+
+.wui-tree-select__switcher:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.125);
+}
+
+.wui-tree-select__checkbox {
+  width: calc(var(--winery-layout-base-unit) * 2);
+  height: calc(var(--winery-layout-base-unit) * 2);
+  flex-shrink: 0;
+  accent-color: var(--winery-accent);
+}
+
+.wui-tree-select__checkbox:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.25);
+}
+
+.wui-tree-select__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.wui-tree-select__children {
+  padding-left: calc(var(--winery-layout-base-unit) * 2.5);
+}

@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-12-11T12:12:27+08:00",
+  "scope": "Vue TextField标签、提示/错误与原生输入框关联一致性",
+  "status": "no-safe-new-counterexample-in-inspected-scope",
+  "files": {
+    "components/vue/text-field.vue": "c23eceb5e7e833348154278e538797dc3c64c3b96dfea0260d487cec831ffdd9",
+    "showcase/src/vue/App.vue": "68e78e6d58e05d4da0cc4203fe8dc6adbf29cc105129c4ce9556fee26e1d39a0",
+    "showcase/src/vue/core-catalog.js": "28562345425d6c9110895fcd293581f8e4c35025fac8d862047968a88a5b805e",
+    "showcase/src/vue/SourceExample.vue": "bc084dfd3b0e61d37e541149dd75f681e9b7f4ee60c4753246ce2687164e0085",
+    "showcase/src/vue/examples/TextFieldEdit.vue": "3285717ca08da4043d6b280df0a35ea5d62d3ad2193b31286b0b9239798496ce",
+    "showcase/src/vue/examples/TextFieldValidation.vue": "49ed135f3fd65b271095c0acf4b66f7bcc95a447354e6b106dfd4c573a474ce4",
+    "showcase/src/vue/examples/TextFieldStates.vue": "d59806db11e257af06cbc6d647095d7a9898a5d2ee57e7dbcb8970633e9d1ad6",
+    "docs/ai/contracts/vue-core.json": "77061f169b5c15da59670d48ec1f252ab630e1ec32fd6801e75ae1ba17b1a24b",
+    "tests/core-controls.test.jsx": "e9ac61d4a209d6fd23d073c4bdfec8510c7b8a047f01078a527bfb398f4a1514",
+    "tests/vue-docs.test.js": "70440db489ff5c225b54ff6c63b22cd1bc88b2b1ffe0ba8613e240c619f4fec2"
+  },
+  "claimLedger": [
+    {
+      "stage": "文档实际接线",
+      "locator": "showcase/src/vue/App.vue:5,7,150-161; core-catalog.js:3-8,24-32; SourceExample.vue:5,45-47",
+      "observed": "编译SFC由真实目录映射到example.component，文档SourceExample动态实例化；非源码文本假预览",
+      "status": "confirmed",
+      "claimScope": "静态入口→实际callee"
+    },
+    {
+      "stage": "当前调用",
+      "locator": "showcase/src/vue/examples/TextFieldEdit.vue:13; TextFieldValidation.vue:6-19; TextFieldStates.vue:7-8",
+      "observed": "三个示例均传可见label，编辑/验证示例通过原生input值更新ref；验证由submitted/trim结果派生error，hint固定；实例未写空或重复id",
+      "status": "confirmed",
+      "claimScope": "仅已读三个示例及其传入值"
+    },
+    {
+      "stage": "ID与描述",
+      "locator": "components/vue/text-field.vue:6-15,27-42",
+      "observed": "id为显式值或useId生成值；label for与input id同源；messageId与可见error/hint同源，error优先；每次渲染合并外部描述并去重，error时aria-invalid=true，否则保留调用方值",
+      "status": "confirmed",
+      "claimScope": "当前实现，不等于读屏效果"
+    },
+    {
+      "stage": "公开契约",
+      "locator": "docs/ai/contracts/vue-core.json:405-452,478-487,514-524",
+      "observed": "声明对应的标签、hint/error优先级、nullish ID、外部描述合并和调用方校验边界；禁止空/重复id、虚构modelValue或自动校验。组件及三个示例的reviewedSourceHashes实际匹配",
+      "status": "confirmed",
+      "claimScope": "限定字段与来源绑定，不扩为全部公开资料或跨平台验收"
+    },
+    {
+      "stage": "已有控件断言",
+      "locator": "tests/core-controls.test.jsx:31-69,99-144,174-193",
+      "observed": "真实Vue createApp测试分支已有重复实例稳定ID、标签更新、hint/error/none、外部描述保留、无悬空引用及显式ID变化断言",
+      "status": "confirmed",
+      "claimScope": "存在这些断言，本轮没有运行"
+    },
+    {
+      "stage": "已有文档断言",
+      "locator": "tests/vue-docs.test.js:306-334",
+      "observed": "已有真实文档署名字段提示→提交错误→输入恢复提示及aria-invalid状态断言，另覆盖只读/禁用示例",
+      "status": "confirmed",
+      "claimScope": "只读原用例，不算新通过"
+    }
+  ],
+  "conclusion": "限定真实调用、组件、公开契约和已有断言未形成安全新反例；不因未做现场读屏或缺任意新增测试制造缺陷。停止候选，不扩其他范围。",
+  "testsRun": false,
+  "buildsRun": false,
+  "localHttpChecksRun": false,
+  "runtimeChanges": [],
+  "testChanges": [],
+  "publicAiDataChanged": false,
+  "browserRecoveryAttempted": false,
+  "unverified": [
+    "真实浏览器标签点击/焦点、读屏与触屏",
+    "新版视觉与真实尺寸/主题/reduce",
+    "未检查的其他调用或外部描述目标不作普遍保证",
+    "浏览器绑定根因未知；MCP独立未启动"
+  ],
+  "next": "保持1107工程与公开资料版本，记录本轮阻塞并释放；等待新现场条件或明确新反例。"
+}

@@ -1,0 +1,44 @@
+import { useState } from "react";
+import "../css/switch.css";
+
+/**
+ * WineryUI · Switch — editorial 方形轨道配方，状态与动效由原生 checked + 共享 CSS 驱动。
+ * checked 已提供时由父级持有状态；否则 defaultChecked 仅初始化一次，随后由组件持有。
+ * onChange 保持原生 change event 契约；父级不提交新 checked 时受控状态不改变。
+ */
+export function Switch({
+  checked, defaultChecked = false, label, id, required = false, disabled = false,
+  className = "", onChange, ...rest
+}) {
+  const [inner, setInner] = useState(() => !!defaultChecked);
+  const isOn = checked !== undefined ? !!checked : inner;
+  const handleChange = (event) => {
+    if (disabled) return;
+    if (checked === undefined) setInner(event.target.checked);
+    onChange?.(event);
+  };
+  return (
+    <label className={"wui-switch" + (disabled ? " wui-switch--disabled" : "")}>
+      <input
+        {...rest}
+        type="checkbox"
+        role="switch"
+        className={["wui-switch__input", className].filter(Boolean).join(" ")}
+        checked={isOn}
+        disabled={disabled}
+        required={required}
+        id={id}
+        aria-checked={isOn}
+        aria-required={required || undefined}
+        aria-disabled={disabled || undefined}
+        onChange={handleChange}
+      />
+      <span className="wui-switch__track" aria-hidden="true">
+        <span className="wui-switch__knob" />
+      </span>
+      {label ? <span className="wui-switch__label">{label}</span> : null}
+    </label>
+  );
+}
+
+export default Switch;

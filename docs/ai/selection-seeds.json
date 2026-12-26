@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "note": "选型语义种子：categoryDefaults 是分类级兜底，overrides 是逐组件覆盖。visualWeight = low（文字/线条级）/ medium（常规控件）/ high（强视觉块）。未覆盖的组件用分类兜底并标记 derived=true。",
+  "categoryDefaults": {
+    "通用": {
+      "occasion": [
+        "页面基础操作",
+        "全局辅助"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "承载大量数据"
+      ]
+    },
+    "布局": {
+      "occasion": [
+        "页面骨架",
+        "间距与分区"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "承载业务状态"
+      ]
+    },
+    "数据展示": {
+      "occasion": [
+        "展示结构化数据",
+        "内容呈现"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "收集用户输入"
+      ]
+    },
+    "数据录入": {
+      "occasion": [
+        "表单录入",
+        "筛选与设置"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "纯展示内容"
+      ]
+    },
+    "反馈": {
+      "occasion": [
+        "操作结果",
+        "加载与空态",
+        "危险确认"
+      ],
+      "tone": [
+        "明确",
+        "克制"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "承载主流程内容"
+      ]
+    },
+    "导航": {
+      "occasion": [
+        "页面切换",
+        "内容分组",
+        "步骤引导"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "表单提交"
+      ]
+    },
+    "AI 对话": {
+      "occasion": [
+        "Agent 对话界面",
+        "流式输出与工具过程展示"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "通用表单与列表（用数据录入 / 数据展示）"
+      ]
+    },
+    "数据可视化": {
+      "occasion": [
+        "展示结构化数值",
+        "趋势与占比概览"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "收集用户输入",
+        "需要精确表格读数时"
+      ]
+    }
+  },
+  "overrides": {
+    "button": {
+      "occasion": [
+        "主操作",
+        "表单提交",
+        "对话框确认",
+        "危险操作触发"
+      ],
+      "tone": [
+        "明确",
+        "果断"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "跳转 URL（用 link）",
+        "二态设置（用 switch）",
+        "页签切换（用 tabs）"
+      ]
+    },
+    "link": {
+      "occasion": [
+        "正文内跳转",
+        "辅助导航",
+        "文档引用"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "提交表单",
+        "主操作"
+      ]
+    },
+    "section-label": {
+      "occasion": [
+        "章节标记",
+        "栏目分组标题"
+      ],
+      "tone": [
+        "克制",
+        "编辑感"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "表单标签",
+        "页签文字"
+      ]
+    },
+    "icon": {
+      "occasion": [
+        "辅助说明",
+        "状态标识"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "代替文字表达关键信息"
+      ]
+    },
+    "divider": {
+      "occasion": [
+        "内容分隔",
+        "区块边界"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "作为主要视觉元素"
+      ]
+    },
+    "layout": {
+      "occasion": [
+        "页面骨架",
+        "多栏结构"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "承载业务状态"
+      ]
+    },
+    "affix": {
+      "occasion": [
+        "吸顶/吸底操作区",
+        "长页面导航"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "短页面"
+      ]
+    },
+    "card": {
+      "occasion": [
+        "内容卡片",
+        "图文条目"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "承载表单"
+      ]
+    },
+    "hairline-card": {
+      "occasion": [
+        "图文条目",
+        "文章列表"
+      ],
+      "tone": [
+        "克制",
+        "编辑感"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "承载表单",
+        "高密度数据"
+      ]
+    },
+    "badge": {
+      "occasion": [
+        "状态标记",
+        "计数"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "长文本",
+        "可点击按钮"
+      ]
+    },
+    "tag": {
+      "occasion": [
+        "分类标签",
+        "可移除标记"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "长文本",
+        "主操作"
+      ]
+    },
+    "table": {
+      "occasion": [
+        "结构化数据浏览",
+        "多列对比"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "窄屏单列",
+        "少量字段（用 descriptions）"
+      ]
+    },
+    "tree": {
+      "occasion": [
+        "层级数据浏览",
+        "目录结构"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "平铺列表"
+      ]
+    },
+    "descriptions": {
+      "occasion": [
+        "键值详情",
+        "只读字段展示"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "可编辑字段"
+      ]
+    },
+    "timeline": {
+      "occasion": [
+        "事件序列",
+        "进度记录"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "并行任务看板"
+      ]
+    },
+    "statistic": {
+      "occasion": [
+        "关键指标",
+        "概览数字"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "趋势图（无图表组件）"
+      ]
+    },
+    "modal": {
+      "occasion": [
+        "危险确认",
+        "需要聚焦的表单",
+        "中断式信息"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "非阻塞提示（用 message/toast）",
+        "高频重复操作"
+      ]
+    },
+    "drawer": {
+      "occasion": [
+        "侧边详情",
+        "长表单",
+        "移动端导航"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "短确认（用 modal）"
+      ]
+    },
+    "alert": {
+      "occasion": [
+        "页面级状态提示",
+        "错误说明"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "一次性操作反馈（用 message/toast）"
+      ]
+    },
+    "message": {
+      "occasion": [
+        "操作结果反馈"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要用户决策的阻断信息"
+      ]
+    },
+    "toast": {
+      "occasion": [
+        "操作结果反馈",
+        "轻量通知"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要用户决策的阻断信息"
+      ]
+    },
+    "notification": {
+      "occasion": [
+        "后台任务通知",
+        "系统消息"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "即时操作反馈"
+      ]
+    },
+    "tooltip": {
+      "occasion": [
+        "补充说明",
+        "图标解释"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "关键信息",
+        "触屏无 hover 场景"
+      ]
+    },
+    "popover": {
+      "occasion": [
+        "轻量浮层内容",
+        "操作菜单容器"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "复杂表单"
+      ]
+    },
+    "empty": {
+      "occasion": [
+        "无数据状态",
+        "首次使用引导"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "错误状态（用 result）"
+      ]
+    },
+    "result": {
+      "occasion": [
+        "操作成功/失败页",
+        "流程结束页"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "局部空态"
+      ]
+    },
+    "skeleton": {
+      "occasion": [
+        "首屏加载占位",
+        "列表加载"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "短于 200ms 的加载"
+      ]
+    },
+    "spin": {
+      "occasion": [
+        "局部加载",
+        "按钮内加载"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "整页加载（用 skeleton）"
+      ]
+    },
+    "progress": {
+      "occasion": [
+        "已知总量进度",
+        "步骤进度"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "未知总量（用 spin）"
+      ]
+    },
+    "form": {
+      "occasion": [
+        "多字段录入",
+        "校验与提交"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "单字段即时设置"
+      ]
+    },
+    "text-field": {
+      "occasion": [
+        "单行文本录入",
+        "搜索框"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "多行文本（用 textarea）"
+      ]
+    },
+    "textarea": {
+      "occasion": [
+        "多行文本录入",
+        "长内容编辑"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "单行短文本"
+      ]
+    },
+    "select": {
+      "occasion": [
+        "单选下拉",
+        "选项较多时"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "选项 ≤3（用 radio/segmented）",
+        "层级数据（用 cascader/tree-select）"
+      ]
+    },
+    "checkbox": {
+      "occasion": [
+        "多选",
+        "协议勾选"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "互斥单选（用 radio）",
+        "即时开关（用 switch）"
+      ]
+    },
+    "radio": {
+      "occasion": [
+        "互斥单选",
+        "选项可见"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "选项 >5（用 select）"
+      ]
+    },
+    "switch": {
+      "occasion": [
+        "即时二态设置"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要提交才生效的勾选（用 checkbox）"
+      ]
+    },
+    "input-number": {
+      "occasion": [
+        "数值录入",
+        "带步进的数字"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "范围选择（用 slider）"
+      ]
+    },
+    "slider": {
+      "occasion": [
+        "范围/连续值选择"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "精确数值录入"
+      ]
+    },
+    "rate": {
+      "occasion": [
+        "评分",
+        "星级反馈"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "精确分值展示"
+      ]
+    },
+    "upload": {
+      "occasion": [
+        "文件上传",
+        "拖拽上传"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "图片编辑"
+      ]
+    },
+    "date-picker": {
+      "occasion": [
+        "日期选择",
+        "日期范围"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "仅时间（用 time-picker）"
+      ]
+    },
+    "cascader": {
+      "occasion": [
+        "层级选择",
+        "省市区"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "单层选择"
+      ]
+    },
+    "color-picker": {
+      "occasion": [
+        "颜色选择"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "主题级换肤"
+      ]
+    },
+    "autocomplete": {
+      "occasion": [
+        "输入建议",
+        "远程搜索"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "固定选项（用 select）"
+      ]
+    },
+    "mentions": {
+      "occasion": [
+        "@ 提及",
+        "引用知识库条目"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "普通文本输入"
+      ]
+    },
+    "transfer": {
+      "occasion": [
+        "双列表穿梭",
+        "批量分配"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "少量选项（用 checkbox 组）"
+      ]
+    },
+    "tabs": {
+      "occasion": [
+        "同层内容切换",
+        "分组视图"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "步骤流程（用 steps）",
+        "页面级导航"
+      ]
+    },
+    "segmented": {
+      "occasion": [
+        "视图模式切换",
+        "少量互斥选项"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "内容区切换（用 tabs）"
+      ]
+    },
+    "steps": {
+      "occasion": [
+        "流程步骤",
+        "向导"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "并行任务"
+      ]
+    },
+    "menu": {
+      "occasion": [
+        "侧边导航",
+        "操作菜单"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "少量平铺链接"
+      ]
+    },
+    "dropdown": {
+      "occasion": [
+        "操作菜单",
+        "更多操作"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主导航"
+      ]
+    },
+    "pagination": {
+      "occasion": [
+        "分页浏览",
+        "长列表"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "无限滚动"
+      ]
+    },
+    "breadcrumb": {
+      "occasion": [
+        "层级路径",
+        "位置提示"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主导航"
+      ]
+    },
+    "anchor": {
+      "occasion": [
+        "页内锚点导航",
+        "长文档目录"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "跨页面导航"
+      ]
+    },
+    "carousel": {
+      "occasion": [
+        "轮播展示",
+        "首屏推荐"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "关键信息（可能被忽略）"
+      ]
+    },
+    "collapse": {
+      "occasion": [
+        "折叠内容",
+        "FAQ"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "主流程内容"
+      ]
+    },
+    "avatar": {
+      "occasion": [
+        "用户标识",
+        "头像"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "代替姓名文本"
+      ]
+    },
+    "image": {
+      "occasion": [
+        "图片展示",
+        "占位与加载"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "装饰性大图背景"
+      ]
+    },
+    "typography": {
+      "occasion": [
+        "标题与正文排版",
+        "长文阅读"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "表单标签"
+      ]
+    },
+    "list": {
+      "occasion": [
+        "条目列表",
+        "简单集合"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "多列数据（用 table）"
+      ]
+    },
+    "qr-code": {
+      "occasion": [
+        "扫码入口",
+        "分享"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "长文本编码"
+      ]
+    },
+    "watermark": {
+      "occasion": [
+        "内容溯源",
+        "防泄漏标记"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主要视觉元素"
+      ]
+    },
+    "pull-quote": {
+      "occasion": [
+        "引文强调",
+        "编辑式排版"
+      ],
+      "tone": [
+        "编辑感"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "正文段落"
+      ]
+    },
+    "input": {
+      "occasion": [
+        "带标签与错误提示的输入",
+        "前后缀输入",
+        "密码输入",
+        "可清除输入"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "多行文本（用 textarea）",
+        "数值步进（用 input-number）"
+      ]
+    },
+    "space": {
+      "occasion": [
+        "一组元素的等距排列",
+        "行内或纵向分组"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要 24 栅格对齐（用 grid）",
+        "需要页面级骨架（用 layout）"
+      ]
+    },
+    "grid": {
+      "occasion": [
+        "多列栅格布局",
+        "响应式分栏",
+        "卡片墙"
+      ],
+      "tone": [
+        "中性",
+        "秩序"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "只需要等距排列（用 space）",
+        "自由流式排版"
+      ]
+    },
+    "time-picker": {
+      "occasion": [
+        "选择时刻",
+        "日程与提醒设置"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "选择日期（用 date-picker）",
+        "需要时区选择"
+      ]
+    },
+    "calendar": {
+      "occasion": [
+        "按月浏览日期",
+        "标记与禁用日期"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "只选一个日期（用 date-picker）",
+        "展示日程事件列表"
+      ]
+    },
+    "tree-select": {
+      "occasion": [
+        "层级数据选择",
+        "多选带父子联动"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "扁平选项（用 select）",
+        "只读展示层级（用 tree）"
+      ]
+    },
+    "popconfirm": {
+      "occasion": [
+        "轻量二次确认",
+        "就地危险操作"
+      ],
+      "tone": [
+        "明确",
+        "克制"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "需要填写原因或复杂表单的确认（用 modal）",
+        "关键不可逆操作（用 modal）"
+      ]
+    },
+    "conversation": {
+      "occasion": [
+        "渲染一串消息并自动跟随底部",
+        "空态与加载态占位"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "单条静态说明（用 typography）",
+        "需要持久化、重试或历史分支"
+      ]
+    },
+    "chat-message": {
+      "occasion": [
+        "按角色区分的单条消息",
+        "展示头像、署名与发送状态"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "系统级通知（用 message / notification）",
+        "不是对话的普通卡片"
+      ]
+    },
+    "composer": {
+      "occasion": [
+        "提示词输入",
+        "Enter 发送、Shift+Enter 换行",
+        "生成中切换为停止"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "普通表单多行输入（用 textarea）",
+        "需要附件上传与富文本"
+      ]
+    },
+    "streaming-text": {
+      "occasion": [
+        "流式输出正文",
+        "最小 Markdown 子集渲染"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "完整 Markdown 或 HTML 渲染",
+        "静态正文（用 typography）"
+      ]
+    },
+    "code-block": {
+      "occasion": [
+        "展示代码片段",
+        "带语言标签、复制与下载"
+      ],
+      "tone": [
+        "中性",
+        "技术感"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "行内代码（用 typography 的 code）",
+        "需要语法高亮主题"
+      ]
+    },
+    "message-actions": {
+      "occasion": [
+        "消息下方的操作条",
+        "复制、重新生成、编辑、分支"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主操作（用 button）",
+        "表单提交"
+      ]
+    },
+    "thinking-block": {
+      "occasion": [
+        "折叠展示 Agent 推理过程",
+        "带耗时的思考块"
+      ],
+      "tone": [
+        "克制",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "最终答案正文",
+        "需要逐字流式输出的内容"
+      ]
+    },
+    "tool-call-card": {
+      "occasion": [
+        "展示一次工具调用",
+        "参数、结果与错误的折叠详情"
+      ],
+      "tone": [
+        "技术感",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "普通数据卡片（用 card）",
+        "不涉及工具调用的内容"
+      ]
+    },
+    "citation-list": {
+      "occasion": [
+        "展示回答的来源",
+        "命中高亮与展开更多"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "正文脚注（用 typography）",
+        "需要完整文献管理"
+      ]
+    },
+    "model-selector": {
+      "occasion": [
+        "切换模型",
+        "可搜索的模型下拉"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "通用单选（用 select）",
+        "多选"
+      ]
+    },
+    "agent-timeline": {
+      "occasion": [
+        "展示 Agent 执行步骤",
+        "状态标记与耗时"
+      ],
+      "tone": [
+        "信息优先",
+        "克制"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "简单进度（用 progress）",
+        "消息流（用 conversation）"
+      ]
+    },
+    "approval-card": {
+      "occasion": [
+        "人工审批或接管",
+        "批准 / 拒绝与必填原因"
+      ],
+      "tone": [
+        "明确",
+        "审慎"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "轻量确认（用 popconfirm）",
+        "无需留痕的自动流程"
+      ]
+    },
+    "row": {
+      "occasion": [
+        "横向排布一组元素",
+        "主轴对齐与两端分布"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要 24 栅格对齐（用 grid）",
+        "只需要等距间距（用 space）"
+      ]
+    },
+    "column": {
+      "occasion": [
+        "纵向排布一组元素",
+        "页面分区与卡片内部堆叠"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "横向排布（用 row）",
+        "需要 24 栅格对齐（用 grid）"
+      ]
+    },
+    "sparkline": {
+      "occasion": [
+        "表格单元格内的迷你趋势",
+        "卡片标题区的指标走势",
+        "空间有限的单序列概览"
+      ],
+      "tone": [
+        "克制",
+        "信息优先"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要坐标轴或精确读数（用 line-chart）",
+        "多序列对比（用 line-chart）",
+        "分类占比（用 donut-chart）"
+      ]
+    },
+    "line-chart": {
+      "occasion": [
+        "随时间变化的趋势对比",
+        "多序列指标走势",
+        "带坐标轴的折线与面积图"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "单点或极窄单元格（用 sparkline）",
+        "分类大小比较（用 bar-chart）",
+        "部分与整体占比（用 donut-chart）"
+      ]
+    },
+    "bar-chart": {
+      "occasion": [
+        "分类数值比较",
+        "带负值的指标对比",
+        "横向类别排名"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "时间趋势（用 line-chart）",
+        "部分与整体占比（用 donut-chart）",
+        "表格内联迷你图（用 sparkline）"
+      ]
+    },
+    "donut-chart": {
+      "occasion": [
+        "部分与整体占比",
+        "分类构成总览",
+        "有限类别（建议不超过 5 项）的份额展示"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "精确数值对比（用 bar-chart）",
+        "随时间变化的趋势（用 line-chart）",
+        "类别超过 6 项时（改用 bar-chart 或表格）"
+      ]
+    }
+  }
+}

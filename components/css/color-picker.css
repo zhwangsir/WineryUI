@@ -1,0 +1,183 @@
+/* WineryUI · ColorPicker — Product Studio。1:1 对标 antd/Element ColorPicker。 */
+.wui-color-picker { position: relative; display: inline-block; }
+.wui-color-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  background: var(--winery-surface);
+  cursor: pointer;
+  outline: none;
+}
+.wui-color-picker__trigger:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
+.wui-color-picker__trigger--disabled { opacity: 0.5; cursor: not-allowed; }
+.wui-color-picker__swatch {
+  width: calc(var(--winery-layout-base-unit) * 3);
+  height: calc(var(--winery-layout-base-unit) * 3);
+  border-radius: var(--winery-radius-control);
+  border: 1px solid var(--winery-border);
+}
+.wui-color-picker__value { font-size: var(--winery-text-body-size); color: var(--winery-text); font-family: var(--winery-font-body); }
+.wui-color-picker__placeholder { color: var(--winery-text-muted); }
+
+/* Panel */
+.wui-color-picker__panel {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 280px;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  box-shadow: var(--winery-shadow-overlay);
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+}
+
+/* Saturation/Brightness panel */
+.wui-color-picker__sb:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
+
+/* Sliders accept keyboard focus */
+.wui-color-picker__hue:focus-visible,
+.wui-color-picker__alpha:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
+
+.wui-color-picker__sb {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  border-radius: var(--winery-radius-control);
+  cursor: crosshair;
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+}
+.wui-color-picker__sb-thumb {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px rgba(0,0,0,0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Hue slider */
+.wui-color-picker__hue {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+  cursor: pointer;
+}
+.wui-color-picker__hue-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px rgba(0,0,0,0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Alpha slider */
+.wui-color-picker__alpha {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(to right, transparent, var(--wui-color-picker-alpha-color, #000));
+  cursor: pointer;
+}
+.wui-color-picker__alpha-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px rgba(0,0,0,0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Inputs */
+.wui-color-picker__inputs { display: flex; flex-direction: column; gap: calc(var(--winery-layout-base-unit) * 0.5); }
+.wui-color-picker__input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 0.75);
+  font-size: var(--winery-text-label-size);
+  font-family: var(--winery-font-body);
+  color: var(--winery-text);
+  background: var(--winery-surface);
+  outline: none;
+}
+.wui-color-picker__input:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 1px; }
+.wui-color-picker__input--invalid { border-color: var(--winery-danger); }
+.wui-color-picker__input-error {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-danger);
+}
+
+/* Presets */
+.wui-color-picker__presets {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-color-picker__preset {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  cursor: pointer;
+  outline: none;
+}
+.wui-color-picker__preset:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 1px; }
+.wui-color-picker__preset--selected { border: 2px solid var(--winery-accent); }
+
+/* Footer */
+.wui-color-picker__footer { display: flex; justify-content: space-between; align-items: center; }
+.wui-color-picker__format-btn {
+  border: none;
+  background: transparent;
+  color: var(--winery-accent);
+  cursor: pointer;
+  font-size: var(--winery-text-label-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-color-picker__format-btn:hover { text-decoration: underline; }
+.wui-color-picker__clear-btn {
+  border: none;
+  background: transparent;
+  color: var(--winery-text-muted);
+  cursor: pointer;
+  font-size: var(--winery-text-label-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-color-picker__clear-btn:hover { color: var(--winery-text); }
+.wui-color-picker__format-btn:focus-visible,
+.wui-color-picker__clear-btn:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 1px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wui-color-picker__sb-thumb,
+  .wui-color-picker__hue-thumb,
+  .wui-color-picker__alpha-thumb {
+    transition: none;
+  }
+}
+

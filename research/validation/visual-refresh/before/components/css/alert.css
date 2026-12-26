@@ -1,0 +1,60 @@
+/* WineryUI · Alert — 发丝边框 + 2px 色条。令牌驱动，生态无关。 */
+.wui-alert {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid var(--winery-border);
+  border-left: 2px solid var(--winery-accent);
+  background: var(--winery-surface-alt);
+  padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
+  font-family: var(--winery-font-body);
+}
+
+.wui-alert--success { border-left-color: var(--winery-success); }
+.wui-alert--warning { border-left-color: var(--winery-warning); }
+.wui-alert--danger { border-left-color: var(--winery-danger); }
+
+.wui-alert__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--winery-layout-base-unit);
+  min-width: 0;
+}
+
+.wui-alert__title {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text);
+}
+
+.wui-alert__desc {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+/* Additional alert.css polish */
+.wui-alert--large {
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-alert--small {
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-alert--dismissible {
+  position: relative;
+}
+
+.wui-alert__close {
+  position: absolute;
+  top: calc(var(--winery-layout-base-unit) * 0.5);
+  right: calc(var(--winery-layout-base-unit) * 0.5);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--winery-text-muted);
+}

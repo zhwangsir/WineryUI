@@ -1,0 +1,38 @@
+/* WineryUI · MessageActions — 消息操作条：复制/重新生成/编辑/不喜欢/分支等动作。令牌驱动，React/Vue 共用。 */
+.wui-message-actions {
+  --wui-message-actions-gap: calc(var(--winery-layout-base-unit) * 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wui-message-actions-gap);
+  font-family: var(--winery-font-body);
+}
+
+.wui-message-actions__item {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  border: none;
+  border-radius: var(--winery-radius-control);
+  background: transparent;
+  color: var(--winery-text-secondary);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  cursor: pointer;
+}
+
+.wui-message-actions--sm .wui-message-actions__item {
+  padding: calc(var(--winery-layout-base-unit) * 0.25) calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-message-actions--md .wui-message-actions__item {
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-message-actions__item:hover:not(:disabled) {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+
+.wui-message-actions__item:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
+.wui-message-actions__item:disabled { opacity: 0.45; cursor: not-allowed; }

@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "component": "TextFieldExtra",
+    "source": "components/css/text-field-extra.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-danger",
+    "--winery-layout-base-unit",
+    "--winery-success",
+    "--winery-text-body-size",
+    "--winery-text-caption-size"
+  ]
+}

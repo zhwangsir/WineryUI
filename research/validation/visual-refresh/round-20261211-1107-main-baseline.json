@@ -1,0 +1,19 @@
+{
+  "reportedAt": "2026-12-11T11:08:32+08:00",
+  "reportedBy": "Main",
+  "branch": "main",
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "worktreeEntries": 94,
+  "diffCheckExit": 0,
+  "node": "22.23.2",
+  "nonMutableSourcesChecked": 284,
+  "sourceDrift": [],
+  "statusStdoutSha256": "9f123b2f89363ff7edd2cab16fccdcddf7eb3852951b91eb39f1944a44a07d78",
+  "statusEncoding": "原始stdout，未strip",
+  "previewProcesses": [
+    91333,
+    91355,
+    91356
+  ],
+  "listener5199": "unchanged"
+}

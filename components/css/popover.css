@@ -1,23 +1,30 @@
-
-/* Additional popover.css polish */
-.wui-popover--large {
-  min-width: 300px;
-}
-
-.wui-popover--small {
-  min-width: 150px;
-}
-
-.wui-popover--arrow {
+/* WineryUI · Popover — Product Studio。随 token CSS 使用。 */
+.wui-popover {
   position: relative;
+  display: inline-block;
 }
-
-.wui-popover--arrow::before {
-  content: "";
+.wui-popover__trigger {
+  display: inline-block;
+  cursor: pointer;
+  border-radius: var(--winery-radius-control);
+}
+.wui-popover__trigger:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+.wui-popover__content {
   position: absolute;
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-bottom: 6px solid var(--winery-border);
+  z-index: 100;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  box-shadow: var(--winery-shadow-overlay);
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  min-width: 150px;
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
 }
+.wui-popover__content--top { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.wui-popover__content--bottom { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.wui-popover__content--left { right: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.wui-popover__content--right { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }

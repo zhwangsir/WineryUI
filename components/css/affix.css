@@ -1,0 +1,29 @@
+/* WineryUI · Affix — Product Studio。1:1 对标 antd/Element Affix。 */
+.wui-affix {
+  position: relative;
+}
+
+/* The scrollable content wrapper; the fixed state is driven by wui-affix--fixed. */
+.wui-affix__content {
+  position: relative;
+  width: 100%;
+}
+
+.wui-affix--fixed {
+  position: fixed;
+  z-index: 100;
+}
+
+.wui-affix--top {
+  top: 0;
+}
+
+.wui-affix--bottom {
+  bottom: 0;
+}
+
+/* Keeps the original layout space once the content leaves the flow. */
+.wui-affix__placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}

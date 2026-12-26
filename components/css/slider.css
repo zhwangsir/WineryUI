@@ -1,0 +1,43 @@
+/* WineryUI · Slider — Product Studio。随 token CSS 使用。 */
+.wui-slider {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+.wui-slider--disabled { opacity: 0.5; pointer-events: none; }
+.wui-slider__track {
+  position: relative;
+  flex: 1;
+  height: calc(var(--winery-layout-base-unit) * 0.75);
+  background: var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  cursor: pointer;
+}
+.wui-slider__fill {
+  position: absolute;
+  height: 100%;
+  background: var(--winery-accent);
+  border-radius: var(--winery-radius-control);
+}
+.wui-slider__thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--winery-layout-base-unit) * 2.5);
+  height: calc(var(--winery-layout-base-unit) * 2.5);
+  background: var(--winery-surface);
+  border: 2px solid var(--winery-accent);
+  border-radius: 50%;
+  cursor: grab;
+}
+.wui-slider__thumb:active { cursor: grabbing; }
+.wui-slider__thumb:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+.wui-slider__value {
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-secondary);
+  min-width: 32px;
+  text-align: right;
+}

@@ -1,0 +1,84 @@
+/* WineryUI · Descriptions — 描述列表：标签 + 内容对。对标 antd Descriptions / Element Plus el-descriptions。 */
+.wui-descriptions {
+  font-family: var(--winery-font-body);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.wui-descriptions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-descriptions__title {
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+  color: var(--winery-text);
+}
+
+.wui-descriptions__extra {
+  color: var(--winery-text-secondary);
+}
+
+.wui-descriptions__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.wui-descriptions__label,
+.wui-descriptions__content,
+.wui-descriptions__cell {
+  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 2);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.wui-descriptions__label {
+  color: var(--winery-text-secondary);
+}
+
+.wui-descriptions--vertical .wui-descriptions__label {
+  display: block;
+  margin-bottom: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+/* Bordered：table 外框 + 单元格发丝线 + 标签底色 */
+.wui-descriptions--bordered .wui-descriptions__table {
+  border: 1px solid var(--winery-border);
+}
+
+.wui-descriptions--bordered .wui-descriptions__label,
+.wui-descriptions--bordered .wui-descriptions__content,
+.wui-descriptions--bordered .wui-descriptions__cell {
+  border: 1px solid var(--winery-border);
+}
+
+.wui-descriptions--bordered .wui-descriptions__label {
+  background: var(--winery-surface-alt);
+}
+
+/* Size 变体 */
+.wui-descriptions--small .wui-descriptions__label,
+.wui-descriptions--small .wui-descriptions__content,
+.wui-descriptions--small .wui-descriptions__cell {
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-descriptions--middle .wui-descriptions__label,
+.wui-descriptions--middle .wui-descriptions__content,
+.wui-descriptions--middle .wui-descriptions__cell {
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 1.5);
+}
+
+.wui-descriptions--large .wui-descriptions__label,
+.wui-descriptions--large .wui-descriptions__content,
+.wui-descriptions--large .wui-descriptions__cell {
+  padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 2.5);
+}

@@ -1,0 +1,17 @@
+
+/* Additional collapse.css polish */
+.wui-collapse--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-collapse--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-collapse--bordered {
+  border: 1px solid var(--winery-border);
+}
+
+.wui-collapse--accordion .wui-collapse__item {
+  border-bottom: 1px solid var(--winery-border);
+}

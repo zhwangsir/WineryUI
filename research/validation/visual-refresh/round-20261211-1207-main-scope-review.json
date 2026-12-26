@@ -1,0 +1,34 @@
+{
+  "recordedAt": "2026-12-11T12:13:16+08:00",
+  "reviewer": "Main",
+  "mode": "readonly; no project tests or builds",
+  "scope": "Vue TextField标签、描述及错误关联",
+  "sourceLocators": [
+    "showcase/src/vue/core-catalog.js:4-8",
+    "showcase/src/vue/App.vue:161",
+    "showcase/src/vue/SourceExample.vue:47",
+    "components/vue/text-field.vue:11-16,29-42",
+    "tests/core-controls.test.jsx:54-69,99-142,174-192",
+    "tests/vue-docs.test.js:306-334",
+    "docs/ai/contracts/vue-core.json:425-452"
+  ],
+  "conclusion": "Main实读对应真实链、公开契约及既有反证，未确认新反例；不把违反契约的空/重复显式ID当新缺陷，不为补数量重复实现或断言。",
+  "firstPartyReferences": [
+    {
+      "url": "https://vuejs.org/guide/components/attrs.html",
+      "reportedFreshlyReadBy": "Main",
+      "reportedPrinciple": "useAttrs为最新但非响应式；inheritAttrs=false及v-bind支持内层元素接收attrs"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby",
+      "reportedFreshlyReadBy": "Main",
+      "reportedPrinciple": "空格分隔的同文档ID列表"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+      "reportedFreshlyReadBy": "Main",
+      "reportedPrinciple": "for/id显式关联及文档唯一性"
+    }
+  ],
+  "applicableBoundary": "保留当前每次渲染合并外部描述与当前hint/error ID及同源label/input ID，不证明读屏朗读、原生点击/焦点、像素/主题或真实浏览器。"
+}

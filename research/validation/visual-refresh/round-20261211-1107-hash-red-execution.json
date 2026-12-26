@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-11T11:15:54+08:00",
+  "completedAt": "2026-12-11T11:16:38+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "--maxWorkers",
+    "1",
+    "/Volumes/NAS/WineryUI/tests/vue-docs.test.js",
+    "-t",
+    "supports component and example hashes"
+  ],
+  "exitCode": 1,
+  "wallSeconds": 44.07,
+  "runtimeSourceBefore": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+  "runtimeSourceAfter": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+  "testShaBefore": "70440db489ff5c225b54ff6c63b22cd1bc88b2b1ffe0ba8613e240c619f4fec2",
+  "testShaAfter": "70440db489ff5c225b54ff6c63b22cd1bc88b2b1ffe0ba8613e240c619f4fec2"
+}

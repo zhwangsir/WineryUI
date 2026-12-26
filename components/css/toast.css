@@ -1,21 +1,51 @@
-
-/* Additional toast.css polish */
-.wui-toast--large {
-  padding: calc(var(--winery-layout-base-unit) * 2);
+/* WineryUI · Toast — 轻量吐司通知：固定定位 + 自动关闭 + 语义色左边线。 */
+.wui-toast {
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 2);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  box-shadow: var(--winery-shadow-overlay);
+  font-family: var(--winery-font-body);
   font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  max-width: 400px;
+  animation: wui-toast-enter var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
 }
 
-.wui-toast--small {
-  padding: calc(var(--winery-layout-base-unit) * 1);
-  font-size: var(--winery-text-caption-size);
+.wui-toast--success { border-left: 2px solid var(--winery-success); }
+.wui-toast--error { border-left: 2px solid var(--winery-danger); }
+.wui-toast--warning { border-left: 2px solid var(--winery-warning); }
+.wui-toast--info { border-left: 2px solid var(--winery-accent); }
+
+/* Position variants */
+.wui-toast--top-center { top: calc(var(--winery-layout-base-unit) * 2); left: 50%; transform: translateX(-50%); }
+.wui-toast--top-right { top: calc(var(--winery-layout-base-unit) * 2); right: calc(var(--winery-layout-base-unit) * 2); }
+.wui-toast--top-left { top: calc(var(--winery-layout-base-unit) * 2); left: calc(var(--winery-layout-base-unit) * 2); }
+.wui-toast--bottom-center { bottom: calc(var(--winery-layout-base-unit) * 2); left: 50%; transform: translateX(-50%); }
+.wui-toast--bottom-right { bottom: calc(var(--winery-layout-base-unit) * 2); right: calc(var(--winery-layout-base-unit) * 2); }
+.wui-toast--bottom-left { bottom: calc(var(--winery-layout-base-unit) * 2); left: calc(var(--winery-layout-base-unit) * 2); }
+
+/* Size variants */
+.wui-toast--small { padding: calc(var(--winery-layout-base-unit) * 1); font-size: var(--winery-text-caption-size); }
+.wui-toast--large { padding: calc(var(--winery-layout-base-unit) * 2); font-size: var(--winery-text-body-lg-size); }
+
+@keyframes wui-toast-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.wui-toast--top-right {
-  top: calc(var(--winery-layout-base-unit) * 2);
-  right: calc(var(--winery-layout-base-unit) * 2);
-}
-
-.wui-toast--bottom-left {
-  bottom: calc(var(--winery-layout-base-unit) * 2);
-  left: calc(var(--winery-layout-base-unit) * 2);
+@media (prefers-reduced-motion: reduce) {
+  .wui-toast {
+    animation: none;
+  }
 }

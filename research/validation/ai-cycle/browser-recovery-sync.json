@@ -1,0 +1,120 @@
+{
+  "status": "completed",
+  "updatedAt": "2026-12-11T06:31:19+08:00",
+  "evidenceSha256": "1a8053a10d4173c318cfe0293fb11cc85453cea605259ef7bb1e9fc37741737d",
+  "sourceFilesUnchanged": 235,
+  "imageHashesAndDimensionsVerified": [
+    {
+      "file": "browser-recovery-ai-375-full.png",
+      "sha256": "953e658e1b52e9e72ff322841fc4d5478f83b3d186cb521ee6197280311bf946",
+      "pixels": [
+        720,
+        1624
+      ]
+    },
+    {
+      "file": "browser-recovery-ai-768-full.png",
+      "sha256": "4c7ab36531e64928df517a08cd7b180890fbee6658ef0e08791174c5be8d5d8a",
+      "pixels": [
+        1506,
+        2048
+      ]
+    },
+    {
+      "file": "browser-recovery-ai-1440-full.png",
+      "sha256": "6da094e407118fb0eeccda62cd9d59499a4d53c36f97e3d849d53c8899f2894e",
+      "pixels": [
+        2850,
+        2000
+      ]
+    },
+    {
+      "file": "browser-recovery-react-modal-375-full.png",
+      "sha256": "949b921f8435c5c7513bd5f1fc21ba04dc0205f12a68c8b665e3fbd44b304c38",
+      "pixels": [
+        720,
+        1624
+      ]
+    },
+    {
+      "file": "browser-recovery-react-768-full.png",
+      "sha256": "834be757ced2371626760942b015fab00664ab323d628597a615f6927ece4acf",
+      "pixels": [
+        1536,
+        2048
+      ]
+    },
+    {
+      "file": "browser-recovery-react-1440-full.png",
+      "sha256": "2f296c1701ecd7f995bf9065bfd220f3d2c5d0348b29ecf7dce573ff08a5c913",
+      "pixels": [
+        2880,
+        2000
+      ]
+    },
+    {
+      "file": "browser-recovery-vue-modal-375-full.png",
+      "sha256": "ca7c20882d1bb6b28df9afb7ad03a1b575b84e17bcc7a878f3075d1ac1426a8e",
+      "pixels": [
+        720,
+        1624
+      ]
+    },
+    {
+      "file": "browser-recovery-vue-768-full.png",
+      "sha256": "a933c6a1bb3f617b19cafea004e012dfe55114b902bd0173c3b5e0e31f3d05c8",
+      "pixels": [
+        1536,
+        2048
+      ]
+    },
+    {
+      "file": "browser-recovery-vue-1440-full.png",
+      "sha256": "a61c07c8eabd80c0e78b1a3cb380c0bd507104df9fd190d57c61aa3cf3c05267",
+      "pixels": [
+        2880,
+        2000
+      ]
+    }
+  ],
+  "visualReviewBasis": "The supplied record states all nine full images were read visually; no duplicate visual review or browser operation performed by this synchronization.",
+  "testsRerun": false,
+  "browserOperated": false,
+  "newArchiveCreated": false,
+  "indexRevision": "d1b297402616cf502c213f76ca722c728d09ca8769e33aba26a8cfcbe0052e97",
+  "frozenPublicInputsUnchanged": 8,
+  "packageLockSha256": "d8ba02e801da0b1c9545e914ba5d0ad500a4403f14ba7e7ab9402321bca9019a",
+  "tokenCssSha256": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+  "build": {
+    "command": "npm run build",
+    "modules": 648,
+    "htmlEntries": 13,
+    "additionalStaticPublicHtml": 1,
+    "exitCode": 0,
+    "log": "ai-cycle/browser-recovery-metadata-build.log",
+    "note": "仅同步验证元数据；运行源码未变，未重跑174项全量。13为编译入口，不含静态404与镜像HTML。浏览器交互与视觉来自此前相同运行源码的复建，不声称本次另有截图。"
+  },
+  "httpChecksPassed": 421,
+  "aiPageAssetChecksPassed": 20,
+  "httpEvidence": "browser-recovery-http.json",
+  "logIntegrity": [
+    {
+      "file": "browser-recovery-metadata-build.log",
+      "sha256": "fbfd714b334d860f57e8a9ecde1d1b38471dff7c60d6657c5c7318d7403641b8",
+      "strictUtf8": true,
+      "zeroNul": true,
+      "stableDuringRead": true
+    },
+    {
+      "file": "browser-recovery-check-ai.log",
+      "sha256": "5981ad7d0574ec7708a64be0c835155d87845e5dc033e9ad501fb1edfc57fa45",
+      "strictUtf8": true,
+      "zeroNul": true,
+      "stableDuringRead": true
+    }
+  ],
+  "checkAiExitCode": 0,
+  "diffCheckExitCode": 0,
+  "browserStateUnmodifiedBySync": true,
+  "leaseStatus": "RELEASED"
+}

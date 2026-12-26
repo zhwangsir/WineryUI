@@ -1,0 +1,88 @@
+{
+  "round": "2026-12-11 07:37",
+  "status": "bounded-404-engineering-verified-browser-blocked",
+  "changedProductFiles": [
+    "showcase/public/404.html",
+    "scripts/ai-public-assets.mjs",
+    "scripts/build-ai-index.mjs",
+    "tests/ai-index.test.js"
+  ],
+  "red": {
+    "http": "research/validation/visual-refresh/round-20261211-0737-404-http-red.json",
+    "tests": "research/validation/visual-refresh/round-20261211-0737-unit-red.log",
+    "failedTests": 2,
+    "result": "开发CSS URL实际返回首页HTML，公开生产来源未绑定，#main缺失"
+  },
+  "focusedRegression": {
+    "tests": 8,
+    "files": 1,
+    "exitCode": 0,
+    "log": "research/validation/visual-refresh/round-20261211-0737-unit-final.log"
+  },
+  "fullRegression": {
+    "command": "npm test -- --no-cache /Volumes/NAS/WineryUI/tests",
+    "files": 20,
+    "tests": 190,
+    "exitCode": 0,
+    "durationSeconds": 114.77,
+    "wallDurationSeconds": 125.34,
+    "log": "research/validation/visual-refresh/round-20261211-0737-full-tests.log",
+    "scope": "本轮真实重跑：既有行为及404发布/恢复目标回归；不是视觉或原生浏览器证明"
+  },
+  "codeBuild": {
+    "command": "npm run build",
+    "modules": 651,
+    "htmlEntries": 13,
+    "additionalStaticPublicHtml": 1,
+    "exitCode": 0,
+    "durationSeconds": 51.04,
+    "wallDurationSeconds": 61.66,
+    "log": "research/validation/visual-refresh/round-20261211-0737-production-build.log",
+    "note": "本轮实际运行源构建；后续仅公开验收元数据复建，结论单独记录。404仍为public静态拷贝。"
+  },
+  "httpBeforeMetadata": {
+    "checksPassed": 491,
+    "sourceCount": 194,
+    "404Stylesheets": 3,
+    "log": "research/validation/visual-refresh/round-20261211-0737-http-before-metadata.json",
+    "revision": "a3dce548b5a93db4008175a900e644084db8f31cfabbb5fa517c660aa785b997"
+  },
+  "public404": {
+    "productionSource": "showcase/public/404.html",
+    "styles": {
+      "/styles/wineryui.css": "tokens/dist/wineryui.css",
+      "/styles/showcase.css": "showcase/src/showcase.css",
+      "/styles/sidebar.css": "showcase/src/sidebar.css"
+    },
+    "sourceStylesUnchanged": true,
+    "rootDraftRetained": "showcase/404.html",
+    "target": "main",
+    "tabindex": "-1",
+    "classification": "page-inventory-only; resource-and-structure evidence, not a reviewed UI contract"
+  },
+  "browserBlockerRecord": "research/validation/visual-refresh/round-20261211-0737-main-browser-blocker.json",
+  "screenshots": [],
+  "excludedRuns": [
+    {
+      "log": "research/validation/visual-refresh/round-20261211-0737-unit-green.log",
+      "reason": "命令中断，无完成标记，不算通过"
+    },
+    {
+      "log": "research/validation/visual-refresh/round-20261211-0737-unit-green-retry.log",
+      "reason": "新真实文件系统用例默认5秒超时；沿用邻近同类用例30秒时限后通过，断言未削减；此日志不算GREEN"
+    }
+  ],
+  "finalRecord": "research/validation/visual-refresh/round-20261211-0737-result.json",
+  "finalHttpRecord": "research/validation/visual-refresh/round-20261211-0737-production-http.json",
+  "notProved": [
+    "任何新版产品视觉/尺寸/主题/reduce验收",
+    "404真实键盘会话或全站可访问性",
+    "未知URL回退策略及部署HTTP404状态",
+    "MCP已安装或可用、浏览器已恢复"
+  ],
+  "referenceForLaterVisualChecks": {
+    "url": "https://element-plus.org/en-US/component/layout",
+    "reportedBy": "Main official-source reading",
+    "application": "布局重排和间距分开验，不隐藏核心内容冒称无溢出；未引入框架或照搬断点"
+  }
+}

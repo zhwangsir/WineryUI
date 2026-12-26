@@ -1,0 +1,100 @@
+/* WineryUI · TextField / Textarea — editorial 配方。令牌驱动。生态无关。 */
+.wui-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  font-family: var(--winery-font-body);
+}
+
+.wui-text-field__label {
+  font-size: var(--winery-text-body-lg-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-body-lg-line-height);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--winery-text);
+}
+
+.wui-text-field__input {
+  box-sizing: border-box;
+  min-width: calc(var(--winery-layout-base-unit) * 5.5);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-lg-size);
+  line-height: var(--winery-text-body-lg-line-height);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--winery-text);
+  background: transparent;
+  border: 0;
+  /* 控件识别边界使用实色文字令牌；装饰 border(/10、/12) 不足以识别输入。 */
+  border-bottom: 1px solid var(--winery-text-secondary);
+  border-radius: 0;
+  padding: calc(var(--winery-layout-base-unit) * 1) 0;
+  transition: border-bottom-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-text-field__input::placeholder {
+  /* 显式合成文字色，避免 /60 muted 与浏览器 placeholder opacity 再次相乘。 */
+  color: var(--winery-text);
+  opacity: 0.7;
+}
+
+.wui-text-field__input:focus,
+.wui-text-field--focused .wui-text-field__input {
+  border-bottom-color: var(--winery-text);
+}
+
+/* 不只以颜色表示键盘焦点，错误态也保留独立的焦点轮廓。 */
+.wui-text-field__input:focus-visible {
+  outline: 2px solid var(--winery-focus, var(--winery-text));
+  outline-offset: 2px;
+}
+
+.wui-text-field--disabled {
+  opacity: 0.5;
+}
+.wui-text-field__input:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-text-field__input { transition: none; }
+}
+
+.wui-text-field--error .wui-text-field__input,
+.wui-text-field--error .wui-text-field__input:focus {
+  border-bottom-color: var(--winery-danger);
+}
+
+.wui-text-field__error {
+  margin: 0;
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  letter-spacing: 0;
+  color: var(--winery-danger);
+}
+
+.wui-text-field__hint {
+  margin: 0;
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+}
+
+/* Additional text-field.css polish */
+.wui-text-field--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-text-field--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-text-field--error {
+  border-color: var(--winery-danger);
+}
+
+.wui-text-field--success {
+  border-color: var(--winery-success);
+}

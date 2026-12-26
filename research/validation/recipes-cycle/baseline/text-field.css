@@ -1,0 +1,91 @@
+/* WineryUI · TextField / Textarea — editorial 配方。令牌驱动。生态无关。 */
+.wui-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  font-family: var(--winery-font-body);
+}
+
+.wui-text-field__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-label-line-height);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.wui-text-field__input {
+  min-width: 0;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  padding: calc(var(--winery-layout-base-unit) * 1) 0;
+  transition: border-bottom-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-text-field__input::placeholder {
+  color: var(--winery-text-muted);
+}
+
+.wui-text-field__input:focus,
+.wui-text-field--focused .wui-text-field__input {
+  border-bottom-color: var(--winery-text);
+}
+
+/* 不只以颜色表示键盘焦点，错误态也保留独立的焦点轮廓。 */
+.wui-text-field__input:focus-visible {
+  outline: 2px solid var(--winery-focus, var(--winery-text));
+  outline-offset: 2px;
+}
+
+.wui-text-field--disabled {
+  opacity: 0.5;
+}
+.wui-text-field__input:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-text-field__input { transition: none; }
+}
+
+.wui-text-field--error .wui-text-field__input,
+.wui-text-field--error .wui-text-field__input:focus {
+  border-bottom-color: var(--winery-danger);
+}
+
+.wui-text-field__error {
+  margin: 0;
+  font-size: var(--winery-text-label-size);
+  letter-spacing: 0.05em;
+  color: var(--winery-danger);
+}
+
+.wui-text-field__hint {
+  margin: 0;
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-muted);
+}
+
+/* Additional text-field.css polish */
+.wui-text-field--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-text-field--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-text-field--error {
+  border-color: var(--winery-danger);
+}
+
+.wui-text-field--success {
+  border-color: var(--winery-success);
+}

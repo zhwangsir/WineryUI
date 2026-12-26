@@ -7,6 +7,10 @@
   color: var(--winery-text);
 }
 
+.wui-form__item {
+  margin-bottom: calc(var(--winery-layout-base-unit) * 3);
+}
+
 .wui-form--vertical .wui-form__item {
   display: flex;
   flex-direction: column;
@@ -53,6 +57,7 @@
 }
 
 .wui-form__error {
+  display: block;
   font-size: var(--winery-text-caption-size);
   color: var(--winery-danger);
   margin-top: calc(var(--winery-layout-base-unit) * 0.5);
@@ -79,9 +84,9 @@
   color: var(--winery-accent-contrast);
   background: var(--winery-accent);
   border: 1px solid var(--winery-accent);
-  border-radius: var(--winery-radius-base);
+  border-radius: var(--winery-radius-control);
   cursor: pointer;
-  transition: all 200ms ease;
+  transition: opacity var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
 .wui-form__submit:hover {

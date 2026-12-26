@@ -1,0 +1,154 @@
+{
+  "releasedAt": "2026-12-11T10:54:59+08:00",
+  "trigger": "WineryUI进展巡检与持续优化",
+  "scheduledRound": "2026-12-11 10:37",
+  "status": "bounded-vue-search-ime-guard-verified-browser-blocked",
+  "occupation": "RELEASED",
+  "engineering": {
+    "status": "bounded-acceptance-guard-dom-verified-browser-blocked",
+    "runtimeFiles": [
+      "showcase/src/vue/App.vue"
+    ],
+    "testFiles": [
+      "tests/vue-docs.test.js"
+    ],
+    "newTestsAdded": 0,
+    "red": {
+      "failed": 1,
+      "skipped": 13,
+      "observed": "非空tabs筛选，原生Escape带isComposing=true，期望保留tabs但实际空值",
+      "log": "research/validation/visual-refresh/round-20261211-1037-ime-red.log",
+      "sourceUnchanged": true,
+      "sourceSha": "d120a895f9aabf62b3dbfb2724b958a38496f5bdf741116ab5ecf0867cfce0d8"
+    },
+    "green": {
+      "files": 1,
+      "tests": 14,
+      "exitCode": 0,
+      "log": "research/validation/visual-refresh/round-20261211-1037-ime-green.log",
+      "reactActWarnings": 0,
+      "vueWarnings": 0
+    },
+    "sourceSha": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+    "testSha": "bd98c1ba6daab750915a02d62a3b8058577821c613a15fbbd3b66c0bd3eb8d17",
+    "reference": {
+      "methodEvent": {
+        "url": "https://vuejs.org/guide/essentials/event-handling.html",
+        "reading": "Main本轮实读Method Handlers与Key Modifiers/.esc",
+        "boundary": "命名方法接收原生DOM Event，.esc只筛按键；读取event字段而非React nativeEvent"
+      },
+      "isComposing": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing",
+        "reading": "Main本轮完整重读",
+        "boundary": "组合期间的布尔标记；Safari部分支持，不证明真实IME"
+      },
+      "imeCompatibility": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event",
+        "reading": "Main与记录方本轮定向实读keydown events with IME段",
+        "boundary": "首末keydown可能与compositionstart/end错位；isComposing或已废弃229作为已标记事件保护，不证明浏览器默认行为"
+      }
+    },
+    "fullRegression": {
+      "command": "npm test -- --no-cache /Volumes/NAS/WineryUI/tests",
+      "files": 20,
+      "tests": 190,
+      "exitCode": 0,
+      "durationSeconds": 123.01,
+      "wallDurationSeconds": 133.96,
+      "log": "research/validation/visual-refresh/round-20261211-1037-full-tests-final.log",
+      "scope": "10:37本轮实际重跑190项；增强既有Vue搜索用例，不新增用例数量，不是原生浏览器证明。"
+    },
+    "codeBuild": {
+      "command": "npm run build",
+      "modules": 651,
+      "htmlEntries": 13,
+      "additionalStaticPublicHtml": 1,
+      "exitCode": 0,
+      "durationSeconds": 53.6,
+      "wallDurationSeconds": 65.4,
+      "log": "research/validation/visual-refresh/round-20261211-1037-production-build.log",
+      "note": "10:37实际运行源构建；后续只验收元数据复建，单列证据。"
+    },
+    "implementation": "只新增本地onSearchEscape保护并保留.esc键名筛选；clearSearch及其按钮调用不变，读取原生event字段。",
+    "verifiedScope": [
+      "原生isComposing或keyCode229标记的Escape保留查询、筛选结果与焦点，不额外消费事件",
+      "已消费Escape不清空查询，Enter不影响过滤",
+      "保护路径后普通Escape仍清空并还焦，恢复5核心15示例",
+      "清空按钮仍清空并还焦，hash和既有示例状态保留",
+      "原14项含Vue目录受控matchMedia边界、原普通搜索及公开API/复制路径回归"
+    ],
+    "limits": [
+      "本轮为已标记事件的应用处理器保护，不宣称真实IME故障已修复、WCAG违规或已知浏览器回归",
+      "真实createApp加程序化DOM KeyboardEvent不证明原生键盘、type=search浏览器默认行为、IME、读屏或触控",
+      "Safari对isComposing部分支持；229为已废弃兼容标记，不保证跨浏览器组合态识别",
+      "目录≤820/821仅受控matchMedia边界测试，不是本轮真实视口或像素通过",
+      "未改WuiTextField接口、CSS/tokens/依赖、React或Vue目录处理器，不扩全局键盘"
+    ],
+    "validationOrderCorrection": {
+      "recordedAt": "2026-12-11T10:49:04+08:00",
+      "classification": "generated-index-stale-at-first-full-regression",
+      "firstFull": {
+        "exitCode": 1,
+        "passed": 189,
+        "failed": 1,
+        "log": "round-20261211-1037-full-tests.log",
+        "execution": "round-20261211-1037-full-tests-execution.json",
+        "logSha": "6d6d51defd6e7f65ed0494ff93a1f28d0f40db748780805eaa2cdebce93dd3a6"
+      },
+      "failure": "AI source mirror is stale: showcase/src/vue/App.vue",
+      "cause": "运行源与Vue契约已同步，但预定AI索引生成排在全量之后；既有发布镜像守卫正确阻止过期来源，不是新增404产品故障。",
+      "beforeIndexRevision": "584ff735cfc556a46c3499cc8dcc80f4babf8772af7e31c476e6934ac0d5c572",
+      "beforeIndexVueSourceSha": "d120a895f9aabf62b3dbfb2724b958a38496f5bdf741116ab5ecf0867cfce0d8",
+      "actualVueSourceSha": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+      "testSha": "bd98c1ba6daab750915a02d62a3b8058577821c613a15fbbd3b66c0bd3eb8d17",
+      "resolution": "保留首次全量日志；先执行既定build:ai，再同一源码/测试全量补跑full-tests-final，之后首次运行源构建。没有改测试、放宽断言、屏蔽守卫或重启服务。",
+      "finalFullLog": "research/validation/visual-refresh/round-20261211-1037-full-tests-final.log",
+      "finalFullExitCode": 0
+    }
+  },
+  "metadataPublication": {
+    "stage": "metadata-build",
+    "startedAt": "2026-12-11T10:53:35+08:00",
+    "completedAt": "2026-12-11T10:54:36+08:00",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 60.49
+  },
+  "checkAi": {
+    "stage": "check-ai",
+    "startedAt": "2026-12-11T10:54:36+08:00",
+    "completedAt": "2026-12-11T10:54:40+08:00",
+    "command": [
+      "npm",
+      "run",
+      "check:ai"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 4.69
+  },
+  "http": {
+    "indexRevision": "3638278bec6f682b63d5bf04ab51310664ca5ea59b87a0c8826c76cb2960511b",
+    "checks": 241,
+    "canonicalSources": 194,
+    "directAssets": 41,
+    "scope": "三页HTML与直接资产、AI index/Vue契约/verification、全部规范源码镜像字节与类型；不含兼容alias/404专项，不是页面执行。"
+  },
+  "preReleaseGate": "research/validation/visual-refresh/round-20261211-1037-pre-release-gate.json",
+  "gateCompletedAt": "2026-12-11T10:54:58+08:00",
+  "browserRecord": "research/validation/visual-refresh/round-20261211-1037-main-browser-blocker.json",
+  "mainBaseline": "research/validation/visual-refresh/round-20261211-1037-main-baseline.json",
+  "mcp": "独立停步骤2，未重试；不是本轮绑定失败根因结论",
+  "runtimeSourceChanges": [
+    "showcase/src/vue/App.vue"
+  ],
+  "testChanges": [
+    "tests/vue-docs.test.js"
+  ],
+  "dependenciesChanged": false,
+  "visualValidated": false,
+  "fingerprints": "research/validation/visual-refresh/round-20261211-1037-fingerprints.json"
+}

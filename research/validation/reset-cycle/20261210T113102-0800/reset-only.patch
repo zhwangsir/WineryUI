@@ -1,0 +1,313 @@
+--- a/components/react/switch.jsx
++++ b/components/react/switch.jsx
+@@ -1,17 +1,47 @@
+-import { useState } from "react";
++import { useEffect, useImperativeHandle, useRef, useState } from "react";
+ import "../css/switch.css";
+ 
+ /**
+  * WineryUI · Switch — editorial 方形轨道配方，状态与动效由原生 checked + 共享 CSS 驱动。
+  * checked 已提供时由父级持有状态；否则 defaultChecked 仅初始化一次，随后由组件持有。
+  * onChange 保持原生 change event 契约；父级不提交新 checked 时受控状态不改变。
++ * form.reset() 完成默认动作后同步初值/受控值，不派发 change；被取消的 reset 不改状态。
+  */
+ export function Switch({
+   checked, defaultChecked = false, label, id, required = false, disabled = false,
+-  className = "", onChange, ...rest
++  className = "", onChange, ref: forwardedRef, ...rest
+ }) {
+-  const [inner, setInner] = useState(() => !!defaultChecked);
++  const initialChecked = useRef(!!defaultChecked);
++  const inputRef = useRef(null);
++  const checkedRef = useRef(checked);
++  checkedRef.current = checked;
++  const [inner, setInner] = useState(initialChecked.current);
+   const isOn = checked !== undefined ? !!checked : inner;
++  useImperativeHandle(forwardedRef, () => inputRef.current, []);
++
++  useEffect(() => {
++    const input = inputRef.current;
++    if (!input) return;
++    let active = true;
++    const handleReset = (event) => {
++      if (input.form !== event.target) return;
++      // reset fires before the browser's default action. Wait until all listeners can cancel it.
++      queueMicrotask(() => {
++        if (!active || event.defaultPrevented || inputRef.current !== input || input.form !== event.target) return;
++        const next = checkedRef.current === undefined ? initialChecked.current : !!checkedRef.current;
++        if (checkedRef.current === undefined) setInner(next);
++        // Use the public DOM setter so the next native click also starts from the restored value.
++        input.checked = next;
++      });
++    };
++    // Resolve the live form owner, including form="id" and owner changes; unrelated forms are ignored.
++    input.ownerDocument.addEventListener("reset", handleReset, true);
++    return () => {
++      active = false;
++      input.ownerDocument.removeEventListener("reset", handleReset, true);
++    };
++  }, []);
++
+   const handleChange = (event) => {
+     if (disabled) return;
+     if (checked === undefined) setInner(event.target.checked);
+@@ -21,6 +51,7 @@
+     <label className={"wui-switch" + (disabled ? " wui-switch--disabled" : "")}>
+       <input
+         {...rest}
++        ref={inputRef}
+         type="checkbox"
+         role="switch"
+         className={["wui-switch__input", className].filter(Boolean).join(" ")}
+--- a/components/vue/switch.vue
++++ b/components/vue/switch.vue
+@@ -1,5 +1,5 @@
+ <script setup>
+-import { computed, ref } from "vue";
++import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+ import "../css/switch.css";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -11,9 +11,32 @@
+   defaultChecked: { type: Boolean, default: false },
+ });
+ const emit = defineEmits(["update:modelValue", "change"]);
+-const inner = ref(!!props.defaultChecked);
++const initialChecked = !!props.defaultChecked;
++const inner = ref(initialChecked);
++const input = ref(null);
+ const controlled = computed(() => props.modelValue !== undefined || props.checked !== undefined);
+ const isOn = computed(() => props.modelValue !== undefined ? props.modelValue : props.checked !== undefined ? props.checked : inner.value);
++let disposeReset;
++onMounted(() => {
++  const element = input.value;
++  let active = true;
++  const handleReset = (event) => {
++    if (element.form !== event.target) return;
++    // Honor cancellation by any reset listener and run after the browser's default reset action.
++    queueMicrotask(() => {
++      if (!active || event.defaultPrevented || input.value !== element || element.form !== event.target) return;
++      if (!controlled.value) inner.value = initialChecked;
++      element.checked = isOn.value;
++    });
++  };
++  // form="id" and live form-owner changes work without assuming an ancestor form.
++  element.ownerDocument.addEventListener("reset", handleReset, true);
++  disposeReset = () => {
++    active = false;
++    element.ownerDocument.removeEventListener("reset", handleReset, true);
++  };
++});
++onBeforeUnmount(() => disposeReset?.());
+ function handleChange(event) {
+   if (props.disabled) { event.target.checked = isOn.value; return; }
+   const next = event.target.checked;
+@@ -30,6 +53,7 @@
+   <label class="wui-switch" :class="{ 'wui-switch--disabled': disabled }">
+     <input
+       v-bind="$attrs"
++      ref="input"
+       type="checkbox"
+       role="switch"
+       class="wui-switch__input"
+--- a/tests/core-controls.test.jsx
++++ b/tests/core-controls.test.jsx
+@@ -43,6 +43,7 @@
+     const result = render(tree())
+     return {
+       host: result.container,
++      unmount: () => result.unmount(),
+       async update(index, next) {
+         current = current.map((fixture, i) => i === index ? { ...fixture, props: next } : fixture)
+         result.rerender(tree())
+@@ -56,10 +57,12 @@
+   const app = createApp({ render: () => h(wrapper, wrapperProps,
+     state.value.map(({ name, props = {}, text }, index) => h(components.Vue[name], { key: index, ...props }, text === undefined ? undefined : { default: () => text }))) })
+   app.mount(host)
+-  vueUnmounts.push(() => { app.unmount(); host.remove() })
++  const dispose = () => { app.unmount(); host.remove() }
++  vueUnmounts.push(dispose)
+   await flush()
+   return {
+     host,
++    unmount() { vueUnmounts.splice(vueUnmounts.indexOf(dispose), 1); dispose() },
+     async update(index, next) {
+       state.value = state.value.map((fixture, i) => i === index ? { ...fixture, props: next } : fixture)
+       await flush()
+@@ -257,6 +260,176 @@
+   })
+ }
+ 
++// Reset regression authority: native form reset restores the initial uncontrolled value;
++// controlled props remain authoritative, reset emits no change, cancellation keeps current state.
++// # | input trace | distinct fault
++// 1 | default false/true -> click -> reset -> click | DOM/ARIA/state split or next change lost
++// 2 | controlled props -> reset -> parent update -> reset | reset overrides the latest owner
++// 3 | late preventDefault -> next click -> uncanceled reset | canceled reset changes state/effect counts
++// 4 | external form -> owner reassignment -> repeated/disabled reset | wrong owner or duplicate handling
++// 5 | reset -> unmount before microtask | delayed mutation after lifetime ends; broken public ref
++const resetForm = async (form) => {
++  await act(async () => { form.reset(); await Promise.resolve(); await nextTick() })
++}
++for (const framework of ['React', 'Vue']) {
++  describe(`${framework} Switch form reset cycle`, () => {
++    it.each([false, true])('restores defaultChecked=%s and preserves the next native change', async (defaultChecked) => {
++      const values = [], nativeValues = []
++      const onChange = vi.fn((event) => values.push(event.target.checked))
++      const { host } = await mount(framework, [{ name: 'Switch', props: { label: '重置开关', defaultChecked, onChange } }], 'form')
++      const form = host.querySelector('form'), input = within(host).getByRole('switch')
++      input.addEventListener('change', (event) => nativeValues.push(event.target.checked))
++      const trace = []
++      const record = (phase) => trace.push({ phase, checked: input.checked, aria: input.getAttribute('aria-checked'), callbacks: onChange.mock.calls.length, nativeChanges: nativeValues.length })
++      record('initial')
++      await click(input)
++      record('click')
++      await resetForm(form)
++      record('reset')
++      await click(input)
++      record('next-click')
++      console.info('reset-cycle-trace', JSON.stringify({ framework, defaultChecked, trace, callbackValues: values, nativeValues }))
++      expect(trace).toEqual([
++        { phase: 'initial', checked: defaultChecked, aria: String(defaultChecked), callbacks: 0, nativeChanges: 0 },
++        { phase: 'click', checked: !defaultChecked, aria: String(!defaultChecked), callbacks: 1, nativeChanges: 1 },
++        { phase: 'reset', checked: defaultChecked, aria: String(defaultChecked), callbacks: 1, nativeChanges: 1 },
++        { phase: 'next-click', checked: !defaultChecked, aria: String(!defaultChecked), callbacks: 2, nativeChanges: 2 },
++      ])
++      expect(values).toEqual([!defaultChecked, !defaultChecked])
++      expect(nativeValues).toEqual([!defaultChecked, !defaultChecked])
++    })
++
++    it.each(framework === 'Vue' ? ['checked', 'modelValue'] : ['checked'])('keeps controlled %s authoritative before and after parent commits', async (owner) => {
++      const defaults = [false, true]
++      const callbacks = defaults.map(() => vi.fn())
++      const nativeChanges = defaults.map(() => vi.fn())
++      const requested = defaults.map(() => [])
++      const props = defaults.map((value, i) => ({ label: `受控${i}`, [owner]: value, defaultChecked: !value,
++        onChange: (event) => { requested[i].push(event.target.checked); callbacks[i]() } }))
++      const modelUpdates = defaults.map(() => vi.fn())
++      if (framework === 'Vue') props.forEach((value, i) => { value['onUpdate:modelValue'] = modelUpdates[i] })
++      const { host, update } = await mount(framework, props.map((value) => ({ name: 'Switch', props: value })), 'form')
++      const form = host.querySelector('form'), inputs = within(host).getAllByRole('switch')
++      inputs.forEach((input, i) => input.addEventListener('change', nativeChanges[i]))
++      await resetForm(form)
++      for (const [i, input] of inputs.entries()) {
++        expect(input.checked).toBe(defaults[i])
++        expect(input).toHaveAttribute('aria-checked', String(defaults[i]))
++        expect(callbacks[i]).not.toHaveBeenCalled()
++        expect(nativeChanges[i]).not.toHaveBeenCalled()
++        await click(input)
++        expect(input.checked).toBe(defaults[i])
++        expect(requested[i]).toEqual([!defaults[i]])
++        expect(nativeChanges[i]).toHaveBeenCalledTimes(1)
++        await update(i, { ...props[i], [owner]: !defaults[i] })
++      }
++      await resetForm(form)
++      for (const [i, input] of inputs.entries()) {
++        expect(input.checked).toBe(!defaults[i])
++        expect(input).toHaveAttribute('aria-checked', String(!defaults[i]))
++        expect(callbacks[i]).toHaveBeenCalledTimes(1)
++        expect(nativeChanges[i]).toHaveBeenCalledTimes(1)
++        await click(input)
++        expect(input.checked).toBe(!defaults[i])
++        expect(requested[i]).toEqual([!defaults[i], defaults[i]])
++        expect(callbacks[i]).toHaveBeenCalledTimes(2)
++        expect(nativeChanges[i]).toHaveBeenCalledTimes(2)
++        if (framework === 'Vue') expect(modelUpdates[i].mock.calls).toEqual([[!defaults[i]], [defaults[i]]])
++      }
++      console.info('reset-controlled-trace', JSON.stringify({ framework, owner, requested, checked: inputs.map((input) => input.checked), nativeChanges: nativeChanges.map((callback) => callback.mock.calls.length) }))
++    })
++
++    it.each([false, true])('honors a late canceled reset for defaultChecked=%s without extra changes', async (defaultChecked) => {
++      const values = [], nativeChanges = vi.fn()
++      const onChange = vi.fn((event) => values.push(event.target.checked))
++      const { host } = await mount(framework, [{ name: 'Switch', props: { label: '可取消', defaultChecked, onChange } }], 'form')
++      const input = within(host).getByRole('switch'), form = host.querySelector('form')
++      input.addEventListener('change', nativeChanges)
++      await click(input)
++      const cancel = (event) => { if (event.target === form) event.preventDefault() }
++      document.addEventListener('reset', cancel)
++      try {
++        await resetForm(form)
++        expect(input.checked).toBe(!defaultChecked)
++        expect(input).toHaveAttribute('aria-checked', String(!defaultChecked))
++        expect(onChange).toHaveBeenCalledTimes(1)
++        expect(nativeChanges).toHaveBeenCalledTimes(1)
++        await click(input)
++        expect(input.checked).toBe(defaultChecked)
++        expect(input).toHaveAttribute('aria-checked', String(defaultChecked))
++        expect(values).toEqual([!defaultChecked, defaultChecked])
++        expect(nativeChanges).toHaveBeenCalledTimes(2)
++      } finally { document.removeEventListener('reset', cancel) }
++      await click(input)
++      await resetForm(form)
++      expect(input.checked).toBe(defaultChecked)
++      expect(input).toHaveAttribute('aria-checked', String(defaultChecked))
++      expect(onChange).toHaveBeenCalledTimes(3)
++      expect(nativeChanges).toHaveBeenCalledTimes(3)
++      console.info('reset-cancel-trace', JSON.stringify({ framework, defaultChecked, values, checked: input.checked, aria: input.getAttribute('aria-checked'), nativeChanges: nativeChanges.mock.calls.length }))
++    })
++
++    it('resolves the current external form owner, ignores others and handles repeated reset while disabled', async () => {
++      const forms = [document.createElement('form'), document.createElement('form')]
++      forms.forEach((form, i) => { form.id = `${framework}-reset-owner-${i}`; document.body.append(form) })
++      const onChange = vi.fn(), nativeChanges = vi.fn()
++      const props = { label: '外部表单', form: forms[0].id, defaultChecked: true, onChange }
++      try {
++        const { host, update } = await mount(framework, [{ name: 'Switch', props }])
++        const input = within(host).getByRole('switch')
++        input.addEventListener('change', nativeChanges)
++        expect(input.form).toBe(forms[0])
++        await click(input)
++        await resetForm(forms[1])
++        expect(input).not.toBeChecked()
++        expect(input).toHaveAttribute('aria-checked', 'false')
++        await update(0, { ...props, form: forms[1].id, defaultChecked: false })
++        expect(input.form).toBe(forms[1])
++        await resetForm(forms[0])
++        expect(input).not.toBeChecked()
++        await resetForm(forms[1])
++        expect(input).toBeChecked()
++        expect(input).toHaveAttribute('aria-checked', 'true')
++        await click(input)
++        await update(0, { ...props, form: forms[1].id, disabled: true })
++        await act(async () => { forms[1].reset(); forms[1].reset(); await Promise.resolve(); await nextTick() })
++        expect(input).toBeChecked()
++        expect(input).toHaveAttribute('aria-checked', 'true')
++        await click(input)
++        expect(onChange).toHaveBeenCalledTimes(2)
++        expect(nativeChanges).toHaveBeenCalledTimes(2)
++        console.info('reset-owner-trace', JSON.stringify({ framework, owner: input.form.id, checked: input.checked, aria: input.getAttribute('aria-checked'), callbacks: onChange.mock.calls.length, nativeChanges: nativeChanges.mock.calls.length }))
++      } finally { forms.forEach((form) => form.remove()) }
++    })
++
++    it('does not mutate a detached input when unmounted during a pending reset', async () => {
++      const publicRef = { current: null }, onChange = vi.fn(), nativeChanges = vi.fn()
++      const props = { label: '卸载', defaultChecked: false, onChange, ...(framework === 'React' ? { ref: publicRef } : {}) }
++      const { host, unmount } = await mount(framework, [{ name: 'Switch', props }], 'form')
++      const form = host.querySelector('form'), input = within(host).getByRole('switch')
++      input.addEventListener('change', nativeChanges)
++      if (framework === 'React') expect(publicRef.current).toBe(input)
++      await click(input)
++      await act(async () => {
++        form.reset()
++        unmount()
++        input.checked = true
++        input.setAttribute('aria-checked', 'detached-marker')
++        await Promise.resolve()
++        await nextTick()
++      })
++      // Do not call reset() on the detached form again: React can retain its native subtree,
++      // and the browser would legitimately reset that detached input without any component listener.
++      expect(input.isConnected).toBe(false)
++      expect(input.checked).toBe(true)
++      expect(input).toHaveAttribute('aria-checked', 'detached-marker')
++      expect(onChange).toHaveBeenCalledTimes(1)
++      expect(nativeChanges).toHaveBeenCalledTimes(1)
++      if (framework === 'React') expect(publicRef.current).toBeNull()
++    })
++  })
++}
++
+ describe('Shared CSS contract (not pixel verification)', () => {
+   it.each([
+     ['Button', buttonCss, '.wui-btn:focus-visible', '.wui-btn'],

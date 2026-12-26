@@ -1,0 +1,320 @@
+{
+  "status": "passed-bounded",
+  "current": {
+    "status": "passed-bounded",
+    "scope": "当前5199生产预览的AI入口、React生成组合、Vue生成组合；不是全站、全组件或全平台验收",
+    "evidenceRecord": "research/validation/ai-cycle/browser-recovery-20261211.json",
+    "evidenceSha256": "1a8053a10d4173c318cfe0293fb11cc85453cea605259ef7bb1e9fc37741737d",
+    "provenance": "Supplied browser interaction/pixel-review record; this sync rechecked image SHA/dimensions and source hashes without repeating browser operations.",
+    "interactions": {
+      "aiHub": {
+        "url": "http://127.0.0.1:5199/ai.html",
+        "searchBeforeReducedMotionEmulation": true,
+        "unmatchedQuery": "WineryUI-no-match-20261211",
+        "unmatchedCount": 0,
+        "modalWithComponentFilterCount": 1,
+        "allTypesWithoutReviewedFilterCount": 77,
+        "reviewedFilterRestoredCount": 13,
+        "countsAreInventoryNotCompletion": true,
+        "narrowNavigation": "375 CSS视口下打开主导航；Escape收起并还焦至打开导航按钮；document水平溢出为0",
+        "canonicalSourceOpened": "http://127.0.0.1:5199/ai/source/components/react/modal.jsx.txt",
+        "canonicalSourceResult": "浏览器读到真实React Modal源码，而不是首页兜底",
+        "theme": "浅/深主题均实际点击并观察；深色背景rgb(3, 7, 18)，浅色背景rgb(249, 248, 246)"
+      },
+      "reactComposition": {
+        "url": "http://127.0.0.1:5199/ai-react.html",
+        "interactionViewportCss": [
+          375,
+          812
+        ],
+        "reducedMotionDuringKeyInteractions": true,
+        "required": "空提交显示请填写草稿标题，不能只有空格；焦点到草稿标题",
+        "inputAndSwitch": "输入本轮浏览器恢复验证；显示校对标记由checked变为unchecked",
+        "modalInitialFocus": "关闭按钮",
+        "modalBackwardBoundary": "Shift+Tab由关闭按钮到确认本地记录",
+        "modalForwardBoundary": "Tab由确认本地记录回关闭按钮",
+        "escape": "关闭弹窗，还焦检查并确认；草稿保留，确认次数仍为0",
+        "confirm": "再次打开并点击确认本地记录后，页面确认次数为1",
+        "tabs": "编辑上ArrowRight跳过disabled团队同步到预览，aria-selected=true；ArrowLeft回编辑，标题保持不变",
+        "screenshotRecapture": "为纠正截图范围重新导航过React页；其768/1440最终截图记录的是这次重新输入后取消的状态，次数为0，不冒充前一轮已确认1次的截图"
+      },
+      "vueComposition": {
+        "url": "http://127.0.0.1:5199/ai-vue.html",
+        "interactionViewportCss": [
+          375,
+          812
+        ],
+        "requiredTestReducedMotion": false,
+        "reducedMotionDuringModalAndTabs": true,
+        "required": "空提交显示请填写草稿标题，不能只有空格；焦点到草稿标题",
+        "inputAndSwitch": "输入Vue 浏览器恢复验证；显示校对标记由checked变为unchecked",
+        "modalInitialFocus": "关闭按钮",
+        "modalBackwardBoundary": "Shift+Tab由关闭按钮到确认本地记录",
+        "modalForwardBoundary": "Tab由确认本地记录回关闭按钮",
+        "escape": "关闭弹窗，还焦检查并确认；草稿保留，确认次数仍为0",
+        "confirm": "再次打开并点击确认本地记录后，页面确认次数为1",
+        "tabs": "编辑上ArrowRight跳过disabled团队同步到预览，aria-selected=true；ArrowLeft回编辑，标题保持不变"
+      }
+    },
+    "viewportMatrix": [
+      {
+        "page": "ai",
+        "viewportCss": [
+          375,
+          812
+        ],
+        "documentClientWidth": 360,
+        "documentScrollWidth": 360,
+        "theme": "dark",
+        "reducedMotion": true,
+        "state": "入口顶部",
+        "screenshot": "browser-recovery-ai-375-full.png",
+        "pixels": [
+          720,
+          1624
+        ],
+        "sha256": "953e658e1b52e9e72ff322841fc4d5478f83b3d186cb521ee6197280311bf946"
+      },
+      {
+        "page": "ai",
+        "viewportCss": [
+          768,
+          1024
+        ],
+        "documentClientWidth": 753,
+        "documentScrollWidth": 753,
+        "theme": "light",
+        "reducedMotion": false,
+        "state": "入口顶部及筛选区",
+        "screenshot": "browser-recovery-ai-768-full.png",
+        "pixels": [
+          1506,
+          2048
+        ],
+        "sha256": "4c7ab36531e64928df517a08cd7b180890fbee6658ef0e08791174c5be8d5d8a"
+      },
+      {
+        "page": "ai",
+        "viewportCss": [
+          1440,
+          1000
+        ],
+        "documentClientWidth": 1425,
+        "documentScrollWidth": 1425,
+        "theme": "light",
+        "reducedMotion": false,
+        "state": "入口顶部及筛选区",
+        "screenshot": "browser-recovery-ai-1440-full.png",
+        "pixels": [
+          2850,
+          2000
+        ],
+        "sha256": "6da094e407118fb0eeccda62cd9d59499a4d53c36f97e3d849d53c8899f2894e"
+      },
+      {
+        "page": "react",
+        "viewportCss": [
+          375,
+          812
+        ],
+        "documentClientWidth": 360,
+        "documentScrollWidth": 360,
+        "theme": "dark",
+        "reducedMotion": true,
+        "state": "确认弹窗打开",
+        "screenshot": "browser-recovery-react-modal-375-full.png",
+        "pixels": [
+          720,
+          1624
+        ],
+        "sha256": "949b921f8435c5c7513bd5f1fc21ba04dc0205f12a68c8b665e3fbd44b304c38"
+      },
+      {
+        "page": "react",
+        "viewportCss": [
+          768,
+          1024
+        ],
+        "documentClientWidth": 768,
+        "documentScrollWidth": 768,
+        "theme": "light",
+        "reducedMotion": false,
+        "state": "取消后编辑态，草稿保留",
+        "screenshot": "browser-recovery-react-768-full.png",
+        "pixels": [
+          1536,
+          2048
+        ],
+        "sha256": "834be757ced2371626760942b015fab00664ab323d628597a615f6927ece4acf"
+      },
+      {
+        "page": "react",
+        "viewportCss": [
+          1440,
+          1000
+        ],
+        "documentClientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "theme": "light",
+        "reducedMotion": false,
+        "state": "取消后编辑态，草稿保留",
+        "screenshot": "browser-recovery-react-1440-full.png",
+        "pixels": [
+          2880,
+          2000
+        ],
+        "sha256": "2f296c1701ecd7f995bf9065bfd220f3d2c5d0348b29ecf7dce573ff08a5c913"
+      },
+      {
+        "page": "vue",
+        "viewportCss": [
+          375,
+          812
+        ],
+        "documentClientWidth": 360,
+        "documentScrollWidth": 360,
+        "theme": "dark",
+        "reducedMotion": true,
+        "state": "确认弹窗打开，键盘焦点可见",
+        "screenshot": "browser-recovery-vue-modal-375-full.png",
+        "pixels": [
+          720,
+          1624
+        ],
+        "sha256": "ca7c20882d1bb6b28df9afb7ad03a1b575b84e17bcc7a878f3075d1ac1426a8e"
+      },
+      {
+        "page": "vue",
+        "viewportCss": [
+          768,
+          1024
+        ],
+        "documentClientWidth": 768,
+        "documentScrollWidth": 768,
+        "theme": "light",
+        "reducedMotion": false,
+        "state": "确认一次后编辑态，草稿保留",
+        "screenshot": "browser-recovery-vue-768-full.png",
+        "pixels": [
+          1536,
+          2048
+        ],
+        "sha256": "a933c6a1bb3f617b19cafea004e012dfe55114b902bd0173c3b5e0e31f3d05c8"
+      },
+      {
+        "page": "vue",
+        "viewportCss": [
+          1440,
+          1000
+        ],
+        "documentClientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "theme": "light",
+        "reducedMotion": false,
+        "state": "确认一次后编辑态，草稿保留",
+        "screenshot": "browser-recovery-vue-1440-full.png",
+        "pixels": [
+          2880,
+          2000
+        ],
+        "sha256": "a61c07c8eabd80c0e78b1a3cb380c0bd507104df9fd190d57c61aa3cf3c05267"
+      }
+    ],
+    "visualEvidenceReview": {
+      "allNineImagesReadVisually": true,
+      "horizontalOverflowObserved": false,
+      "imageScope": "当前视口内容，不是整页长截图；截图不含浏览器原生滚动条，CSS视口含滚动条时clientWidth较innerWidth少15px",
+      "scopeWarning": "不是3尺寸×2主题×2媒体偏好的完整笛卡尔矩阵；每页仅375深色reduce、768/1440浅色normal三种主场景",
+      "pixelEquivalenceClaimed": false
+    },
+    "captureBoundary": "CSS viewport and media state are independent DOM observations. PNG sizes alone are not viewport proof. Only the nine reviewed full viewport-content captures are accepted; native scrollbars are excluded. Observed raster scale is not asserted to be devicePixelRatio.",
+    "excludedImages": [
+      {
+        "file": "browser-recovery-ai-current-449.png",
+        "reason": "重载前旧内存页面"
+      },
+      {
+        "file": "browser-recovery-ai-reloaded-metrics.png",
+        "reason": "449x626外壳截图，未覆盖模拟的完整375x812视口"
+      },
+      {
+        "file": "browser-recovery-ai-375-dark-reduce.png",
+        "reason": "错误的CSS/渲染像素clip单位导致裁切"
+      },
+      {
+        "file": "browser-recovery-react-modal-375-dark-reduce.png",
+        "reason": "错误的CSS/渲染像素clip单位导致裁切"
+      },
+      {
+        "file": "browser-recovery-react-768-light-normal.png",
+        "reason": "裁切且首次颜色观察尚未稳定，文件名不作为主题证据"
+      },
+      {
+        "file": "browser-recovery-react-1440-light-normal.png",
+        "reason": "错误的clip单位，只覆盖目标视口的一部分"
+      },
+      {
+        "file": "browser-recovery-vue-native-surface.png",
+        "reason": "449x626默认画面不等于375x812完整视口"
+      }
+    ],
+    "auxiliaryImage": {
+      "file": "browser-recovery-vue-375-full-surface.png",
+      "scope": "正确范围的首次Vue完整视口；初态、深色、normal；不替代后续弹窗主证据"
+    },
+    "restoredBrowserState": {
+      "url": "http://127.0.0.1:5199/ai.html",
+      "viewportCss": [
+        449,
+        626
+      ],
+      "theme": "light",
+      "reducedMotion": false,
+      "deviceAndMediaOverridesCleared": true,
+      "navigation": "collapsed"
+    },
+    "remaining": [
+      "全站首页/组件详情的本轮全量视觉回归未执行",
+      "未覆盖所有尺寸、主题、媒体状态组合",
+      "未验证真实移动设备、触屏、读屏、跨浏览器、GPU或Flutter",
+      "媒体模拟下交互可用，不代表所有动效、滚动、过渡均已逐项验收",
+      "未宣称Modal增加背景inert、滚动锁、Portal/Teleport等此前未实现能力",
+      "未扩展其余17组件/16效果，也不是独立第三方AI盲测"
+    ],
+    "timeoutCause": "Earlier timeout cause remains unconfirmed; no causal attribution to permissions or service changes.",
+    "evidenceBaseDirectory": "research/validation/ai-cycle/"
+  },
+  "historicalTimeout": {
+    "status": "blocked",
+    "scope": "Fresh AI hub and React/Vue composition screenshots and interactions for the closeout build",
+    "attempts": [
+      {
+        "action": "Observe the original browser session",
+        "result": "browser connection timed out before a page observation"
+      },
+      {
+        "action": "Reconnect once, then observe",
+        "result": "browser connection timed out; no page navigation or interaction confirmed"
+      },
+      {
+        "action": "Observe again after successful production rebuild",
+        "result": "browser connection timed out; current-build screenshot and interaction remain unobserved"
+      }
+    ],
+    "newScreenshots": [],
+    "currentViewport": null,
+    "currentReducedMotion": null,
+    "note": "No current-build browser result is asserted. Earlier 449x626 AI-page screenshots and the cycle2 1280x960 screenshots remain separate historical regional evidence, not substitutes for the latest hub padding, skip-link or canonical-source build.",
+    "unverified": [
+      "latest AI hub/React/Vue visual closeout",
+      "375/768/1440 viewport matrix",
+      "live reduced-motion",
+      "touch",
+      "screen reader",
+      "GPU",
+      "Flutter"
+    ],
+    "userInterventionRequested": false
+  },
+  "note": "Previous blocked state is historical, superseded by the supplied recovery evidence. Not a complete viewport/theme/media matrix or real-device claim."
+}

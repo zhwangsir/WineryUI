@@ -1,19 +1,29 @@
 {
   "meta": {
     "component": "Modal",
-    "version": "0.1.0",
-    "description": "Modal 组件专用令牌。引用 Semantic 层，不直接写死数值。"
+    "source": "components/css/modal.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
   },
-  "tokens": {
-    "modal-overlay-bg": "rgba(28,28,28,0.4)",
-    "modal-max-width": "{semantic.layout.container.max-width}",
-    "modal-padding": "{semantic.spacing.lg}",
-    "modal-border": "1px solid {semantic.color.border-strong}",
-    "modal-border-radius": "{semantic.radius.control}",
-    "modal-animation-duration": "{semantic.motion.surface.duration}",
-    "modal-animation-easing": "{semantic.motion.surface.easing}",
-    "modal-title-font": "{semantic.typography.heading.family}",
-    "modal-title-size": "{semantic.typography.heading.size}",
-    "modal-title-weight": "{semantic.typography.heading.weight}"
-  }
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-border",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-font-display",
+    "--winery-layout-base-unit",
+    "--winery-motion-feedback-duration",
+    "--winery-motion-feedback-easing",
+    "--winery-radius-card",
+    "--winery-shadow-overlay",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-lg-line-height",
+    "--winery-text-body-lg-size",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-heading-line-height",
+    "--winery-text-heading-weight",
+    "--winery-text-secondary",
+    "--winery-text-subheading-size"
+  ]
 }

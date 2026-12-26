@@ -1,24 +1,26 @@
 {
   "meta": {
     "component": "Button",
-    "version": "0.1.0",
-    "description": "Button 组件专用令牌。引用 Semantic 层，不直接写死数值。"
+    "source": "components/css/button.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
   },
-  "tokens": {
-    "button-padding-x": "{semantic.spacing.md}",
-    "button-padding-y": "{semantic.spacing.sm}",
-    "button-font-size": "{semantic.typography.body.size}",
-    "button-font-weight": "{semantic.typography.body.weight}",
-    "button-border-radius": "{semantic.radius.control}",
-    "button-border-width": "1px",
-    "button-transition": "{semantic.motion.feedback.duration} {semantic.motion.feedback.easing}",
-    "button-solid-bg": "{semantic.color.text}",
-    "button-solid-text": "{semantic.color.accent-contrast}",
-    "button-outline-bg": "transparent",
-    "button-outline-text": "{semantic.color.text}",
-    "button-outline-border": "{semantic.color.border-strong}",
-    "button-disabled-opacity": "0.5",
-    "button-focus-outline": "2px solid {semantic.color.focus}",
-    "button-focus-offset": "2px"
-  }
+  "localTokens": {
+    "--wui-btn-pad-x": "calc(var(--winery-layout-base-unit) * 2)",
+    "--wui-btn-pad-y": "calc(var(--winery-layout-base-unit) * 1)"
+  },
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-accent-contrast",
+    "--winery-border-strong",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-radius-control",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-lg-line-height",
+    "--winery-text-body-lg-size",
+    "--winery-text-label-weight"
+  ]
 }

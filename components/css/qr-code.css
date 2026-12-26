@@ -1,0 +1,25 @@
+/* WineryUI · QR-code — 二维码：SVG 渲染，发丝边框容器。 */
+.wui-qr-code {
+  display: inline-block;
+  line-height: 0;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  background: var(--winery-surface);
+}
+
+.wui-qr-code svg {
+  display: block;
+}
+
+.wui-qr-code--error {
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-caption-size);
+  text-align: center;
+}
+
+.wui-qr-code__error {
+  display: inline-block;
+  padding: calc(var(--winery-layout-base-unit) * 1);
+}

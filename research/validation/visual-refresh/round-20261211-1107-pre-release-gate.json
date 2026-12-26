@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-11T11:23:44+08:00",
+  "checksCompletedBeforeSuccessAndRelease": true,
+  "sourceFingerprintCount": 286,
+  "observedChangesBeforeRelease": [
+    ".maintenance/active-work.json",
+    "PROGRESS.md",
+    "docs/ai/contracts/vue-core.json",
+    "docs/ai/index.json",
+    "docs/ai/verification.json",
+    "showcase/src/vue/App.vue",
+    "tests/vue-docs.test.js"
+  ],
+  "allowedChanges": [
+    ".maintenance/active-work.json",
+    "PROGRESS.md",
+    "docs/ai/contracts/vue-core.json",
+    "docs/ai/index.json",
+    "docs/ai/verification.json",
+    "research/validation/results.json",
+    "showcase/src/vue/App.vue",
+    "tests/vue-docs.test.js"
+  ],
+  "unexpectedChanges": [],
+  "historicalFrozenFilesMatched": 134,
+  "currentRoundFrozenFilesMatched": 24,
+  "diffCheckExit": 0,
+  "historicalPublicationsRemainsArray": true,
+  "runtimeAndTestShaMatched": true,
+  "apiContractOnlySourceHashChanged": true,
+  "aiGeneratedBeforeFullTests": true,
+  "processMetadata": [
+    {
+      "pid": 91333,
+      "executable": "npm run preview",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91355,
+      "executable": "node",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91356,
+      "executable": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "cwd": "/Volumes/NAS/WineryUI"
+    }
+  ]
+}

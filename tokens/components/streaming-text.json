@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "component": "StreamingText",
+    "source": "components/css/streaming-text.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-streaming-text-gap": "calc(var(--winery-layout-base-unit) * 1.5)"
+  },
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-motion-status-duration",
+    "--winery-motion-status-easing",
+    "--winery-radius-control",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-family",
+    "--winery-text-body-lg-size",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-heading-family",
+    "--winery-text-heading-line-height",
+    "--winery-text-heading-size",
+    "--winery-text-heading-weight",
+    "--winery-text-label-weight",
+    "--winery-text-subheading-line-height",
+    "--winery-text-subheading-size",
+    "--winery-text-subheading-weight"
+  ]
+}

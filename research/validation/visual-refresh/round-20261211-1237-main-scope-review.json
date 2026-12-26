@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-12-11T12:42:23+08:00",
+  "reviewer": "Main",
+  "mode": "readonly; no tests/builds/HTTP",
+  "scope": "Vue主题存储异常初始化及切换降级",
+  "sourceLocators": [
+    "showcase/vue.html:2,13",
+    "showcase/src/main-vue.js:8-12",
+    "showcase/src/vue/App.vue:13-17,96-99",
+    "components/vue/button.vue:12-14",
+    "tests/showcase-vue.test.js:19-51",
+    "tests/vue-docs.test.js:168-190"
+  ],
+  "conclusion": "Main所读真实链及已有断言未确认新反例。入口挂载位于存储catch后；主题DOM先更新，持久化在独立try/catch内。缺另一个测试本身不构成缺陷，不新增提醒/重试/清理或接口。",
+  "coverageBoundary": "既有setItem受控异常用例直接挂载App，不是main-vue入口getItem异常实跑；本轮未执行测试。",
+  "firstPartyReferences": [
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+      "reportedFreshlyReadBy": "Main",
+      "reportedPrinciple": "访问可因origin/策略抛SecurityError"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
+      "reportedFreshlyReadBy": "Main",
+      "reportedPrinciple": "写入可因quota抛QuotaExceededError"
+    }
+  ],
+  "applicableBoundary": "保持持久化为可失败附加项、主题DOM/组件状态不依赖写入成功的顺序；不证明真实策略下初始化、跨重载保存、主题像素或原生点击。",
+  "userDataBoundary": "未读取浏览器存储、修改隐私策略或清除用户数据。"
+}

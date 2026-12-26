@@ -1,0 +1,17 @@
+# WineryUI
+
+> AI优先的跨平台设计与实现系统。editorial-monocle、自研tokens、真实源码与明确状态契约；目录存在不代表验证完成。当前是仓库源码分发，不宣称已发布组件npm包。
+
+## 首先阅读
+- [使用流程与任务式生成](./ai/README.md)：检索、选型、组合、生成和验证；本地文件 docs/ai/README.md。
+- [机器索引](./ai/index.json)：稳定ID、来源SHA、平台契约、真实示例及验证状态；本地文件 docs/ai/index.json。
+- [人读目录](./ai/CATALOG.md)：组件、动效、示例和页面组合；未完成条目明确标识。
+
+## 平台与效果契约
+- [React五核心](./ai/react-core.md)
+- [Vue五核心](./ai/vue-core.md)
+- [动效与视觉效果](./ai/effects.md)
+- [Vanilla与Flutter实际边界](./ai/other-platforms.md)
+- [生成复现与环境证据](./ai/verification.json)
+
+相对URL面向本机预览根目录。仓库中对应 docs/ai/；源码镜像位于 /ai/source/，实际导入路径仍以每份契约的relativeTo为准。未运行/未支持的端和环境不得推断为通过。

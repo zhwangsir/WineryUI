@@ -1,0 +1,18 @@
+{
+  "stage": "directory-green",
+  "startedAt": "2026-12-11T09:49:54+08:00",
+  "completedAt": "2026-12-11T09:50:35+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "--maxWorkers",
+    "1",
+    "/Volumes/NAS/WineryUI/tests/vue-docs.test.js"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 40.81,
+  "sourceSha": "d120a895f9aabf62b3dbfb2724b958a38496f5bdf741116ab5ecf0867cfce0d8",
+  "sourceUnchanged": true
+}

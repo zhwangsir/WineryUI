@@ -20,7 +20,7 @@ export function HairlineCard({ image, imageAlt = "", title, meta, children, ...r
           <img src={image} alt={imageAlt} loading="lazy" />
         </div>
       ) : null}
-      <div className="wui-hairline-card__body">
+      <div>
         {title ? <h3 className="wui-hairline-card__title">{title}</h3> : null}
         {children}
         {meta ? <p className="wui-hairline-card__meta">{meta}</p> : null}

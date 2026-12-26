@@ -10,6 +10,8 @@ import "../../components/css/tooltip.css";
 import "./showcase.css";
 import "./sidebar.css";
 import "./motion.css";
+import "./motion-extra.css";
+import "./motion-extra-page.css";
 import Motion from "./Motion.jsx";
 import ErrorBoundary from "./ErrorBoundary.jsx";
 

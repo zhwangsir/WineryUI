@@ -1,5 +1,9 @@
-/* WineryUI · Switch — editorial 配方。令牌驱动。生态无关。 */
+/* WineryUI · Switch — Product Studio 胶囊配方。原生输入/事件不变，两端共享。 */
 .wui-switch {
+  position: relative;
+  box-sizing: border-box;
+  min-width: calc(var(--winery-layout-base-unit) * 5.5);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
   display: inline-flex;
   align-items: center;
   gap: calc(var(--winery-layout-base-unit) * 1.5);
@@ -9,55 +13,63 @@
 
 .wui-switch__input {
   position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .wui-switch__track {
-  width: calc(var(--winery-layout-base-unit) * 5);
-  height: calc(var(--winery-layout-base-unit) * 2.5);
-  border: 1px solid var(--winery-text);
-  border-radius: var(--winery-radius-control);
+  box-sizing: border-box;
+  width: 44px;
+  height: 26px;
+  border: 1px solid var(--winery-border-strong);
+  border-radius: 999px;
   position: relative;
   display: inline-block;
   flex-shrink: 0;
-  background: transparent;
-  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  background: var(--winery-surface-alt);
+  /* 轨道与旋钮即时换色，避免反色过程中明度相交；仅保留位置反馈。 */
+  transition: none;
 }
 
 .wui-switch__knob {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  background: var(--winery-text);
-  transition:
-    transform var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
-    background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--winery-text-secondary);
+  transition: transform var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
 .wui-switch__input:checked + .wui-switch__track {
-  background: var(--winery-text);
+  background: var(--winery-accent);
+  border-color: var(--winery-accent);
 }
 
 .wui-switch__input:checked + .wui-switch__track .wui-switch__knob {
-  transform: translateX(20px);
+  transform: translateX(18px);
   background: var(--winery-accent-contrast);
 }
 
 .wui-switch__input:focus-visible + .wui-switch__track {
-  outline: 2px solid var(--winery-text);
+  outline: 2px solid var(--winery-focus);
   outline-offset: 2px;
 }
 
 .wui-switch__label {
-  font-size: var(--winery-text-label-size);
+  font-size: var(--winery-text-body-lg-size);
   font-weight: var(--winery-text-label-weight);
-  letter-spacing: var(--winery-text-label-tracking);
-  text-transform: uppercase;
-  color: var(--winery-text-secondary);
+  line-height: var(--winery-text-body-lg-line-height);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--winery-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

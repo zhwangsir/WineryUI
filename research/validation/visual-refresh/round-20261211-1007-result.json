@@ -1,0 +1,143 @@
+{
+  "releasedAt": "2026-12-11T10:25:52+08:00",
+  "trigger": "WineryUI进展巡检与持续优化",
+  "scheduledRound": "2026-12-11 10:07",
+  "status": "bounded-react-search-escape-verified-browser-blocked",
+  "occupation": "RELEASED",
+  "engineering": {
+    "status": "bounded-acceptance-enhancement-dom-verified-browser-blocked",
+    "runtimeFiles": [
+      "showcase/src/Docs.jsx"
+    ],
+    "testFiles": [
+      "tests/core-docs.test.jsx"
+    ],
+    "newTestsAdded": 0,
+    "red": {
+      "failed": 1,
+      "skipped": 10,
+      "observed": "非空Escape后输入仍no-such-component-escape",
+      "log": "research/validation/visual-refresh/round-20261211-1007-search-red.log",
+      "sourceUnchanged": true
+    },
+    "green": {
+      "files": 1,
+      "tests": 11,
+      "exitCode": 0,
+      "log": "research/validation/visual-refresh/round-20261211-1007-search-green-final.log"
+    },
+    "sourceSha": "1d5ce7b2e9849ad303aae5ac0764e2beae4e5c6b86a2518ee66357b29259da32",
+    "testSha": "ffc268d49103323d91bd164189bf866ddf06c9c14e87116a547d1fc7e5aea124",
+    "reference": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing",
+      "reading": "Main本轮完整实读；React SyntheticKeyboardEvent接口由Main定向读取本地React源核对",
+      "boundary": "isComposing为compositionstart至compositionend之间的原生事件标志；Safari部分支持，单flag或229模拟不等于全浏览器/实机IME验证。React处理器使用nativeEvent标志，不依赖未列出的合成字段。",
+      "behaviorAuthority": "本轮用户验收要求补齐/有界增强，不从缺少处理器推导WCAG违规或已知浏览器回归",
+      "imeCompatibilitySource": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event",
+        "reading": "Main定向实读keydown events with IME段",
+        "boundary": "compositionstart/end与首末keydown时序可能错位；isComposing或已废弃keyCode229仅保护已标记组合态，不证明实际IME或跨浏览器通过"
+      }
+    },
+    "fullRegression": {
+      "command": "npm test -- --no-cache /Volumes/NAS/WineryUI/tests",
+      "files": 20,
+      "tests": 190,
+      "exitCode": 0,
+      "durationSeconds": 111.08,
+      "wallDurationSeconds": 120.41,
+      "log": "research/validation/visual-refresh/round-20261211-1007-full-tests-final.log",
+      "scope": "10:07本轮实际重跑190项；增强既有React搜索用例，不新增用例数量，不是原生浏览器证明。"
+    },
+    "codeBuild": {
+      "command": "npm run build",
+      "modules": 651,
+      "htmlEntries": 13,
+      "additionalStaticPublicHtml": 1,
+      "exitCode": 0,
+      "durationSeconds": 54.23,
+      "wallDurationSeconds": 66.78,
+      "log": "research/validation/visual-refresh/round-20261211-1007-production-build.log",
+      "note": "10:07实际运行源构建；后续只验收元数据复建，单列证据。"
+    },
+    "verifiedScope": [
+      "非空搜索Escape清空、22目录恢复、输入获焦",
+      "空值Escape不消费事件",
+      "nativeEvent.isComposing或keyCode229标记时不清空/不消费",
+      "已消费Escape及Enter不改变查询",
+      "核心预览Escape不清空/抢焦，details开关与hash不改",
+      "保护路径后正常Escape仍可用，原清空按钮/17旧路由复制仍保留"
+    ],
+    "limits": [
+      "用户验收补齐/有界增强，不宣称缺少处理器本身违反WCAG或已知浏览器回归",
+      "程序化DOM KeyboardEvent不是原生键盘、实机IME、读屏或触控证明",
+      "Safari对isComposing部分支持；229为已废弃兼容标记，不保证全浏览器组合态识别",
+      "未改TextField接口、CSS/tokens/依赖，不扩目录关闭或全局键盘"
+    ],
+    "testHarnessCorrection": {
+      "classification": "test-harness-warning-not-product-defect",
+      "firstDirected": {
+        "log": "research/validation/visual-refresh/round-20261211-1007-search-green.log",
+        "tests": 11,
+        "exitCode": 0,
+        "reactActWarnings": 2
+      },
+      "firstFull": {
+        "log": "research/validation/visual-refresh/round-20261211-1007-full-tests.log",
+        "tests": 190,
+        "exitCode": 0,
+        "reactActWarnings": 2
+      },
+      "change": "仅从现有testing-library导入act并包两处真实focus；无模拟/日志压制/断言或运行源修改",
+      "preservedTestVersion": "research/validation/visual-refresh/round-20261211-1007-search-test-before-act.snapshot",
+      "finalDirectedActWarnings": 0,
+      "finalFullActWarnings": 0,
+      "runtimeSourceRebuildForThisCorrection": false
+    }
+  },
+  "metadataPublication": {
+    "stage": "metadata-build",
+    "startedAt": "2026-12-11T10:24:23+08:00",
+    "completedAt": "2026-12-11T10:25:27+08:00",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 64.31
+  },
+  "checkAi": {
+    "stage": "check-ai",
+    "startedAt": "2026-12-11T10:25:28+08:00",
+    "completedAt": "2026-12-11T10:25:33+08:00",
+    "command": [
+      "npm",
+      "run",
+      "check:ai"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 5.12
+  },
+  "http": {
+    "indexRevision": "584ff735cfc556a46c3499cc8dcc80f4babf8772af7e31c476e6934ac0d5c572",
+    "checks": 241,
+    "canonicalSources": 194,
+    "directAssets": 41,
+    "scope": "三页HTML与直接资产、AI index/React契约/verification、全部规范源码镜像字节与类型；不含兼容alias/404专项，不是页面执行。"
+  },
+  "preReleaseGate": "research/validation/visual-refresh/round-20261211-1007-pre-release-gate.json",
+  "gateCompletedAt": "2026-12-11T10:25:52+08:00",
+  "browserRecord": "research/validation/visual-refresh/round-20261211-1007-main-browser-blocker.json",
+  "mainBaseline": "research/validation/visual-refresh/round-20261211-1007-main-baseline.json",
+  "mcp": "独立停步骤2，未重试；不是本轮绑定失败根因结论",
+  "runtimeSourceChanges": [
+    "showcase/src/Docs.jsx"
+  ],
+  "testChanges": [
+    "tests/core-docs.test.jsx"
+  ],
+  "dependenciesChanged": false,
+  "visualValidated": false,
+  "fingerprints": "research/validation/visual-refresh/round-20261211-1007-fingerprints.json"
+}

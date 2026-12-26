@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-11T09:20:48+08:00",
+  "reportedBy": "Main",
+  "reportTimeAnchor": "2026-12-11T09:17:42+08:00",
+  "attempts": [
+    {
+      "request": "唯一受支持当前页面观察",
+      "error": "BrowserUse sending window binding timed out",
+      "pageObserved": false,
+      "codeOutputReturned": false
+    }
+  ],
+  "navigationIssued": false,
+  "reloadIssued": false,
+  "screenshots": [],
+  "resyncAttempted": false,
+  "newRecoveryEvidence": false,
+  "browserActionsStopped": true,
+  "browserReturned": true,
+  "rootCause": "unknown; not attributed to page or permissions",
+  "isMcpInstallationTest": false,
+  "mcp": "独立安装分支停于步骤2；与页面绑定超时分别记录，本轮未重试安装、猜配置或使用替代控制链",
+  "referenceReportedByMain": {
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/",
+    "readMethod": "官方页面完整fetch；未采用本轮不相关搜索候选",
+    "scope": "普通站点导航不强套menu/menubar；披露状态和控制目标须对应显隐。示例Escape关闭并还焦控制按钮；箭头/Home/End可选不替代Tab。示例不是生产保证，读屏/移动触控需实测。"
+  }
+}

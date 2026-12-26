@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "component": "TimePicker",
+    "source": "components/css/time-picker.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-radius-input",
+    "--winery-shadow-overlay",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-muted"
+  ]
+}

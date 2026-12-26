@@ -1,0 +1,40 @@
+{
+  "round": "2026-12-11 12:07",
+  "recordedAt": "2026-12-11T12:14:19.742128+08:00",
+  "status": "BLOCKED_NO_CHANGE",
+  "leaseStatus": "RELEASED",
+  "conclusion": "唯一Vue TextField标签/提示/错误关联核对未形成安全新反例；未改运行源、测试或公开AI资料，未跑测试、构建或HTTP验收。",
+  "browser": {
+    "reportedAt": "2026-12-11T12:09:36+08:00",
+    "attempts": 1,
+    "status": "binding-timeout-before-output-page-progress",
+    "cause": "unknown",
+    "newPagesOrScreenshots": 0,
+    "navigationOrReload": false,
+    "recoveryAttempted": false,
+    "returned": true
+  },
+  "readonlyReview": "research/validation/visual-refresh/round-20261211-1207-readonly-review.json",
+  "referenceReview": "research/validation/visual-refresh/round-20261211-1207-main-scope-review.json",
+  "newRegressionResults": null,
+  "newBuildResults": null,
+  "newHttpResults": null,
+  "retainedEngineeringEvidence": {
+    "round": "11:07",
+    "indexRevision": "13850186a34ec361ed796a70abbf6e6c9b03a9ce2d8de4bed3d2a37d2ad76e00",
+    "record": "research/validation/visual-refresh/round-20261211-1107-result.json",
+    "newExecutionThisRound": false
+  },
+  "unchangedRecordPolicy": "research/validation/results.json与docs/ai公开资料保持1107工程版本；1207只读不提升验收等级、不触发重建。",
+  "integrityGate": "research/validation/visual-refresh/round-20261211-1207-pre-release-gate.json",
+  "gateBeforeRelease": true,
+  "blockedItems": [
+    "新版视觉、真实尺寸/主题/reduce",
+    "原生标签点击/焦点、键盘与导航、触屏/读屏",
+    "type=search默认行为与真实IME",
+    "浏览器绑定根因未知；MCP独立未完，本轮未操作"
+  ],
+  "next": "等待新的受支持页面观察条件或明确可达反例，再推进真实验收；不重复已排除项目。",
+  "trigger": "定时任务“WineryUI进展巡检与持续优化”",
+  "package": "round-20261211-1207-readonly-review.zip"
+}

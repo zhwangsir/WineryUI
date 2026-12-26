@@ -1,21 +1,46 @@
-
-/* Additional timeline.css polish */
-.wui-timeline--large {
-  font-size: var(--winery-text-body-size);
+/* WineryUI · Timeline — Product Studio。随 token CSS 使用。 */
+.wui-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
-
-.wui-timeline--small {
-  font-size: var(--winery-text-caption-size);
-}
-
-.wui-timeline--alternate {
+.wui-timeline__item {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 2);
   position: relative;
+  padding-bottom: calc(var(--winery-layout-base-unit) * 3);
 }
-
-.wui-timeline--alternate .wui-timeline__item:nth-child(odd) {
-  text-align: left;
+.wui-timeline__item:last-child { padding-bottom: 0; }
+.wui-timeline__item::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--winery-layout-base-unit) * 0.75 - 1px);
+  top: calc(var(--winery-layout-base-unit) * 2);
+  bottom: 0;
+  width: 2px;
+  background: var(--winery-border);
 }
-
-.wui-timeline--alternate .wui-timeline__item:nth-child(even) {
-  text-align: right;
+.wui-timeline__item:last-child::before { display: none; }
+.wui-timeline__dot {
+  width: calc(var(--winery-layout-base-unit) * 1.5);
+  height: calc(var(--winery-layout-base-unit) * 1.5);
+  border-radius: 50%;
+  background: var(--winery-accent);
+  flex-shrink: 0;
+  margin-top: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-timeline__item--blue .wui-timeline__dot { background: var(--winery-accent); }
+.wui-timeline__item--green .wui-timeline__dot { background: var(--winery-success); }
+.wui-timeline__item--red .wui-timeline__dot { background: var(--winery-danger); }
+.wui-timeline__item--gray .wui-timeline__dot { background: var(--winery-text-muted); }
+.wui-timeline__content { flex: 1; }
+.wui-timeline__label {
+  font-weight: var(--winery-text-body-weight);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 0.5);
+}
+.wui-timeline__body {
+  color: var(--winery-text-secondary);
+  font-size: var(--winery-text-label-size);
 }

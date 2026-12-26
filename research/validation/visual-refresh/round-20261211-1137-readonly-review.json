@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-11T11:43:14+08:00",
+  "scope": "首页组件工作台Tabs概览/用法/约束切换的原生语义、状态接线及已有断言",
+  "status": "no-safe-new-counterexample-in-inspected-scope",
+  "files": {
+    "showcase/src/App.jsx": "7373097d65a3245288cc61fbf6c961eca048dfcec5ad054337eb237aa643dd88",
+    "components/react/tabs.jsx": "daca878f5c1f9742efe0a468f9f4867cf7c2bebda6ed3b898db8e64b63d2e69e",
+    "tests/home.test.jsx": "4bb970a72068b196b894144693de3ccb247f2f41efca063d4a8e3f50e69c95ed",
+    "tests/tabs.test.jsx": "bb8a44b12842f2dd36190b2575a92fd7bda9881f7f7996a6902ab777341733f7"
+  },
+  "claimLedger": [
+    {
+      "stage": "首页入口",
+      "locator": "showcase/src/App.jsx:9,85-91",
+      "observed": "直接使用现有React Tabs，defaultValue=overview，三个稳定value及本地文本panel；不是自制div点击切换",
+      "status": "confirmed",
+      "claimScope": "静态接线"
+    },
+    {
+      "stage": "选中状态与输出",
+      "locator": "components/react/tabs.jsx:8-24,43-74",
+      "observed": "本调用未传受控value；current/active/entry由同一内部值派生，驱动aria-selected、roving tabIndex、active类及hidden面板；按钮为原生type=button",
+      "status": "confirmed",
+      "claimScope": "静态实现，不等于本轮原生键盘通过"
+    },
+    {
+      "stage": "键盘选择",
+      "locator": "components/react/tabs.jsx:25-39,57-58",
+      "observed": "onKeyDown已接Left/Right/Home/End，跳过disabled并移动焦点/选择；已消费及alt/ctrl/meta返回，其他键不消费",
+      "status": "confirmed",
+      "claimScope": "实际callee已读，未新增运行证据"
+    },
+    {
+      "stage": "首页已有断言",
+      "locator": "tests/home.test.jsx:179-191",
+      "observed": "已有首页点击用法后aria-selected与可见panel断言",
+      "status": "confirmed",
+      "claimScope": "本轮只读，未重跑，不计新通过"
+    },
+    {
+      "stage": "组件已有断言",
+      "locator": "tests/tabs.test.jsx:19-115",
+      "observed": "已有方向键/Home/End、唯一焦点入口/禁用跳过、面板关联、受控/非受控边界等断言；文件明确不是浏览器原生遍历证明",
+      "status": "confirmed",
+      "claimScope": "已有覆盖的存在，非本轮执行结论"
+    }
+  ],
+  "conclusion": "限定调用的实际状态源、原生按钮及键盘接线未见可达新矛盾；不将缺少额外快捷键、未重跑或无法观察像素当成可修缺陷。停止本轮候选，不扩散其他范围。",
+  "engineeringCandidateConfirmed": false,
+  "runtimeChanges": [],
+  "testChanges": [],
+  "testsRun": false,
+  "buildsRun": false,
+  "browserRecoveryAttempted": false,
+  "newVisualEvidence": false,
+  "publicAiDataChanged": false,
+  "unverified": [
+    "浏览器真实Tab/方向键遍历与辅助技术",
+    "新版页面像素/尺寸/主题/reduce与触控",
+    "已绑定失败的根因及恢复条件",
+    "其他未检查的调用或环境不作无缺陷结论"
+  ],
+  "next": "记录只读阻塞并释放；保留1107作为最新工程/本地构建证据，不重跑旧流程。"
+}

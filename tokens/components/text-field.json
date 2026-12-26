@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "component": "TextField",
+    "source": "components/css/text-field.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-border-strong",
+    "--winery-danger",
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-radius-input",
+    "--winery-success",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-lg-line-height",
+    "--winery-text-body-lg-size",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-label-weight",
+    "--winery-text-muted"
+  ]
+}

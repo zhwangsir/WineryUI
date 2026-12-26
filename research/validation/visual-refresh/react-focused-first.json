@@ -1,0 +1,51 @@
+{
+  "phase": "focused-first",
+  "startedAt": "2026-12-11T07:07:11.643111+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "--maxWorkers",
+    "1",
+    "/Volumes/NAS/WineryUI/tests/core-docs.test.jsx"
+  ],
+  "cwd": "/Volumes/NAS/WineryUI",
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "ownedBefore": {
+    "showcase/src/Docs.jsx": "7e182b16a68e34460caf83c07803d906244687205fe73b5e0292e427848fbc00",
+    "showcase/src/CoreExamples.jsx": "823019be7f6fa64422ab226d8654b0b3520e48ee304eab8764373be8d54743f0",
+    "showcase/src/docs-refresh.css": "65edc3426a23fe029037dac6aab0ef9a67e80dccdf48b0f9f75cbe2a98edd78c",
+    "tests/core-docs.test.jsx": "a586187a8d3ab15e32f181aece9efde26978eaed3e64e280322289c6c2279aa7"
+  },
+  "inputsBefore": {
+    "showcase/src/core-examples.jsx": "86e0b33ee4e363fc29d69d2b71637932104384872589a98f206ed78fa2c75ebb",
+    "showcase/src/core-docs.css": "7a4dcf2303ccb3eb29d469eb952457652127aa5acacd255690dbb3c7d40d0c63",
+    "showcase/src/Sidebar.jsx": "194962c1ded3edf6607517dd9439963cd1a459a5b1b54c2c29887ba003e577e9",
+    "docs/ai/contracts/react-core.json": "d2915a10e3f74d1060cdb7f02bfba57557ddadfa05a829f3eea8e144396af006",
+    "docs/manifest.json": "302353e0eaf022afc070a3ca37072116220eac4d46ccf388ba062199ec4a1d9c",
+    "tokens/dist/wineryui.css": "9c5d9a4e527497397af6109de39561aecd277c5b2a2380ae039b254d4c954dce",
+    "vitest.config.js": "7997a7e7eb89737d80dfe80267fc5ae7d6a53748426d6acb53e6553df8aa908a",
+    "package.json": "8b9e46b9c473dcd06046a97456cc9d70ec9e16408e02906402d813d0a76fa603"
+  },
+  "finishedAt": "2026-12-11T07:08:52.650002+08:00",
+  "exitCode": 1,
+  "ownedAfter": {
+    "showcase/src/Docs.jsx": "7e182b16a68e34460caf83c07803d906244687205fe73b5e0292e427848fbc00",
+    "showcase/src/CoreExamples.jsx": "823019be7f6fa64422ab226d8654b0b3520e48ee304eab8764373be8d54743f0",
+    "showcase/src/docs-refresh.css": "65edc3426a23fe029037dac6aab0ef9a67e80dccdf48b0f9f75cbe2a98edd78c",
+    "tests/core-docs.test.jsx": "a586187a8d3ab15e32f181aece9efde26978eaed3e64e280322289c6c2279aa7"
+  },
+  "inputsAfter": {
+    "showcase/src/core-examples.jsx": "86e0b33ee4e363fc29d69d2b71637932104384872589a98f206ed78fa2c75ebb",
+    "showcase/src/core-docs.css": "7a4dcf2303ccb3eb29d469eb952457652127aa5acacd255690dbb3c7d40d0c63",
+    "showcase/src/Sidebar.jsx": "194962c1ded3edf6607517dd9439963cd1a459a5b1b54c2c29887ba003e577e9",
+    "docs/ai/contracts/react-core.json": "d2915a10e3f74d1060cdb7f02bfba57557ddadfa05a829f3eea8e144396af006",
+    "docs/manifest.json": "302353e0eaf022afc070a3ca37072116220eac4d46ccf388ba062199ec4a1d9c",
+    "tokens/dist/wineryui.css": "9c5d9a4e527497397af6109de39561aecd277c5b2a2380ae039b254d4c954dce",
+    "vitest.config.js": "7997a7e7eb89737d80dfe80267fc5ae7d6a53748426d6acb53e6553df8aa908a",
+    "package.json": "8b9e46b9c473dcd06046a97456cc9d70ec9e16408e02906402d813d0a76fa603"
+  },
+  "ownedUnchangedDuringRun": true,
+  "inputChangesDuringRun": []
+}

@@ -1,0 +1,16 @@
+{
+  "reportedAt": "2026-12-11T13:09:57+08:00",
+  "reportedBy": "Main",
+  "attempts": 1,
+  "stage": "binding-timeout-before-code-output-page-progress",
+  "returnedObservations": 0,
+  "returnedProgress": false,
+  "navigation": false,
+  "reload": false,
+  "screenshot": false,
+  "recoveryAttempted": false,
+  "cause": "unknown",
+  "recoveryBasis": null,
+  "browserReturned": true,
+  "mcp": "独立未完，本轮未启动；未使用私有链/桌面替代或服务重启"
+}

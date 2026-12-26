@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "in-progress",
+  "handwrittenExamples": {
+    "react": "15 same-source compiled examples",
+    "vue": "15 compiled SFCs also used as raw copy source",
+    "integration": {"files": 15, "tests": 144, "exitCode": 0, "log": "research/validation/cycle2/tests-final.log"},
+    "visualFollowup": {"files": 3, "tests": 9, "exitCode": 0, "log": "research/validation/cycle2/visual-green.log", "note": "Includes two static recipe guards; not an additional full-suite total."},
+    "build": {"modules": 635, "htmlEntries": 10, "exitCode": 0, "log": "research/validation/cycle2/visual-build.log"}
+  },
+  "aiGenerated": {"status": "not-run", "attempts": [], "note": "Existing handwritten demonstrations and schema checks do not satisfy this layer."},
+  "browserEnvironment": {"viewport": [1280, 960], "reducedMotion": false, "theme": ["editorial", "dark-console"], "input": ["desktop pointer", "keyboard"], "scope": "cycle2 handwritten pages; see research/validation/results.json"},
+  "notValidated": ["375/768/1440 target widths", "live reduced-motion toggle", "touch devices", "screen readers", "Flutter runtime", "GPU context recovery", "cross-platform pixel equivalence"]
+}

@@ -3,17 +3,34 @@
 .wui-input {
   position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
   width: 100%;
   font-family: var(--winery-font-body);
   font-size: var(--winery-text-body-size);
-  border: 1px solid var(--winery-border);
-  border-radius: var(--winery-radius-base);
-  background: var(--winery-surface);
-  transition: border-color 200ms ease;
+  color: var(--winery-text);
 }
 
-.wui-input--focused {
+.wui-input__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--winery-text-secondary);
+}
+
+/* The bordered box holds prefix, field, and affixes. */
+.wui-input__field-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  background: var(--winery-surface);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-input--focused .wui-input__field-wrap {
   border-color: var(--winery-focus);
 }
 
@@ -22,11 +39,17 @@
   cursor: not-allowed;
 }
 
+.wui-input--error .wui-input__field-wrap {
+  border-color: var(--winery-danger);
+}
+
 .wui-input__field {
   flex: 1;
+  min-width: 0;
   width: 100%;
   padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
   font-size: var(--winery-text-body-size);
+  font-family: var(--winery-font-body);
   color: var(--winery-text);
   background: transparent;
   border: none;
@@ -59,12 +82,16 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: color 200ms ease;
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
-.wui-input__toggle:hover,
-.wui-input__clear:hover {
+.wui-input__toggle:hover:not(:disabled),
+.wui-input__clear:hover:not(:disabled) {
   color: var(--winery-text);
+}
+
+.wui-input__toggle:disabled {
+  cursor: not-allowed;
 }
 
 .wui-input__toggle:focus-visible,
@@ -73,11 +100,19 @@
   outline-offset: 2px;
 }
 
+.wui-input__hint {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+}
+
+.wui-input__error {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-danger);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .wui-input {
-    transition: none;
-  }
+  .wui-input__field-wrap,
   .wui-input__toggle,
   .wui-input__clear {
     transition: none;

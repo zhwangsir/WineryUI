@@ -1,0 +1,16 @@
+{
+  "registeredAt": "2026-12-11T11:38:54+08:00",
+  "round": "2026-12-11 11:37",
+  "owner": "main-browser-verification",
+  "recordOwner": "repository-handoff-recorder",
+  "status": "ACTIVE",
+  "scope": "仅Main本轮一次有界受支持页面观察，其他人不操作浏览器；期间无测试、构建或页面输入修改",
+  "browserExclusiveTo": "Main",
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "engineeringCandidate": null,
+  "releaseBefore": "2026-12-11T12:07:00+08:00",
+  "failureBoundary": "按真实失败阶段停止，无新依据不恢复/resync/重试；MCP独立停步骤2不启动，不用私有或桌面替代。",
+  "fallbackBoundary": "浏览器交回后才只读判断一个未闭环可证新项；不重做复制/Escape/编码hash/404，不扩inert；无安全可证项短阻塞收口。"
+}

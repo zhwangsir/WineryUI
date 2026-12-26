@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-12-11T07:46:23+08:00",
+  "reportedBy": "Main",
+  "attempts": [
+    {
+      "requested": "page_info + snapshot",
+      "result": "BrowserUse sending window binding timed out",
+      "pageObservationReturned": false
+    },
+    {
+      "requested": "resync + renewed observation",
+      "result": "BrowserUse sending window binding timed out",
+      "resyncExecutionConfirmed": false,
+      "pageObservationReturned": false
+    }
+  ],
+  "navigationConfirmed": false,
+  "screenshots": [],
+  "attribution": "连接前失败；不归因权限或页面缺陷",
+  "browserActionsStopped": true,
+  "baselineReported": {
+    "nonMutableSourceFingerprints": 282,
+    "allMatched": true,
+    "missing": 0,
+    "threePages": [
+      "index.html",
+      "docs.html",
+      "vue.html"
+    ],
+    "threePagesHttp": "200、text/html、与dist逐字节匹配",
+    "gitDiffCheck": 0,
+    "worktreeEntries": 93,
+    "buildOrTestProcessObserved": false
+  }
+}

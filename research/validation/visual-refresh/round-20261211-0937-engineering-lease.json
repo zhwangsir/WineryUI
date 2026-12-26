@@ -1,0 +1,76 @@
+{
+  "registeredAt": "2026-12-11T09:46:12+08:00",
+  "authority": "Main授权本轮候选先行为RED再唯一最小改动；记录方独占写入",
+  "scope": [
+    "Vue目录窄屏展开时Esc关闭并还焦",
+    "增强已有dismissible目录用例",
+    "必要Vue来源指纹/公开派生与独立证据"
+  ],
+  "runtimeModificationConditionalOnBehaviorRed": true,
+  "before": {
+    "showcase/src/vue/App.vue": {
+      "sha256": "e7555b8c8660a3ea0aa33770f5af5a9ab59c854d5245972079b31bf304b286be",
+      "backup": "research/validation/visual-refresh/round-20261211-0937-before-showcase__src__vue__App.vue.snapshot"
+    },
+    "tests/vue-docs.test.js": {
+      "sha256": "eed162b3fd39179231d0ebf40de1f27403c687df9edc2069c6ab383b077581f4",
+      "backup": "research/validation/visual-refresh/round-20261211-0937-before-tests__vue-docs.test.js.snapshot"
+    },
+    "docs/ai/contracts/vue-core.json": {
+      "sha256": "e3ac45b21f7795f7f38d48e3506f7614879457e0c545e92c0b4cec661a423202",
+      "backup": "research/validation/visual-refresh/round-20261211-0937-before-docs__ai__contracts__vue-core.json.snapshot"
+    },
+    "docs/ai/verification.json": {
+      "sha256": "cd2b4956f1cc765ba22fe1d24e0e55da6f1344485521ac7b4919965426931345",
+      "backup": "research/validation/visual-refresh/round-20261211-0937-before-docs__ai__verification.json.snapshot"
+    },
+    "research/validation/results.json": {
+      "sha256": "cee1a6d1c7fbba6eaba17cbc4cfe9af0bb0d6c2b3d93e3479bc6e5369810221b",
+      "backup": "research/validation/visual-refresh/round-20261211-0937-before-research__validation__results.json.snapshot"
+    }
+  },
+  "processes": [
+    {
+      "pid": 91333,
+      "executable": "npm run preview",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91355,
+      "executable": "node",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91356,
+      "executable": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "cwd": "/Volumes/NAS/WineryUI"
+    }
+  ],
+  "reference": {
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/",
+    "reading": "Main本轮完整实读",
+    "boundary": "目录内展开时Esc关闭并还焦控制按钮；保留nav/a，无menu/menubar和可选箭头/Home/End；不以示例认定本站违反WCAG1.4.13，不证明读屏/触控。"
+  },
+  "traces": [
+    {
+      "number": 1,
+      "input": "820px媒体条件→开启目录→聚焦目录链接→Escape",
+      "observable": "aria-expanded/data-expanded=false，焦点回控制按钮，hash不改",
+      "distinctFault": "目录只有click关闭路径，没有键盘关闭/还焦"
+    },
+    {
+      "number": 2,
+      "input": "展开后转821px→链接Escape；回820px在目录外搜索Escape；再正常hash链接导航",
+      "observable": "宽屏不抢焦、不折叠；搜索独立清空还焦；正常hash/目标焦点保留",
+      "distinctFault": "缺宽屏或事件范围保护，或破坏既有导航"
+    }
+  ],
+  "testPolicy": "在已有目录用例里串行覆盖状态边界，不加用例数量；DOM与受控matchMedia不是实际视口/原生按键/读屏证明",
+  "exclusions": [
+    "不改React清空还焦",
+    "不改CSS或核心组件接口",
+    "不加可选键盘功能",
+    "不启动浏览器/MCP或新增依赖"
+  ],
+  "releaseBefore": "2026-12-11T10:07:00+08:00"
+}

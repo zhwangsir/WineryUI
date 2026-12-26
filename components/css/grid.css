@@ -1,0 +1,49 @@
+/* WineryUI · Grid — 24 栅格：行 + 列。只做基础栅格，无响应式断点。 */
+.wui-grid {
+  --wui-grid-gutter-x: calc(var(--winery-layout-base-unit) * 2);
+  --wui-grid-gutter-y: calc(var(--winery-layout-base-unit) * 2);
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--wui-grid-gutter-y);
+  margin-left: calc(var(--wui-grid-gutter-x) / -2);
+  margin-right: calc(var(--wui-grid-gutter-x) / -2);
+}
+
+.wui-grid--justify-start {
+  justify-content: flex-start;
+}
+
+.wui-grid--justify-center {
+  justify-content: center;
+}
+
+.wui-grid--justify-end {
+  justify-content: flex-end;
+}
+
+.wui-grid--justify-space-between {
+  justify-content: space-between;
+}
+
+.wui-grid--align-top {
+  align-items: flex-start;
+}
+
+.wui-grid--align-middle {
+  align-items: center;
+}
+
+.wui-grid--align-bottom {
+  align-items: flex-end;
+}
+
+.wui-grid__item {
+  --wui-grid-item-span: 24;
+  --wui-grid-item-offset: 0;
+  box-sizing: border-box;
+  flex: 0 0 calc(var(--wui-grid-item-span) * 100% / 24);
+  max-width: calc(var(--wui-grid-item-span) * 100% / 24);
+  padding-left: calc(var(--wui-grid-gutter-x) / 2);
+  padding-right: calc(var(--wui-grid-gutter-x) / 2);
+  margin-left: calc(var(--wui-grid-item-offset) * 100% / 24);
+}

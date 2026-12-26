@@ -1,0 +1,38 @@
+{
+  "releasedAt": "2026-12-11T08:18:18+08:00",
+  "trigger": "同一定时任务08:07续接；未新增定时任务",
+  "status": "blocked-readonly-no-safe-change-confirmed",
+  "newEngineeringChanges": [],
+  "testsRun": false,
+  "buildsRun": false,
+  "dependenciesInstalled": false,
+  "publicMetadataRebuilt": false,
+  "browser": {
+    "attempts": 1,
+    "status": "blocked-before-observation",
+    "result": "BrowserUse sending window binding timed out",
+    "observations": 0,
+    "navigation": false,
+    "reload": false,
+    "screenshots": [],
+    "resyncAttempted": false,
+    "newRecoveryEvidence": false,
+    "mcpInstallRetried": false,
+    "record": "research/validation/visual-refresh/round-20261211-0807-main-browser-blocker.json"
+  },
+  "readOnlyReview": "research/validation/visual-refresh/round-20261211-0807-readonly-review.json",
+  "nonMutableSourcesMatched": 284,
+  "sourceDrift": [],
+  "priorCountsAreHistoricalOnly": {
+    "round": "07:37",
+    "tests": 190,
+    "buildModules": 651,
+    "httpChecks": 491
+  },
+  "previousCodeEvidenceRetained": "research/validation/visual-refresh/round-20261211-0737-result.json",
+  "sourceIndexRevision": "c99e15443fd10a12c6140447b2bde4dfbcbaa675b90703dc8b25e835d0897263",
+  "fingerprints": "research/validation/visual-refresh/round-20261211-0807-fingerprints.json",
+  "occupation": "RELEASED",
+  "next": "等待真实可观察条件或新的可复现问题，再取得对应占用；不基于同一超时反复恢复或为数量制造改动。",
+  "boundaries": "没有新版视觉/实际交互证据；只读未发现确定候选不等于全库无缺陷。公开verification/index/dist保留07:37快照，本轮仅单列接力证据，不为记录数字触发重建。"
+}

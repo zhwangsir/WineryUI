@@ -1,0 +1,721 @@
+[
+  {
+    "platform": "react-core",
+    "id": "component.button",
+    "requiredContext": [
+      "按源码路径引入；根package为private，不存在本契约可证明可安装的WineryUI公共包入口。",
+      "应用入口只引入一次tokens/dist/wineryui.css；组件自身已引入button.css。选择已定义的data-winery-theme（editorial或dark-console），并由页面设置合适的背景和文字色。",
+      "使用React JSX自动转换的构建链；演示入口在showcase/src。图标按钮必须提供有意义的aria-label，提交按钮的type必须显式。"
+    ],
+    "imports": [
+      {
+        "syntax": "import { Button } from '../../components/react/button.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/button.jsx",
+        "exportName": "Button",
+        "kind": "named"
+      },
+      {
+        "syntax": "import Button from '../../components/react/button.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/button.jsx",
+        "exportName": "default",
+        "kind": "alternative-default"
+      },
+      {
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "path": "tokens/dist/wineryui.css",
+        "kind": "application-entry-side-effect"
+      }
+    ],
+    "stateContract": [
+      "无内部业务状态；外部持有disabled及操作结果。",
+      "variant与disabled可组合；禁用态保留原生disabled和ARIA一致。",
+      "type=submit必须在目标form内或用原生form属性关联；type=button不会隐式提交。",
+      "忙碌期由调用方持有状态并设置disabled；没有内置loading时不要仅展示旋转图形而继续重复提交。",
+      "当前共享CSS使用body-lg文字、不大写、不加跳跃缩放；Button自身没有颜色transition。editorial基准中最小高与最小宽由base-unit×5.5计算，不能把CSS声明当作设备像素测量。"
+    ],
+    "composition": [
+      "与form组合时明确type；form属性可关联外部表单。",
+      "可作为Modal打开/取消/确认按钮，父级负责更新open。",
+      "core-demo-stack/core-demo-row来自showcase/src/core-docs.css，是示例页面布局而非组件API。"
+    ],
+    "events": [
+      {
+        "name": "onClick",
+        "signature": "(event: React.MouseEvent<HTMLButtonElement>) => void",
+        "notes": "符合原生button激活语义；disabled时用户激活不调用。一次真正激活对应一次处理，重复用户激活不去重。"
+      },
+      {
+        "name": "原生事件透传",
+        "signature": "对应React button DOM事件签名，例如onFocus/onBlur(event: React.FocusEvent<HTMLButtonElement>)、onKeyDown(event: React.KeyboardEvent<HTMLButtonElement>)",
+        "notes": "不包裹业务逻辑，不承诺停止传播、表单提交或请求成功。"
+      }
+    ],
+    "prohibited": [
+      "不要使用未核验的npm包名、WineryProvider、Button.Group或loading/size图标API。",
+      "不要因按钮有圆角token名称就宣称本配方使用它；当前border-radius直接为0，未使用--winery-radius-control。",
+      "不要用onClick加location跳转替代链接语义；不要移除焦点轮廓或通过CSS伪装disabled。",
+      "不要为实现旧文档的hover动画重新加入React专属Motion缩放。"
+    ]
+  },
+  {
+    "platform": "react-core",
+    "id": "component.text-field",
+    "requiredContext": [
+      "入口加载tokens/dist/wineryui.css；text-field.css由组件加载，透明背景依赖宿主的主题背板。",
+      "同一实例中value/onChange由宿主配对，或仅传defaultValue作非受控初值。error是展示状态，不会自动调用setCustomValidity。",
+      "id可显式指定且必须文档唯一；不指定则每实例useId派生，不依赖label文本。"
+    ],
+    "imports": [
+      {
+        "syntax": "import { TextField } from '../../components/react/text-field.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/text-field.jsx",
+        "exportName": "TextField",
+        "kind": "named"
+      },
+      {
+        "syntax": "import TextField from '../../components/react/text-field.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/text-field.jsx",
+        "exportName": "default",
+        "kind": "alternative-default"
+      },
+      {
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "path": "tokens/dist/wineryui.css",
+        "kind": "application-entry-side-effect"
+      }
+    ],
+    "stateContract": [
+      "文字值由原生input或父级控制；组件仅持有focused。",
+      "error与hint同时传入时只渲染error；hint→error→无消息即时重算描述ID，不等待退出动画。",
+      "required、disabled、readOnly可按原生语义组合；disabled优先于用户编辑及原生约束校验，错误文字仍可显示。",
+      "自动ID跨普通重渲染稳定；重复label实例不共享ID。显式重复id不会被组件自动修正。",
+      "error并不让浏览器原生validity自动失败；业务校验及提交拦截由宿主负责。",
+      "外部onFocus/onBlur执行后不会自动重置调用方状态；程序化更改DOMvalue不等于触发onChange。",
+      "共享直接label/input/p结构；底线使用text-secondary，键盘焦点是2px token轮廓，error有独立文字与危险色。没有React专属label缩放或底线Motion层。"
+    ],
+    "composition": [
+      "与form和Button组合时由宿主选择原生校验或noValidate加业务校验；error不是内建校验器。",
+      "可放入Modal.children；需要跨卸载保留的文本值应提升到父级。",
+      "className/style只作用于input，外层宽度和间距由宿主容器管理。"
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "signature": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+        "notes": "原生输入事件透传；调用方更新value，组件不发送纯字符串。"
+      },
+      {
+        "name": "onFocus / onBlur",
+        "signature": "(event: React.FocusEvent<HTMLInputElement>) => void",
+        "notes": "与内部focused状态合并，外部回调不替换内部处理；焦点可见性另由共享CSS提供。"
+      },
+      {
+        "name": "其他原生事件",
+        "signature": "对应React input事件，如onInput(event: React.FormEvent<HTMLInputElement>)、onKeyDown(event: React.KeyboardEvent<HTMLInputElement>)",
+        "notes": "不自动执行校验、提交或阻止冒泡。"
+      }
+    ],
+    "prohibited": [
+      "不把placeholder当作唯一标签；不手写与内部ID冲突的固定hint/error DOM。",
+      "不向input传children；不伪造TextField.Area、clearable、视觉size、loading或内建rules API。",
+      "不以aria-required代替required，不用CSS禁用外观代替disabled，不隐藏有error时的提示文字。",
+      "不使用未定义的--winery-text-caption-size来保证尺寸；不把success/small补充类写成公开prop。"
+    ]
+  },
+  {
+    "platform": "react-core",
+    "id": "component.switch",
+    "requiredContext": [
+      "入口加载tokens；共享switch.css由源码自动加载。label嵌套input，无id时仍可通过可见label命名。",
+      "checked存在即受控，应在onChange读取event.target.checked并由父级决定更新；不传checked时defaultChecked只初始化一次。",
+      "form.reset在默认动作、微任务与框架提交后收敛；关联表单reset事件须能到达当前ownerDocument捕获监听。"
+    ],
+    "imports": [
+      {
+        "syntax": "import { Switch } from '../../components/react/switch.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/switch.jsx",
+        "exportName": "Switch",
+        "kind": "named"
+      },
+      {
+        "syntax": "import Switch from '../../components/react/switch.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/switch.jsx",
+        "exportName": "default",
+        "kind": "alternative-default"
+      },
+      {
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "path": "tokens/dist/wineryui.css",
+        "kind": "application-entry-side-effect"
+      }
+    ],
+    "stateContract": [
+      "checked !== undefined：父级；否则组件inner，初始为!!defaultChecked。",
+      "不要在同一实例生命周期反复切换受控与非受控；defaultChecked不能覆盖checked。",
+      "原生checked、aria-checked及CSS :checked由同一逻辑值驱动；轨道不另用React spring/transform。",
+      "reset被preventDefault时保持当前状态；未取消时微任务后恢复初值/受控props且不增加change次数。",
+      "form归属变化按当前input.form判定；禁用控件仍可被所属表单重置，但禁用用户点击不触发变化。",
+      "required不是业务授权校验；未勾选会按原生表单有效性处理。",
+      "透明未选轨道、选中text背景/contrast滑块；共享CSS处理颜色和位置。具体宽高使用token计算与固定14px方钮/20px行程混合，不允许仅改base-unit就承诺几何仍正确。"
+    ],
+    "composition": [
+      "与原生form组合使用name/value/form；value是提交值而非checked。",
+      "异步保存、失败回退、乐观更新由父级实现，当前手写示例仅更新本地状态。",
+      "input className不会变成label/track修饰类；整体排版使用宿主容器。"
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "signature": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+        "notes": "读取event.target.checked作为请求值；不是onChange(boolean)。受控请求被拒绝时可见状态仍由checked决定。"
+      },
+      {
+        "name": "form.reset",
+        "signature": "关联HTMLFormElement的原生reset事件（不是Switch prop）",
+        "notes": "等待默认动作及全部取消机会；未取消时恢复初值或最新checked，不主动派发change；卸载后排队任务失效。"
+      },
+      {
+        "name": "其他原生事件",
+        "signature": "对应React input DOM事件签名",
+        "notes": "透传，不自动持久化设置或进行远端调用。"
+      }
+    ],
+    "prohibited": [
+      "不用value当checked，不使用Vue的modelValue/update:modelValue API。",
+      "不以readOnly阻止checkbox变化，不直接用DOM.setAttribute('checked')替代受控props。",
+      "不添加React专属弹跳缩放，不移除原生input或只保留装饰轨道。",
+      "不向原生input传children；不覆盖role/type或派发合成change来伪装reset行为。"
+    ]
+  },
+  {
+    "platform": "react-core",
+    "id": "component.modal",
+    "requiredContext": [
+      "父级持有open；onDismiss只是请求，必须由调用方更新open。建议始终提供可理解的非空title和onDismiss。",
+      "入口加载tokens；modal.css由组件加载。对话框直接渲染在当前位置，没有createPortal；避免被transform/overflow祖先形成意外包含块或裁剪。",
+      "客户端需要document、getComputedStyle、focus与键盘事件；组件查询hidden/inert/aria-hidden等属性排除焦点候选，但不会主动设置背景inert或body滚动锁。"
+    ],
+    "imports": [
+      {
+        "syntax": "import { Modal } from '../../components/react/modal.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/modal.jsx",
+        "exportName": "Modal",
+        "kind": "named"
+      },
+      {
+        "syntax": "import Modal from '../../components/react/modal.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/modal.jsx",
+        "exportName": "default",
+        "kind": "alternative-default"
+      },
+      {
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "path": "tokens/dist/wineryui.css",
+        "kind": "application-entry-side-effect"
+      }
+    ],
+    "stateContract": [
+      "open与业务结果仅由父级持有；ModalSurface持有DOM/回调ref而不持有open。",
+      "onDismiss缺失时仍渲染关闭按钮但不会自行关闭；业务生成必须提供处理函数。",
+      "受控关闭返回null，没有退出动画保留层；CSS虽定义旧keyframes，但没有animation声明把它们接入当前dialog。",
+      "多个打开dialog按document中的data-wui-modal-open节点顺序判断顶层，不是独立的z-index/全局栈管理服务。",
+      "子控件可用preventDefault消费Escape；焦点筛选跳过disabled、tabIndex<0、hidden/inert及CSS隐藏后代。",
+      "焦点恢复仅在焦点仍由当前dialog占有且打开者有效时发生，不保证无条件抢回焦点。",
+      "没有网络请求、dirty确认、关闭拦截Promise、背景滚动锁或背景统一inert。",
+      "共享CSS固定遮罩及直角发丝边框；dialog的max-height为calc(100dvh - base-unit×8)，480px以下改扣base-unit×4，overflow-y:auto。此为源码声明而非设备实测。"
+    ],
+    "composition": [
+      "title命名对话框，children放业务内容，footer放Button并明确处理提交和取消。",
+      "需要跨Modal卸载保存的字段状态持有在父级，不依赖组件保活children。",
+      "footer不自动位于form内；如需原生提交须由调用方建立form归属。既有ModalForm示例只有编辑与完成关闭。"
+    ],
+    "events": [
+      {
+        "name": "onDismiss",
+        "signature": "Escape: () => void；close/backdrop: (event: React.MouseEvent) => void",
+        "notes": "只有顶层标记dialog响应未被defaultPrevented的Escape；按钮/遮罩触发关闭请求，正文点击stopPropagation；未改变open仍保持打开。"
+      },
+      {
+        "name": "焦点生命周期（内部）",
+        "signature": "无公开回调prop",
+        "notes": "打开时选择首个有效可Tab元素（通常关闭按钮），否则dialog自身；Tab/Shift+Tab圈定；非顶层dialog不抢焦点；关闭时在条件允许且打开者仍连接时恢复。"
+      }
+    ],
+    "prohibited": [
+      "禁止虚构Modal.confirm/useModal/afterClose/destroyOnClose/width/maskClosable/portal API。",
+      "不要认为传onDismiss就会关闭，必须实际更新open；不要把关闭回调的Promise视作库内等待。",
+      "不要声明背景全部inert、body已锁滚动、任意嵌套/Shadow DOM或所有读屏器已通过。",
+      "不要把CSS文件中遗留keyframes名称或旧manifest的motion-surface当作当前播放中的动画。"
+    ]
+  },
+  {
+    "platform": "react-core",
+    "id": "component.tabs",
+    "requiredContext": [
+      "入口加载tokens，tabs.css自动加载。tabs必须是数组；每项value在该实例内唯一，AI只生成稳定string/number值。",
+      "value存在为受控；defaultValue只初始化inner；不要混合或在生命周期内切换所有权。",
+      "tablist默认aria-label=标签页；建议提供更具体aria-label或有效aria-labelledby，后者truthy时抑制aria-label。省略panel不生成aria-controls。"
+    ],
+    "imports": [
+      {
+        "syntax": "import { Tabs } from '../../components/react/tabs.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/tabs.jsx",
+        "exportName": "Tabs",
+        "kind": "named"
+      },
+      {
+        "syntax": "import Tabs from '../../components/react/tabs.jsx';",
+        "relativeTo": "showcase/src",
+        "path": "components/react/tabs.jsx",
+        "exportName": "default",
+        "kind": "alternative-default"
+      },
+      {
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "path": "tokens/dist/wineryui.css",
+        "kind": "application-entry-side-effect"
+      }
+    ],
+    "stateContract": [
+      "value !== undefined使用父级value；否则inner。pick总会写inner，但受控可见状态仍使用value。",
+      "disabled项不可选；空数组或全部禁用没有选中panel，也没有可Tab的tab。",
+      "受控value不可用时所有aria-selected=false，但首个启用tab为tabIndex=0；不得把此状态说成自动提交第一项。",
+      "非受控当前值被删除/禁用时显示首个启用项作为回退，不触发onChange，也不清除保存的inner；旧项恢复后可能恢复原选择。",
+      "panel容器的ID稳定并双向关联；未激活内容被卸载，不能承诺保留子组件局部状态或滚动位置。",
+      "tablist只支持horizontal，ARIA名称默认标签页，可由调用方具体化；无路由同步或焦点恢复到页面其它区域的机制。",
+      "当前tab文字采用body-lg而非全大写label；active下划线直接由共享CSS即时显示，无Motion覆盖。"
+    ],
+    "composition": [
+      "内容由tabs[].panel提供而非children/Tabs.Item；需要跨切换保留的状态提升到父级。",
+      "父级可用外部Button控制value，参照TabsControlled真实示例。",
+      "Tabs无className/style入口，布局用宿主容器；CSS vertical补充类不等于纵向ARIA/键盘能力。"
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "signature": "(value: string | number) => void",
+        "notes": "点击启用项及ArrowLeft/Right/Home/End自动pick调用；受控时先请求，父级value未变则选中面板不变。没有DOM event参数。"
+      },
+      {
+        "name": "键盘导航（内部）",
+        "signature": "原生button keydown，固定horizontal自动激活",
+        "notes": "Left/Right循环启用项、Home/End到首尾，聚焦后pick；忽略defaultPrevented及alt/ctrl/meta组合，不单独忽略shift。不处理Up/Down/Tab；空或全禁用无操作。"
+      }
+    ],
+    "prohibited": [
+      "不虚构Tabs.Item、items prop、activeKey、orientation、keepAlive、closable或renderPanel API。",
+      "不使用重复/不稳定value、对象value或交互元素嵌套在tab按钮中。",
+      "不覆盖hidden来显示所有panel，不把当前未选面板内容当作已挂载保活。",
+      "不将onChange当作(event)处理；不要假定点击当前tab不会重复通知或删除项会自动回调。"
+    ]
+  },
+  {
+    "platform": "vue-core",
+    "id": "component.button",
+    "requiredContext": [
+      "Vue 3 SFC 编译环境；当前仓库使用 vue 3.5.47 与 @vitejs/plugin-vue 5.2.4",
+      "入口加载 tokens/dist/wineryui.css，并在祖先设置 data-winery-theme=editorial 或 dark-console；组件不会自动加载令牌、切换主题或写存储",
+      "CSS 是全局 .wui-* 配方，不使用 CSS 框架；提供可见动作文字，纯图标按钮必须有 ariaLabel",
+      "示例可独立作为 SFC 编译；若要复现 core-demo-stack/core-demo-row 展示布局，额外加载现有 core-docs.css"
+    ],
+    "imports": [
+      {
+        "path": "components/vue/button.vue",
+        "syntax": "import WuiButton from '../../../../components/vue/button.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "default SFC"
+      },
+      {
+        "path": "tokens/dist/wineryui.css",
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "kind": "入口样式"
+      },
+      {
+        "path": "showcase/src/core-docs.css",
+        "syntax": "import '../../core-docs.css';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "可选示例布局样式"
+      }
+    ],
+    "stateContract": [
+      "按钮不维护业务值；状态和网络副作用属于调用方。",
+      "默认 type=button 不隐式提交；只有显式 submit 或 reset 使用原生表单行为。",
+      "Tab/Enter/Space 来自原生按钮；disabled 排除原生激活。busy 并非 disabled，异步业务应由调用方同步锁定重复提交并在失败后恢复。",
+      "hover 前景/背景即时反色，CSS transition:none；不是旧文档所述 200ms 渐变。"
+    ],
+    "composition": [
+      "置于原生 form 内，提交处理放在 form @submit.prevent；参考 ButtonForm.vue，普通按钮与提交按钮职责分开。",
+      "可放入 Modal 的 #footer；确认按钮由外层业务改变 Modal.open，而不是期待 Modal 自动保存。",
+      "图标内容可配文字或 ariaLabel，但没有专用 icon/loading 插槽。"
+    ],
+    "events": [
+      {
+        "name": "click",
+        "signature": "(event: MouseEvent) => void",
+        "notes": "组件 emit 的原生 click 事件；浏览器也可能提供 MouseEvent 子类 PointerEvent。仅 disabled=false 时发出。处理函数同步执行一次，不内建 debounce/async 等待或业务重试。"
+      },
+      {
+        "name": "未声明原生事件，例如 keydown/focus/blur",
+        "signature": "相应原生 Event",
+        "notes": "$attrs 绑定到 button；不能将 Button @click 与外层 form @submit 混为同一个事件。"
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "scope": "无 slot props",
+        "notes": "渲染为按钮内容。禁止嵌入另一按钮、链接或输入控件等交互后代。"
+      }
+    ],
+    "prohibited": [
+      "虚构从 wineryui npm 包导入或虚构 loading、size、as、href props",
+      "只加禁用类却仍允许原生按钮点击",
+      "为主题切换给全局所有元素增加 transition，覆盖配方反馈或造成反色中间态低对比",
+      "以示例点击计数证明真实发布、保存或远端请求已执行"
+    ]
+  },
+  {
+    "platform": "vue-core",
+    "id": "component.text-field",
+    "requiredContext": [
+      "Vue 3.5的 useId；当前仓库 vue 3.5.47。标签关联ID必须唯一，显式id优先。",
+      "入口加载 tokens/dist/wineryui.css 并设置有效 data-winery-theme；TextField只自动引入自己的CSS。",
+      "调用方决定 value、校验时机与 error；缺省组件不拥有输入业务值。",
+      "复制现有SFC只需调整真实相对路径；示例布局类在 showcase/src/core-docs.css，不是组件本体内置布局。"
+    ],
+    "imports": [
+      {
+        "path": "components/vue/text-field.vue",
+        "syntax": "import WuiTextField from '../../../../components/vue/text-field.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "default SFC"
+      },
+      {
+        "path": "tokens/dist/wineryui.css",
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "kind": "入口样式"
+      },
+      {
+        "path": "components/vue/button.vue",
+        "syntax": "import WuiButton from '../../../../components/vue/button.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "仅校验示例依赖"
+      }
+    ],
+    "stateContract": [
+      "内部只维护focused，不维护输入业务value；Vue父层v-model默认协议不适用。",
+      "每次渲染重新合并useAttrs的aria-describedby，避免attrs变更但computed不更新；切换error/hint时描述关系同步。",
+      "required只启用原生约束；TextFieldValidation.vue使用form novalidate和调用方computed error演示自定义检查，不应推断所有表单均已校验。",
+      "readonly保留选择和聚焦，disabled禁止原生编辑且不参与有效约束；不把二者当作等价的灰色视觉态。",
+      "错误输入仍保留独立的focus-visible轮廓；不要用颜色变化替代焦点标记。"
+    ],
+    "composition": [
+      "可放入Modal默认插槽；ID由每个实例独立生成，参考ModalForm.vue。",
+      "将验证结果转成error字符串；同时保留公开标签，不以placeholder替代名称。",
+      "如需改变整个字段宽度或外层间距，用调用方wrapper或作用域选择器；传class只落在input，不能假设它替换wrapper。"
+    ],
+    "events": [
+      {
+        "name": "input",
+        "signature": "(event: Event | InputEvent) => void",
+        "notes": "不是组件emit；通过$attrs直接监听原生input，读取event.target.value字符串。"
+      },
+      {
+        "name": "focus",
+        "signature": "(event: FocusEvent) => void",
+        "notes": "组件更新focused=true后重新emit同一个原生事件。"
+      },
+      {
+        "name": "blur",
+        "signature": "(event: FocusEvent) => void",
+        "notes": "组件更新focused=false后重新emit同一个原生事件。"
+      },
+      {
+        "name": "change/keydown等未声明事件",
+        "signature": "相应原生Event",
+        "notes": "透传到input；不是接收字符串值的自定义change API。"
+      }
+    ],
+    "slots": [],
+    "prohibited": [
+      "虚构v-model、modelValue、@update:modelValue或自动校验能力",
+      "将@input当成直接字符串参数，或把class/style当成wrapper透传",
+      "写死重复id、覆盖关联描述、移除focus-visible",
+      "修改视觉错误类但不提供error/aria-invalid/错误文本",
+      "把未定义caption令牌或未验证的小尺寸类当作完整适配能力"
+    ]
+  },
+  {
+    "platform": "vue-core",
+    "id": "component.switch",
+    "requiredContext": [
+      "Vue SFC环境，当前vue 3.5.47；浏览器需具备queueMicrotask、原生form/reset和Document事件监听。",
+      "入口加载tokens并设置有效主题；组件内部自动引入switch.css，不依赖Motion。",
+      "提供label或经$attrs传入input的aria-label/aria-labelledby，保持可访问名称。",
+      "外部form关联通过真实form='id'；校验reset结果需等待原生默认动作、microtask及Vue提交，不能只在form.reset()返回时读取DOM。"
+    ],
+    "imports": [
+      {
+        "path": "components/vue/switch.vue",
+        "syntax": "import WuiSwitch from '../../../../components/vue/switch.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "default SFC"
+      },
+      {
+        "path": "tokens/dist/wineryui.css",
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "kind": "入口样式"
+      }
+    ],
+    "stateContract": [
+      "优先级：modelValue !== undefined → modelValue；否则checked !== undefined → checked；否则inner（初始为!!defaultChecked）。不要传null或字符串伪装布尔值。",
+      "原生change非禁用时：读取event.target.checked；非受控提交inner；emit布尔update:modelValue；emit原生change；最后将DOM checked置为isOn。受控父级未接受新值时，视觉仍保持父级值。",
+      "disabled分支恢复DOM checked为isOn后返回，不发送这两个事件；原生禁用还阻止用户激活。",
+      "mounted捕获该input，并在ownerDocument捕获阶段监听reset；先比较element.form与event.target，再在microtask中重查存活、取消状态、input身份及最新form归属。",
+      "未取消且归属正确的reset：非受控inner恢复挂载initialChecked；受控保留最新父级props；DOM checked置为isOn，不发出change或update:modelValue。",
+      "任意reset监听器调用preventDefault时保留当前状态；外部form属性和运行期form-owner变化按当前element.form判断；无关form的reset无效。",
+      "卸载解除监听并使排队microtask失效。defaultChecked后续变化不是重新初始化机制，动态切换受控模式不应作为常规业务协议。",
+      "位置由原生:checked + CSS translateX(20px)驱动。轨道与旋钮即时换色，只有位置反馈过渡；减少动态CSS取消过渡。"
+    ],
+    "composition": [
+      "v-model用于直接提交boolean，参考SwitchControlled.vue；不要将其参数写成event.target.checked。",
+      "checked模式需@change或@update:modelValue显式更新父级；非受控使用defaultChecked并可同步记录change快照。",
+      "可位于原生form内或通过form属性关联外部表单；reset不属于示例业务统计事件。",
+      "input/track必须保持CSS相邻结构，不能用额外包装切断:checked + .wui-switch__track。"
+    ],
+    "events": [
+      {
+        "name": "update:modelValue",
+        "signature": "(next: boolean) => void",
+        "notes": "非disabled的原生change先发出该布尔通知；即使使用checked或非受控模式也会发出。不是Event。"
+      },
+      {
+        "name": "change",
+        "signature": "(event: Event) => void",
+        "notes": "随后emit同一原生change事件；在回调同步读取event.target.checked可得拟提交布尔值。处理尾部会将DOM checked重新设为权威isOn，延迟读取原Event.target不保证仍是拟提交值。"
+      },
+      {
+        "name": "reset",
+        "signature": "不发出组件reset/change/update:modelValue事件",
+        "notes": "内部仅监听ownerDocument上的原生form reset以校正状态；调用方若需要业务反馈应自己监听form，不制造change来假装用户操作。"
+      }
+    ],
+    "slots": [],
+    "prohibited": [
+      "颠倒modelValue和checked优先级",
+      "把Boolean更新通知当原生Event，或异步读取被归一化后的Event.target作为用户拟提交值",
+      "监听defaultChecked变化重置当前值或把新defaultChecked写成reset目标",
+      "取消reset后仍更新状态，或reset时人工emit change/update:modelValue",
+      "改写共享Switch以满足调用方示例；本契约只描述现有实现",
+      "以视觉轨道点击模拟替换可聚焦checkbox语义"
+    ]
+  },
+  {
+    "platform": "vue-core",
+    "id": "component.modal",
+    "requiredContext": [
+      "Vue 3.5 useId/nextTick及浏览器Document、getComputedStyle和focus能力。",
+      "入口加载tokens和有效主题，组件自动引入modal.css；避免放在transform/overflow形成裁剪或固定定位包含块的祖先内，因为没有Teleport。",
+      "父级拥有open并响应@dismiss；触发按钮应仍在DOM且可用，以便条件性恢复焦点。",
+      "交互式底部操作用#footer插槽，不把ReactNode/VNode对象传给footer prop。"
+    ],
+    "imports": [
+      {
+        "path": "components/vue/modal.vue",
+        "syntax": "import WuiModal from '../../../../components/vue/modal.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "default SFC"
+      },
+      {
+        "path": "components/vue/button.vue",
+        "syntax": "import WuiButton from '../../../../components/vue/button.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "现有触发器/底部操作示例依赖"
+      },
+      {
+        "path": "components/vue/text-field.vue",
+        "syntax": "import WuiTextField from '../../../../components/vue/text-field.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "仅ModalForm示例依赖"
+      },
+      {
+        "path": "tokens/dist/wineryui.css",
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "kind": "入口样式"
+      }
+    ],
+    "stateContract": [
+      "open监听immediate=true、flush='post'；打开时保存document.activeElement，并在nextTick确认仍打开且dialog已连接后进入焦点。排队打开后立即关闭不会继续抢焦点。",
+      "可聚焦候选过滤disabled、hidden/inert/aria-hidden祖先、CSS display/visibility以及负tabindex；无可用后代则聚焦dialog本身。",
+      "键盘与focusin仅由DOM顺序最后一个[data-wui-modal-open=true]处理；Escape尊重defaultPrevented，随后preventDefault/stopPropagation并emit dismiss。",
+      "Tab/Shift+Tab在候选端点循环；尝试将焦点移到外部会被当前顶层dialog收回。",
+      "关闭/卸载移除监听；仅在当前焦点仍在dialog或body、原触发器仍连接且可用时恢复原焦点，不承诺已移除触发器的恢复。",
+      "默认不会Teleport、锁body滚动或给背景设置inert。DOM顶层判断不是完整的业务模态栈管理。",
+      "正文即时可读：CSS里有未绑定的fade/rise keyframes，但当前Vue模板/基础规则未启动它们；不要宣称默认存在fade+rise入场。"
+    ],
+    "composition": [
+      "将Button、TextField等放入真实default/#footer插槽，并在父级处理确认/取消状态。",
+      "避免把弹窗嵌入正在transform或裁剪的预览容器；需要Portal/Teleport时应另立适配任务，不能声称现有组件已有能力。",
+      "无footer时仍有内置关闭按钮与Escape；对高风险业务可在调用方审核关闭策略，但不能传不存在的maskClosable/closable props假装已约束。"
+    ],
+    "events": [
+      {
+        "name": "dismiss",
+        "signature": "() => void",
+        "notes": "没有Event/boolean参数。Escape、外层遮罩click、内置关闭按钮请求关闭；内部dialog click.stop不触发遮罩dismiss。事件本身不改open、不保存数据。"
+      },
+      {
+        "name": "$attrs原生监听器",
+        "signature": "对应原生Event",
+        "notes": "目标为外层遮罩；不要拿它们替代无参@dismiss，或假定监听器作用于内部dialog。"
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "scope": "无slot props",
+        "notes": "正文；存在该slot时渲染.wui-modal__body。"
+      },
+      {
+        "name": "footer",
+        "scope": "无slot props",
+        "notes": "用<template #footer>提供按钮/控件；仅在footer prop为假时渲染。ModalConfirm.vue和ModalForm.vue为真实用法。"
+      }
+    ],
+    "prohibited": [
+      "把footer ReactNode/VNode当作Vue交互内容传递，或在truthy footer prop存在时期待#footer同时显示",
+      "@dismiss处理器读取event.target或把它当布尔更新",
+      "声称组件自动保存/关闭、自动Teleport/锁滚动/背景inert",
+      "只改视觉display而不改变open，留下活跃焦点监听",
+      "将外层$attrs的role/aria当成内部dialog公共接口并造成双重dialog语义"
+    ]
+  },
+  {
+    "platform": "vue-core",
+    "id": "component.tabs",
+    "requiredContext": [
+      "Vue 3.5 useId，当前vue 3.5.47；tabs各项value应为唯一string/number，同类型同值不得重复。",
+      "入口加载tokens并设置有效主题；组件自动引入tabs.css。",
+      "现有实现没有任何<slot>。tabs[].panel是插值文本数据，不是Vue面板插槽；提供复杂内容需先设计扩展，而非生成不存在的slot用法。",
+      "每个tablist提供适当aria-label或aria-labelledby；未传入则名称为'标签页'。"
+    ],
+    "imports": [
+      {
+        "path": "components/vue/tabs.vue",
+        "syntax": "import WuiTabs from '../../../../components/vue/tabs.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "default SFC"
+      },
+      {
+        "path": "components/vue/button.vue",
+        "syntax": "import WuiButton from '../../../../components/vue/button.vue';",
+        "relativeTo": "showcase/src/vue/examples",
+        "kind": "仅TabsControlled外部切换按钮"
+      },
+      {
+        "path": "tokens/dist/wineryui.css",
+        "syntax": "import '../../tokens/dist/wineryui.css';",
+        "relativeTo": "showcase/src",
+        "kind": "入口样式"
+      }
+    ],
+    "stateContract": [
+      "不存在default/#panel/scoped panel slot。真正面板用法见TabsBasic.vue：给tabs数组每项提供panel字符串；模板{{ tab === current ? tab.panel : '' }}只做文本插值。",
+      "受控时current由value对应的未禁用项决定；未匹配/已禁用的受控value导致无选中项，键盘入口entry仍为首个可用项，不强行替父级改value。",
+      "非受控时inner初始化defaultValue或首项；请求项消失/禁用时current派生回退到首个可用项，但不会写回inner，因此原项重新可用可能再次匹配。",
+      "value的非undefined更新会同步inner；pick在受控模式也更新inner，但显示仍由父级value决定。不应依赖动态切换受控模式的隐含残留状态。",
+      "tab按钮只有entry的tabindex=0，其余=-1；全禁用时无可用入口，空数组不会产生tab/panel。",
+      "ArrowRight/ArrowLeft循环可用项并聚焦/选择；Home/End到首尾可用项。忽略defaultPrevented、Alt/Ctrl/Meta组合键、禁用当前项及无可用项；保持水平aria-orientation。",
+      "有panel字段的每项拥有独立稳定ID，类型+编码后的value用于关联。非当前panel保留容器但hidden=true、tabindex=-1且内容插值为空；不等于保留复杂组件内部状态。"
+    ],
+    "composition": [
+      "外部按钮可更新同一个value ref，参考TabsControlled.vue；@change(nextValue)直接接收值。",
+      "需要复杂可交互面板时不要把VNode/HTML字符串放panel；当前只支持文本。新增真实插槽能力属于另一个产品扩展，不在本契约中伪造。",
+      "组件可被外部区域命名；aria-labelledby应指向真实存在的标题ID。",
+      "不要给同一组件生成重复value或同时在外部再造一套不一致的ARIA关联。"
+    ],
+    "events": [
+      {
+        "name": "change",
+        "signature": "(value: string | number) => void",
+        "notes": "pick更新inner后emit所选项value；不是MouseEvent/KeyboardEvent。可用项点击或Arrow/Home/End选择时触发；即使选中同值也不内建去重。disabled项直接返回。"
+      },
+      {
+        "name": "$attrs未声明监听器",
+        "signature": "相应原生Event",
+        "notes": "目标外层div，可能观察冒泡；不能据此虚构每项onSelect API。"
+      }
+    ],
+    "slots": [],
+    "prohibited": [
+      "生成<template #panel>、scoped panel slot、Vue VNode panel或未经支持的HTML注入",
+      "将@change参数当作DOM事件，使用event.target.value",
+      "用CSS隐藏禁用项却仍把它们纳入自造键盘焦点顺序",
+      "只加vertical CSS类就宣称上下箭头及垂直ARIA已支持",
+      "把defaultValue当作每次render都生效的受控值或为重复value承诺唯一ID"
+    ]
+  },
+  {
+    "platform": "effects",
+    "id": "effects-link-underline",
+    "requiredContext": [
+      "加载 tokens/dist/wineryui.css 与 components/css/link.css；根 data-winery-theme 为 editorial 或 dark-console。",
+      "链接必须有真实 href 和可访问名称；示例 #micro 依赖目标存在。"
+    ],
+    "imports": [
+      {
+        "path": "tokens/dist/wineryui.css",
+        "syntax": "import \"../../tokens/dist/wineryui.css\";",
+        "relativeTo": "showcase/src"
+      },
+      {
+        "path": "components/css/link.css",
+        "syntax": "import \"../../components/css/link.css\";",
+        "relativeTo": "showcase/src"
+      },
+      {
+        "path": "showcase/src/Motion.jsx",
+        "syntax": "import { LinkUnderlineExample } from \"./Motion.jsx\";",
+        "relativeTo": "showcase/src"
+      }
+    ],
+    "stateContract": [
+      "::after 默认 scaleX(0)、transform-origin:right；hover 或 focus-visible 时 scaleX(1)。",
+      "离开 hover/焦点即按同一 token 回退；无持久状态、计时器或消息副作用。"
+    ],
+    "composition": [
+      "保留 position:relative 的 .wui-link 及 ::after，不让其他组件复用该伪元素。",
+      "Motion 页按 micro-link-underline id 调用 LinkUnderlineExample。"
+    ],
+    "events": [
+      {
+        "name": ":hover / :focus-visible",
+        "signature": "CSS pseudo-class",
+        "notes": "无自定义 JS 事件，原生 anchor 导航不被此 CSS 拦截。"
+      }
+    ],
+    "prohibited": [
+      "不要写全主题固定500ms。",
+      "不要删除 focus-visible / reduced-motion 规则。",
+      "本契约不是 components/react/link.jsx 的完整原生透传/API 契约。"
+    ]
+  }
+]

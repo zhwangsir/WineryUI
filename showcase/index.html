@@ -5,43 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <title>WineryUI Showcase</title>
-    <meta name="description" content="WineryUI - 企业级组件库，25个组件，支持React/Vue/Flutter/Vanilla四种框架">
-  <meta property="og:title" content="WineryUI - index">
-  <meta property="og:description" content="WineryUI - 企业级组件库，25个组件，支持React/Vue/Flutter/Vanilla四种框架">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="http://127.0.0.1:5199/index.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WineryUI - index">
-  <meta name="twitter:description" content="WineryUI - 企业级组件库，25个组件，支持React/Vue/Flutter/Vanilla四种框架">
-  <link rel="canonical" href="http://127.0.0.1:5199/index.html">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "WineryUI",
-  "description": "企业级组件库，25个组件，支持React/Vue/Flutter/Vanilla四种框架",
-  "url": "http://127.0.0.1:5199/index.html"
-}
-</script>
-</head>
+    <title>WineryUI — 组件与界面手册</title>
+    <meta name="description" content="以编辑排版、共享设计令牌与可访问交互构成的自研组件库。探索核心组件的真实状态与使用示例。" />
+  </head>
   <body>
     <a href="#main" class="skip-link">跳到主内容</a>
     <div id="root"></div>
-    <div id="vue-root"></div>
-    <p style="margin-top: 48px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;">
-      <a href="/vanilla.html">Vanilla 版 →</a>
-      <a href="/docs.html" style="margin-left: 16px;">组件文档 →</a>
-      <a href="/theme.html" style="margin-left: 16px;">主题定制器 →</a>
-      <a href="/motion.html" style="margin-left: 16px;">动效库 →</a>
-      <a href="/ecosystem.html" style="margin-left: 16px;">多生态 →</a>
-    </p>
     <script type="module" src="/src/main.jsx"></script>
-    <script type="module" src="/src/main-vue.js"></script>
-    <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js');
-      }
+      <script>
+      // 兜底：入口脚本或样式没加载成功时 #root 会一直是空的，给一句明确提示，而不是留一片空白。
+      setTimeout(function () {
+        var root = document.getElementById("root") || document.getElementById("vue-root");
+        if (!root || root.childElementCount > 0) return;
+        var note = document.createElement("p");
+        note.setAttribute("role", "alert");
+        note.style.cssText = "margin:48px auto;max-width:560px;padding:16px 20px;border:1px solid var(--winery-border, #d9d2cf);border-radius:var(--winery-radius-card, 8px);font-size:var(--winery-text-body-size, 14px);line-height:var(--winery-text-body-line-height, 1.6);color:var(--winery-bg, #2b2523);background:var(--winery-surface, #faf7f6)";
+        note.textContent = "页面资源未能加载（脚本或样式缺失）。请确认已执行 npm run build 后刷新；仍有问题请查看浏览器控制台。";
+        root.parentNode.insertBefore(note, root.nextSibling); // 不放进 #root，避免影响框架挂载
+      }, 4000);
     </script>
-  </body>
+</body>
 </html>

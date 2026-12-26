@@ -1,0 +1,34 @@
+/* WineryUI · Statistic — 统计数值：标题 + 前缀 + 值 + 后缀。对标 antd Statistic。 */
+.wui-statistic {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-statistic__title {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-secondary);
+}
+
+.wui-statistic__content {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-statistic__prefix,
+.wui-statistic__suffix {
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text-secondary);
+}
+
+.wui-statistic__value {
+  font-size: var(--winery-text-display-size);
+  font-weight: var(--winery-text-heading-weight);
+  color: var(--winery-text);
+  font-family: var(--winery-font-display);
+}
+
+.wui-statistic--loading .wui-statistic__value {
+  opacity: 0.5;
+}

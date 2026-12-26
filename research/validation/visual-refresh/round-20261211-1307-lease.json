@@ -1,0 +1,16 @@
+{
+  "registeredAt": "2026-12-11T13:08:49+08:00",
+  "round": "2026-12-11 13:07",
+  "status": "ACTIVE",
+  "owner": "main-browser-verification",
+  "recordOwner": "repository-handoff-recorder",
+  "scope": "仅Main一次受支持页面观察；记录方和原成员不操作浏览器，不测试构建或改变页面输入",
+  "browserExclusiveTo": "Main",
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "engineeringCandidate": null,
+  "releaseBefore": "2026-12-11T13:37:00+08:00",
+  "failureBoundary": "无有据恢复条件停止，不启动MCP、不旁路或重启浏览器/服务。",
+  "fallbackBoundary": "观察交回后再定唯一有价值项；不得机械重复主题/TextField/首页Tabs/hash/复制/Escape/404。无安全项尽早收口。"
+}

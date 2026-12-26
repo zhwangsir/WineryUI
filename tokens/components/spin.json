@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "component": "Spin",
+    "source": "components/css/spin.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-layout-base-unit",
+    "--winery-surface",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-secondary"
+  ]
+}

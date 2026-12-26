@@ -53,11 +53,11 @@
 }
 
 .wui-tooltip--primary {
-  background-color: var(--winery-primary);
-  color: var(--winery-text-inverse);
+  background-color: var(--winery-accent);
+  color: var(--winery-accent-contrast);
 }
 
 .wui-tooltip--secondary {
   background-color: var(--winery-text-secondary);
-  color: var(--winery-text-inverse);
+  color: var(--winery-accent-contrast);
 }

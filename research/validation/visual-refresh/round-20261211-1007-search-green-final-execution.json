@@ -1,0 +1,22 @@
+{
+  "stage": "search-green-final",
+  "startedAt": "2026-12-11T10:20:58+08:00",
+  "completedAt": "2026-12-11T10:21:54+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "--maxWorkers",
+    "1",
+    "/Volumes/NAS/WineryUI/tests/core-docs.test.jsx"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 56.07,
+  "sourceSha": "1d5ce7b2e9849ad303aae5ac0764e2beae4e5c6b86a2518ee66357b29259da32",
+  "testSha": "ffc268d49103323d91bd164189bf866ddf06c9c14e87116a547d1fc7e5aea124",
+  "sourceUnchanged": true,
+  "testUnchanged": true,
+  "reactActWarnings": 0,
+  "note": "只修正两处真实focus的测试act边界，非产品缺陷，不重复运行源构建"
+}

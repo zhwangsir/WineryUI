@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "component": "Divider",
+    "source": "components/css/divider.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-border",
+    "--winery-layout-section-gap"
+  ]
+}

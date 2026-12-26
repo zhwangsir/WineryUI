@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "slug": "cool-blue",
+    "name": "冷蓝灰",
+    "nameEn": "Cool Blue",
+    "version": "0.3.0",
+    "theme": "light",
+    "basedOn": "冷蓝灰色调，科技蓝强调，现代感",
+    "description": "现代科技：冷蓝灰背景，蓝色强调，适合SaaS、开发工具、数据产品。",
+    "vibe": [
+      "现代",
+      "科技",
+      "专业",
+      "清晰",
+      "高效"
+    ]
+  },
+  "semantic": {
+    "color": {
+      "bg": "#f0f4f8",
+      "surface": "#e8eef4",
+      "surface-alt": "#dce4ec",
+      "border": "rgba(40,80,140,0.15)",
+      "border-strong": "rgba(40,80,140,0.45)",
+      "text": "#1a2a3a",
+      "text-secondary": "#3d5a7a",
+      "text-muted": "rgba(26,42,58,0.50)",
+      "accent": "#2c5f8a",
+      "accent-contrast": "#f0f4f8",
+      "focus": "#2c5f8a",
+      "danger": "#c0392b",
+      "success": "#4a8c6f",
+      "warning": "#c8961e"
+    },
+    "typography": {
+      "font-display": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "font-body": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "display": {
+        "family": "sans-serif",
+        "weight": 650,
+        "size": "52px",
+        "lineHeight": 1.12,
+        "tracking": "-0.035em"
+      },
+      "heading-lg": {
+        "family": "sans-serif",
+        "weight": 650,
+        "size": "32px",
+        "lineHeight": 1.25,
+        "tracking": "-0.025em"
+      },
+      "heading": {
+        "family": "sans-serif",
+        "weight": 600,
+        "size": "24px",
+        "lineHeight": 1.35,
+        "tracking": "-0.02em"
+      },
+      "subheading": {
+        "family": "sans-serif",
+        "weight": 600,
+        "size": "20px",
+        "lineHeight": 1.4,
+        "tracking": "-0.01em"
+      },
+      "body-lg": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "16px",
+        "lineHeight": 1.5,
+        "tracking": "0"
+      },
+      "body": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "15px",
+        "lineHeight": 1.6,
+        "tracking": "0"
+      },
+      "label": {
+        "family": "sans-serif",
+        "weight": 600,
+        "size": "12px",
+        "lineHeight": 1.5,
+        "tracking": "0.02em"
+      },
+      "caption": {
+        "family": "sans-serif",
+        "weight": 400,
+        "size": "12px",
+        "lineHeight": 1.5,
+        "tracking": "0"
+      }
+    },
+    "spacing": {
+      "base-unit": "{spacing.2}",
+      "page-max-width": "1280px",
+      "section-gap": "64px",
+      "card-padding": "24px",
+      "element-gap": "{spacing.2}",
+      "density-scale": "{density.scale.default}",
+      "density-control-height": "{density.control-height.default}",
+      "density-row-height": "{density.row-height.default}",
+      "density-card-padding": "{density.card-padding.default}"
+    },
+    "radius": {
+      "card": "12px",
+      "control": "8px",
+      "input": "8px",
+      "image": "10px",
+      "nested": "{radius.nested}",
+      "nested-card": "{radius.nested-card}"
+    },
+    "shadow": {
+      "none": "none",
+      "hairline": "{shadow.hairline}",
+      "card": "0 4px 20px rgba(40,80,140,0.06)",
+      "overlay": "0 24px 72px rgba(20,40,80,0.14)"
+    },
+    "motion": {
+      "feedback": {
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.out}"
+      },
+      "navigation": {
+        "duration": "{motion.duration.normal}",
+        "easing": "{motion.easing.standard}"
+      },
+      "surface": {
+        "duration": "{motion.duration.slow}",
+        "easing": "{motion.easing.emphasized}"
+      },
+      "status": {
+        "duration": "{motion.duration.fast}",
+        "easing": "{motion.easing.out}"
+      },
+      "underline": {
+        "duration": "{motion.duration.deliberate}",
+        "easing": "{motion.easing.emphasized}"
+      },
+      "media": {
+        "duration": "{motion.duration.linger}",
+        "easing": "{motion.easing.emphasized}"
+      }
+    }
+  },
+  "components": {
+    "button": "科技蓝主操作与灰蓝描边次操作，8px radius-control，最小44px操作高度。",
+    "link": "文字链接：蓝色下划线hover展开。",
+    "card": "卡片：蓝灰表面，1px冷色边线，清晰阴影。",
+    "section-label": "栏目标签：12px全大写0.2em字距、灰蓝色，前置蓝色横线。",
+    "pull-quote": "引文：28–36px衬线斜体、左侧2px蓝色竖线。",
+    "text-field": "全边框输入面，radius-input，16px输入文字，蓝色焦点。",
+    "switch": "44×26px胶囊轨道与18px旋钮，蓝色激活态。",
+    "modal": "12px内容面板、冷色边框与overlay阴影。",
+    "tabs": "蓝灰表面分段容器、独立选中面与蓝色下划线。"
+  },
+  "rules": {
+    "do": [
+      "蓝色只强调操作、焦点和选中",
+      "蓝灰表面保持专业感",
+      "深蓝文字保持可读性",
+      "清晰阴影增加层次"
+    ],
+    "dont": [
+      "不使用暖色或琥珀色强调",
+      "不引入米色或棕色背景",
+      "不使用装饰性渐变"
+    ]
+  }
+}

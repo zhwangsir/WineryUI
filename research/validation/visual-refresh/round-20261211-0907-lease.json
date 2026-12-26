@@ -1,0 +1,39 @@
+{
+  "registeredAt": "2026-12-11T09:15:11+08:00",
+  "trigger": "同一定时任务09:07轮",
+  "releaseBefore": "2026-12-11T09:37:00+08:00",
+  "status": "ACTIVE",
+  "owner": "main-browser-verification",
+  "recordOwner": "repository-handoff-recorder",
+  "sourceWritesAllowed": false,
+  "buildsAllowed": false,
+  "dependencyChangesAllowed": false,
+  "browserByRecorderAllowed": false,
+  "sourceFingerprintBaseline": "round-20261211-0837-fingerprints.json",
+  "baselineSourcesMatched": 286,
+  "drift": [],
+  "priorMembers": "原成员已收口，当前无运行中子任务；未新建或唤醒团队",
+  "processMetadata": [
+    {
+      "pid": 91333,
+      "ppid": 1,
+      "executable": "npm run preview",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91355,
+      "ppid": 91333,
+      "executable": "node",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91356,
+      "ppid": 91355,
+      "executable": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "cwd": "/Volumes/NAS/WineryUI"
+    }
+  ],
+  "scope": "Main独占一次受支持当前页面观察；Main独立只读基线/HTTP；记录方仅维护接力及限定搜索/清空/Escape/导航只读审查",
+  "stopRule": "同类观察前超时且无新恢复依据立即停止；真实反例确证与协商前不写源码、不构建、不追加测试",
+  "mcp": "独立安装分支停止于步骤2，不等同browser binding失败；不重试、不猜配置、不替代控制链"
+}

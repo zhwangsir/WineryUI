@@ -1,17 +1,55 @@
-
-/* Additional card.css polish */
-.wui-hairline-card--large {
+/* WineryUI · Card — Product Studio。随 token CSS 使用。 */
+.wui-card {
+  background: var(--winery-surface);
+  border-radius: var(--winery-radius-card);
+  overflow: hidden;
+}
+.wui-card--bordered { border: 1px solid var(--winery-border); }
+.wui-card--hoverable {
+  box-shadow: var(--winery-shadow-card);
+  transition: box-shadow var(--winery-motion-surface-duration) var(--winery-motion-surface-easing),
+              transform var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+.wui-card--hoverable:hover {
+  box-shadow: var(--winery-shadow-overlay);
+  transform: translateY(-2px);
+}
+.wui-card__header {
+  padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
+  border-bottom: 1px solid var(--winery-border);
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+  color: var(--winery-text);
+}
+.wui-card__title {
+  line-height: var(--winery-text-subheading-line-height);
+}
+.wui-card__description {
+  margin-top: calc(var(--winery-layout-base-unit) * 0.5);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-body-weight);
+  color: var(--winery-text-muted);
+}
+.wui-card__body {
   padding: calc(var(--winery-layout-base-unit) * 3);
 }
-
-.wui-hairline-card--small {
-  padding: calc(var(--winery-layout-base-unit) * 1);
+.wui-card__meta {
+  padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
+  border-top: 1px solid var(--winery-border);
 }
-
-.wui-hairline-card--elevated {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+.wui-card__meta-title {
+  font-size: var(--winery-text-body-size);
+  font-weight: var(--winery-text-body-weight);
+  color: var(--winery-text);
 }
-
-.wui-hairline-card--bordered {
-  border: 1px solid var(--winery-border);
+.wui-card__meta-description {
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-muted);
+  margin-top: calc(var(--winery-layout-base-unit) * 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wui-card--hoverable { transition: none; }
+  .wui-card--hoverable:hover { transform: none; }
 }

@@ -1,0 +1,16 @@
+{
+  "registeredAt": "2026-12-11T12:38:46+08:00",
+  "round": "2026-12-11 12:37",
+  "status": "ACTIVE",
+  "owner": "main-browser-verification",
+  "recordOwner": "repository-handoff-recorder",
+  "scope": "仅Main一次有界受支持页面观察；记录方及原成员不操作浏览器，不测试、构建或改变页面输入",
+  "browserExclusiveTo": "Main",
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "engineeringCandidate": null,
+  "releaseBefore": "2026-12-11T13:07:00+08:00",
+  "failureBoundary": "无有据恢复条件即停止，不以MCP/私有链/桌面或重启服务旁路。",
+  "fallbackBoundary": "交回后只读判断唯一未闭环可证新项；排除1207 TextField、1137首页Tabs与hash/复制/Escape/404等旧项，无安全反例短阻塞收口。"
+}

@@ -1,0 +1,20 @@
+{
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "source_sha256_final": {
+    "components/react/switch.jsx": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+    "components/vue/switch.vue": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+    "tests/core-controls.test.jsx": "e9ac61d4a209d6fd23d073c4bdfec8510c7b8a047f01078a527bfb398f4a1514"
+  },
+  "final_sources_match_tested_sources": true,
+  "phase_exit_codes": {
+    "tracer-red": 1,
+    "tracer-green": 0,
+    "reset-boundaries-green": 1,
+    "reset-boundaries-verified": 0,
+    "targeted-final": 0
+  },
+  "all_run_sources_unchanged_during_execution": true,
+  "diff_check_exit_code": 0,
+  "diff_check_stdout": "",
+  "diff_check_stderr": ""
+}

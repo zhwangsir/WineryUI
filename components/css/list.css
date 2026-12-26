@@ -1,0 +1,153 @@
+/* WineryUI · List — 列表：数据项 + Meta + 操作区 + 加载/空态。对标 antd List。 */
+.wui-list {
+  font-family: var(--winery-font-body);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+}
+
+.wui-list__body {
+  min-width: 0;
+}
+
+.wui-list__header,
+.wui-list__footer {
+  padding: calc(var(--winery-layout-base-unit) * 2) 0;
+}
+
+.wui-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wui-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  padding: calc(var(--winery-layout-base-unit) * 2) 0;
+}
+
+.wui-list--split .wui-list__item {
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.wui-list--split .wui-list__item:last-child {
+  border-bottom: none;
+}
+
+.wui-list--bordered {
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  padding: 0 calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-list--small .wui-list__item {
+  padding: calc(var(--winery-layout-base-unit) * 1.5) 0;
+}
+
+.wui-list--large .wui-list__item {
+  padding: calc(var(--winery-layout-base-unit) * 3) 0;
+}
+
+.wui-list--vertical .wui-list__item {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Item Meta */
+.wui-list__item-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-list__item-meta-avatar {
+  flex-shrink: 0;
+}
+
+.wui-list__item-meta-content {
+  min-width: 0;
+}
+
+.wui-list__item-meta-title {
+  font-weight: var(--winery-text-label-weight);
+  color: var(--winery-text);
+}
+
+.wui-list__item-meta-description {
+  color: var(--winery-text-secondary);
+  font-size: var(--winery-text-caption-size);
+}
+
+/* Item content / extra / action */
+.wui-list__item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.wui-list__item-extra {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.wui-list__item-action {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  flex-shrink: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wui-list__item-action-item {
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+}
+
+.wui-list__item-action-item:hover {
+  color: var(--winery-accent);
+}
+
+/* Loading / Empty */
+.wui-list__loading {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  padding: calc(var(--winery-layout-base-unit) * 2) 0;
+}
+
+.wui-list__skeleton {
+  height: calc(var(--winery-layout-base-unit) * 5);
+  background: var(--winery-surface-alt);
+  border-radius: var(--winery-radius-control);
+  animation: wui-list-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes wui-list-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.wui-list__empty {
+  padding: calc(var(--winery-layout-base-unit) * 4) 0;
+  text-align: center;
+  color: var(--winery-text-secondary);
+}
+
+/* Grid mode */
+.wui-list--grid .wui-list__items {
+  display: grid;
+}
+
+.wui-list--grid .wui-list__item {
+  border-bottom: none;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-list__skeleton {
+    animation: none;
+  }
+}

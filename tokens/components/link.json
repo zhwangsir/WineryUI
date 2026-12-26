@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "component": "Link",
+    "source": "components/css/link.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-font-body",
+    "--winery-motion-underline-duration",
+    "--winery-motion-underline-easing",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-label-line-height",
+    "--winery-text-label-size",
+    "--winery-text-label-tracking",
+    "--winery-text-label-weight"
+  ]
+}

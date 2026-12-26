@@ -1,0 +1,84 @@
+{
+  "registeredAt": "2026-12-11T11:14:29+08:00",
+  "owner": "vue-hash-context-validation",
+  "scope": "Vue已接受的百分号编码深链与目录/框架上下文一致性，只有此项",
+  "authority": {
+    "ui": "showcase/src/vue/App.vue:121 明示切换框架对照当前组件",
+    "existingContract": "tests/vue-docs.test.js:137-141 既有原始hash的焦点、当前目录与框架href断言",
+    "acceptedInput": "App.vue:onHashChange对hash执行decodeURIComponent并交已知anchor定位，非新增URL类型"
+  },
+  "reference": {
+    "repositoryContract": {
+      "source": "showcase/src/vue/App.vue:23-26,35-55,92-93,106,113,121; tests/vue-docs.test.js:137-141,427-497",
+      "scope": "已经接受的同一深链目标应驱动一致的当前组件和框架链接，不改变地址或增加新导航"
+    },
+    "locationHash": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Location/hash",
+      "reading": "Main本轮实读对应条款",
+      "scope": "#fragment及无片段为空，链接至URL.hash"
+    },
+    "urlHash": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/hash",
+      "reading": "Main本轮实读对应条款",
+      "scope": "读取hash不进行百分号解码"
+    },
+    "decodeURIComponent": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent",
+      "reading": "Main本轮实读对应条款",
+      "scope": "成功解码结果与非法百分号/UTF8抛URIError；保留既有catch，只复用已有成功解码结果，不重写URL或扩大接受范围"
+    }
+  },
+  "before": {
+    "showcase/src/vue/App.vue": {
+      "sha256": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+      "backup": "research/validation/visual-refresh/round-20261211-1107-before-showcase__src__vue__App.vue.snapshot"
+    },
+    "tests/vue-docs.test.js": {
+      "sha256": "bd98c1ba6daab750915a02d62a3b8058577821c613a15fbbd3b66c0bd3eb8d17",
+      "backup": "research/validation/visual-refresh/round-20261211-1107-before-tests__vue-docs.test.js.snapshot"
+    },
+    "docs/ai/contracts/vue-core.json": {
+      "sha256": "416ba834ae19ea8d311eb1ffd99ddcd45f1e5225ee6ac968cae44c9ccfa382a1",
+      "backup": "research/validation/visual-refresh/round-20261211-1107-before-docs__ai__contracts__vue-core.json.snapshot"
+    },
+    "docs/ai/verification.json": {
+      "sha256": "9e52ffdc13fd366abbad3a20c1af0223de9cb1a25261b5685f36146121d8445b",
+      "backup": "research/validation/visual-refresh/round-20261211-1107-before-docs__ai__verification.json.snapshot"
+    },
+    "research/validation/results.json": {
+      "sha256": "bfbca87a81eaabf8e782f52b73756a622af240fb1a8e5bc1d6c6c59f1ed193ee",
+      "backup": "research/validation/visual-refresh/round-20261211-1107-before-research__validation__results.json.snapshot"
+    }
+  },
+  "traces": [
+    {
+      "number": 1,
+      "input": "以#%64oc-tabs装载真实Vue App；其后回到普通#doc-modal继续原用例",
+      "expected": "目标doc-tabs获焦；Tabs目录aria-current及React框架href /docs.html#doc-tabs一致；原编码地址不被重写",
+      "uniqueFault": "reveal解码但上下文只比原始hash，目标已命中却丢上下文"
+    },
+    {
+      "number": 2,
+      "input": "筛选后hashchange至#%65xample-modal-info；再检查异常编码、未知和空hash，最后普通已知hash恢复",
+      "expected": "已知示例恢复筛选并同步Modal上下文；未知/异常不清空筛选、不抢焦/关目录、不改地址；普通路径恢复可用",
+      "uniqueFault": "只修初始或组件锚点、过度规范化外部地址、破坏既有未知输入边界"
+    }
+  ],
+  "runtimeModificationConditionalOnBehaviorRed": true,
+  "testsAdded": 0,
+  "testPolicy": "只增强原14项中的hash/过滤恢复用例，用真实createApp与DOM，不模拟私有方法，不改原Escape断言",
+  "limits": "DOM证明应用链接/目录状态与焦点，不证明浏览器原生滚动、后退前进、地址栏交互或像素；不宣称WCAG违规。",
+  "excluded": [
+    "复制",
+    "React/Vue Escape旧修复",
+    "404",
+    "inert/Glass",
+    "新组件/依赖/全局导航"
+  ],
+  "releaseBefore": "2026-12-11T11:37:00+08:00",
+  "redConfirmedAt": "2026-12-11T11:17:11+08:00",
+  "redEvidence": "round-20261211-1107-hash-red-execution.json",
+  "sourceModificationConditionMet": true,
+  "observed": "真实doc-tabs目标已获焦，但React框架href仍为/docs.html而非/docs.html#doc-tabs；1失败13跳过，运行源与测试SHA均前后不变",
+  "minimalScope": "只将已知解码ID用于当前组件上下文；保持原URL、decode异常捕获、未知ID返回与reveal行为"
+}

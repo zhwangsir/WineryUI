@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "component": "Tooltip",
+    "source": "components/css/tooltip.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-accent-contrast",
+    "--winery-border-strong",
+    "--winery-layout-base-unit",
+    "--winery-motion-status-duration",
+    "--winery-motion-status-easing",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-text-secondary"
+  ]
+}

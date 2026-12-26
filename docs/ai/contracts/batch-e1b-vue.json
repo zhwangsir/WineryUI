@@ -1,0 +1,1384 @@
+{
+  "$schema": "../contract-schema.json",
+  "schemaVersion": 1,
+  "platform": "vue",
+  "reviewedAt": "2026-12-19T16:30:00+08:00",
+  "reviewedRevision": "E1 批源码复核；身份以 reviewedSourceHashes 为准",
+  "entries": [
+    {
+      "id": "component.slider",
+      "kind": "component",
+      "name": "Slider",
+      "title": "Slider",
+      "description": "单值范围滑块：v-model（modelValue）或 defaultValue 驱动，支持轨道点击/拖拽与键盘调节，按 step 对齐并夹取到 [min, max]。",
+      "sourceFiles": [
+        "components/vue/slider.vue",
+        "components/css/slider.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在连续或离散步长范围内选择单个数值（如音量、透明度、阈值）。",
+        "需要 v-model 双向绑定，同时监听 update:modelValue 与 change。"
+      ],
+      "avoidWhen": [
+        "需要双滑块区间选择（range）或多滑块时不要用；当前仅支持单 thumb。",
+        "需要触摸指针（touch/pointer events）优化时需注意：当前拖拽仅监听 mouse 事件。"
+      ],
+      "requiredContext": [
+        "Vue 3 SFC 编译环境（当前 vue 3.5.47 + @vitejs/plugin-vue 5.2.4）。",
+        "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/slider.css。",
+        "使用 defineOptions({ inheritAttrs: false })：aria-label 从 $attrs 取出传给 thumb（默认 \"滑块\"），其余 $attrs 绑定根 div。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiSlider from '../components/vue/slider.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/slider.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup / defineProps / defineEmits；版本来自当前根 package.json，不是最低支持版本声明"
+        },
+        {
+          "path": "components/css/slider.css",
+          "moduleSpecifier": "../css/slider.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享配方"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的变量定义；不需要 Provider，当前仓库不存在 motion-v 依赖"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1b-controls.test.jsx",
+          "exportName": "Vue Slider 键盘与指针拖拽同时派发 update:modelValue 与 change",
+          "minimal": true,
+          "scenario": "最小可用：defaultValue=7、step=5，键盘与拖拽均触发双事件"
+        }
+      ],
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "Number | undefined",
+          "default": "undefined",
+          "notes": "受控值（modelValue !== undefined 即受控）；受控时不更新内部 ref，仅派发事件。渲染时不 clamp。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "Number",
+          "default": "0",
+          "notes": "非受控初始值，仅初始化 internal ref 时读取。"
+        },
+        {
+          "name": "min",
+          "type": "Number",
+          "default": "0",
+          "notes": "最小值与 step 对齐基准。"
+        },
+        {
+          "name": "max",
+          "type": "Number",
+          "default": "100",
+          "notes": "最大值；max === min 时百分比为 0。"
+        },
+        {
+          "name": "step",
+          "type": "Number",
+          "default": "1",
+          "notes": "步长；<= 0 时 safeStep 回退为 1。"
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "根节点加 wui-slider--disabled，thumb 设 tabindex=-1 与 aria-disabled=true，忽略指针和键盘。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 div 类名数组。"
+        },
+        {
+          "name": "$attrs（含 aria-label）",
+          "type": "原生 div 属性",
+          "default": "aria-label 默认 \"滑块\"",
+          "notes": "aria-label 仅传给 thumb[role=slider]，其余 $attrs（class/style/data-* 等）经 v-bind=\"rootAttrs\" 落到根 div。"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(next: number) => void",
+          "notes": "键盘或指针每次 commit 均派发 number（不是原生 Event），供 v-model 使用。"
+        },
+        {
+          "name": "change",
+          "signature": "(next: number) => void",
+          "notes": "每次 commit 均与 update:modelValue 一同派发，即使夹取后数值未变化（与 Vue Rate 的 change 去重不同）。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "轨道、thumb 与右侧数值均固定渲染，不使用插槽。"
+        }
+      ],
+      "stateContract": [
+        "controlled = computed(() => props.modelValue !== undefined)；非受控时 internal 由 defaultValue 初始化。",
+        "dragging 为 true 时通过 watch 在 document 挂载 mousemove/mouseup，置 false 时移除；onBeforeUnmount 兜底清理。",
+        "轨道宽度为 0 时 valueFromClientX 返回当前值。",
+        "键盘支持 ArrowRight/Up（+step）、ArrowLeft/Down（-step）、Home（min）、End（max）、PageUp/Down（±10×step），均 preventDefault 后走 clamp。"
+      ],
+      "composition": [
+        "根 div 无 role，role=slider 在内部 thumb；外部 <label for> 不会自动关联 div，需传 aria-label。",
+        "右侧 .wui-slider__value 带 aria-hidden=\"true\"。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "轨道高度（×0.75）、thumb 尺寸（×2.5）与根间距（×2）"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "轨道底色"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": "轨道与填充圆角"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": "填充色与 thumb 2px 边框"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "thumb 底色"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "thumb :focus-visible 2px 轮廓"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "右侧数值文字字号"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "右侧数值文字颜色"
+        }
+      ],
+      "customization": [
+        "用 className 或 $attrs.class 追加类，用 aria-label 提供可访问名称；不要删除 wui-slider 基础类。",
+        "无 --wui-* 局部变量，尺寸由 --winery-layout-base-unit 派生。"
+      ],
+      "prohibited": [
+        "不要用 React 的 value / onChange 写法期待 v-model 生效；Vue 端受控 prop 是 modelValue。",
+        "不要把 change 回调参数当原生 Event（拿不到 event.target.value，参数是 number）。",
+        "不要在 change 里做「值变化才去重」的假设，滑块每次 commit 都会派发 change。",
+        "不要传默认插槽期待自定义 thumb，组件没有插槽出口。"
+      ],
+      "adaptation": [
+        "Vue 3 SFC；与 React components/react/slider.jsx 共享 slider.css 与键盘/拖拽算法。",
+        "当前仓库没有 motion-v 依赖，本组件也未使用任何 JS 动画库。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/slider.vue:1-132",
+            "components/css/slider.css:1-44"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1b-controls.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
+          "scope": "本批 Slider 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘与指针拖拽双事件、aria-label 仅落 thumb、禁用态忽略交互且不派发事件。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或进行浏览器交互。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
+        },
+        "gaps": [
+          "未在真实浏览器验证拖拽与触摸输入（无 pointer/touch 监听）。",
+          "未验证读屏播报与 SSR 挂载。"
+        ]
+      }
+    },
+    {
+      "id": "component.rate",
+      "kind": "component",
+      "name": "Rate",
+      "title": "Rate",
+      "description": "星级评分：radiogroup + button[role=radio]，支持 v-model、半星（按指针半区）、悬停预览、roving tabindex 键盘导航与禁用态。",
+      "sourceFiles": [
+        "components/vue/rate.vue",
+        "components/css/rate.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要 1–N 星（可含 0.5 半星）的评分录入并用 v-model 绑定。",
+        "需要区分「每次值同步」（update:modelValue）与「值实际变化后的提交」（change）。"
+      ],
+      "avoidWhen": [
+        "需要点击当前星再次清零时不要用：再次点击同一星仍提交该星分值，不归零。",
+        "需要自定义图标插槽时不要用：星形固定为文本 ★。"
+      ],
+      "requiredContext": [
+        "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/rate.css。",
+        "defineOptions({ inheritAttrs: false }) + 根节点 v-bind=\"$attrs\"；aria-label 默认 \"评分\"。",
+        "半星判定依赖 getBoundingClientRect().width；无布局宽度时点击回退为整星。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiRate from '../components/vue/rate.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/rate.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup / defineProps / defineEmits；版本来自当前根 package.json，不是最低支持版本声明"
+        },
+        {
+          "path": "components/css/rate.css",
+          "moduleSpecifier": "../css/rate.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享配方"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的变量定义；不需要 Provider，当前仓库不存在 motion-v 依赖"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1b-controls.test.jsx",
+          "exportName": "Vue Rate 受控模式下 update:modelValue 每次都派发，change 仅在值变化时派发",
+          "minimal": true,
+          "scenario": "最小可用：受控 modelValue=2，重复点第 2 星只发 update:modelValue"
+        }
+      ],
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "Number | undefined",
+          "default": "undefined",
+          "notes": "受控分值；modelValue !== undefined 时不更新内部 ref。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "Number",
+          "default": "0",
+          "notes": "非受控初始分值；0 时所有星 aria-checked=false，第 1 星保留 tabindex=0。"
+        },
+        {
+          "name": "count",
+          "type": "Number",
+          "default": "5",
+          "notes": "渲染的星星数量。"
+        },
+        {
+          "name": "allowHalf",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "允许半星；键盘步长 0.5，Home 跳到 0.5（非半星模式 Home 跳到 1）。"
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "button 设 disabled，模板事件用 !disabled 守卫，忽略悬停/点击/键盘。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 div 类名数组。"
+        },
+        {
+          "name": "$attrs（含 aria-label）",
+          "type": "原生 div 属性",
+          "default": "aria-label 默认 \"评分\"",
+          "notes": "v-bind=\"$attrs\" 与 :aria-label 绑定到根 div[role=radiogroup]。"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(next: number) => void",
+          "notes": "每次点击或键盘提交都派发（即使 next 与当前值相同），与 React onChange 触发时机一致。"
+        },
+        {
+          "name": "change",
+          "signature": "(next: number) => void",
+          "notes": "仅当 next !== previous 时派发（源码注释对标 Element Plus 提交语义）。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "星星固定渲染 ★，无自定义图标插槽。"
+        }
+      ],
+      "stateContract": [
+        "activeStar = min(count, max(1, ceil(current || 0))) 控制 roving tabindex；checkedStar = current > 0 ? activeStar : 0。",
+        "hoverValue 在 mouseenter/mousemove/focus 时预览，mouseleave/blur 时清空，不派发事件。",
+        "键盘调节后调用对应星 node.focus() 移动焦点。",
+        "模板内 ref=\"starRefs\" 位于 v-for 中，键盘导航依赖 Vue 3.5 收集的数组顺序。"
+      ],
+      "composition": [
+        "与 React 端关键差异：Vue 的 change 做了 next !== previous 去重，React 的 onChange 未去重；迁移逻辑时不要混用。",
+        "原生 button 同时指定 role=radio，读屏兼容性未实测。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "星间距（×0.25）、内边距（×0.25）与半星伪元素左偏移"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "未选星与半星底层颜色"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "星形字体族"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "usage": "星形字号"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "颜色过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "颜色过渡曲线"
+        },
+        {
+          "name": "--winery-warning",
+          "usage": "选中/悬停/半星高亮色"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": ":focus-visible 轮廓色"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": "焦点轮廓圆角"
+        }
+      ],
+      "customization": [
+        "通过 className 或 $attrs 追加类；无 --wui-* 局部变量。",
+        "prefers-reduced-motion: reduce 下关闭颜色 transition。"
+      ],
+      "prohibited": [
+        "不要用 value / onChange 替代 modelValue / update:modelValue（Vue 中 onChange 监听的是 change emit，且值不变时不触发）。",
+        "不要依赖 change 在重复点击同一星时触发；需要每次同步请监听 update:modelValue。",
+        "不要传默认插槽期待替换 ★ 图标，组件不渲染插槽。",
+        "不要在无布局环境（jsdom 默认 width=0）断言按 clientX 判定的半星点击。"
+      ],
+      "adaptation": [
+        "Vue 3 SFC；与 React components/react/rate.jsx 共享 rate.css 与视觉配方。",
+        "事件模型差异已在 events 中明确：update:modelValue ≈ React onChange，change 为去重后的提交事件。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/rate.vue:1-115",
+            "components/css/rate.css:1-43"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1b-controls.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
+          "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：Vue 受控下 update:modelValue 与 change 去重差异、半星键盘步进（Home=0.5、End=count）与焦点移动、禁用态。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或进行浏览器交互。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
+        },
+        "gaps": [
+          "未在真实浏览器验证半星 ::before 视觉裁剪与 v-for ref 数组在动态增删 count 时的顺序。",
+          "未验证读屏朗读。"
+        ]
+      }
+    },
+    {
+      "id": "component.tooltip",
+      "kind": "component",
+      "name": "Tooltip",
+      "title": "Tooltip",
+      "description": "纯 CSS 文字提示：内容节点始终渲染在触发器前方，通过 .wui-tooltip:hover / :focus-within 控制 opacity 显隐，固定顶部居中。",
+      "sourceFiles": [
+        "components/vue/tooltip.vue",
+        "components/css/tooltip.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要零 JS 状态、纯 CSS 驱动的悬停/聚焦文字提示。",
+        "需要屏幕阅读器或测试在页面加载后即可查询到 role=tooltip 文本的场景。"
+      ],
+      "avoidWhen": [
+        "需要点击触发、受控开合（v-model:open）、动态挂载/卸载或退场动画时不要用（可考虑 Popover）。",
+        "需要富文本/HTML 提示内容或 content 插槽时不要用，content 仅支持 String 纯文本插值。"
+      ],
+      "requiredContext": [
+        "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/tooltip.css。",
+        "defineOptions({ inheritAttrs: false }) + 根 span v-bind=\"$attrs\"。",
+        "显隐完全依赖 tooltip.css 的 opacity 与 pointer-events: none，组件没有任何 script 状态。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiTooltip from '../components/vue/tooltip.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/tooltip.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup / defineProps / defineEmits；版本来自当前根 package.json，不是最低支持版本声明"
+        },
+        {
+          "path": "components/css/tooltip.css",
+          "moduleSpecifier": "../css/tooltip.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享配方"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的变量定义；不需要 Provider，当前仓库不存在 motion-v 依赖"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1b-controls.test.jsx",
+          "exportName": "Vue Tooltip 内容节点始终常驻 DOM，由 CSS hover / focus-within 控制显隐",
+          "minimal": true,
+          "scenario": "最小可用：<WuiTooltip content=\"提示\"><button>触发</button></WuiTooltip>"
+        }
+      ],
+      "props": [
+        {
+          "name": "content",
+          "type": "String",
+          "default": "undefined",
+          "notes": "纯文本插值 {{ content }}，不做 v-html；未传时浮层仅有空文本与箭头。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 span 属性",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 落到根 span.wui-tooltip（如 class、style、data-*）。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无自定义事件）",
+          "signature": "—",
+          "notes": "无 defineEmits，无 JS 显隐回调；原生事件可经 $attrs（如 onClick）落到根 span。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "usage": "触发器内容，渲染在浮层节点之后。"
+        },
+        {
+          "name": "content（不支持，传入会被忽略）",
+          "usage": "模板中没有 <slot name=\"content\">，仅插值 props.content。"
+        }
+      ],
+      "stateContract": [
+        "无响应式状态：role=tooltip 节点从首次渲染起就常驻 DOM。",
+        "默认 opacity: 0 + pointer-events: none；.wui-tooltip:hover 或 :focus-within 时 opacity: 1。",
+        "过渡时长/曲线取 --winery-motion-status-duration / --winery-motion-status-easing；prefers-reduced-motion: reduce 时 transition: none。",
+        "无 placement、无 JS 定位、无 Esc 关闭、无 aria-describedby 自动关联。"
+      ],
+      "composition": [
+        "与 React Tooltip 的关键差异：React 端关闭时节点不挂载（AnimatePresence 卸载），Vue 端始终挂载；写跨端测试或读屏逻辑时不可假设节点不存在。",
+        "CSS 固定 white-space: nowrap，长文本不换行。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "浮层偏移（×2）、内边距（×1 / ×2）"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "浮层与箭头底色"
+        },
+        {
+          "name": "--winery-border-strong",
+          "usage": "浮层 1px 边框与箭头描边"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "正文字号及 --large 修饰类字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": "正文行高"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "正文颜色"
+        },
+        {
+          "name": "--winery-motion-status-duration",
+          "usage": "CSS opacity 过渡时长"
+        },
+        {
+          "name": "--winery-motion-status-easing",
+          "usage": "CSS opacity 过渡曲线"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "CSS --small 修饰类字号（组件不输出该类）"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": "CSS --primary 修饰类背景（组件不输出该类）"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "usage": "CSS --primary / --secondary 文字色"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "CSS --secondary 修饰类背景"
+        }
+      ],
+      "customization": [
+        "可通过 $attrs.class 追加类；无 --wui-* 局部变量。",
+        "tooltip.css 中的 --large / --small / --primary / --secondary 需调用方手动加到根类才生效，且作用于根 span 而非浮层气泡。"
+      ],
+      "prohibited": [
+        "不要假设未悬停时 role=tooltip 不在 DOM 中，也不要用 v-if 心智写断言。",
+        "不要传 #content 插槽或 v-html 富文本，组件不支持且会忽略 content 插槽。",
+        "不要传 v-model:open、trigger、placement 等 props，当前均未声明。",
+        "不要依赖自动 aria-describedby 或 Esc 关闭。"
+      ],
+      "adaptation": [
+        "Vue 3 SFC，零依赖（不引入 motion）。",
+        "React 对应 components/react/tooltip.jsx 使用 motion 挂载/卸载节点；两端 DOM 生命周期不同。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/tooltip.vue:1-20",
+            "components/css/tooltip.css:1-64"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1b-controls.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
+          "scope": "本批 Tooltip 共 5 条用例通过（React 3 + Vue 2）：Vue 内容节点常驻 DOM、$attrs 透传、无 aria-describedby、content 纯文本插值且忽略 content 插槽。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或进行浏览器交互。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
+        },
+        "gaps": [
+          "未在真实浏览器验证 :focus-within 与 hover 的视觉效果及窄屏溢出。",
+          "未做 WCAG 1.4.13 与读屏关联验收。"
+        ]
+      }
+    },
+    {
+      "id": "component.popover",
+      "kind": "component",
+      "name": "Popover",
+      "title": "Popover",
+      "description": "气泡卡片：click / hover 触发，支持 v-model:open 或 defaultOpen，提供默认触发插槽与 #content 富内容插槽，Escape 与外部点击关闭。",
+      "sourceFiles": [
+        "components/vue/popover.vue",
+        "components/css/popover.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要点击或悬停展开补充说明、富文本或轻量交互内容（#content 插槽）。",
+        "需要 v-model:open 受控开合或 openChange 事件通知。"
+      ],
+      "avoidWhen": [
+        "需要模态焦点陷阱、遮罩或打开后自动聚焦浮层时改用 Modal/Drawer。",
+        "只需要纯 CSS hover 文本提示时可用更轻量的 Tooltip。"
+      ],
+      "requiredContext": [
+        "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/popover.css。",
+        "defineOptions({ inheritAttrs: false }) + 根 span v-bind=\"$attrs\"。",
+        "content prop 类型为 String；富文本或组件内容必须使用 #content 插槽。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiPopover from '../components/vue/popover.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/popover.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup / defineProps / defineEmits；版本来自当前根 package.json，不是最低支持版本声明"
+        },
+        {
+          "path": "components/css/popover.css",
+          "moduleSpecifier": "../css/popover.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享配方"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的变量定义；不需要 Provider，当前仓库不存在 motion-v 依赖"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1b-controls.test.jsx",
+          "exportName": "Vue Popover 点击 / Escape / 外部点击切换开合，content 插槽优先于 content 文本属性",
+          "minimal": true,
+          "scenario": "最小可用：默认插槽放触发器，#content 放富内容"
+        }
+      ],
+      "props": [
+        {
+          "name": "trigger",
+          "type": "String",
+          "default": "\"click\"",
+          "notes": "'click' | 'hover'；click 模式响应触发器 click 与非原生控件的 Enter/Space，hover 模式在根节点 mouseenter/mouseleave 开合。"
+        },
+        {
+          "name": "content",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "纯文本内容；当提供 #content 插槽时作为 <slot name=\"content\"> 的兜底内容被覆盖。"
+        },
+        {
+          "name": "placement",
+          "type": "String",
+          "default": "\"bottom\"",
+          "notes": "'top' | 'bottom' | 'left' | 'right'，直接拼接 wui-popover__content--<placement>。"
+        },
+        {
+          "name": "open",
+          "type": "Boolean | undefined",
+          "default": "undefined",
+          "notes": "open !== undefined 即受控；组件只派发事件，不自行修改受控状态。"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "非受控初始开合状态。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 span 类名数组。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 span 属性",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 落到根 span.wui-popover。"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:open",
+          "signature": "(next: boolean) => void",
+          "notes": "供 v-model:open 使用；点击、Enter/Space、Escape、外部 mousedown、hover 进出时派发。"
+        },
+        {
+          "name": "openChange",
+          "signature": "(next: boolean) => void",
+          "notes": "与 update:open 同机派发（模板写 @open-change 或 props onOpenChange）。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "usage": "触发器内容，渲染在 span.wui-popover__trigger[role=button][tabindex=0] 内。"
+        },
+        {
+          "name": "content",
+          "usage": "浮层内容，优先于 content String prop；渲染在 div[role=tooltip] 内。"
+        }
+      ],
+      "stateContract": [
+        "controlled = computed(() => props.open !== undefined)；非受控时 innerOpen 由 defaultOpen 初始化。",
+        "watch(isOpen, ..., { immediate: true })：打开时挂载 document mousedown 外部点击关闭，关闭时移除；onBeforeUnmount 清理。",
+        "内容节点使用 v-if=\"isOpen\"，关闭立即从 DOM 移除（无过渡动画），且关闭时不输出 aria-controls。",
+        "触发器内嵌原生控件（button, a[href], input, select, textarea）时，Enter/Space 不重复切换。"
+      ],
+      "composition": [
+        "与 React 端差异：Vue 的 content prop 仅收 String，富内容必须走 #content 插槽（React 的 content 收 ReactNode）。",
+        "触发器本身有 role=button，children 内再放原生 button 会产生嵌套按钮角色。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-radius-control",
+          "usage": "触发器圆角"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "触发器 :focus-visible 轮廓"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "浮层背景"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "浮层 1px 边框"
+        },
+        {
+          "name": "--winery-radius-card",
+          "usage": "浮层圆角"
+        },
+        {
+          "name": "--winery-shadow-overlay",
+          "usage": "浮层阴影"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "浮层内边距（×1.5）"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "浮层文字颜色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "浮层字号"
+        }
+      ],
+      "customization": [
+        "用 #content 插槽与 className 定制；无 --wui-* 局部变量。",
+        "浮层 z-index: 100、min-width: 150px、四向偏移 8px 为 CSS 固定值。"
+      ],
+      "prohibited": [
+        "不要用 v-model（默认 modelValue）控制开合，应使用 v-model:open（open + update:open）。",
+        "不要向 content prop 传 HTML 字符串期待富文本渲染（Vue 会按纯文本转义），富内容请用 #content 插槽。",
+        "不要在受控 open 模式下期待 Esc/外部点击自动关闭，父级必须更新 open。",
+        "不要把浮层当模态对话框使用（role 固定为 tooltip，无焦点管理）。"
+      ],
+      "adaptation": [
+        "Vue 3 SFC，不依赖 motion；与 React components/react/popover.jsx 共享 popover.css。",
+        "事件为 update:open + openChange，对应 React 的 open + onOpenChange。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/popover.vue:1-87",
+            "components/css/popover.css:1-31"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1b-controls.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
+          "scope": "本批 Popover 共 5 条用例通过（React 3 + Vue 2）：Vue 点击/Escape/外部 mousedown、update:open 与 openChange 双事件、#content 插槽优先级、hover 模式。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或进行浏览器交互。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
+        },
+        "gaps": [
+          "未在真实浏览器验证四向定位与视口溢出翻转。",
+          "未验证读屏对嵌套触发器与 #content 交互元素的朗读。"
+        ]
+      }
+    },
+    {
+      "id": "component.dropdown",
+      "kind": "component",
+      "name": "Dropdown",
+      "title": "Dropdown",
+      "description": "单选下拉列表：v-model（modelValue）驱动选中值，触发按钮 + listbox，aria-activedescendant 管理高亮，<Transition name=\"wui-dropdown\"> 控制显隐。",
+      "sourceFiles": [
+        "components/vue/dropdown.vue",
+        "components/css/dropdown.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要从扁平选项中单选并用 v-model 绑定 string | number。",
+        "需要键盘 ↑↓/Home/End 跳过禁用项、Enter/Space 选中、Escape/Tab/外部点击关闭。"
+      ],
+      "avoidWhen": [
+        "需要多选、搜索、分组或受控菜单开合（v-model:open）时不要用。",
+        "需要对禁用触发器做程序化 click 也绝对拦截的逻辑时不要只依赖 toggle()（其内部未检查 disabled）。"
+      ],
+      "requiredContext": [
+        "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/dropdown.css。",
+        "defineOptions({ inheritAttrs: false }) + 根 div v-bind=\"$attrs\"。",
+        "动画使用 Vue 内置 <Transition name=\"wui-dropdown\">，不依赖 motion。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiDropdown from '../components/vue/dropdown.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/dropdown.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup / defineProps / defineEmits；版本来自当前根 package.json，不是最低支持版本声明"
+        },
+        {
+          "path": "components/css/dropdown.css",
+          "moduleSpecifier": "../css/dropdown.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享配方"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的变量定义；不需要 Provider，当前仓库不存在 motion-v 依赖"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1b-controls.test.jsx",
+          "exportName": "Vue Dropdown 键盘与点击选项派发 update:modelValue 和 change 并关闭菜单",
+          "minimal": true,
+          "scenario": "最小可用：options 含 disabled 项，键盘与点击选中"
+        }
+      ],
+      "props": [
+        {
+          "name": "options",
+          "type": "Array<{ value: string | number, label: string, disabled?: boolean }>",
+          "default": "() => []",
+          "notes": "扁平选项；key 为 String(option.value)，选中用 === 比较。"
+        },
+        {
+          "name": "modelValue",
+          "type": "String | Number | undefined",
+          "default": "undefined",
+          "notes": "受控选中值；modelValue !== undefined 时不更新内部 inner。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "String | Number | undefined",
+          "default": "undefined",
+          "notes": "非受控初始值。"
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "\"请选择\"",
+          "notes": "未匹配到选中项时显示。"
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "按钮设 disabled 并追加 wui-dropdown--disabled；handleKeydown 检查 props.disabled，但 toggle() 未显式检查。"
+        },
+        {
+          "name": "placement",
+          "type": "String",
+          "default": "\"bottomLeft\"",
+          "notes": "'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'，非法值回退 bottomLeft。"
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "default": "\"default\"",
+          "notes": "非 default 时追加 wui-dropdown--<size>（CSS 支持 large / small）。"
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "\"下拉选择\"",
+          "notes": "触发按钮与 listbox 的 aria-label。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 div 类名数组。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 div 属性",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 落到根 div.wui-dropdown。"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(value: string | number) => void",
+          "notes": "选中可用选项时派发 option.value，供 v-model 使用。"
+        },
+        {
+          "name": "change",
+          "signature": "(value: string | number) => void",
+          "notes": "与 update:modelValue 同时派发（即使重复选中同一项也不去重）。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "触发器与选项内容由 props 渲染，无自定义选项/触发器插槽。"
+        }
+      ],
+      "stateContract": [
+        "open 为内部 ref，不支持外部受控；activeIndex 初始 -1，打开时指向首个或最后一个可用项。",
+        "moveActive 在可用项内移动并夹取边界，不循环。",
+        "close(restoreFocus)：选中与 Escape 传 true 恢复触发器焦点；外部 mousedown 与 Tab 传 false。",
+        "源码差异/坑：toggle() 未检查 props.disabled。真实浏览器中原生 <button disabled> 会拦截用户点击，但 jsdom/程序化 dispatchEvent 的 click 会触发 Vue @click 打开菜单（React 端由 React 事件系统过滤禁用按钮 click）。",
+        "关闭时 <Transition> 播放离场过渡，aria-expanded 立即变 false，节点待过渡结束后移除。"
+      ],
+      "composition": [
+        "触发器为 button[aria-haspopup=listbox]（无 role=combobox），焦点始终留在按钮上，菜单 @mousedown.prevent 阻止焦点转移。",
+        "watch(open) 挂载/移除 document mousedown，onBeforeUnmount 清理。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "根间距、触发器内边距、菜单最大高度（×40）、选项内边距与最小宽度"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "触发器与选项字体族"
+        },
+        {
+          "name": "--winery-border-strong",
+          "usage": "触发器底线与菜单边框"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "触发器与选项字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": "触发器与选项行高"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "触发器文字、高亮/选中项与 caret 颜色"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "边线与选项背景/文字过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "反馈过渡曲线"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "禁用态、占位与禁用选项颜色"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "触发器 :focus-visible 轮廓"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "菜单背景"
+        },
+        {
+          "name": "--winery-shadow-overlay",
+          "usage": "菜单阴影"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "选项默认文字色"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": "hover 与高亮背景"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "选中项字重"
+        },
+        {
+          "name": "--winery-motion-navigation-duration",
+          "usage": "<Transition> 展开/收起过渡时长"
+        },
+        {
+          "name": "--winery-motion-navigation-easing",
+          "usage": "<Transition> 过渡曲线"
+        }
+      ],
+      "customization": [
+        "通过 options、placement、size、label、className 或 $attrs 配置；无 --wui-* 局部变量。",
+        "与 React 不同，Vue 的展开/收起过渡时长与曲线真实读取 --winery-motion-navigation-*。"
+      ],
+      "prohibited": [
+        "不要用 value / onChange 替代 v-model；change 在 Vue 中是 emit('change', value)，不是原生 change 事件。",
+        "不要传 v-model:open / onOpenChange，菜单开合不可外部受控。",
+        "不要用 getByRole('combobox') 定位触发器，实际角色是 button。",
+        "不要在禁用态依赖程序化 click 被 toggle() 拦截，也不要在离场过渡完成前断言菜单节点已移出 DOM。"
+      ],
+      "adaptation": [
+        "Vue 3 SFC；与 React components/react/dropdown.jsx 共享 dropdown.css（同时兼容驼峰 bottomLeft 与短横线 bottom-left 类名）。",
+        "动画由 motion（React）换成 Vue <Transition>，并真实消费 navigation 时长/曲线令牌。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/dropdown.vue:1-178",
+            "components/css/dropdown.css:1-155"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1b-controls.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
+          "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘跳过禁用项、点击/Enter 选中双事件、禁用态键盘守卫与程序化 click 边界、外部 mousedown 关闭、topRight 类名。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或进行浏览器交互。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
+        },
+        "gaps": [
+          "未在真实浏览器验证 Transition 离场时长与菜单滚动。",
+          "未验证读屏对 aria-activedescendant 的播报。"
+        ]
+      }
+    },
+    {
+      "id": "component.alert",
+      "kind": "component",
+      "name": "Alert",
+      "title": "Alert",
+      "description": "内联告警：发丝边框 + 左侧 2px 语义色条，支持 title、description 或默认插槽；danger 输出 role=alert，其余输出 role=status。",
+      "sourceFiles": [
+        "components/vue/alert.vue",
+        "components/css/alert.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在页面内联展示 info / success / warning / danger 提示。",
+        "需要用 description 纯文本或默认插槽富文本展示正文。"
+      ],
+      "avoidWhen": [
+        "需要内置关闭按钮、自动消失或全局通知时不要用（可考虑 Message/Notification）。",
+        "需要外部 class、id、data-* 透传到告警根节点时不要用，当前根节点未绑定 $attrs。"
+      ],
+      "requiredContext": [
+        "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/alert.css。",
+        "defineOptions({ inheritAttrs: false })，但模板根 div 没有 v-bind=\"$attrs\"，因此外部属性（含 class/style/id）不会落到根节点。",
+        "错误变体名为 danger，不是 error。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiAlert from '../components/vue/alert.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/alert.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup / defineProps / defineEmits；版本来自当前根 package.json，不是最低支持版本声明"
+        },
+        {
+          "path": "components/css/alert.css",
+          "moduleSpecifier": "../css/alert.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享配方"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的变量定义；不需要 Provider，当前仓库不存在 motion-v 依赖"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1b-controls.test.jsx",
+          "exportName": "Vue Alert 支持 description 属性与默认插槽（插槽优先），无内置关闭按钮",
+          "minimal": true,
+          "scenario": "最小可用：<WuiAlert variant=\"warning\" title=\"注意\" description=\"...\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "String",
+          "default": "\"info\"",
+          "notes": "'info' | 'success' | 'warning' | 'danger'；info 不追加修饰类；仅 danger 输出 role=alert，其余一律 role=status。"
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "undefined",
+          "notes": "非空时渲染 div.wui-alert__title（CSS text-transform: uppercase）。"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "default": "undefined",
+          "notes": "无默认插槽时作为 div.wui-alert__desc 的兜底文本；有默认插槽时被插槽覆盖。"
+        },
+        {
+          "name": "$attrs",
+          "type": "未绑定到模板",
+          "default": "被忽略",
+          "notes": "inheritAttrs: false 且根节点未 v-bind=\"$attrs\"，传入的 id/class/style/data-* 均不透传。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无自定义事件）",
+          "signature": "—",
+          "notes": "无 defineEmits，无内置关闭按钮或 onClose。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "usage": "正文内容；v-if=\"description || $slots.default\" 控制 .wui-alert__desc 是否渲染，<slot>{{ description }}</slot> 使插槽优先于 description。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态、无 JS 动画（纯 div，不使用 motion）。",
+        "title 与 description/$slots.default 分别按 truthy 条件渲染。",
+        "关闭行为需调用方在默认插槽中放按钮并控制父级 v-if。"
+      ],
+      "composition": [
+        "与 React 端差异：Vue 多一个 description String prop 与默认插槽兜底；React 只有 title + children。",
+        "与 React 相同点：均不支持 error 变体（无 CSS 规则且 role=status），均无内置关闭按钮，均不透传外部 class/id 到根节点。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-border",
+          "usage": "四周 1px 边框"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": "默认（info）左侧 2px 色条"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": "告警背景色"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "内边距（×2 / ×3）与标题正文间距（×1）"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "字体族"
+        },
+        {
+          "name": "--winery-success",
+          "usage": "success 左侧色条"
+        },
+        {
+          "name": "--winery-warning",
+          "usage": "warning 左侧色条"
+        },
+        {
+          "name": "--winery-danger",
+          "usage": "danger 左侧色条"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "标题字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "标题字重"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": "标题字距"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "标题颜色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "正文字号及 --large 修饰类字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": "正文行高"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "正文颜色"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "CSS --small 修饰类字号（组件不输出该类）"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "CSS .wui-alert__close 颜色（组件未实现该节点）"
+        }
+      ],
+      "customization": [
+        "通过 variant、title、description 或默认插槽定制；根节点无法通过外部 class/style 定制（未绑定 $attrs）。",
+        "CSS 中的 --large / --small / --dismissible / .wui-alert__close 无对应组件输出。"
+      ],
+      "prohibited": [
+        "不要传 variant=\"error\"；应使用 danger，否则无危险色条且角色为 status。",
+        "不要依赖外部传入的 class、id、style 或 data-* 定位根节点，根 div 未 v-bind=\"$attrs\"。",
+        "不要传 closable / onClose 或查找内置 .wui-alert__close 按钮，组件未实现。",
+        "不要同时传 description 与默认插槽并期待两者拼接显示，插槽会完全覆盖 description。"
+      ],
+      "adaptation": [
+        "Vue 3 SFC，零动画依赖；与 React components/react/alert.jsx 共享 alert.css。",
+        "如需根节点透传或关闭按钮，需在调用方外层包裹元素或等待组件后续修订，本轮不修改源码。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/alert.vue:1-26",
+            "components/css/alert.css:1-61"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1b-controls.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
+          "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：Vue 语义角色、description 与默认插槽优先级、无内置关闭按钮、根节点不透传 $attrs、插槽组合关闭按钮。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或进行浏览器交互。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
+        },
+        "gaps": [
+          "未在真实浏览器验证视觉排印（标题 uppercase）与动态插入播报。",
+          "未做 SSR 与读屏验收。"
+        ]
+      }
+    }
+  ],
+  "reviewedSourceHashes": {
+    "components/vue/slider.vue": "44f1f7280d0128fd4703a1c1d50bef57bd60f94c1517726a77349d9499f6e4ef",
+    "components/vue/rate.vue": "239fd09b406a4feacb2760f09b372ed9061da11eb3dcf61e918906c3b46ef619",
+    "components/vue/tooltip.vue": "4e53eeca1841194784113000cc17633bc905ce009fe3f37f906f3c3e7a02686d",
+    "components/vue/popover.vue": "b25fede5f8821be7b8087030754c60862f9cf1af7d53d6e243df6c46803d04d6",
+    "components/vue/dropdown.vue": "27b7ea213867843b57a5d54fd089878ebc3a9fe0743921747c34a6390c88e3b1",
+    "components/vue/alert.vue": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
+    "components/css/slider.css": "7631a134cd5d41654242e51ff1b142c0b20e9f90d934ca55adf841a78a33362c",
+    "components/css/rate.css": "bdaa3ab83dfa512bd6a9cf2922277b152fafef98cd705e8a329bc3f6f57699e6",
+    "components/css/tooltip.css": "013211d0257fb171fd0cc28bcae2ffa52af3c1ea8dec96ce0f299a24dad2e1fe",
+    "components/css/popover.css": "83952f3888ecb1fa7db61dbcfdf8f4e28170b9b1d41a9a7c6c6e8bbace38e0fd",
+    "components/css/dropdown.css": "04aab0240d9859e4ee6a41fc717e415f31ef78a502fe1f896db33a9810e223ef",
+    "components/css/alert.css": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",
+    "tokens/dist/wineryui.css": "af6e7939548d6536b961f0b10e5acd0e42987e882ed4b7857e73e56b21f14744"
+  }
+}

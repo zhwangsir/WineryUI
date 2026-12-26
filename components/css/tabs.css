@@ -1,4 +1,4 @@
-/* WineryUI · Tabs — label 令牌页签 + 激活态墨黑下划线 2px。令牌驱动，生态无关。 */
+/* WineryUI · Tabs — Product Studio 分段表面与选中下划线。令牌驱动，生态无关。 */
 .wui-tabs {
   display: flex;
   flex-direction: column;
@@ -8,38 +8,53 @@
 
 .wui-tabs__list {
   display: flex;
-  gap: calc(var(--winery-layout-base-unit) * 4);
-  border-bottom: 1px solid var(--winery-border);
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 4px;
+  padding: 4px;
+  background: var(--winery-surface-alt);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
 }
 
 .wui-tabs__tab {
+  box-sizing: border-box;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: var(--winery-radius-control);
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  padding: calc(var(--winery-layout-base-unit) * 1) 0;
-  font-size: var(--winery-text-label-size);
+  padding: var(--winery-layout-base-unit) calc(var(--winery-layout-base-unit) * 1.5);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-lg-size);
   font-weight: var(--winery-text-label-weight);
-  letter-spacing: var(--winery-text-label-tracking);
-  text-transform: uppercase;
-  color: var(--winery-text-secondary);
-  transition:
-    color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
-    border-bottom-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  line-height: var(--winery-text-body-lg-line-height);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--winery-text);
+  min-width: calc(var(--winery-layout-base-unit) * 5.5);
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: none;
 }
 
-.wui-tabs__tab:hover { color: var(--winery-text); }
-.wui-tabs__tab:focus-visible { outline: 2px solid var(--winery-text); outline-offset: 2px; }
+.wui-tabs__tab:hover:not(:disabled) { color: var(--winery-text); background: var(--winery-surface); }
+.wui-tabs__tab:disabled { color: var(--winery-text-muted); cursor: not-allowed; opacity: 0.55; }
+.wui-tabs__tab:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 2px; }
 
 .wui-tabs__tab--active {
-  color: var(--winery-text);
-  border-bottom-color: var(--winery-text);
+  color: var(--winery-accent);
+  background: var(--winery-surface);
+  border-color: var(--winery-border);
+  border-bottom-color: var(--winery-accent);
+  box-shadow: var(--winery-shadow-card);
 }
 
 .wui-tabs__panel {
   font-size: var(--winery-text-body-size);
   line-height: var(--winery-text-body-line-height);
-  color: var(--winery-text-secondary);
+  color: var(--winery-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

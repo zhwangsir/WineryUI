@@ -1,0 +1,741 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "wineryui",
+  "homepage": "https://github.com/zhwangsir/wineryui",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "原生操作按钮：solid/outline、明确type、禁用语义与可见焦点。 控制文字为body-lg 16px、正常字距；最小操作高度44px。hover反色即时切换，不做文字/背景反色插值。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/button.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/button.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/button.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.button",
+          "status": "core-contract-reviewed",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "text-link",
+      "type": "registry:ui",
+      "title": "TextLink",
+      "description": "Underline 文字链接：12px 大写；下划线 hover 展开 500ms emphasized。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/link.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/link.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/link.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.link",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "section-label",
+      "type": "registry:ui",
+      "title": "SectionLabel",
+      "description": "栏目标签：12px 全大写石墨色 + 前置 24px 墨黑横线。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/section-label.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/section-label.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/section-label.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.section-label",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "hairline-card",
+      "type": "registry:ui",
+      "title": "HairlineCard",
+      "description": "发丝线卡片：顶部 1px 边线；hover 线加深 /10→/40，图片 1→1.02 慢速放大。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/hairline-card.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/hairline-card.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/hairline-card.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.hairline-card",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "TextField",
+      "description": "原生文本输入：可见标签、提示/错误关联与稳定实例ID。 输入底线使用text-secondary；控制文字16px、最小高度44px；错误优先并同步aria-describedby。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/text-field.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/text-field.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/text-field.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.text-field",
+          "status": "core-contract-reviewed",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "与 TextField 同配方的多行版。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/textarea.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/text-field.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/text-field-extra.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/textarea.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.textarea",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "直角方框勾选：勾选 = 墨黑填充 + 纸色对勾；键盘焦点 outline。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/checkbox.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/checkbox.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/checkbox.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.checkbox",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "原生二态设置：受控父级值与非受控挂载初值明确分开。 原生表单默认重置后同步DOM/ARIA；尊重取消及动态form关联，不伪造change。滑块按现有反馈token位移，反色即时切换。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/switch.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/switch.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/switch.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.switch",
+          "status": "core-contract-reviewed",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "描边直角标签：大写 0.2em；accent 变体陈玫色（面积纪律同引文）。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/badge.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/badge.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/badge.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.badge",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "pull-quote",
+      "type": "registry:ui",
+      "title": "PullQuote",
+      "description": "引文：衬线斜体、左 2px 墨黑竖线、引号陈玫 1.5 倍；可带 cite。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/pull-quote.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/pull-quote.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/pull-quote.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.pull-quote",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "发丝线分隔：1px /10，可选区块距。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/divider.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/divider.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/divider.vue",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.divider",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio / RadioGroup",
+      "description": "圆形单选：16px 发丝圆环，选中 = 墨黑填充 + 纸色圆点；RadioGroup 经 context 下发 name，支持纵排与禁用。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/radio.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/radio.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/radio-group.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/radio.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.radio",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "提示条：发丝边框 + 2px 色条；变体 info / success / warning / danger，danger 带 role=alert。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/alert.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/alert.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/alert.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.alert",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "发丝下拉：底部 1px 线触发器 + caret；菜单发丝描边直角盒；外点 / Escape 关闭。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/select.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/select.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/select.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.select",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "发丝轨道 + 墨黑填充；label / 百分比可选；role=progressbar。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/progress.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/progress.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/progress.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.progress",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "版面占位块：surface-alt + 透明度脉动；变体 text / title / circle。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/skeleton.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/skeleton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/skeleton.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.skeleton",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "发丝描边浮层：hover / focus-within 浮现，透明度 160ms。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/tooltip.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/tooltip.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/tooltip.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.tooltip",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal",
+      "description": "受控对话框：明确标题、关闭请求、键盘闭环和焦点恢复。 当前实现即时可见，没有启用fade/rise或透明入场。React footer可用ReactNode；Vue交互底部使用#footer。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/modal.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/modal.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/modal.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.modal",
+          "status": "core-contract-reviewed",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "顶部居中吐司：发丝描边 + 左侧 2px 语义色；可自动关闭。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/message.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/message.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/message.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.message",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "同上下文页签：键盘选择、禁用跳过、关联面板与单一roving tabindex。 操作文字16px；激活下划线随选中状态即时出现。React panel可用ReactNode；Vue panel为文本，无#panel插槽。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/tabs.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/tabs.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/tabs.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.tabs",
+          "status": "core-contract-reviewed",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "空状态：发丝圆环 + 说明 + 可选动作。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/empty.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/empty.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/empty.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.empty",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "细线图标集：16 枚描边图标，方端点直角接合，继承文字色。",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/react/icon.jsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/vue/icon.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/css/icon.css",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "ai": {
+          "id": "component.icon",
+          "status": "legacy-awaiting-contract",
+          "platforms": {
+            "react": "source-present",
+            "vue": "source-present"
+          },
+          "entrypoint": "docs/ai/index.json",
+          "distribution": "repository-source; framework and tokens required; no AI execution inferred"
+        }
+      }
+    }
+  ]
+}

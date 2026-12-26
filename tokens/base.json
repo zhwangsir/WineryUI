@@ -117,7 +117,9 @@
     "sm": "4px",
     "md": "8px",
     "lg": "12px",
-    "full": "9999px"
+    "full": "9999px",
+    "nested": "6px",
+    "nested-card": "8px"
   },
   "shadow": {
     "hairline": "0 0 0 1px rgba(28,28,28,0.10)",
@@ -139,6 +141,28 @@
       "standard": "cubic-bezier(0.2,0,0,1)",
       "emphasized": "cubic-bezier(0.16,1,0.3,1)",
       "spring": "cubic-bezier(0.34,1.56,0.64,1)"
+    }
+  },
+  "density": {
+    "scale": {
+      "compact": "0.85",
+      "default": "1",
+      "spacious": "1.15"
+    },
+    "control-height": {
+      "compact": "34px",
+      "default": "40px",
+      "spacious": "46px"
+    },
+    "row-height": {
+      "compact": "32px",
+      "default": "40px",
+      "spacious": "48px"
+    },
+    "card-padding": {
+      "compact": "16px",
+      "default": "24px",
+      "spacious": "32px"
     }
   }
 }

@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "component": "Grid",
+    "source": "components/css/grid.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-grid-gutter-x": "calc(var(--winery-layout-base-unit) * 2)",
+    "--wui-grid-gutter-y": "calc(var(--winery-layout-base-unit) * 2)",
+    "--wui-grid-item-span": "24",
+    "--wui-grid-item-offset": "0"
+  },
+  "semanticTokens": [
+    "--winery-layout-base-unit"
+  ]
+}

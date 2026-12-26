@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "component": "Column",
+    "source": "components/css/column.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-column-gap": "calc(var(--winery-layout-base-unit) * 3)"
+  },
+  "semanticTokens": [
+    "--winery-layout-base-unit"
+  ]
+}

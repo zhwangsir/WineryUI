@@ -1,0 +1,4059 @@
+{
+  "schemaVersion": 1,
+  "library": {
+    "name": "WineryUI",
+    "version": "0.1.0",
+    "distribution": "repository-source; no published npm package asserted"
+  },
+  "revision": "bbfe5367a966e0d39b9f46bc9cf9be4ba447e5ad633986e92d4b8e5c02afa278",
+  "entrypoints": {
+    "guide": "/ai/README.md",
+    "catalog": "/ai/CATALOG.md",
+    "machine": "/ai/index.json"
+  },
+  "authorities": [
+    "components/registry.json",
+    "docs/manifest.json",
+    "showcase/src/motion-catalog.js",
+    "docs/ai/contracts/*.json",
+    "compiled React markers and Vue SFCs"
+  ],
+  "counts": {
+    "components": 22,
+    "motionCatalog": 24,
+    "recipes": 27
+  },
+  "scope": "Inventory coverage is not implementation, accessibility, AI reproduction or four-platform completion.",
+  "entries": [
+    {
+      "id": "component.button",
+      "kind": "component",
+      "name": "Button",
+      "registryName": "button",
+      "category": "通用",
+      "sourceFiles": [
+        "components/react/button.jsx",
+        "components/css/button.css",
+        "components/vue/button.vue"
+      ],
+      "status": "contract-reviewed",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [
+        {
+          "id": "component.button",
+          "platform": "react",
+          "path": "docs/ai/contracts/react-core.json",
+          "documentation": "ai/react-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/react/button.jsx:1-27",
+                "components/css/button.css:1-79",
+                "showcase/src/core-examples.jsx:8-55"
+              ],
+              "identity": "以顶层reviewedSourceHashes绑定本轮读取内容"
+            },
+            "handwrittenExamples": {
+              "status": "existing-handwritten-evidence-reviewed-not-rerun",
+              "testFiles": [
+                "tests/core-docs.test.jsx",
+                "tests/button.test.jsx",
+                "tests/core-controls.test.jsx"
+              ],
+              "logs": [
+                "research/validation/cycle2/tests-final.log",
+                "research/validation/cycle2/build-final.log",
+                "research/validation/cycle2/visual-green.log"
+              ],
+              "scope": "已读现有手写示例模块、三项导出及同源复制接线；日志中的core-docs四项测试和Button/核心控件回归通过，不是本契约新生成场景的执行。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "scope": "未据此契约生成新页面、编译生成代码或进行浏览器交互"
+            },
+            "gaps": [
+              "未将既有日志与本轮全部文件哈希建立历史同版本证明；不把日志阅读写成重跑。",
+              "未验证所有原生属性组合、异步重复操作策略、SSR或特定设备尺寸。"
+            ],
+            "deviceEnvironment": {
+              "status": "not-run-in-contract-review",
+              "notes": "本轮未执行浏览器、设备尺寸、辅助技术或Flutter验收；不沿用其它轮次通过作为AI生成执行证据。"
+            }
+          }
+        },
+        {
+          "id": "component.button",
+          "platform": "vue",
+          "path": "docs/ai/contracts/vue-core.json",
+          "documentation": "ai/vue-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vue/button.vue:defineProps/handleClick/template",
+                "components/css/button.css:.wui-btn"
+              ],
+              "hashBinding": "sourceFiles 对应 reviewedSourceHashes"
+            },
+            "handwrittenExamples": {
+              "status": "passed-existing-evidence",
+              "testFiles": [
+                "tests/vue-docs.test.js"
+              ],
+              "evidence": "research/validation/cycle2/tests-final.log",
+              "fullSuite": {
+                "files": 15,
+                "tests": 144,
+                "exitCode": 0
+              },
+              "buildEvidence": "research/validation/cycle2/build-final.log",
+              "build": {
+                "modules": 635,
+                "pages": 10,
+                "exitCode": 0
+              },
+              "scope": "既有手写SFC编译、按钮状态/表单及源码复制；本契约轮未重跑产品"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "notes": "本轮只生成契约，未生成或执行新的AI组合页面；现有手写示例通过不能替代AI生成验收。"
+            },
+            "deviceEnvironment": {
+              "status": "partial",
+              "confirmed": [
+                {
+                  "viewport": "1280x960",
+                  "scope": "Vue真实SFC源码复制",
+                  "origin": "集成方本轮交接；非本代理重新操作",
+                  "evidence": "research/validation/cycle2/vue-button-code-light.png"
+                }
+              ],
+              "notVerified": [
+                "按钮全部状态的独立设备矩阵",
+                "375px",
+                "768px",
+                "1440px",
+                "减少动态现场",
+                "真实触屏/屏幕阅读器/跨浏览器"
+              ]
+            }
+          }
+        },
+        {
+          "id": "component.button",
+          "platform": "vanilla",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vanilla/patterns.html:6-7,21-23",
+                "showcase/vanilla.html:78-79",
+                "components/css/button.css"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "source-present-not-run",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "notes": "未生成新应用示例"
+            },
+            "deviceEnvironment": {
+              "status": "not-run",
+              "notes": "未操作浏览器、键盘、触屏或辅助技术"
+            },
+            "gaps": [
+              "无Vanilla专用事件、表单和跨浏览器实测。"
+            ]
+          }
+        },
+        {
+          "id": "component.button",
+          "platform": "flutter",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/flutter/button.dart:4-72",
+                "components/flutter/winery_theme.dart"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "not-found",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "environment-block",
+              "notes": "当前PATH无Flutter/Dart，仓库无工程入口；未安装"
+            },
+            "compile": {
+              "status": "not-run"
+            },
+            "gaps": [
+              "没有SDK版本、编译、单元/widget/设备、键盘或语义树证据。"
+            ]
+          }
+        }
+      ],
+      "note": "Read each platform contract; framework coverage is not device or environment verification.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/button.css"
+        ],
+        "flutter": [
+          "components/flutter/button.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.link",
+      "kind": "component",
+      "name": "TextLink",
+      "registryName": "text-link",
+      "category": "通用",
+      "sourceFiles": [
+        "components/react/link.jsx",
+        "components/css/link.css",
+        "components/vue/link.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction."
+    },
+    {
+      "id": "component.section-label",
+      "kind": "component",
+      "name": "SectionLabel",
+      "registryName": "section-label",
+      "category": "通用",
+      "sourceFiles": [
+        "components/react/section-label.jsx",
+        "components/css/section-label.css",
+        "components/vue/section-label.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/section-label.css"
+        ],
+        "flutter": [
+          "components/flutter/section_label.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.hairline-card",
+      "kind": "component",
+      "name": "HairlineCard",
+      "registryName": "hairline-card",
+      "category": "数据展示",
+      "sourceFiles": [
+        "components/react/hairline-card.jsx",
+        "components/css/hairline-card.css",
+        "components/vue/hairline-card.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/hairline-card.css"
+        ],
+        "flutter": [
+          "components/flutter/hairline_card.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.text-field",
+      "kind": "component",
+      "name": "TextField",
+      "registryName": "text-field",
+      "category": "数据录入",
+      "sourceFiles": [
+        "components/react/text-field.jsx",
+        "components/css/text-field.css",
+        "components/vue/text-field.vue"
+      ],
+      "status": "contract-reviewed",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [
+        {
+          "id": "component.text-field",
+          "platform": "react",
+          "path": "docs/ai/contracts/react-core.json",
+          "documentation": "ai/react-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/react/text-field.jsx:1-48",
+                "components/css/text-field.css:1-100",
+                "showcase/src/core-examples.jsx:57-114"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "existing-handwritten-evidence-reviewed-not-rerun",
+              "testFiles": [
+                "tests/core-controls.test.jsx",
+                "tests/core-docs.test.jsx",
+                "tests/core-recipes.test.js"
+              ],
+              "logs": [
+                "research/validation/cycle2/tests-final.log",
+                "research/validation/cycle2/build-final.log"
+              ],
+              "scope": "已有手写测试覆盖独立ID、描述动态切换、焦点回调、原生required/disabled、演示校验与静态CSS；本次只读取源码及日志。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "scope": "未生成新的表单并执行编译/交互"
+            },
+            "gaps": [
+              "未运行IME/自动填充、全部原生类型、SSR或辅助技术测试。",
+              "日志中的静态颜色/尺寸断言不是本轮浏览器像素或所有背板的动态视觉证明。"
+            ],
+            "deviceEnvironment": {
+              "status": "not-run-in-contract-review",
+              "notes": "本轮未执行浏览器、设备尺寸、辅助技术或Flutter验收；不沿用其它轮次通过作为AI生成执行证据。"
+            }
+          }
+        },
+        {
+          "id": "component.text-field",
+          "platform": "vue",
+          "path": "docs/ai/contracts/vue-core.json",
+          "documentation": "ai/vue-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vue/text-field.vue:describedBy/handleFocus/handleBlur/template",
+                "components/css/text-field.css"
+              ],
+              "hashBinding": "sourceFiles → reviewedSourceHashes"
+            },
+            "handwrittenExamples": {
+              "status": "passed-existing-evidence",
+              "testFiles": [
+                "tests/vue-docs.test.js",
+                "tests/core-controls.test.jsx"
+              ],
+              "evidence": "research/validation/cycle2/tests-final.log",
+              "fullSuite": {
+                "files": 15,
+                "tests": 144,
+                "exitCode": 0
+              },
+              "buildEvidence": "research/validation/cycle2/build-final.log",
+              "build": {
+                "modules": 635,
+                "pages": 10,
+                "exitCode": 0
+              },
+              "scope": "既有SFC输入/描述关联/只读禁用/原生属性回归；非新生成页面"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "notes": "本轮没有执行AI生成的调用方组合或新SFC。"
+            },
+            "deviceEnvironment": {
+              "status": "not-verified-for-this-component",
+              "notes": "当前1280x960交接确认范围是Vue Modal/Tabs/源码复制，不外推为TextField全部设备行为已通过。",
+              "notVerified": [
+                "375px",
+                "768px",
+                "1440px",
+                "减少动态现场",
+                "输入法/屏幕阅读器/跨浏览器"
+              ]
+            }
+          }
+        },
+        {
+          "id": "component.text-field",
+          "platform": "vanilla",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vanilla/patterns.html:38-48",
+                "showcase/vanilla.html:88-96",
+                "components/css/text-field.css"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "source-present-not-run",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "not-run"
+            },
+            "gaps": [
+              "无本轮原生表单、IME、自动填充、缩放、焦点或读屏实测。"
+            ]
+          }
+        },
+        {
+          "id": "component.text-field",
+          "platform": "flutter",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed-with-risks",
+              "locators": [
+                "components/flutter/text_field.dart:6-28,32-69,71-93",
+                "components/flutter/winery_theme.dart:7-17,89-99"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "not-found",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "environment-block",
+              "notes": "Flutter/Dart不在PATH，未找到工程"
+            },
+            "compile": {
+              "status": "not-run",
+              "risks": [
+                "WuiTextarea.maxLines:null -> WuiTextField.int maxLines"
+              ]
+            },
+            "gaps": [
+              "未执行Material断言、IME、焦点、语义树、controller生命周期或渲染检查。"
+            ]
+          }
+        }
+      ],
+      "note": "Read each platform contract; framework coverage is not device or environment verification.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/text-field.css"
+        ],
+        "flutter": [
+          "components/flutter/text_field.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.textarea",
+      "kind": "component",
+      "name": "Textarea",
+      "registryName": "textarea",
+      "category": "数据录入",
+      "sourceFiles": [
+        "components/react/textarea.jsx",
+        "components/css/text-field.css",
+        "components/css/text-field-extra.css",
+        "components/vue/textarea.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/text-field.css",
+          "components/css/text-field-extra.css"
+        ],
+        "flutter": [
+          "components/flutter/text_field.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.checkbox",
+      "kind": "component",
+      "name": "Checkbox",
+      "registryName": "checkbox",
+      "category": "数据录入",
+      "sourceFiles": [
+        "components/react/checkbox.jsx",
+        "components/css/checkbox.css",
+        "components/vue/checkbox.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/checkbox.css"
+        ],
+        "flutter": [
+          "components/flutter/checkbox.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.switch",
+      "kind": "component",
+      "name": "Switch",
+      "registryName": "switch",
+      "category": "数据录入",
+      "sourceFiles": [
+        "components/react/switch.jsx",
+        "components/css/switch.css",
+        "components/vue/switch.vue"
+      ],
+      "status": "contract-reviewed",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [
+        {
+          "id": "component.switch",
+          "platform": "react",
+          "path": "docs/ai/contracts/react-core.json",
+          "documentation": "ai/react-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/react/switch.jsx:1-75",
+                "components/css/switch.css:1-94",
+                "showcase/src/core-examples.jsx:116-157"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "existing-handwritten-evidence-reviewed-not-rerun",
+              "testFiles": [
+                "tests/core-controls.test.jsx",
+                "tests/core-docs.test.jsx",
+                "tests/core-recipes.test.js"
+              ],
+              "logs": [
+                "research/validation/cycle2/tests-final.log"
+              ],
+              "scope": "已有手写受控/非受控、required/disabled及reset默认真假/取消/归属/卸载回归；重置日志记录checked、ARIA和事件数，本次不重新执行。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "scope": "未生成新的设置页面或调用远端保存接口"
+            },
+            "gaps": [
+              "不把jsdom的原生事件轨迹视为浏览器全平台或读屏保证。",
+              "不存在本契约的Flutter/React Native运行验证。"
+            ],
+            "deviceEnvironment": {
+              "status": "not-run-in-contract-review",
+              "notes": "本轮未执行浏览器、设备尺寸、辅助技术或Flutter验收；不沿用其它轮次通过作为AI生成执行证据。"
+            }
+          }
+        },
+        {
+          "id": "component.switch",
+          "platform": "vue",
+          "path": "docs/ai/contracts/vue-core.json",
+          "documentation": "ai/vue-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vue/switch.vue:initialChecked/controlled/isOn/handleChange/handleReset",
+                "components/css/switch.css::checked/:focus-visible"
+              ],
+              "hashBinding": "sourceFiles → reviewedSourceHashes"
+            },
+            "handwrittenExamples": {
+              "status": "passed-existing-evidence",
+              "testFiles": [
+                "tests/vue-docs.test.js",
+                "tests/core-controls.test.jsx"
+              ],
+              "evidence": "research/validation/cycle2/tests-final.log",
+              "relevantEvidence": "日志包含Vue reset false/true、checked/modelValue受控、取消reset、动态form归属；core-controls共35测试不是35个Vue测试",
+              "fullSuite": {
+                "files": 15,
+                "tests": 144,
+                "exitCode": 0
+              },
+              "buildEvidence": "research/validation/cycle2/build-final.log",
+              "build": {
+                "modules": 635,
+                "pages": 10,
+                "exitCode": 0
+              }
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "notes": "未生成新reset演示或AI调用方组合；只引用三个现有SFC和既有reset回归。"
+            },
+            "deviceEnvironment": {
+              "status": "not-verified-for-this-component",
+              "notVerified": [
+                "375px",
+                "768px",
+                "1440px",
+                "减少动态现场",
+                "真实设备reset/外部form/辅助技术矩阵"
+              ],
+              "notes": "1280x960交接的Modal/Tabs/复制现场结果不外推为Switch全部设备reset已通过。"
+            }
+          }
+        },
+        {
+          "id": "component.switch",
+          "platform": "vanilla",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vanilla/patterns.html:55-59",
+                "showcase/vanilla.html:103-107",
+                "components/css/switch.css"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "source-present-not-run",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "not-run"
+            },
+            "gaps": [
+              "未执行原生reset、禁用切换、键盘或辅助技术；不能借用React/Vue测试作为Vanilla证据。"
+            ]
+          }
+        },
+        {
+          "id": "component.switch",
+          "platform": "flutter",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed-with-risks",
+              "locators": [
+                "components/flutter/switch_widget.dart:5-30,35-87",
+                "components/flutter/winery_theme.dart:96-99"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "not-found",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "environment-block"
+            },
+            "compile": {
+              "status": "not-run",
+              "risks": [
+                "Semantics(toggleButton:true)不在本轮读取的当前官方构造表中；工程未约束SDK版本。"
+              ]
+            },
+            "gaps": [
+              "未测键盘、焦点重绘、disabled焦点、语义树及尺寸。"
+            ]
+          }
+        }
+      ],
+      "note": "Read each platform contract; framework coverage is not device or environment verification.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/switch.css"
+        ],
+        "flutter": [
+          "components/flutter/switch_widget.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.badge",
+      "kind": "component",
+      "name": "Badge",
+      "registryName": "badge",
+      "category": "数据展示",
+      "sourceFiles": [
+        "components/react/badge.jsx",
+        "components/css/badge.css",
+        "components/vue/badge.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/badge.css"
+        ],
+        "flutter": [
+          "components/flutter/badge.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.pull-quote",
+      "kind": "component",
+      "name": "PullQuote",
+      "registryName": "pull-quote",
+      "category": "数据展示",
+      "sourceFiles": [
+        "components/react/pull-quote.jsx",
+        "components/css/pull-quote.css",
+        "components/vue/pull-quote.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/pull-quote.css"
+        ],
+        "flutter": [
+          "components/flutter/pull_quote.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.divider",
+      "kind": "component",
+      "name": "Divider",
+      "registryName": "divider",
+      "category": "布局",
+      "sourceFiles": [
+        "components/react/divider.jsx",
+        "components/css/divider.css",
+        "components/vue/divider.vue"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "source-present-unverified",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [
+          "components/vanilla/patterns.html",
+          "components/css/divider.css"
+        ],
+        "flutter": [
+          "components/flutter/divider.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.radio",
+      "kind": "component",
+      "name": "Radio / RadioGroup",
+      "registryName": "radio",
+      "category": "数据录入",
+      "sourceFiles": [
+        "components/react/radio.jsx",
+        "components/vue/radio.vue",
+        "components/vue/radio-group.vue",
+        "components/css/radio.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/radio.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.alert",
+      "kind": "component",
+      "name": "Alert",
+      "registryName": "alert",
+      "category": "反馈",
+      "sourceFiles": [
+        "components/react/alert.jsx",
+        "components/vue/alert.vue",
+        "components/css/alert.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/alert.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.select",
+      "kind": "component",
+      "name": "Select",
+      "registryName": "select",
+      "category": "数据录入",
+      "sourceFiles": [
+        "components/react/select.jsx",
+        "components/vue/select.vue",
+        "components/css/select.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/select.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.progress",
+      "kind": "component",
+      "name": "Progress",
+      "registryName": "progress",
+      "category": "反馈",
+      "sourceFiles": [
+        "components/react/progress.jsx",
+        "components/vue/progress.vue",
+        "components/css/progress.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/progress.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.skeleton",
+      "kind": "component",
+      "name": "Skeleton",
+      "registryName": "skeleton",
+      "category": "反馈",
+      "sourceFiles": [
+        "components/react/skeleton.jsx",
+        "components/vue/skeleton.vue",
+        "components/css/skeleton.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/skeleton.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.tooltip",
+      "kind": "component",
+      "name": "Tooltip",
+      "registryName": "tooltip",
+      "category": "反馈",
+      "sourceFiles": [
+        "components/react/tooltip.jsx",
+        "components/vue/tooltip.vue",
+        "components/css/tooltip.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/tooltip.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.modal",
+      "kind": "component",
+      "name": "Modal",
+      "registryName": "modal",
+      "category": "反馈",
+      "sourceFiles": [
+        "components/react/modal.jsx",
+        "components/vue/modal.vue",
+        "components/css/modal.css"
+      ],
+      "status": "contract-reviewed",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [
+        {
+          "id": "component.modal",
+          "platform": "react",
+          "path": "docs/ai/contracts/react-core.json",
+          "documentation": "ai/react-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/react/modal.jsx:1-109",
+                "components/css/modal.css:1-115",
+                "showcase/src/core-examples.jsx:159-228"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "existing-handwritten-evidence-reviewed-not-rerun",
+              "testFiles": [
+                "tests/modal.test.jsx",
+                "tests/core-docs.test.jsx",
+                "tests/core-recipes.test.js"
+              ],
+              "logs": [
+                "research/validation/cycle2/tests-final.log",
+                "research/validation/cycle2/build-final.log"
+              ],
+              "scope": "现有手写测试包含有效焦点筛选、循环、回调更新、Escape消费、StrictMode卸载、顶层对话框和点击传播；日志显示7项Modal测试及示例测试通过。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "scope": "未生成新的业务对话框/表单并测试"
+            },
+            "gaps": [
+              "现有jsdom焦点事件不等同真实浏览器Tab或读屏验收。",
+              "未验证滚动锁（当前未实现）、跨文档/Shadow DOM、SSR及全部视口组合。"
+            ],
+            "deviceEnvironment": {
+              "status": "not-run-in-contract-review",
+              "notes": "本轮未执行浏览器、设备尺寸、辅助技术或Flutter验收；不沿用其它轮次通过作为AI生成执行证据。"
+            }
+          }
+        },
+        {
+          "id": "component.modal",
+          "platform": "vue",
+          "path": "docs/ai/contracts/vue-core.json",
+          "documentation": "ai/vue-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vue/modal.vue:watch/stopFocus/tabbableElements/template",
+                "components/css/modal.css"
+              ],
+              "hashBinding": "sourceFiles → reviewedSourceHashes"
+            },
+            "handwrittenExamples": {
+              "status": "passed-existing-evidence",
+              "testFiles": [
+                "tests/vue-docs.test.js",
+                "tests/vue-a11y.test.js"
+              ],
+              "evidence": "research/validation/cycle2/tests-final.log",
+              "fullSuite": {
+                "files": 15,
+                "tests": 144,
+                "exitCode": 0
+              },
+              "buildEvidence": "research/validation/cycle2/build-final.log",
+              "build": {
+                "modules": 635,
+                "pages": 10,
+                "exitCode": 0
+              },
+              "scope": "现有SFC确认/编辑/无footer、焦点、关闭及回归，不代表新AI组合已执行"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "notes": "未生成或执行新AI Modal表单；最小样例引用既有ModalInfo.vue。"
+            },
+            "deviceEnvironment": {
+              "status": "partial",
+              "confirmed": [
+                {
+                  "viewport": "1280x960",
+                  "scope": "Vue Modal焦点进入、关闭/恢复闭环",
+                  "origin": "集成方当前任务交接，本代理本轮未重做GUI",
+                  "evidence": "research/validation/cycle2/vue-modal-dark.png"
+                }
+              ],
+              "notVerified": [
+                "375px",
+                "768px",
+                "1440px",
+                "减少动态现场",
+                "软键盘/触屏/真实辅助技术/跨浏览器"
+              ]
+            }
+          }
+        },
+        {
+          "id": "component.modal",
+          "platform": "vanilla",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "absence-and-reference-reviewed",
+              "locators": [
+                "components/vanilla/patterns.html",
+                "showcase/vanilla.html",
+                "site/index.html:168",
+                "components/css/modal.css"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "unsupported",
+              "notes": "只有静态站点展示碎片，非正式最小例"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "not-run"
+            },
+            "gaps": [
+              "平台实现本身缺失。"
+            ]
+          }
+        },
+        {
+          "id": "component.modal",
+          "platform": "flutter",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed-with-risks",
+              "locators": [
+                "components/flutter/modal.dart:6-74",
+                "components/flutter/winery_theme.dart:7-17"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "not-found",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "environment-block"
+            },
+            "compile": {
+              "status": "not-run",
+              "risks": [
+                "Semantics(dialog:true)不在本轮读取的当前官方构造表中；未锁定SDK。"
+              ]
+            },
+            "gaps": [
+              "未运行编译、路由、键盘、触摸、焦点、语义树或长内容布局。"
+            ]
+          }
+        }
+      ],
+      "note": "Read each platform contract; framework coverage is not device or environment verification.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/modal.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.message",
+      "kind": "component",
+      "name": "Message",
+      "registryName": "message",
+      "category": "反馈",
+      "sourceFiles": [
+        "components/react/message.jsx",
+        "components/vue/message.vue",
+        "components/css/message.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/message.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.tabs",
+      "kind": "component",
+      "name": "Tabs",
+      "registryName": "tabs",
+      "category": "导航",
+      "sourceFiles": [
+        "components/react/tabs.jsx",
+        "components/vue/tabs.vue",
+        "components/css/tabs.css"
+      ],
+      "status": "contract-reviewed",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [
+        {
+          "id": "component.tabs",
+          "platform": "react",
+          "path": "docs/ai/contracts/react-core.json",
+          "documentation": "ai/react-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/react/tabs.jsx:1-81",
+                "components/css/tabs.css:1-72",
+                "showcase/src/core-examples.jsx:230-280"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "existing-handwritten-evidence-reviewed-not-rerun",
+              "testFiles": [
+                "tests/tabs.test.jsx",
+                "tests/core-docs.test.jsx",
+                "tests/core-recipes.test.js"
+              ],
+              "logs": [
+                "research/validation/cycle2/tests-final.log",
+                "research/validation/cycle2/build-final.log"
+              ],
+              "scope": "既有6项Tabs测试含禁用跳过、唯一ID、重排、受控请求、无panel、不可用value；手写示例业务切换与复制链路另有测试。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "scope": "未生成新的导航/面板页面并验证"
+            },
+            "gaps": [
+              "本轮没有运行真实浏览器键盘、读屏、SSR/RTL/全部视口。",
+              "既有测试日志不是新生成的面板生命周期/网络加载策略证明。"
+            ],
+            "deviceEnvironment": {
+              "status": "not-run-in-contract-review",
+              "notes": "本轮未执行浏览器、设备尺寸、辅助技术或Flutter验收；不沿用其它轮次通过作为AI生成执行证据。"
+            }
+          }
+        },
+        {
+          "id": "component.tabs",
+          "platform": "vue",
+          "path": "docs/ai/contracts/vue-core.json",
+          "documentation": "ai/vue-core.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "locators": [
+                "components/vue/tabs.vue:current/entry/panelTabs/pick/handleKeyDown/template",
+                "components/css/tabs.css"
+              ],
+              "hashBinding": "sourceFiles → reviewedSourceHashes",
+              "panelSlotFinding": "confirmed：完整组件模板无<slot>，只有panel字段文本插值"
+            },
+            "handwrittenExamples": {
+              "status": "passed-existing-evidence",
+              "testFiles": [
+                "tests/vue-docs.test.js",
+                "tests/vue-a11y.test.js"
+              ],
+              "evidence": "research/validation/cycle2/tests-final.log",
+              "fullSuite": {
+                "files": 15,
+                "tests": 144,
+                "exitCode": 0
+              },
+              "buildEvidence": "research/validation/cycle2/build-final.log",
+              "build": {
+                "modules": 635,
+                "pages": 10,
+                "exitCode": 0
+              },
+              "scope": "现有SFC受控/非受控/禁用键盘/关联ID回归；不证明不存在的panel slot能运行"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "notes": "未执行AI生成的新Tabs页面或复杂面板适配。"
+            },
+            "deviceEnvironment": {
+              "status": "partial",
+              "confirmed": [
+                {
+                  "viewport": "1280x960",
+                  "scope": "Vue Tabs键盘跳过禁用项",
+                  "origin": "集成方当前任务交接，本代理本轮未重做GUI",
+                  "evidence": "research/validation/cycle2/vue-tabs-light.png"
+                }
+              ],
+              "notVerified": [
+                "375px",
+                "768px",
+                "1440px",
+                "减少动态现场",
+                "触屏/真实辅助技术/跨浏览器"
+              ]
+            }
+          }
+        },
+        {
+          "id": "component.tabs",
+          "platform": "vanilla",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "absence-and-reference-reviewed",
+              "locators": [
+                "components/vanilla/patterns.html",
+                "showcase/vanilla.html",
+                "site/index.html:174",
+                "components/css/tabs.css"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "unsupported"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "not-run"
+            },
+            "gaps": [
+              "平台实现本身缺失。"
+            ]
+          }
+        },
+        {
+          "id": "component.tabs",
+          "platform": "flutter",
+          "path": "docs/ai/contracts/other-platforms.json",
+          "documentation": "ai/other-platforms.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed-with-risks",
+              "locators": [
+                "components/flutter/tabs.dart:5-65",
+                "components/flutter/winery_theme.dart"
+              ]
+            },
+            "handwrittenExamples": {
+              "status": "not-found",
+              "testFiles": []
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run"
+            },
+            "deviceEnvironment": {
+              "status": "environment-block"
+            },
+            "compile": {
+              "status": "not-run"
+            },
+            "gaps": [
+              "未测空列表、越界、重排、键盘、语义、布局或状态保留。"
+            ]
+          }
+        }
+      ],
+      "note": "Read each platform contract; framework coverage is not device or environment verification.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/tabs.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.empty",
+      "kind": "component",
+      "name": "Empty",
+      "registryName": "empty",
+      "category": "反馈",
+      "sourceFiles": [
+        "components/react/empty.jsx",
+        "components/vue/empty.vue",
+        "components/css/empty.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "source-present-unverified"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": [
+          "components/flutter/empty.dart"
+        ]
+      }
+    },
+    {
+      "id": "component.icon",
+      "kind": "component",
+      "name": "Icon",
+      "registryName": "icon",
+      "category": "通用",
+      "sourceFiles": [
+        "components/react/icon.jsx",
+        "components/vue/icon.vue",
+        "components/css/icon.css"
+      ],
+      "status": "legacy-awaiting-contract",
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present",
+        "vanilla": "unsupported",
+        "flutter": "unsupported"
+      },
+      "contracts": [],
+      "note": "Catalog presence only; do not infer mature API or AI reproduction.",
+      "platformSources": {
+        "vanilla": [],
+        "flutter": []
+      }
+    },
+    {
+      "id": "tier-feedback",
+      "kind": "effect",
+      "name": "feedback",
+      "label": "即时反馈",
+      "desc": "即时反馈节奏；Button 反色本身无渐变，Switch 仅旋钮位移使用此档",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".motion-card__box"
+      ],
+      "trigger": [
+        "首次挂载",
+        "点击重放更换元素 key"
+      ],
+      "durationToken": "--winery-motion-feedback-duration",
+      "easingToken": "--winery-motion-feedback-easing",
+      "tokens": [
+        "--winery-motion-feedback-duration",
+        "--winery-motion-feedback-easing"
+      ],
+      "properties": [
+        "left"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "tier",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "tier-navigation",
+      "kind": "effect",
+      "name": "navigation",
+      "label": "导航",
+      "desc": "导航节奏示意；不是所有页面切换的自动配置",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".motion-card__box"
+      ],
+      "trigger": [
+        "首次挂载",
+        "点击重放更换元素 key"
+      ],
+      "durationToken": "--winery-motion-navigation-duration",
+      "easingToken": "--winery-motion-navigation-easing",
+      "tokens": [
+        "--winery-motion-navigation-duration",
+        "--winery-motion-navigation-easing"
+      ],
+      "properties": [
+        "left"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "tier",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "tier-surface",
+      "kind": "effect",
+      "name": "surface",
+      "label": "容器展开",
+      "desc": "容器节奏令牌示意；具体组件是否使用须查看其实现",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".motion-card__box"
+      ],
+      "trigger": [
+        "首次挂载",
+        "点击重放更换元素 key"
+      ],
+      "durationToken": "--winery-motion-surface-duration",
+      "easingToken": "--winery-motion-surface-easing",
+      "tokens": [
+        "--winery-motion-surface-duration",
+        "--winery-motion-surface-easing"
+      ],
+      "properties": [
+        "left"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "tier",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "tier-status",
+      "kind": "effect",
+      "name": "status",
+      "label": "状态提示",
+      "desc": "状态提示节奏；Tooltip 透明度使用此档",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".motion-card__box"
+      ],
+      "trigger": [
+        "首次挂载",
+        "点击重放更换元素 key"
+      ],
+      "durationToken": "--winery-motion-status-duration",
+      "easingToken": "--winery-motion-status-easing",
+      "tokens": [
+        "--winery-motion-status-duration",
+        "--winery-motion-status-easing"
+      ],
+      "properties": [
+        "left"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "tier",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "tier-underline",
+      "kind": "effect",
+      "name": "underline",
+      "label": "下划线",
+      "desc": "链接下划线与 Hairline Card 边线过渡",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".motion-card__box"
+      ],
+      "trigger": [
+        "首次挂载",
+        "点击重放更换元素 key"
+      ],
+      "durationToken": "--winery-motion-underline-duration",
+      "easingToken": "--winery-motion-underline-easing",
+      "tokens": [
+        "--winery-motion-underline-duration",
+        "--winery-motion-underline-easing"
+      ],
+      "properties": [
+        "left"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "tier",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "tier-media",
+      "kind": "effect",
+      "name": "media",
+      "label": "媒体",
+      "desc": "Hairline Card 内部图片缩放的过渡节奏",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".motion-card__box"
+      ],
+      "trigger": [
+        "首次挂载",
+        "点击重放更换元素 key"
+      ],
+      "durationToken": "--winery-motion-media-duration",
+      "easingToken": "--winery-motion-media-easing",
+      "tokens": [
+        "--winery-motion-media-duration",
+        "--winery-motion-media-easing"
+      ],
+      "properties": [
+        "left"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "tier",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-button-hover",
+      "kind": "effect",
+      "name": "Button hover",
+      "label": "Button hover",
+      "hint": "即时反色 · transition: none（保持文字对比）",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "components/css/button.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-btn--solid:hover:not(:disabled)",
+        ".wui-btn--outline:hover:not(:disabled)"
+      ],
+      "trigger": [
+        ":hover，非 disabled"
+      ],
+      "tokens": [
+        "--winery-text",
+        "--winery-accent-contrast"
+      ],
+      "properties": [
+        "background",
+        "color"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-link-underline",
+      "kind": "effect",
+      "name": "Link underline",
+      "label": "Link underline",
+      "hint": "下划线展开 · underline token（随主题）",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "components/css/link.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-link::after",
+        ".wui-link:hover::after",
+        ".wui-link:focus-visible::after"
+      ],
+      "trigger": [
+        ":hover",
+        ":focus-visible"
+      ],
+      "tokens": [
+        "--winery-motion-underline-duration",
+        "--winery-motion-underline-easing"
+      ],
+      "properties": [
+        "transform"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-link-underline"
+      },
+      "effectKind": "micro",
+      "contracts": [
+        {
+          "id": "effects-link-underline",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "真实焦点/hover 视觉、双主题对比度和浏览器支持待验。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "micro-checkbox",
+      "kind": "effect",
+      "name": "Checkbox",
+      "label": "Checkbox",
+      "hint": "勾选背景 · feedback token（随主题）",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "components/css/checkbox.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-checkbox__input:checked + .wui-checkbox__box"
+      ],
+      "trigger": [
+        "原生 checkbox checked 改变"
+      ],
+      "tokens": [
+        "--winery-motion-feedback-duration",
+        "--winery-motion-feedback-easing"
+      ],
+      "properties": [
+        "background-color"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-switch",
+      "kind": "effect",
+      "name": "Switch",
+      "label": "Switch",
+      "hint": "轨道/旋钮即时换色；位移用 feedback token（随主题）",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "components/css/switch.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-switch__knob",
+        ".wui-switch__input:checked + .wui-switch__track .wui-switch__knob"
+      ],
+      "trigger": [
+        "原生 checkbox checked 改变"
+      ],
+      "tokens": [
+        "--winery-motion-feedback-duration",
+        "--winery-motion-feedback-easing"
+      ],
+      "properties": [
+        "transform"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-card-hover",
+      "kind": "effect",
+      "name": "Card hover",
+      "label": "Card hover",
+      "hint": "边线用 underline token；有图片时缩放用 media token",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "components/css/hairline-card.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-hairline-card:hover",
+        ".wui-hairline-card:hover .wui-hairline-card__media img"
+      ],
+      "trigger": [
+        ":hover"
+      ],
+      "tokens": [
+        "--winery-motion-underline-duration",
+        "--winery-motion-underline-easing",
+        "--winery-motion-media-duration",
+        "--winery-motion-media-easing"
+      ],
+      "properties": [
+        "border-top-color",
+        "transform"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-css-card-hover"
+      },
+      "effectKind": "micro",
+      "contracts": [
+        {
+          "id": "effects-css-card-hover",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "边线与图片真实像素、hover 可达性、跨主题对比待验。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "micro-tooltip",
+      "kind": "effect",
+      "name": "Tooltip",
+      "label": "Tooltip",
+      "hint": "透明度浮现 · status token（随主题）",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "components/css/tooltip.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-tooltip:hover .wui-tooltip__content",
+        ".wui-tooltip:focus-within .wui-tooltip__content"
+      ],
+      "trigger": [
+        ":hover",
+        ":focus-within"
+      ],
+      "tokens": [
+        "--winery-motion-status-duration",
+        "--winery-motion-status-easing"
+      ],
+      "properties": [
+        "opacity"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-spinner",
+      "kind": "effect",
+      "name": "Loading spinner",
+      "label": "Loading spinner",
+      "hint": "持续旋转 · 固定 1s linear infinite",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-spinner"
+      ],
+      "trigger": [
+        "挂载后持续"
+      ],
+      "tokens": [
+        "--winery-border",
+        "--winery-accent"
+      ],
+      "properties": [
+        "transform"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-pulse",
+      "kind": "effect",
+      "name": "Pulse",
+      "label": "Pulse",
+      "hint": "持续脉冲 · 固定 2s ease-in-out infinite",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-pulse"
+      ],
+      "trigger": [
+        "挂载后持续"
+      ],
+      "tokens": [
+        "--winery-accent"
+      ],
+      "properties": [
+        "transform",
+        "opacity"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-shake",
+      "kind": "effect",
+      "name": "Shake",
+      "label": "Shake",
+      "hint": "按住时抖动 · 固定 400ms ease-in-out",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css"
+      ],
+      "selectors": [
+        ".wui-shake-target:active"
+      ],
+      "trigger": [
+        ":active"
+      ],
+      "tokens": [],
+      "properties": [
+        "transform"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-bounce",
+      "kind": "effect",
+      "name": "Bounce",
+      "label": "Bounce",
+      "hint": "按住时弹跳 · 固定 600ms ease-out",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css"
+      ],
+      "selectors": [
+        ".wui-bounce-target:active"
+      ],
+      "trigger": [
+        ":active"
+      ],
+      "tokens": [],
+      "properties": [
+        "transform"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-fade",
+      "kind": "effect",
+      "name": "Fade in",
+      "label": "Fade in",
+      "hint": "按住变透明、松开恢复 · 固定 300ms ease-out",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css"
+      ],
+      "selectors": [
+        ".wui-fade-btn:active"
+      ],
+      "trigger": [
+        ":active",
+        "松开恢复"
+      ],
+      "tokens": [],
+      "properties": [
+        "opacity"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "micro-slide",
+      "kind": "effect",
+      "name": "Slide up",
+      "label": "Slide up",
+      "hint": "按住上移 8px · 固定 280ms emphasized",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css"
+      ],
+      "selectors": [
+        ".wui-slide-btn:active"
+      ],
+      "trigger": [
+        ":active",
+        "松开恢复"
+      ],
+      "tokens": [],
+      "properties": [
+        "transform"
+      ],
+      "contract": {
+        "status": "metadata-only",
+        "reason": "仅检索元数据；没有完整使用契约，不表示 AI 复现或视觉验收通过。"
+      },
+      "effectKind": "micro",
+      "contracts": [],
+      "status": "metadata-only"
+    },
+    {
+      "id": "glass-card",
+      "kind": "effect",
+      "name": "Glass Card",
+      "label": "Glass Card",
+      "desc": "CSS 毛玻璃卡片 · 固定 blur(12px) 与阴影",
+      "className": "wui-glass wui-glass--card",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-glass",
+        ".wui-glass--card"
+      ],
+      "trigger": [
+        "挂载"
+      ],
+      "tokens": [
+        "--winery-radius-control",
+        "--winery-layout-base-unit"
+      ],
+      "properties": [
+        "backdrop-filter",
+        "box-shadow"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-css-glass"
+      },
+      "effectKind": "glass",
+      "contracts": [
+        {
+          "id": "effects-css-glass",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "背景模糊支持、四种预览布局、文字对比、Safari/WebKit表现待验。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "glass-button",
+      "kind": "effect",
+      "name": "Glass Button",
+      "label": "Glass Button",
+      "desc": "CSS 玻璃外观 · 悬停上移；本预览不是业务按钮",
+      "className": "wui-glass wui-glass--button",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-glass",
+        ".wui-glass--button"
+      ],
+      "trigger": [
+        "挂载",
+        ":hover"
+      ],
+      "tokens": [
+        "--winery-radius-control",
+        "--winery-layout-base-unit",
+        "--winery-motion-feedback-duration",
+        "--winery-motion-feedback-easing"
+      ],
+      "properties": [
+        "backdrop-filter",
+        "background",
+        "transform"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-css-glass"
+      },
+      "effectKind": "glass",
+      "contracts": [
+        {
+          "id": "effects-css-glass",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "背景模糊支持、四种预览布局、文字对比、Safari/WebKit表现待验。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "glass-modal",
+      "kind": "effect",
+      "name": "Glass Modal",
+      "label": "Glass Modal",
+      "desc": "CSS 全屏外观 · 画廊内联展示；没有模态交互",
+      "className": "wui-glass wui-glass--modal",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-glass",
+        ".wui-glass--modal",
+        ".motion-glass-card .wui-glass--modal"
+      ],
+      "trigger": [
+        "挂载"
+      ],
+      "tokens": [
+        "--winery-radius-control",
+        "--winery-layout-base-unit"
+      ],
+      "properties": [
+        "backdrop-filter"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-css-glass"
+      },
+      "effectKind": "glass",
+      "contracts": [
+        {
+          "id": "effects-css-glass",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "背景模糊支持、四种预览布局、文字对比、Safari/WebKit表现待验。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "glass-nav",
+      "kind": "effect",
+      "name": "Glass Nav",
+      "label": "Glass Nav",
+      "desc": "CSS sticky 顶部外观 · 画廊内联展示",
+      "className": "wui-glass wui-glass--nav",
+      "sourceFiles": [
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".wui-glass",
+        ".wui-glass--nav",
+        ".motion-glass-card .wui-glass--nav"
+      ],
+      "trigger": [
+        "挂载"
+      ],
+      "tokens": [
+        "--winery-radius-control",
+        "--winery-layout-base-unit"
+      ],
+      "properties": [
+        "backdrop-filter"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-css-glass"
+      },
+      "effectKind": "glass",
+      "contracts": [
+        {
+          "id": "effects-css-glass",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "背景模糊支持、四种预览布局、文字对比、Safari/WebKit表现待验。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "glass-webgl2",
+      "kind": "effect",
+      "name": "GlassWebGL2",
+      "label": "WebGL2 主题合成玻璃",
+      "desc": "主题合成纹理经 shader 扭曲；不是任意 DOM 采样；GPU 现场未验。",
+      "sourceFiles": [
+        "showcase/src/GlassWebGL2.jsx",
+        "showcase/src/Motion.jsx",
+        "showcase/src/motion.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "selectors": [
+        ".glass-webgl2-container",
+        ".glass-webgl2-canvas",
+        ".glass-fallback",
+        ".glass-content"
+      ],
+      "trigger": [
+        "挂载且可见、非 reduced-motion",
+        "contextlost/restored",
+        "动态 props / 主题 / 尺寸"
+      ],
+      "tokens": [
+        "--winery-bg",
+        "--winery-text",
+        "--winery-border"
+      ],
+      "properties": [
+        "WebGL uniforms",
+        "synthetic texture"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-react-glass-webgl2"
+      },
+      "effectKind": "webgl",
+      "contracts": [
+        {
+          "id": "effects-react-glass-webgl2",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "GPU 现场未验；曾有可见但长期 paused 现象，新增原因属性尚不构成现场问题解决。",
+                "tests/glass-webgl2.test.jsx 的24项是资源/调度mock边界，非本轮重跑、非真实驱动/像素验收。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "home-motion",
+      "kind": "effect",
+      "name": "Home motion",
+      "label": "首页入场 / 卡片悬停 / 回顶",
+      "desc": "首页 motion/react：入场 4px、悬停 -2px、回顶；非 CSS 六档 token 驱动。",
+      "sourceFiles": [
+        "showcase/src/App.jsx",
+        "showcase/src/home-motion.js",
+        "showcase/src/showcase.css",
+        "package.json"
+      ],
+      "selectors": [
+        ".home-intro",
+        ".showcase__bento-item",
+        ".showcase__back-to-top"
+      ],
+      "trigger": [
+        "首次挂载",
+        "卡片 pointer hover",
+        "scrollY > 300 后点击回顶",
+        "实时 reduced-motion 变化"
+      ],
+      "tokens": [
+        "--winery-motion-surface-duration",
+        "--winery-motion-surface-easing",
+        "--winery-motion-feedback-duration",
+        "--winery-motion-feedback-easing"
+      ],
+      "properties": [
+        "transform",
+        "scroll behavior",
+        "border-color",
+        "opacity"
+      ],
+      "contract": {
+        "status": "complete",
+        "id": "effects-home-motion"
+      },
+      "effectKind": "home",
+      "contracts": [
+        {
+          "id": "effects-home-motion",
+          "platform": "effects",
+          "path": "docs/ai/contracts/effects.json",
+          "documentation": "ai/effects.md",
+          "status": "source-reviewed",
+          "verification": {
+            "sourceReview": {
+              "status": "reviewed",
+              "binding": "本 bundle reviewedSourceHashes 的实际 SHA-256；源码变化须复审，不把摘要更新当语义复审。"
+            },
+            "handwrittenExamples": {
+              "status": "passed",
+              "command": "npm test -- --no-cache tests/motion-catalog.test.js",
+              "scope": "现有源码示例由定向测试 import + jsdom 挂载；没有声称真实 CSS 像素。"
+            },
+            "staticChecks": {
+              "status": "passed",
+              "scope": "schema 必需字段、路径、导出、目录关联、摘要；仅结构与源码证据。"
+            },
+            "aiGeneratedExecution": {
+              "status": "not-run",
+              "reason": "未开展独立 AI 消费契约后的复现闭环；不得把本文档或静态检查记为通过。"
+            },
+            "deviceEvidence": {
+              "status": "not-run",
+              "environment": "当前 Mac /Volumes/NAS/WineryUI；本分区禁止浏览器/全库/build。",
+              "remaining": [
+                "现有首页回归不由本分区全量重跑；本轮只运行契约样例的jsdom最小入口。",
+                "真实1280x960以外断点、Motion动画中切换reduce与回顶滚动表现待集成方验收。"
+              ]
+            }
+          }
+        }
+      ],
+      "status": "contract-reviewed"
+    },
+    {
+      "id": "recipe.example.button-action",
+      "kind": "recipe",
+      "name": "button-action",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/ButtonAction.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "ButtonAction",
+          "snippet": "docs/ai/examples/react/button-action.jsx",
+          "relativeTo": "showcase/src",
+          "id": "button-action"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/ButtonAction.vue",
+          "snippet": "docs/ai/examples/vue/ButtonAction.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "button-action"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.button-variants",
+      "kind": "recipe",
+      "name": "button-variants",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/ButtonVariants.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "ButtonVariants",
+          "snippet": "docs/ai/examples/react/button-variants.jsx",
+          "relativeTo": "showcase/src",
+          "id": "button-variants"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/ButtonVariants.vue",
+          "snippet": "docs/ai/examples/vue/ButtonVariants.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "button-variants"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.button-form",
+      "kind": "recipe",
+      "name": "button-form",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/ButtonForm.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "ButtonForm",
+          "snippet": "docs/ai/examples/react/button-form.jsx",
+          "relativeTo": "showcase/src",
+          "id": "button-form"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/ButtonForm.vue",
+          "snippet": "docs/ai/examples/vue/ButtonForm.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "button-form"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.text-field-edit",
+      "kind": "recipe",
+      "name": "text-field-edit",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/TextFieldEdit.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "TextFieldEdit",
+          "snippet": "docs/ai/examples/react/text-field-edit.jsx",
+          "relativeTo": "showcase/src",
+          "id": "text-field-edit"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/TextFieldEdit.vue",
+          "snippet": "docs/ai/examples/vue/TextFieldEdit.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "text-field-edit"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.text-field-validation",
+      "kind": "recipe",
+      "name": "text-field-validation",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/TextFieldValidation.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "TextFieldValidation",
+          "snippet": "docs/ai/examples/react/text-field-validation.jsx",
+          "relativeTo": "showcase/src",
+          "id": "text-field-validation"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/TextFieldValidation.vue",
+          "snippet": "docs/ai/examples/vue/TextFieldValidation.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "text-field-validation"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.text-field-states",
+      "kind": "recipe",
+      "name": "text-field-states",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/TextFieldStates.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "TextFieldStates",
+          "snippet": "docs/ai/examples/react/text-field-states.jsx",
+          "relativeTo": "showcase/src",
+          "id": "text-field-states"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/TextFieldStates.vue",
+          "snippet": "docs/ai/examples/vue/TextFieldStates.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "text-field-states"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.switch-controlled",
+      "kind": "recipe",
+      "name": "switch-controlled",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/SwitchControlled.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "SwitchControlled",
+          "snippet": "docs/ai/examples/react/switch-controlled.jsx",
+          "relativeTo": "showcase/src",
+          "id": "switch-controlled"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/SwitchControlled.vue",
+          "snippet": "docs/ai/examples/vue/SwitchControlled.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "switch-controlled"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.switch-uncontrolled",
+      "kind": "recipe",
+      "name": "switch-uncontrolled",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/SwitchUncontrolled.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "SwitchUncontrolled",
+          "snippet": "docs/ai/examples/react/switch-uncontrolled.jsx",
+          "relativeTo": "showcase/src",
+          "id": "switch-uncontrolled"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/SwitchUncontrolled.vue",
+          "snippet": "docs/ai/examples/vue/SwitchUncontrolled.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "switch-uncontrolled"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.switch-disabled",
+      "kind": "recipe",
+      "name": "switch-disabled",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/SwitchDisabled.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "SwitchDisabled",
+          "snippet": "docs/ai/examples/react/switch-disabled.jsx",
+          "relativeTo": "showcase/src",
+          "id": "switch-disabled"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/SwitchDisabled.vue",
+          "snippet": "docs/ai/examples/vue/SwitchDisabled.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "switch-disabled"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.modal-confirm",
+      "kind": "recipe",
+      "name": "modal-confirm",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/ModalConfirm.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "ModalConfirm",
+          "snippet": "docs/ai/examples/react/modal-confirm.jsx",
+          "relativeTo": "showcase/src",
+          "id": "modal-confirm"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/ModalConfirm.vue",
+          "snippet": "docs/ai/examples/vue/ModalConfirm.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "modal-confirm"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.modal-form",
+      "kind": "recipe",
+      "name": "modal-form",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/ModalForm.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "ModalForm",
+          "snippet": "docs/ai/examples/react/modal-form.jsx",
+          "relativeTo": "showcase/src",
+          "id": "modal-form"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/ModalForm.vue",
+          "snippet": "docs/ai/examples/vue/ModalForm.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "modal-form"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.modal-info",
+      "kind": "recipe",
+      "name": "modal-info",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/ModalInfo.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "ModalInfo",
+          "snippet": "docs/ai/examples/react/modal-info.jsx",
+          "relativeTo": "showcase/src",
+          "id": "modal-info"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/ModalInfo.vue",
+          "snippet": "docs/ai/examples/vue/ModalInfo.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "modal-info"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.tabs-basic",
+      "kind": "recipe",
+      "name": "tabs-basic",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/TabsBasic.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "TabsBasic",
+          "snippet": "docs/ai/examples/react/tabs-basic.jsx",
+          "relativeTo": "showcase/src",
+          "id": "tabs-basic"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/TabsBasic.vue",
+          "snippet": "docs/ai/examples/vue/TabsBasic.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "tabs-basic"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.tabs-controlled",
+      "kind": "recipe",
+      "name": "tabs-controlled",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/TabsControlled.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "TabsControlled",
+          "snippet": "docs/ai/examples/react/tabs-controlled.jsx",
+          "relativeTo": "showcase/src",
+          "id": "tabs-controlled"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/TabsControlled.vue",
+          "snippet": "docs/ai/examples/vue/TabsControlled.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "tabs-controlled"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.example.tabs-disabled",
+      "kind": "recipe",
+      "name": "tabs-disabled",
+      "sourceFiles": [
+        "showcase/src/core-examples.jsx",
+        "showcase/src/vue/examples/TabsDisabled.vue"
+      ],
+      "status": "handwritten-same-source-example",
+      "examples": [
+        {
+          "platform": "react",
+          "sourcePath": "showcase/src/core-examples.jsx",
+          "exportName": "TabsDisabled",
+          "snippet": "docs/ai/examples/react/tabs-disabled.jsx",
+          "relativeTo": "showcase/src",
+          "id": "tabs-disabled"
+        },
+        {
+          "platform": "vue",
+          "sourcePath": "showcase/src/vue/examples/TabsDisabled.vue",
+          "snippet": "docs/ai/examples/vue/TabsDisabled.vue",
+          "relativeTo": "showcase/src/vue/examples",
+          "id": "tabs-disabled"
+        }
+      ],
+      "aiGenerated": "not-an-ai-generated-reproduction"
+    },
+    {
+      "id": "recipe.page.404",
+      "kind": "recipe",
+      "name": "404 · WineryUI",
+      "sourceFiles": [
+        "showcase/404.html"
+      ],
+      "status": "page-inventory-only",
+      "route": "/404.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.ai",
+      "kind": "recipe",
+      "name": "WineryUI · AI 契约与复现",
+      "sourceFiles": [
+        "showcase/ai.html",
+        "showcase/src/main-ai.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/ai.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.changelog",
+      "kind": "recipe",
+      "name": "WineryUI · Changelog",
+      "sourceFiles": [
+        "showcase/changelog.html",
+        "showcase/src/main-changelog.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/changelog.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.docs",
+      "kind": "recipe",
+      "name": "WineryUI · 组件文档",
+      "sourceFiles": [
+        "showcase/docs.html",
+        "showcase/src/main-docs.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/docs.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.ecosystem",
+      "kind": "recipe",
+      "name": "WineryUI · 多生态",
+      "sourceFiles": [
+        "showcase/ecosystem.html",
+        "showcase/src/main-ecosystem.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/ecosystem.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.guide",
+      "kind": "recipe",
+      "name": "WineryUI · 指南",
+      "sourceFiles": [
+        "showcase/guide.html",
+        "showcase/src/main-guide.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/guide.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.index",
+      "kind": "recipe",
+      "name": "WineryUI — 组件与界面手册",
+      "sourceFiles": [
+        "showcase/index.html",
+        "showcase/src/main.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/index.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.motion",
+      "kind": "recipe",
+      "name": "WineryUI · 动效库",
+      "sourceFiles": [
+        "showcase/motion.html",
+        "showcase/src/main-motion.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/motion.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.playground",
+      "kind": "recipe",
+      "name": "WineryUI · Playground",
+      "sourceFiles": [
+        "showcase/playground.html",
+        "showcase/src/main-playground.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/playground.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.theme",
+      "kind": "recipe",
+      "name": "WineryUI · 主题定制器",
+      "sourceFiles": [
+        "showcase/theme.html",
+        "showcase/src/main-theme.jsx"
+      ],
+      "status": "page-inventory-only",
+      "route": "/theme.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.vanilla",
+      "kind": "recipe",
+      "name": "WineryUI · Vanilla",
+      "sourceFiles": [
+        "showcase/vanilla.html"
+      ],
+      "status": "page-inventory-only",
+      "route": "/vanilla.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    },
+    {
+      "id": "recipe.page.vue",
+      "kind": "recipe",
+      "name": "Vue 组件对照 — WineryUI",
+      "sourceFiles": [
+        "showcase/vue.html",
+        "showcase/src/main-vue.js"
+      ],
+      "status": "page-inventory-only",
+      "route": "/vue.html",
+      "contracts": [],
+      "note": "Page source exists; no full AI composition contract implied."
+    }
+  ],
+  "sources": [
+    {
+      "path": "components/css/alert.css",
+      "sha256": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",
+      "url": "/ai/source/components/css/alert.css"
+    },
+    {
+      "path": "components/css/avatar.css",
+      "sha256": "bbc2e45599eb026a5fb2140afcd1e14ca0d45760e33e9c39ea73b705a1913a1f",
+      "url": "/ai/source/components/css/avatar.css"
+    },
+    {
+      "path": "components/css/badge.css",
+      "sha256": "64c7dce847d23a4496c66466dcbe795fe48524f4c445d8f8d5addaa0845ad6d2",
+      "url": "/ai/source/components/css/badge.css"
+    },
+    {
+      "path": "components/css/breadcrumb.css",
+      "sha256": "339a344c6089c3bd1d1d5d245ff7ff654dc30dc6fab396f8a0c093ea239799fe",
+      "url": "/ai/source/components/css/breadcrumb.css"
+    },
+    {
+      "path": "components/css/button.css",
+      "sha256": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+      "url": "/ai/source/components/css/button.css"
+    },
+    {
+      "path": "components/css/calendar.css",
+      "sha256": "674e7bf31c38b38edf978320fed2550a499c466f966dd292a8e40bc451ca0999",
+      "url": "/ai/source/components/css/calendar.css"
+    },
+    {
+      "path": "components/css/card.css",
+      "sha256": "813ab2e1d770d17bea451d862971ee3ea715023c5c451b28b2f9c42e4c16d5ef",
+      "url": "/ai/source/components/css/card.css"
+    },
+    {
+      "path": "components/css/carousel.css",
+      "sha256": "95da29686b9130f084b99ed3d93599d17524f490d766deb6a492f2624c42ac2c",
+      "url": "/ai/source/components/css/carousel.css"
+    },
+    {
+      "path": "components/css/checkbox.css",
+      "sha256": "0ae1fc4ae06f75c55b372cf85dc0ca59555c495da9aba10fee42290c3c2d7cf8",
+      "url": "/ai/source/components/css/checkbox.css"
+    },
+    {
+      "path": "components/css/collapse.css",
+      "sha256": "987c2a95632c6b50bc687c5608e4e67d5f355f79137284b7ad4b2fe501d2bc2a",
+      "url": "/ai/source/components/css/collapse.css"
+    },
+    {
+      "path": "components/css/divider.css",
+      "sha256": "b0fa629859d6d9bf1fffc514d688dea6a80d900f6b95e8902b8b27dfcdf0f374",
+      "url": "/ai/source/components/css/divider.css"
+    },
+    {
+      "path": "components/css/drawer.css",
+      "sha256": "c08607ab616220556a0128c7b1e276fd1821fa8d5100a6df5d8519a25ec89486",
+      "url": "/ai/source/components/css/drawer.css"
+    },
+    {
+      "path": "components/css/dropdown.css",
+      "sha256": "94c46ac793feb93ea1fd467418ca14c8247dda3c65d3d751414e157c05cb2127",
+      "url": "/ai/source/components/css/dropdown.css"
+    },
+    {
+      "path": "components/css/empty.css",
+      "sha256": "282eeb9915fe49ea0bf360895d92ccc34334065bec7ed567c1d86dafc372c671",
+      "url": "/ai/source/components/css/empty.css"
+    },
+    {
+      "path": "components/css/form.css",
+      "sha256": "685ed38e551d0db2a5fbb807ee61c1a6230a8bded38604a9a98ba162cbebf55a",
+      "url": "/ai/source/components/css/form.css"
+    },
+    {
+      "path": "components/css/hairline-card.css",
+      "sha256": "773c917cfe5eaf5192f7a9916287a74793d26091e1904f5967e494aea036933a",
+      "url": "/ai/source/components/css/hairline-card.css"
+    },
+    {
+      "path": "components/css/icon.css",
+      "sha256": "65273218104ce791064912e411034cf1cde6ae780fa5b0f1b8e8273d410f8021",
+      "url": "/ai/source/components/css/icon.css"
+    },
+    {
+      "path": "components/css/input.css",
+      "sha256": "609ffeddba770086ba6047e28fd097b32fee473fc5edb649dc5fd512fac84706",
+      "url": "/ai/source/components/css/input.css"
+    },
+    {
+      "path": "components/css/link.css",
+      "sha256": "eda0aa557e62dfc3f09d8711871edeaac0aee676db0b1c7a4077dbc82d460475",
+      "url": "/ai/source/components/css/link.css"
+    },
+    {
+      "path": "components/css/message.css",
+      "sha256": "6f0412e9fa89099a098201c4bcad3ec2bcdff4cbe8393278292eca193ad29cd2",
+      "url": "/ai/source/components/css/message.css"
+    },
+    {
+      "path": "components/css/modal.css",
+      "sha256": "1df76a70d37e0e972acda7374f8038fcdcd9b13e4db99be1bdcc6e01516dd371",
+      "url": "/ai/source/components/css/modal.css"
+    },
+    {
+      "path": "components/css/pagination.css",
+      "sha256": "fa09a7688b2b8b229d59b7f68d9d5ee08f0ff89fe770fc63917ea19d84781e9b",
+      "url": "/ai/source/components/css/pagination.css"
+    },
+    {
+      "path": "components/css/popover.css",
+      "sha256": "bb78e02a6d468673dd7a677c1794286aed8d64e5a323a0ed5ec1ac1aefdffa0d",
+      "url": "/ai/source/components/css/popover.css"
+    },
+    {
+      "path": "components/css/progress.css",
+      "sha256": "79e4d5aede606711b3db3e155ca1fe2881f2eb332342b6cb01e06ef4d9ebc15b",
+      "url": "/ai/source/components/css/progress.css"
+    },
+    {
+      "path": "components/css/pull-quote.css",
+      "sha256": "c34c6cd89f1783f99f3dcc496e036ab10deca1d67c031335b9eeaa9a0258b787",
+      "url": "/ai/source/components/css/pull-quote.css"
+    },
+    {
+      "path": "components/css/radio.css",
+      "sha256": "7bd814f39a4899208ae622088c8f621e9c129d5455a0398897d7369499c73cfa",
+      "url": "/ai/source/components/css/radio.css"
+    },
+    {
+      "path": "components/css/rate.css",
+      "sha256": "c3e750e97b484d230beddc89600f0fdae8ad28042fc9b59901e15a87c5d7afb7",
+      "url": "/ai/source/components/css/rate.css"
+    },
+    {
+      "path": "components/css/section-label.css",
+      "sha256": "d573b6150ee59ba8a664804db8539fd6b6d7dd85dc6f0643c27be5be898a5f81",
+      "url": "/ai/source/components/css/section-label.css"
+    },
+    {
+      "path": "components/css/select.css",
+      "sha256": "1f112a283dc31ddd052c42e02f7649bbb396c3d392f233c8e8d49dc9b2051ee7",
+      "url": "/ai/source/components/css/select.css"
+    },
+    {
+      "path": "components/css/skeleton.css",
+      "sha256": "66fc51a96e2bfdf77012306d2070bd650ccab740dc6f305c72f6230853e6704d",
+      "url": "/ai/source/components/css/skeleton.css"
+    },
+    {
+      "path": "components/css/steps.css",
+      "sha256": "45acf3804d27722c0181f3f4e62b1a9d495f30c34b472291b6ccef15291a9b5a",
+      "url": "/ai/source/components/css/steps.css"
+    },
+    {
+      "path": "components/css/switch.css",
+      "sha256": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+      "url": "/ai/source/components/css/switch.css"
+    },
+    {
+      "path": "components/css/table.css",
+      "sha256": "096e7281c751bd2178914c13c1da14d7784db142819d093a85803e3b31b9510a",
+      "url": "/ai/source/components/css/table.css"
+    },
+    {
+      "path": "components/css/tabs.css",
+      "sha256": "2227e657cc5b452ae0ab3a0b2378496e826e971679e70bc70589640e07841da9",
+      "url": "/ai/source/components/css/tabs.css"
+    },
+    {
+      "path": "components/css/text-field-extra.css",
+      "sha256": "5672301e676ef07330b60ffbf16ff446766acc296878fd2f6207e506ab088563",
+      "url": "/ai/source/components/css/text-field-extra.css"
+    },
+    {
+      "path": "components/css/text-field.css",
+      "sha256": "09ae5f857f90686dda5a685042612492b90d6ab070bda0b48e7588ab6725de88",
+      "url": "/ai/source/components/css/text-field.css"
+    },
+    {
+      "path": "components/css/textarea.css",
+      "sha256": "a7029a3b1fe22d977afe926c23ef9f2ac07fb50ea889057f564a831531628a92",
+      "url": "/ai/source/components/css/textarea.css"
+    },
+    {
+      "path": "components/css/timeline.css",
+      "sha256": "ac09d5b3093686fbe1bc7a5317a6af44921f731814074e89a6d12a83ac12609a",
+      "url": "/ai/source/components/css/timeline.css"
+    },
+    {
+      "path": "components/css/toast.css",
+      "sha256": "b78dfe7777c01ac66130a6e3227540c573e4c76c21739ac2719e32863d84666d",
+      "url": "/ai/source/components/css/toast.css"
+    },
+    {
+      "path": "components/css/tooltip.css",
+      "sha256": "7b5cfd0cd2883a8625bf81c1e801e382eb4468969ad14d3adee15c1d72570064",
+      "url": "/ai/source/components/css/tooltip.css"
+    },
+    {
+      "path": "components/css/transfer.css",
+      "sha256": "53d919dd96d733b7acd986910138284ec2a2ab134d450aa41db4982bd0a963f6",
+      "url": "/ai/source/components/css/transfer.css"
+    },
+    {
+      "path": "components/css/tree.css",
+      "sha256": "e2211955b33d55ed89ea192d9957222da57eaf2c6cfd702678bbbe8ffec15e52",
+      "url": "/ai/source/components/css/tree.css"
+    },
+    {
+      "path": "components/css/upload.css",
+      "sha256": "65875b6d1b0fdba3e98e6c787e0e37d5589ade808b0e8b1318a439209b69b8fd",
+      "url": "/ai/source/components/css/upload.css"
+    },
+    {
+      "path": "components/flutter/alert.dart",
+      "sha256": "3b39c5c0e62d11137459300f1b86a9daf7201479e5c4370dbc607e525d3d6c06",
+      "url": "/ai/source/components/flutter/alert.dart"
+    },
+    {
+      "path": "components/flutter/badge.dart",
+      "sha256": "a04a8ce94de66285dba1338d55257b43b10951ce8b23aaf0ce87195308d5ac72",
+      "url": "/ai/source/components/flutter/badge.dart"
+    },
+    {
+      "path": "components/flutter/button.dart",
+      "sha256": "54a9145af595b7b1df5f0792f67af7f49957e923dcd06f4ee71ebec38f2bdf95",
+      "url": "/ai/source/components/flutter/button.dart"
+    },
+    {
+      "path": "components/flutter/checkbox.dart",
+      "sha256": "cf11888474411e4cd24a07dda4973e8108e066488f8e92872434fced7cae4e00",
+      "url": "/ai/source/components/flutter/checkbox.dart"
+    },
+    {
+      "path": "components/flutter/divider.dart",
+      "sha256": "c562f0110b7a47b31cffc4886295f1df1c856befe50aa479a047814c72d8ec49",
+      "url": "/ai/source/components/flutter/divider.dart"
+    },
+    {
+      "path": "components/flutter/empty.dart",
+      "sha256": "bba32685de5bd7317af5864871a68a2dee8a53af28b69d9aee1ab3012d87a571",
+      "url": "/ai/source/components/flutter/empty.dart"
+    },
+    {
+      "path": "components/flutter/hairline_card.dart",
+      "sha256": "8776cd77fa4f6879f5b7c0cbfb076afe97aa0202755886fe14f0aa0fb72b35ff",
+      "url": "/ai/source/components/flutter/hairline_card.dart"
+    },
+    {
+      "path": "components/flutter/message.dart",
+      "sha256": "422402f8613c9f60af373dabdfaf92c0e6d0f57b539ea73906aaac80c0f6bcef",
+      "url": "/ai/source/components/flutter/message.dart"
+    },
+    {
+      "path": "components/flutter/modal.dart",
+      "sha256": "9bbdd885e57f244bd31567934de0e8dcb3421ef7d3d58ef7a236b7a748d926b7",
+      "url": "/ai/source/components/flutter/modal.dart"
+    },
+    {
+      "path": "components/flutter/progress.dart",
+      "sha256": "7a4d3a475cd0a56968f094a8a9c1986cd65719fc6994d88455077e324d74018b",
+      "url": "/ai/source/components/flutter/progress.dart"
+    },
+    {
+      "path": "components/flutter/pull_quote.dart",
+      "sha256": "3553ade18e769277967d61cdd88b9e714ffd52b17fd8e57e3712d232e0acd427",
+      "url": "/ai/source/components/flutter/pull_quote.dart"
+    },
+    {
+      "path": "components/flutter/radio.dart",
+      "sha256": "b6a852e9168e3a608b0203326c827309420a5de5cb70b077ab05cdaeb7bf6464",
+      "url": "/ai/source/components/flutter/radio.dart"
+    },
+    {
+      "path": "components/flutter/section_label.dart",
+      "sha256": "b27b137998635b3187c212bb67efd76f0fb9a941cbb5bf1141af8bd6c63ea542",
+      "url": "/ai/source/components/flutter/section_label.dart"
+    },
+    {
+      "path": "components/flutter/select.dart",
+      "sha256": "b0bf7a075d6f290cea7c203c743671a57cbbd905cee75ad0556d340fac61df99",
+      "url": "/ai/source/components/flutter/select.dart"
+    },
+    {
+      "path": "components/flutter/skeleton.dart",
+      "sha256": "73dca718ae919fabb73d9f2b87be4421b6d3dd7c66e478be1773f9f637f91a93",
+      "url": "/ai/source/components/flutter/skeleton.dart"
+    },
+    {
+      "path": "components/flutter/switch_widget.dart",
+      "sha256": "ef05087f11b266f83bbedbd409a8163190220b90802fc253294975775b58c473",
+      "url": "/ai/source/components/flutter/switch_widget.dart"
+    },
+    {
+      "path": "components/flutter/tabs.dart",
+      "sha256": "81b65b85444dd15219dd520a4f8fe3550d4dacb11df39299dc740817de8246c2",
+      "url": "/ai/source/components/flutter/tabs.dart"
+    },
+    {
+      "path": "components/flutter/text_field.dart",
+      "sha256": "1e75050a2735098ad351cd9815497d5af567a4bc9afe68b22479f7f9019fed55",
+      "url": "/ai/source/components/flutter/text_field.dart"
+    },
+    {
+      "path": "components/flutter/tooltip.dart",
+      "sha256": "feffb1db98da3ebff5e4898fba0b71bdd97e16be4478607b7e8eabacd7277a3d",
+      "url": "/ai/source/components/flutter/tooltip.dart"
+    },
+    {
+      "path": "components/flutter/winery_theme.dart",
+      "sha256": "2832c57594ef0b1dcfbd4d0f983fdaa0ad1ad6d8e50b9c7c620611790f0fe207",
+      "url": "/ai/source/components/flutter/winery_theme.dart"
+    },
+    {
+      "path": "components/react/alert.jsx",
+      "sha256": "10378f9d6360327c908fe558d41685992487cf20e41a3a8500b50a363e13a416",
+      "url": "/ai/source/components/react/alert.jsx"
+    },
+    {
+      "path": "components/react/badge.jsx",
+      "sha256": "c49774660d062354a17399825cee710f37a524e078816b837b58983cc2920a7e",
+      "url": "/ai/source/components/react/badge.jsx"
+    },
+    {
+      "path": "components/react/button.jsx",
+      "sha256": "1b3b0681aa423d37798b7ba124caf5653e10aabae03dc2ebbd3e03668e00a699",
+      "url": "/ai/source/components/react/button.jsx"
+    },
+    {
+      "path": "components/react/carousel.jsx",
+      "sha256": "4352c6aa6a81f9d9cfe9fbde4696ff6851aab37d449169db9f819294c6f3e3a6",
+      "url": "/ai/source/components/react/carousel.jsx"
+    },
+    {
+      "path": "components/react/checkbox.jsx",
+      "sha256": "82fa93195ea5871dab6675132f4a04fd32400ba1a44d129903705a534b01298b",
+      "url": "/ai/source/components/react/checkbox.jsx"
+    },
+    {
+      "path": "components/react/collapse.jsx",
+      "sha256": "6fc13058efc2cdd5f97e33ed71ce8d8a41c59cad1ed1f233baf4e900d113ab93",
+      "url": "/ai/source/components/react/collapse.jsx"
+    },
+    {
+      "path": "components/react/divider.jsx",
+      "sha256": "83ac88bdc567b6376caf19ca600a43dabe3b17d449321b127146559026294ca5",
+      "url": "/ai/source/components/react/divider.jsx"
+    },
+    {
+      "path": "components/react/drawer.jsx",
+      "sha256": "b18051aa01da37179cf8d648fa933c7bd5012571233de865946b8d30b75df404",
+      "url": "/ai/source/components/react/drawer.jsx"
+    },
+    {
+      "path": "components/react/dropdown.jsx",
+      "sha256": "269368adc0af71c2f53833391c223938a4a5e3f68498f6df3aabfc616b829892",
+      "url": "/ai/source/components/react/dropdown.jsx"
+    },
+    {
+      "path": "components/react/empty.jsx",
+      "sha256": "cd23ef18a3795126994f93a9a15f299ec3005a143143ab53709f211097223fd2",
+      "url": "/ai/source/components/react/empty.jsx"
+    },
+    {
+      "path": "components/react/form.jsx",
+      "sha256": "0da214aa985be1607ea7d38a836dfce3e84ea371046d0d29265306849994dc55",
+      "url": "/ai/source/components/react/form.jsx"
+    },
+    {
+      "path": "components/react/hairline-card.jsx",
+      "sha256": "a5769b4396585b234cb621a8d44ad2c51c03de9df37ce9308035993663876c70",
+      "url": "/ai/source/components/react/hairline-card.jsx"
+    },
+    {
+      "path": "components/react/icon.jsx",
+      "sha256": "83af9feb9f385e00d5d076809c7259c5a10a601209b99e7702a51d9bc0ec778c",
+      "url": "/ai/source/components/react/icon.jsx"
+    },
+    {
+      "path": "components/react/input.jsx",
+      "sha256": "1469bbfc30088db42c84db939268580903fc5fc20b99c7c34f2e0ffcd343435f",
+      "url": "/ai/source/components/react/input.jsx"
+    },
+    {
+      "path": "components/react/link.jsx",
+      "sha256": "f9d150a48f7507f893550028e0c6617c36c4f6cd61c7b4d19e29f7e6259ca3a9",
+      "url": "/ai/source/components/react/link.jsx"
+    },
+    {
+      "path": "components/react/message.jsx",
+      "sha256": "e493de3bf06f72a8855495962f887fc6703361df91969f866108a2b9e7d8c711",
+      "url": "/ai/source/components/react/message.jsx"
+    },
+    {
+      "path": "components/react/modal.jsx",
+      "sha256": "981a6e0e9f647fbbb7fa08f01445123511fce2ea498630e415e1471742bc4531",
+      "url": "/ai/source/components/react/modal.jsx"
+    },
+    {
+      "path": "components/react/pagination.jsx",
+      "sha256": "448415bc6438b2748bb9d60e27c191fefc1e3029ba96ec1ba7dfd6da65dcffee",
+      "url": "/ai/source/components/react/pagination.jsx"
+    },
+    {
+      "path": "components/react/progress.jsx",
+      "sha256": "d64e959d510145c926488108aaac3ba78c3489a6e5fa60169ec66cd325fb136c",
+      "url": "/ai/source/components/react/progress.jsx"
+    },
+    {
+      "path": "components/react/pull-quote.jsx",
+      "sha256": "bdc4ed0d85b7ce8db43acf6c012a5999ce299477dd1fdcdb524c0c361a6d99d9",
+      "url": "/ai/source/components/react/pull-quote.jsx"
+    },
+    {
+      "path": "components/react/radio.jsx",
+      "sha256": "bb77cf6dc8a481d65debd5b7a680e2729b3c581b43cbe92146b9a450671aa508",
+      "url": "/ai/source/components/react/radio.jsx"
+    },
+    {
+      "path": "components/react/section-label.jsx",
+      "sha256": "2271083ca9ff215654f22c385e0a176546d47f7afa69c247314d6fe464ba33cb",
+      "url": "/ai/source/components/react/section-label.jsx"
+    },
+    {
+      "path": "components/react/select.jsx",
+      "sha256": "ce85c4b41a1ff6f442c1122de14637d9a85353fef2f72770a9e24e8817e7d668",
+      "url": "/ai/source/components/react/select.jsx"
+    },
+    {
+      "path": "components/react/skeleton.jsx",
+      "sha256": "2795214acf42cbb993028c35b0a233036d662727d2cdf5e0a6c5bf83827eab13",
+      "url": "/ai/source/components/react/skeleton.jsx"
+    },
+    {
+      "path": "components/react/switch.jsx",
+      "sha256": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+      "url": "/ai/source/components/react/switch.jsx"
+    },
+    {
+      "path": "components/react/table.jsx",
+      "sha256": "06e560ac1d8d5e9e966506866d8bf213cad29c2a80b8ff26b956084e8ecbc983",
+      "url": "/ai/source/components/react/table.jsx"
+    },
+    {
+      "path": "components/react/tabs.jsx",
+      "sha256": "daca878f5c1f9742efe0a468f9f4867cf7c2bebda6ed3b898db8e64b63d2e69e",
+      "url": "/ai/source/components/react/tabs.jsx"
+    },
+    {
+      "path": "components/react/text-field.jsx",
+      "sha256": "73c23da00c09846c583b8441fbc8d4e141d2ff2bfb47b11b266bd34985f06d93",
+      "url": "/ai/source/components/react/text-field.jsx"
+    },
+    {
+      "path": "components/react/textarea.jsx",
+      "sha256": "29a303b5b887f2385feee6965b0d2df3e5304f4273f9df3a12d2f32e9bc8262e",
+      "url": "/ai/source/components/react/textarea.jsx"
+    },
+    {
+      "path": "components/react/tooltip.jsx",
+      "sha256": "b383dcbe4c90d9226fe4dfcee4375b503a94f8b8c323c74c2c1583e6f7c849b8",
+      "url": "/ai/source/components/react/tooltip.jsx"
+    },
+    {
+      "path": "components/registry.json",
+      "sha256": "10c5b3405d5a6890606aea0f97cac74d56650a7c20270744aa998326528c5a07",
+      "url": "/ai/source/components/registry.json"
+    },
+    {
+      "path": "components/vanilla/patterns.html",
+      "sha256": "c4c4a69b56d8d9fd042df6ac26cc76562c7e0379a51f8affa46ae5107416c0b4",
+      "url": "/ai/source/components/vanilla/patterns.html"
+    },
+    {
+      "path": "components/vue/Form.vue",
+      "sha256": "2c0c0698d5ee3fe677c0c86f808484389bef7d1c6746d97c9acc8e0026e9465b",
+      "url": "/ai/source/components/vue/Form.vue"
+    },
+    {
+      "path": "components/vue/Input.vue",
+      "sha256": "5a14749f6cec4bc8fa6bfa6bbd335a8eccbaed4f8b522fd55b10321880cb1d06",
+      "url": "/ai/source/components/vue/Input.vue"
+    },
+    {
+      "path": "components/vue/Table.vue",
+      "sha256": "5aa14d22a60885d3dcdc7e2448e4d1a5ce46952718c657875df3789788607310",
+      "url": "/ai/source/components/vue/Table.vue"
+    },
+    {
+      "path": "components/vue/alert.vue",
+      "sha256": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
+      "url": "/ai/source/components/vue/alert.vue"
+    },
+    {
+      "path": "components/vue/badge.vue",
+      "sha256": "0781b957bac2f709ee9fa165292eab0450f05a4ca243e0144567a52ba5101e4c",
+      "url": "/ai/source/components/vue/badge.vue"
+    },
+    {
+      "path": "components/vue/button.vue",
+      "sha256": "6dd5f8bc4662f6007bdfee77281d77c464f033eb1a0a54877cc062f4a7cf3efe",
+      "url": "/ai/source/components/vue/button.vue"
+    },
+    {
+      "path": "components/vue/checkbox.vue",
+      "sha256": "304bfb28566fb7e7ce7ae14b5686fc15cc4fba34e5eaf06442962c7d9f856a34",
+      "url": "/ai/source/components/vue/checkbox.vue"
+    },
+    {
+      "path": "components/vue/divider.vue",
+      "sha256": "618ccf57589f16855132cadfa26260032d44c0ecdf1ff3b02135750b5f450897",
+      "url": "/ai/source/components/vue/divider.vue"
+    },
+    {
+      "path": "components/vue/empty.vue",
+      "sha256": "9cc40dc57ed94e1c83224cc7ea7fc2809b9c0aacfc9b2503c7a4c98937a7ace2",
+      "url": "/ai/source/components/vue/empty.vue"
+    },
+    {
+      "path": "components/vue/hairline-card.vue",
+      "sha256": "375cb8b5b8d8daea47a71c67eff04453688bfecfd532a3bc3919f65ff83cfa3a",
+      "url": "/ai/source/components/vue/hairline-card.vue"
+    },
+    {
+      "path": "components/vue/icon.vue",
+      "sha256": "ebbd457ee3160b20974f3fbfadc4d60ac3dafdc6796760682c6f68b8c26e1a19",
+      "url": "/ai/source/components/vue/icon.vue"
+    },
+    {
+      "path": "components/vue/link.vue",
+      "sha256": "47e50d740238f330000e26bc7eae92e71cc1d41d1513afac82e4c08be2e1f752",
+      "url": "/ai/source/components/vue/link.vue"
+    },
+    {
+      "path": "components/vue/message.vue",
+      "sha256": "03de319ef9da99baa628a390fab4cdc846dfaa9643542f749a8698033c983dc5",
+      "url": "/ai/source/components/vue/message.vue"
+    },
+    {
+      "path": "components/vue/modal.vue",
+      "sha256": "48aa567ed076ca84c9ab3efe1b75200f016340584b4e037cb612eec9c4bbf018",
+      "url": "/ai/source/components/vue/modal.vue"
+    },
+    {
+      "path": "components/vue/progress.vue",
+      "sha256": "afc29cf7c443e28351c6d2e8c0c0725385b01e77a47f31fd9cb9644ad5dd40e8",
+      "url": "/ai/source/components/vue/progress.vue"
+    },
+    {
+      "path": "components/vue/pull-quote.vue",
+      "sha256": "ad41d122d1db868a43304b39896f7746482e6209d0089909eefb512ddff4e467",
+      "url": "/ai/source/components/vue/pull-quote.vue"
+    },
+    {
+      "path": "components/vue/radio-group.vue",
+      "sha256": "6e17b8b8594af97c2fff7b7e02ba1d6ef618f8be18829c7f56d092faa7c89079",
+      "url": "/ai/source/components/vue/radio-group.vue"
+    },
+    {
+      "path": "components/vue/radio.vue",
+      "sha256": "bb2dc029b927bd4cd17e88cb0b96abc7c50299376595c0506d01bfca0f4ab70f",
+      "url": "/ai/source/components/vue/radio.vue"
+    },
+    {
+      "path": "components/vue/section-label.vue",
+      "sha256": "8d8c720ec891cf2d322d493db3bce91878b4d7d22e4eebd16e76f19e0c81b344",
+      "url": "/ai/source/components/vue/section-label.vue"
+    },
+    {
+      "path": "components/vue/select.vue",
+      "sha256": "d181aabc2baf9f72e797057d8c4efb41f4936f458d65a2a8b3005d50925a6e32",
+      "url": "/ai/source/components/vue/select.vue"
+    },
+    {
+      "path": "components/vue/skeleton.vue",
+      "sha256": "0638253855240c53125315d031e7103ac6bf58418c7414899d8a4fcb4d82d86a",
+      "url": "/ai/source/components/vue/skeleton.vue"
+    },
+    {
+      "path": "components/vue/switch.vue",
+      "sha256": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+      "url": "/ai/source/components/vue/switch.vue"
+    },
+    {
+      "path": "components/vue/tabs.vue",
+      "sha256": "92c43adfa40714d72fd3a4778833dc0723de3eaa16cf751912da0e9d4eef0dd6",
+      "url": "/ai/source/components/vue/tabs.vue"
+    },
+    {
+      "path": "components/vue/text-field.vue",
+      "sha256": "c23eceb5e7e833348154278e538797dc3c64c3b96dfea0260d487cec831ffdd9",
+      "url": "/ai/source/components/vue/text-field.vue"
+    },
+    {
+      "path": "components/vue/textarea.vue",
+      "sha256": "04e7c26b4ee4f3aca623e5071f0cdbc07c9bf8c08535ef18e50cc6e681dc6692",
+      "url": "/ai/source/components/vue/textarea.vue"
+    },
+    {
+      "path": "components/vue/tooltip.vue",
+      "sha256": "4e53eeca1841194784113000cc17633bc905ce009fe3f37f906f3c3e7a02686d",
+      "url": "/ai/source/components/vue/tooltip.vue"
+    },
+    {
+      "path": "docs/manifest.json",
+      "sha256": "302353e0eaf022afc070a3ca37072116220eac4d46ccf388ba062199ec4a1d9c",
+      "url": "/ai/source/docs/manifest.json"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8b9e46b9c473dcd06046a97456cc9d70ec9e16408e02906402d813d0a76fa603",
+      "url": "/ai/source/package.json"
+    },
+    {
+      "path": "showcase/404.html",
+      "sha256": "8b6bf779ee7387496faa05b332d70a6969b2ded9eaf9d50fdcc0a526e966ee0a",
+      "url": "/ai/source/showcase/404.html"
+    },
+    {
+      "path": "showcase/ai.html",
+      "sha256": "f61b15d5cc1f28d15beb5a88362c429c397f22264cc7c773929a98906b78cbec",
+      "url": "/ai/source/showcase/ai.html"
+    },
+    {
+      "path": "showcase/changelog.html",
+      "sha256": "4e54800d17f32f42290d2c1b5167f648f3387ee5d4cac1841c4398702fb3e8b9",
+      "url": "/ai/source/showcase/changelog.html"
+    },
+    {
+      "path": "showcase/docs.html",
+      "sha256": "c5be7ecd8ec1d7dacec84916dd89e21f96ecfef8a75a87a58edaa8e4dbd64daf",
+      "url": "/ai/source/showcase/docs.html"
+    },
+    {
+      "path": "showcase/ecosystem.html",
+      "sha256": "32c60bc5c036561b471b5d3000238f5cce2dc8857391fb9eff07ba0ccdbbf120",
+      "url": "/ai/source/showcase/ecosystem.html"
+    },
+    {
+      "path": "showcase/guide.html",
+      "sha256": "87ef791deb316346a2acd98730c229224a5aed8c1216a3459302986b3ff9b60b",
+      "url": "/ai/source/showcase/guide.html"
+    },
+    {
+      "path": "showcase/index.html",
+      "sha256": "d739db7381d2407ab93f87427d03734fd36a1e69a672e6843f06c7d53a2bded0",
+      "url": "/ai/source/showcase/index.html"
+    },
+    {
+      "path": "showcase/motion.html",
+      "sha256": "23619c6e0a50fd3b3bf31becbfdec0447c95f4b760256f868478ca96f17d29ae",
+      "url": "/ai/source/showcase/motion.html"
+    },
+    {
+      "path": "showcase/playground.html",
+      "sha256": "46961a7d9bf4f60092eb35f2f89d4df6227da916045c653e5f67178ca987430e",
+      "url": "/ai/source/showcase/playground.html"
+    },
+    {
+      "path": "showcase/src/App.jsx",
+      "sha256": "3ffe9e4d5a820162fbe52f833dd6346244f9efe9b4016dc567864f52f8cbf30b",
+      "url": "/ai/source/showcase/src/App.jsx"
+    },
+    {
+      "path": "showcase/src/CoreExamples.jsx",
+      "sha256": "4734f4d5b565dbf05d1127864952de2d3f6dab375fba5ff01e49ee95e1604d12",
+      "url": "/ai/source/showcase/src/CoreExamples.jsx"
+    },
+    {
+      "path": "showcase/src/GlassWebGL2.jsx",
+      "sha256": "1d8ff9d77e4376607862ec4ce88ff40beef67f28b329b4d0ceb1186825a13341",
+      "url": "/ai/source/showcase/src/GlassWebGL2.jsx"
+    },
+    {
+      "path": "showcase/src/Motion.jsx",
+      "sha256": "507ee5a38b0338e7f75213cdd3df6fce869c9b555d6992beb871f4e4625918c5",
+      "url": "/ai/source/showcase/src/Motion.jsx"
+    },
+    {
+      "path": "showcase/src/core-docs.css",
+      "sha256": "37f256084c4a2f5d796566c3e36eb69275fa288bf68466bb6c5707e1b94645a1",
+      "url": "/ai/source/showcase/src/core-docs.css"
+    },
+    {
+      "path": "showcase/src/core-examples.jsx",
+      "sha256": "86e0b33ee4e363fc29d69d2b71637932104384872589a98f206ed78fa2c75ebb",
+      "url": "/ai/source/showcase/src/core-examples.jsx"
+    },
+    {
+      "path": "showcase/src/home-motion.js",
+      "sha256": "8114b7f692185d3882bc8faaa8905a2f970d154b9265ce53ce2122f193613042",
+      "url": "/ai/source/showcase/src/home-motion.js"
+    },
+    {
+      "path": "showcase/src/main-ai.jsx",
+      "sha256": "86cfd2748f24b321b92102fefa49f75154b19253a07d613f2d69dc4816383ba2",
+      "url": "/ai/source/showcase/src/main-ai.jsx"
+    },
+    {
+      "path": "showcase/src/main-changelog.jsx",
+      "sha256": "3c21bcd85bd699aab650602cd6c26a8c805c860953ec6f45dd32ebd7565fd88a",
+      "url": "/ai/source/showcase/src/main-changelog.jsx"
+    },
+    {
+      "path": "showcase/src/main-docs.jsx",
+      "sha256": "8afb12f3f0311f9fc7f0c178bcdce2022d2e134c720712d8b2cd6a2dda264c13",
+      "url": "/ai/source/showcase/src/main-docs.jsx"
+    },
+    {
+      "path": "showcase/src/main-ecosystem.jsx",
+      "sha256": "f799d490e73a153a97c0ea3c962dd0028ad3162d88bd76c81ce96f4e6342a455",
+      "url": "/ai/source/showcase/src/main-ecosystem.jsx"
+    },
+    {
+      "path": "showcase/src/main-guide.jsx",
+      "sha256": "6d3aab7926192b78f24f806835bf5ebb66eae4f797fc871d41efef34b585dbe1",
+      "url": "/ai/source/showcase/src/main-guide.jsx"
+    },
+    {
+      "path": "showcase/src/main-motion.jsx",
+      "sha256": "752ac57932d94b7cc9e5e8d386404cea530c581da2482595b8c47b14a8d25361",
+      "url": "/ai/source/showcase/src/main-motion.jsx"
+    },
+    {
+      "path": "showcase/src/main-playground.jsx",
+      "sha256": "97e5154fa061d1dab969e40549e51469d494856c1ac86750d1297a63beed3fb9",
+      "url": "/ai/source/showcase/src/main-playground.jsx"
+    },
+    {
+      "path": "showcase/src/main-theme.jsx",
+      "sha256": "2e0749e04ab9a6a0dbd0d8139449ad298246239272a7f4fca99fba8a6aef7654",
+      "url": "/ai/source/showcase/src/main-theme.jsx"
+    },
+    {
+      "path": "showcase/src/main-vue.js",
+      "sha256": "eaf82e1804f6f41242d18d3b371f6da8115787cacf03bb50ddcf66b20d45846f",
+      "url": "/ai/source/showcase/src/main-vue.js"
+    },
+    {
+      "path": "showcase/src/main.jsx",
+      "sha256": "7048e614022fbad77d1f3d35c7c03b99c70a7007855ba392f0fab34699b49cf3",
+      "url": "/ai/source/showcase/src/main.jsx"
+    },
+    {
+      "path": "showcase/src/motion-catalog.js",
+      "sha256": "79ac1ed26789a92dcf45733d0a4fab72772ac4ecafad2c2f4a9a007d9c0213af",
+      "url": "/ai/source/showcase/src/motion-catalog.js"
+    },
+    {
+      "path": "showcase/src/motion.css",
+      "sha256": "ad789b6c1b922598f927bd94dcf1e32b3ece09031f62d3bc3f81afacfc948bef",
+      "url": "/ai/source/showcase/src/motion.css"
+    },
+    {
+      "path": "showcase/src/showcase.css",
+      "sha256": "83bb3816f92dbad693da75c7892d1fc5394fd05c22f31fcdf2f4be28b50c1db5",
+      "url": "/ai/source/showcase/src/showcase.css"
+    },
+    {
+      "path": "showcase/src/theme-init.js",
+      "sha256": "fffdbab38d435a7630716879ff1fde3028c19618c386b8498f52e1d29649bfd7",
+      "url": "/ai/source/showcase/src/theme-init.js"
+    },
+    {
+      "path": "showcase/src/vue/core-catalog.js",
+      "sha256": "28562345425d6c9110895fcd293581f8e4c35025fac8d862047968a88a5b805e",
+      "url": "/ai/source/showcase/src/vue/core-catalog.js"
+    },
+    {
+      "path": "showcase/src/vue/examples/ButtonAction.vue",
+      "sha256": "a5faa85bbd41f556bf6f1c7a187196c286f0b8e684eb09ed0d80a39e3b92c627",
+      "url": "/ai/source/showcase/src/vue/examples/ButtonAction.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/ButtonForm.vue",
+      "sha256": "dc4fb39721b9024137bf61748008ba089968f056702a1d9e77cc2f1a39198026",
+      "url": "/ai/source/showcase/src/vue/examples/ButtonForm.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/ButtonVariants.vue",
+      "sha256": "e3443ded58104e0c218ebbcdd9fc83df1eb37a0edd0fc4a2d8d1dce90707c354",
+      "url": "/ai/source/showcase/src/vue/examples/ButtonVariants.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/ModalConfirm.vue",
+      "sha256": "d770699c3a4fc5f95cb3e073faa4c7cd50e4a9ef4f00ab098c2774b659462635",
+      "url": "/ai/source/showcase/src/vue/examples/ModalConfirm.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/ModalForm.vue",
+      "sha256": "5dd9221634b6ddc10f0bf80d01bdd4730f3fa4f79d165f8b8dc6312738f02686",
+      "url": "/ai/source/showcase/src/vue/examples/ModalForm.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/ModalInfo.vue",
+      "sha256": "4c4b2c74b0b56c48fd20e9f56bed21eff056819eada59d03918e56e557161dba",
+      "url": "/ai/source/showcase/src/vue/examples/ModalInfo.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/SwitchControlled.vue",
+      "sha256": "923afcfe1b55962254b9b01106f807073d396452ded7c882ebb3c265b2e97aaf",
+      "url": "/ai/source/showcase/src/vue/examples/SwitchControlled.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/SwitchDisabled.vue",
+      "sha256": "0df63dda838b65ebd75ab8c9b49c785f87350be255bcbc7f650dd1f49bab0335",
+      "url": "/ai/source/showcase/src/vue/examples/SwitchDisabled.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/SwitchUncontrolled.vue",
+      "sha256": "f9e2e9242d73ddfb5d881f742a026f555950af44a81620cade20ee4b1dc36ebd",
+      "url": "/ai/source/showcase/src/vue/examples/SwitchUncontrolled.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/TabsBasic.vue",
+      "sha256": "5653788a28ad089304c139518db5694c4fc00a7bf587f613e5d75406c08c82cf",
+      "url": "/ai/source/showcase/src/vue/examples/TabsBasic.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/TabsControlled.vue",
+      "sha256": "30a50a6df9fcd75259652eb866260613ea3854c2ef46bf20d1f696dd0b91c65e",
+      "url": "/ai/source/showcase/src/vue/examples/TabsControlled.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/TabsDisabled.vue",
+      "sha256": "d3fade46d8464bc69abb96f4b0094ed46072fe9a29bb463f3baed3ca83df5bb7",
+      "url": "/ai/source/showcase/src/vue/examples/TabsDisabled.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/TextFieldEdit.vue",
+      "sha256": "3285717ca08da4043d6b280df0a35ea5d62d3ad2193b31286b0b9239798496ce",
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldEdit.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/TextFieldStates.vue",
+      "sha256": "d59806db11e257af06cbc6d647095d7a9898a5d2ee57e7dbcb8970633e9d1ad6",
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldStates.vue"
+    },
+    {
+      "path": "showcase/src/vue/examples/TextFieldValidation.vue",
+      "sha256": "49ed135f3fd65b271095c0acf4b66f7bcc95a447354e6b106dfd4c573a474ce4",
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldValidation.vue"
+    },
+    {
+      "path": "showcase/theme.html",
+      "sha256": "c4839bd0100dfabfd72f26d9ecc0a743cb6e1a2fd2ef9337f021257dd51e7225",
+      "url": "/ai/source/showcase/theme.html"
+    },
+    {
+      "path": "showcase/vanilla.html",
+      "sha256": "4254b87924c6d24d6debcb4e524aaa7d5efa06df65bb0e111f28d40abc7dc9a6",
+      "url": "/ai/source/showcase/vanilla.html"
+    },
+    {
+      "path": "showcase/vue.html",
+      "sha256": "7e64e49b68124fc8ef77a2c978f9501a2bc6bb29d6c3b1db5a727789c40c92d9",
+      "url": "/ai/source/showcase/vue.html"
+    },
+    {
+      "path": "tokens/dist/wineryui.css",
+      "sha256": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+      "url": "/ai/source/tokens/dist/wineryui.css"
+    }
+  ],
+  "verification": {
+    "schemaVersion": 1,
+    "status": "in-progress",
+    "handwrittenExamples": {
+      "react": "15 same-source compiled examples",
+      "vue": "15 compiled SFCs also used as raw copy source",
+      "integration": {
+        "files": 15,
+        "tests": 144,
+        "exitCode": 0,
+        "log": "research/validation/cycle2/tests-final.log"
+      },
+      "visualFollowup": {
+        "files": 3,
+        "tests": 9,
+        "exitCode": 0,
+        "log": "research/validation/cycle2/visual-green.log",
+        "note": "Includes two static recipe guards; not an additional full-suite total."
+      },
+      "build": {
+        "modules": 635,
+        "htmlEntries": 10,
+        "exitCode": 0,
+        "log": "research/validation/cycle2/visual-build.log"
+      }
+    },
+    "aiGenerated": {
+      "status": "not-run",
+      "attempts": [],
+      "note": "Existing handwritten demonstrations and schema checks do not satisfy this layer."
+    },
+    "browserEnvironment": {
+      "viewport": [
+        1280,
+        960
+      ],
+      "reducedMotion": false,
+      "theme": [
+        "editorial",
+        "dark-console"
+      ],
+      "input": [
+        "desktop pointer",
+        "keyboard"
+      ],
+      "scope": "cycle2 handwritten pages; see research/validation/results.json"
+    },
+    "notValidated": [
+      "375/768/1440 target widths",
+      "live reduced-motion toggle",
+      "touch devices",
+      "screen readers",
+      "Flutter runtime",
+      "GPU context recovery",
+      "cross-platform pixel equivalence"
+    ]
+  }
+}

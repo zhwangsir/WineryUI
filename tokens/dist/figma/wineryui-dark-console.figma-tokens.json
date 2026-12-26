@@ -3,129 +3,129 @@
     "generator": "scripts/build-figma-tokens.mjs",
     "meta": {
       "slug": "dark-console",
-      "name": "暗色控制台",
-      "nameEn": "Dark Console",
-      "version": "0.1.0",
+      "name": "Studio 深色",
+      "nameEn": "Studio Dark",
+      "version": "0.3.0",
       "theme": "dark",
-      "basedOn": "style-atlas 暗色节奏 + SmartBuilder 指挥大屏直觉",
-      "description": "近黑蓝灰上的单色控制台：等宽字体担任展示面，标题、标签与数据都像终端输出。层次靠表面明度阶梯（bg → surface → surface-alt）与发丝线建立，不用阴影；唯一暖色点缀是陈玫提亮一档（wine.400），面积不超过一屏的 2%。间距比 editorial 紧凑，动效快一档——控制台要果断。",
+      "basedOn": "Arco官方首页的信息层次、Element Plus状态示例和shadcn预览/代码组织；自研视觉取舍",
+      "description": "Product Studio：统一系统无衬线、冷中性表面、蓝色操作强调、圆角面板与明确控件边界。旧slug仅为兼容，不再表示杂志或终端风。",
       "vibe": [
-        "控制台",
-        "等宽字体",
-        "指挥大屏",
-        "暗色",
-        "紧凑"
+        "产品工作台",
+        "清晰层级",
+        "一致控件",
+        "真实源码",
+        "紧凑而可读"
       ]
     }
   },
   "color": {
     "bg": {
-      "$value": "#030712",
+      "$value": "#0e1420",
       "$type": "color"
     },
     "surface": {
-      "$value": "#111827",
+      "$value": "#151e2d",
       "$type": "color"
     },
     "surface-alt": {
-      "$value": "#1f2937",
+      "$value": "#202b3d",
       "$type": "color"
     },
     "border": {
-      "$value": "rgba(249,248,246,0.12)",
+      "$value": "#303e54",
       "$type": "color"
     },
     "border-strong": {
-      "$value": "rgba(249,248,246,0.40)",
+      "$value": "#6a7b94",
       "$type": "color"
     },
     "text": {
-      "$value": "#f9f8f6",
+      "$value": "#e8eef8",
       "$type": "color"
     },
     "text-secondary": {
-      "$value": "#b9b2a8",
+      "$value": "#b6c2d4",
       "$type": "color"
     },
     "text-muted": {
-      "$value": "rgba(249,248,246,0.55)",
+      "$value": "#9aabc2",
       "$type": "color"
     },
     "accent": {
-      "$value": "#b98f99",
+      "$value": "#86a9ff",
       "$type": "color"
     },
     "accent-contrast": {
-      "$value": "#030712",
+      "$value": "#0e1c3f",
       "$type": "color"
     },
     "focus": {
-      "$value": "#f9f8f6",
+      "$value": "#a8c1ff",
       "$type": "color"
     },
     "danger": {
-      "$value": "#e07a6a",
+      "$value": "#ff9999",
       "$type": "color"
     },
     "success": {
-      "$value": "#82b58a",
+      "$value": "#77d6ad",
       "$type": "color"
     },
     "warning": {
-      "$value": "#d9b64d",
+      "$value": "#f2cb7d",
       "$type": "color"
     }
   },
   "typography": {
     "font-display": {
-      "$value": "'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace",
+      "$value": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
       "$type": "fontFamily"
     },
     "font-body": {
-      "$value": "Inter, system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif",
+      "$value": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
       "$type": "fontFamily"
     },
     "display": {
       "size": {
-        "$value": "48px",
+        "$value": "52px",
         "$type": "dimension"
       },
       "weight": {
-        "$value": 600,
+        "$value": 650,
         "$type": "fontWeight"
       },
       "line-height": {
-        "$value": 1.1,
+        "$value": 1.12,
         "$type": "number"
       },
       "family": {
-        "$value": "mono",
+        "$value": "sans-serif",
         "$type": "fontFamily"
       },
       "tracking": {
-        "$value": "-0.02em",
+        "$value": "-0.035em",
         "$type": "dimension"
       }
     },
     "heading-lg": {
       "size": {
-        "$value": "28px",
+        "$value": "32px",
         "$type": "dimension"
       },
       "weight": {
-        "$value": 600,
+        "$value": 650,
         "$type": "fontWeight"
       },
       "line-height": {
-        "$value": 1.2,
+        "$value": 1.25,
         "$type": "number"
       },
       "family": {
-        "$value": "mono",
+        "$value": "sans-serif",
         "$type": "fontFamily"
       },
       "tracking": {
-        "$value": "-0.02em",
+        "$value": "-0.025em",
         "$type": "dimension"
       }
     },
@@ -135,16 +135,20 @@
         "$type": "dimension"
       },
       "weight": {
-        "$value": 500,
+        "$value": 600,
         "$type": "fontWeight"
       },
       "line-height": {
-        "$value": 1.25,
+        "$value": 1.35,
         "$type": "number"
       },
       "family": {
-        "$value": "mono",
+        "$value": "sans-serif",
         "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "-0.02em",
+        "$type": "dimension"
       }
     },
     "subheading": {
@@ -153,16 +157,20 @@
         "$type": "dimension"
       },
       "weight": {
-        "$value": 500,
+        "$value": 600,
         "$type": "fontWeight"
       },
       "line-height": {
-        "$value": 1.3,
+        "$value": 1.4,
         "$type": "number"
       },
       "family": {
-        "$value": "mono",
+        "$value": "sans-serif",
         "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "-0.01em",
+        "$type": "dimension"
       }
     },
     "body-lg": {
@@ -175,17 +183,21 @@
         "$type": "fontWeight"
       },
       "line-height": {
-        "$value": 1.7,
+        "$value": 1.5,
         "$type": "number"
       },
       "family": {
         "$value": "sans-serif",
         "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "0",
+        "$type": "dimension"
       }
     },
     "body": {
       "size": {
-        "$value": "14px",
+        "$value": "15px",
         "$type": "dimension"
       },
       "weight": {
@@ -193,12 +205,16 @@
         "$type": "fontWeight"
       },
       "line-height": {
-        "$value": 1.65,
+        "$value": 1.6,
         "$type": "number"
       },
       "family": {
         "$value": "sans-serif",
         "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "0",
+        "$type": "dimension"
       }
     },
     "label": {
@@ -207,19 +223,41 @@
         "$type": "dimension"
       },
       "weight": {
-        "$value": 500,
+        "$value": 600,
         "$type": "fontWeight"
       },
       "line-height": {
-        "$value": 1.4,
+        "$value": 1.5,
         "$type": "number"
       },
       "family": {
-        "$value": "mono",
+        "$value": "sans-serif",
         "$type": "fontFamily"
       },
       "tracking": {
-        "$value": "0.1em",
+        "$value": "0.02em",
+        "$type": "dimension"
+      }
+    },
+    "caption": {
+      "size": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "weight": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": 1.5,
+        "$type": "number"
+      },
+      "family": {
+        "$value": "sans-serif",
+        "$type": "fontFamily"
+      },
+      "tracking": {
+        "$value": "0",
         "$type": "dimension"
       }
     }
@@ -230,15 +268,15 @@
       "$type": "dimension"
     },
     "page-max-width": {
-      "$value": "1200px",
+      "$value": "1280px",
       "$type": "dimension"
     },
     "section-gap": {
-      "$value": "48px",
+      "$value": "64px",
       "$type": "dimension"
     },
     "card-padding": {
-      "$value": "16px",
+      "$value": "24px",
       "$type": "dimension"
     },
     "element-gap": {
@@ -248,19 +286,19 @@
   },
   "radius": {
     "card": {
-      "$value": "4px",
+      "$value": "12px",
       "$type": "dimension"
     },
     "control": {
-      "$value": "2px",
+      "$value": "8px",
       "$type": "dimension"
     },
     "input": {
-      "$value": "2px",
+      "$value": "8px",
       "$type": "dimension"
     },
     "image": {
-      "$value": "2px",
+      "$value": "10px",
       "$type": "dimension"
     }
   },
@@ -271,6 +309,14 @@
     },
     "hairline": {
       "$value": "0 0 0 1px rgba(249,248,246,0.12)",
+      "$type": "shadow"
+    },
+    "card": {
+      "$value": "0 4px 20px rgba(0,0,0,0.16)",
+      "$type": "shadow"
+    },
+    "overlay": {
+      "$value": "0 24px 72px rgba(0,0,0,0.35)",
       "$type": "shadow"
     }
   },

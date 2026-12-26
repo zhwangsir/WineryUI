@@ -1,0 +1,19 @@
+
+/* Additional avatar.css polish */
+.wui-avatar--large {
+  width: calc(var(--winery-layout-base-unit) * 8);
+  height: calc(var(--winery-layout-base-unit) * 8);
+}
+
+.wui-avatar--small {
+  width: calc(var(--winery-layout-base-unit) * 4);
+  height: calc(var(--winery-layout-base-unit) * 4);
+}
+
+.wui-avatar--square {
+  border-radius: var(--winery-radius-control);
+}
+
+.wui-avatar--group .wui-avatar:not(:first-child) {
+  margin-left: calc(var(--winery-layout-base-unit) * -1);
+}

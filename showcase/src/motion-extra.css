@@ -1,0 +1,223 @@
+/* C 批新增动效样式。
+   对应目录：showcase/src/motion-extra.js（MOTION_CATALOG）。
+   局部动效变量使用 --wui-motion-* / --wui-reveal-* 前缀，只在本文件定义；
+   tokens/base.json 与 tokens/dist/wineryui.css 已冻结，不在其中新增变量。 */
+
+/* 1. 滚动驱动进入
+   默认可见（无 JS 时内容不被隐藏）；脚本写入 data-reveal-state="idle" 时瞬时隐藏，
+   写回 "in" 时才播放过渡。 */
+.fx-reveal {
+  --wui-reveal-shift: calc(var(--winery-layout-base-unit) * 2);
+  --wui-motion-reveal-duration: var(--winery-motion-surface-duration);
+  --wui-motion-reveal-easing: var(--winery-motion-surface-easing);
+  opacity: 1;
+  transform: none;
+}
+.fx-reveal[data-reveal-state="idle"] {
+  opacity: 0;
+  transform: translate3d(0, var(--wui-reveal-shift), 0);
+  transition: none;
+}
+.fx-reveal[data-reveal-state="in"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--wui-motion-reveal-duration) var(--wui-motion-reveal-easing),
+    transform var(--wui-motion-reveal-duration) var(--wui-motion-reveal-easing);
+}
+
+/* 2. 数字滚动 */
+.fx-ticker {
+  --wui-motion-ticker-duration: 1200ms;
+  --wui-motion-ticker-easing: var(--winery-motion-surface-easing);
+  color: var(--winery-text);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.fx-ticker[data-ticker-state="counting"] {
+  color: var(--winery-text-muted);
+}
+.fx-ticker[data-ticker-state="done"] {
+  color: var(--winery-text);
+}
+
+/* 3. 循环 marquee */
+.fx-marquee {
+  --wui-motion-marquee-duration: 18s;
+  --wui-motion-marquee-gap: calc(var(--winery-layout-base-unit) * 3);
+  overflow: hidden;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 0.75) 0;
+}
+.fx-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: fx-marquee-scroll var(--wui-motion-marquee-duration) linear infinite;
+}
+.fx-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: var(--wui-motion-marquee-gap);
+  padding-right: var(--wui-motion-marquee-gap);
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-body-size);
+  white-space: nowrap;
+}
+.fx-marquee:hover .fx-marquee__track,
+.fx-marquee:focus-within .fx-marquee__track {
+  animation-play-state: paused;
+}
+@keyframes fx-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 4. 共享元素 / 布局过渡（React motion layoutId 使用的类名） */
+.fx-layout {
+  display: grid;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+}
+.fx-layout__toggle {
+  justify-self: start;
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  cursor: pointer;
+}
+.fx-layout__stage {
+  min-height: calc(var(--winery-layout-base-unit) * 10);
+}
+.fx-layout__card {
+  display: inline-block;
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+}
+.fx-layout__card--open {
+  border-color: var(--winery-accent);
+}
+
+/* 5. 弹簧 / 回弹缓动预设 */
+.fx-spring {
+  --wui-motion-spring-duration: 620ms;
+  --wui-motion-spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --wui-motion-spring-distance: calc(var(--winery-layout-base-unit) * -1.5);
+  display: inline-block;
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 2);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  transition:
+    transform var(--wui-motion-spring-duration) var(--wui-motion-spring-easing),
+    border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.fx-spring:hover,
+.fx-spring:focus-visible {
+  transform: translateY(var(--wui-motion-spring-distance));
+  border-color: var(--winery-accent);
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  .fx-spring {
+    /* linear() 近似阻尼弹簧；回落段同样使用该曲线。 */
+    --wui-motion-spring-easing: linear(0, 0.008, 0.032 2.2%, 0.141 6.9%, 0.281 9.7%, 0.723 16.7%, 0.938 20.8%, 1.017 24.8%, 1.077 28.4%, 1.121 31.6%, 1.149 34.4%, 1.159 37%, 1.163 39.6%, 1.161 42.3%, 1.154 45.6%, 1.129 49.3%, 1.051 55.6%, 1.017 59%, 1.001 64.2%, 0.995 69.4%, 0.997 76%, 1);
+  }
+}
+
+/* 6. SVG 路径描边
+   path 使用 pathLength="1"，dasharray:1 即整条路径；基础态 dashoffset:0 保证路径始终可见，
+   动画从 1 描到 0，不支持 animation 时仍是完整路径。 */
+.fx-draw {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fx-draw path {
+  fill: none;
+  stroke: var(--winery-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.fx-draw[data-draw-state="play"] path {
+  animation: fx-draw-stroke var(--wui-motion-draw-duration, 1400ms) var(--winery-motion-surface-easing) forwards;
+}
+@keyframes fx-draw-stroke {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* 7. 文字逐字入场 */
+.fx-split {
+  --wui-motion-split-duration: 520ms;
+  --wui-motion-split-step: 40ms;
+  display: inline-block;
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+}
+.fx-split__char {
+  --wui-motion-split-distance: calc(var(--winery-layout-base-unit) * 0.5);
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, var(--wui-motion-split-distance), 0);
+  animation: fx-split-in var(--wui-motion-split-duration) var(--winery-motion-surface-easing) forwards;
+  animation-delay: calc(var(--wui-motion-split-index, 0) * var(--wui-motion-split-step));
+}
+@keyframes fx-split-in {
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* 减少动效兜底：终态立即可见，不做位移、滚动或逐字延迟。 */
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal {
+    transition: none;
+  }
+  .fx-reveal[data-reveal-state="idle"] {
+    opacity: 1;
+    transform: none;
+  }
+  .fx-ticker {
+    transition: none;
+  }
+  .fx-marquee {
+    overflow-x: auto;
+  }
+  .fx-marquee__track {
+    animation: none;
+  }
+  .fx-layout {
+    transition: none;
+  }
+  .fx-spring {
+    transition: none;
+  }
+  .fx-spring:hover,
+  .fx-spring:focus-visible {
+    transform: none;
+  }
+  .fx-draw {
+    transition: none;
+  }
+  .fx-draw path {
+    stroke-dashoffset: 0;
+  }
+  .fx-draw[data-draw-state="play"] path {
+    animation: none;
+  }
+  .fx-split {
+    transition: none;
+  }
+  .fx-split__char {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "reviewedAt": "2026-12-11T07:16:35+08:00",
+  "reports": {
+    "react-core": {
+      "changedReviewedSources": [
+        {
+          "path": "components/css/button.css",
+          "before": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+          "after": "1590690069fba6d0eea6e2c859be5d3a3e71d9bd3a03a74c3c4667cb0b28a1ab"
+        },
+        {
+          "path": "components/css/text-field.css",
+          "before": "09ae5f857f90686dda5a685042612492b90d6ab070bda0b48e7588ab6725de88",
+          "after": "d3c89340e8b78b6f9f4b64a204a9d92036238aa0889f24d3d32304f453cf2d58"
+        },
+        {
+          "path": "components/css/switch.css",
+          "before": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+          "after": "e8524de41758254d2540afbbaf1fbc11a4bff3d85bfc35aca5a1500e331296e8"
+        },
+        {
+          "path": "components/css/modal.css",
+          "before": "1df76a70d37e0e972acda7374f8038fcdcd9b13e4db99be1bdcc6e01516dd371",
+          "after": "add21230016b4208a026d16a4d3bf56cc3d19ae49215c53869bf2b965166d61d"
+        },
+        {
+          "path": "components/css/tabs.css",
+          "before": "2227e657cc5b452ae0ab3a0b2378496e826e971679e70bc70589640e07841da9",
+          "after": "6016c88c936f3ecaba207698309ef8d77a973b64418a1185d47c17114824df55"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "before": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+          "after": "9c5d9a4e527497397af6109de39561aecd277c5b2a2380ae039b254d4c954dce"
+        },
+        {
+          "path": "showcase/src/CoreExamples.jsx",
+          "before": "53b45d76903e44e8287b25816fab8c5422f6711618f90b07a0fb8dd32e199935",
+          "after": "823019be7f6fa64422ab226d8654b0b3520e48ee304eab8764373be8d54743f0"
+        },
+        {
+          "path": "showcase/src/core-docs.css",
+          "before": "37f256084c4a2f5d796566c3e36eb69275fa288bf68466bb6c5707e1b94645a1",
+          "after": "7a4dcf2303ccb3eb29d469eb952457652127aa5acacd255690dbb3c7d40d0c63"
+        }
+      ],
+      "addedPublicDependencies": [
+        "showcase/src/Docs.jsx",
+        "showcase/src/docs-refresh.css",
+        "showcase/src/Sidebar.jsx",
+        "showcase/src/sidebar.css",
+        "showcase/src/showcase.css",
+        "showcase/src/docs.css",
+        "showcase/src/ErrorBoundary.jsx"
+      ]
+    },
+    "vue-core": {
+      "changedReviewedSources": [
+        {
+          "path": "components/css/button.css",
+          "before": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+          "after": "1590690069fba6d0eea6e2c859be5d3a3e71d9bd3a03a74c3c4667cb0b28a1ab"
+        },
+        {
+          "path": "components/css/text-field.css",
+          "before": "09ae5f857f90686dda5a685042612492b90d6ab070bda0b48e7588ab6725de88",
+          "after": "d3c89340e8b78b6f9f4b64a204a9d92036238aa0889f24d3d32304f453cf2d58"
+        },
+        {
+          "path": "components/css/switch.css",
+          "before": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+          "after": "e8524de41758254d2540afbbaf1fbc11a4bff3d85bfc35aca5a1500e331296e8"
+        },
+        {
+          "path": "components/css/modal.css",
+          "before": "1df76a70d37e0e972acda7374f8038fcdcd9b13e4db99be1bdcc6e01516dd371",
+          "after": "add21230016b4208a026d16a4d3bf56cc3d19ae49215c53869bf2b965166d61d"
+        },
+        {
+          "path": "components/css/tabs.css",
+          "before": "2227e657cc5b452ae0ab3a0b2378496e826e971679e70bc70589640e07841da9",
+          "after": "6016c88c936f3ecaba207698309ef8d77a973b64418a1185d47c17114824df55"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "before": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+          "after": "9c5d9a4e527497397af6109de39561aecd277c5b2a2380ae039b254d4c954dce"
+        },
+        {
+          "path": "showcase/src/core-docs.css",
+          "before": "37f256084c4a2f5d796566c3e36eb69275fa288bf68466bb6c5707e1b94645a1",
+          "after": "7a4dcf2303ccb3eb29d469eb952457652127aa5acacd255690dbb3c7d40d0c63"
+        }
+      ],
+      "addedPublicDependencies": [
+        "showcase/src/vue/App.vue",
+        "showcase/src/vue/SourceExample.vue",
+        "showcase/src/vue/LegacyExamples.vue",
+        "showcase/src/vue/vue-docs.css",
+        "showcase/src/showcase.css",
+        "showcase/src/theme-init.js",
+        "showcase/src/sidebar.css"
+      ]
+    },
+    "effects": {
+      "changedReviewedSources": [
+        {
+          "path": "components/css/button.css",
+          "before": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+          "after": "1590690069fba6d0eea6e2c859be5d3a3e71d9bd3a03a74c3c4667cb0b28a1ab"
+        },
+        {
+          "path": "components/css/switch.css",
+          "before": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+          "after": "e8524de41758254d2540afbbaf1fbc11a4bff3d85bfc35aca5a1500e331296e8"
+        },
+        {
+          "path": "showcase/src/App.jsx",
+          "before": "3ffe9e4d5a820162fbe52f833dd6346244f9efe9b4016dc567864f52f8cbf30b",
+          "after": "7373097d65a3245288cc61fbf6c961eca048dfcec5ad054337eb237aa643dd88"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "before": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+          "after": "9c5d9a4e527497397af6109de39561aecd277c5b2a2380ae039b254d4c954dce"
+        }
+      ],
+      "addedPublicDependencies": [
+        "showcase/src/home-refresh.css",
+        "showcase/src/Sidebar.jsx",
+        "showcase/src/sidebar.css",
+        "showcase/src/ErrorBoundary.jsx",
+        "showcase/src/theme-init.js"
+      ]
+    },
+    "other-platforms": {
+      "changedReviewedSources": [
+        {
+          "path": "README.md",
+          "before": "9c0b5c1bf5add9b8066fbc54b02a0a7fa92229206f9fa652d72ce8461347ddee",
+          "after": "67d869bb8626d7df859a3bf8b6b24f3419bf8b9745aed80a1fbea9ffcb4cd8e6"
+        },
+        {
+          "path": "components/css/button.css",
+          "before": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+          "after": "1590690069fba6d0eea6e2c859be5d3a3e71d9bd3a03a74c3c4667cb0b28a1ab"
+        },
+        {
+          "path": "components/css/modal.css",
+          "before": "1df76a70d37e0e972acda7374f8038fcdcd9b13e4db99be1bdcc6e01516dd371",
+          "after": "add21230016b4208a026d16a4d3bf56cc3d19ae49215c53869bf2b965166d61d"
+        },
+        {
+          "path": "components/css/switch.css",
+          "before": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+          "after": "e8524de41758254d2540afbbaf1fbc11a4bff3d85bfc35aca5a1500e331296e8"
+        },
+        {
+          "path": "components/css/tabs.css",
+          "before": "2227e657cc5b452ae0ab3a0b2378496e826e971679e70bc70589640e07841da9",
+          "after": "6016c88c936f3ecaba207698309ef8d77a973b64418a1185d47c17114824df55"
+        },
+        {
+          "path": "components/css/text-field.css",
+          "before": "09ae5f857f90686dda5a685042612492b90d6ab070bda0b48e7588ab6725de88",
+          "after": "d3c89340e8b78b6f9f4b64a204a9d92036238aa0889f24d3d32304f453cf2d58"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "before": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+          "after": "9c5d9a4e527497397af6109de39561aecd277c5b2a2380ae039b254d4c954dce"
+        }
+      ],
+      "addedPublicDependencies": []
+    }
+  },
+  "API": "React/Vue props/events/slots unchanged",
+  "note": "仅绑定已审阅的视觉来源；不把SHA刷新当测试或浏览器证据。",
+  "generatedRegistryReview": {
+    "path": "components/registry.json",
+    "before": "10c5b3405d5a6890606aea0f97cac74d56650a7c20270744aa998326528c5a07",
+    "after": "36dd6832c8680c3748d2902690a69678053da6dbafb0d819da6e900ab42c7e65",
+    "basis": "五核心描述同步Product Studio；平台状态、props/events未变，生成器已审阅"
+  }
+}

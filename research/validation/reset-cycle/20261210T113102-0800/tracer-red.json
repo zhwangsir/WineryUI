@@ -1,0 +1,34 @@
+{
+  "phase": "tracer-red",
+  "cwd": "/Volumes/NAS/WineryUI",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "tests/core-controls.test.jsx",
+    "--no-cache",
+    "--configLoader",
+    "runner",
+    "--maxWorkers",
+    "2",
+    "--reporter",
+    "verbose",
+    "-t",
+    "Switch form reset cycle"
+  ],
+  "started_at": "2026-12-10T11:32:05.834789-08:00",
+  "source_sha256_before": {
+    "components/react/switch.jsx": "b0aac88bca754baa1177206146ac22368e543a1105652d28a71e70cc7ef38ddd",
+    "components/vue/switch.vue": "1baa502852a36d9ba5abe760c8815c2abe5491897fa43f91f601452e8f075309",
+    "tests/core-controls.test.jsx": "24f0688288964d6188ab579a2b200377f5605e99f449a6a7cc920616b8549685"
+  },
+  "finished_at": "2026-12-10T11:33:19.428753-08:00",
+  "elapsed_seconds": 73.47702262504026,
+  "exit_code": 1,
+  "source_sha256_after": {
+    "components/react/switch.jsx": "b0aac88bca754baa1177206146ac22368e543a1105652d28a71e70cc7ef38ddd",
+    "components/vue/switch.vue": "1baa502852a36d9ba5abe760c8815c2abe5491897fa43f91f601452e8f075309",
+    "tests/core-controls.test.jsx": "24f0688288964d6188ab579a2b200377f5605e99f449a6a7cc920616b8549685"
+  },
+  "log": "/Volumes/NAS/WineryUI/research/validation/reset-cycle/20261210T113102-0800/tracer-red.log"
+}

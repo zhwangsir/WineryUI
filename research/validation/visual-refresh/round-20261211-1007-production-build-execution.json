@@ -1,0 +1,14 @@
+{
+  "stage": "production-build",
+  "startedAt": "2026-12-11T10:18:53+08:00",
+  "completedAt": "2026-12-11T10:20:00+08:00",
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 66.78,
+  "sourceSha": "1d5ce7b2e9849ad303aae5ac0764e2beae4e5c6b86a2518ee66357b29259da32",
+  "sourceUnchanged": true
+}

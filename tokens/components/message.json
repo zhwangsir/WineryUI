@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "component": "Message",
+    "source": "components/css/message.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-border-strong",
+    "--winery-danger",
+    "--winery-layout-base-unit",
+    "--winery-motion-surface-duration",
+    "--winery-motion-surface-easing",
+    "--winery-success",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-line-height",
+    "--winery-text-body-size",
+    "--winery-text-caption-size",
+    "--winery-warning"
+  ]
+}

@@ -1,0 +1,112 @@
+/* Product Studio: React documentation chrome only; component recipes stay shared. */
+.react-docs { color: var(--winery-text); background: var(--winery-bg); font-family: var(--winery-font-body); }
+.react-docs .docs-refresh__main { min-width: 0; max-width: none; padding: 28px 32px; font-size: 15px; line-height: 1.65; }
+.react-docs .showcase__breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; font: inherit; font-size: 13px; color: var(--winery-text-muted); }
+.react-docs .showcase__breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--winery-text-secondary); text-decoration: none; }
+.react-docs .docs-refresh__header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 32px; margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--winery-border); }
+.react-docs .docs-refresh__eyebrow { margin: 0; color: var(--winery-text-muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.react-docs .core-docs__title { margin: 6px 0 10px; font-family: var(--winery-font-body); font-size: 32px; font-weight: 650; line-height: 1.25; letter-spacing: -0.025em; }
+.react-docs .core-docs__intro { margin: 0; max-width: 58ch; font-size: 15px; line-height: 1.7; }
+.react-docs .docs-refresh__scope { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.react-docs .docs-refresh__scope > span { padding: 6px 10px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-control); background: var(--winery-surface); color: var(--winery-text-secondary); }
+.react-docs .docs-refresh__scope a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--winery-accent); text-decoration: none; }
+.react-docs .docs-refresh__layout { display: grid; grid-template-columns: 194px minmax(0, 1fr); grid-template-areas: 'catalog outline' 'catalog content'; align-items: start; gap: 20px 24px; }
+.react-docs .docs-refresh__catalog { grid-area: catalog; position: sticky; top: 20px; min-width: 0; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface); box-shadow: var(--winery-shadow-card); }
+.react-docs .docs-refresh__catalog summary { box-sizing: border-box; min-height: 44px; padding: 12px 14px; cursor: pointer; color: var(--winery-text); font-weight: 600; font-size: 14px; }
+.react-docs .docs-refresh__catalog summary::marker { color: var(--winery-accent); }
+.react-docs .docs-refresh__catalog summary span { float: right; color: var(--winery-text-muted); font-weight: 400; }
+.react-docs .docs-refresh__catalog[open] summary { border-bottom: 1px solid var(--winery-border); }
+.react-docs .docs-refresh__catalog-body { box-sizing: border-box; max-height: calc(100dvh - 120px); padding: 14px 10px; overflow: auto; scrollbar-gutter: stable; }
+.react-docs .docs-refresh__catalog-group { margin-top: 20px; }
+.react-docs .docs-refresh__catalog-group h2 { margin: 0 4px 6px; font-family: var(--winery-font-body); font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--winery-text-muted); letter-spacing: 0; }
+.react-docs .docs-refresh__catalog-group a { box-sizing: border-box; display: flex; align-items: center; min-height: 44px; padding: 8px 10px; color: var(--winery-text-secondary); border: 1px solid transparent; border-radius: var(--winery-radius-control); text-decoration: none; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.react-docs .docs-refresh__catalog-group a:hover { color: var(--winery-text); background: var(--winery-surface-alt); }
+.react-docs .docs-refresh__catalog-group a[aria-current='page'] { border-color: var(--winery-border-strong); background: var(--winery-surface-alt); color: var(--winery-accent); font-weight: 650; }
+.react-docs .docs-refresh__search-feedback { margin-top: 10px; font-size: 13px; }
+.react-docs .docs-refresh__search-feedback p { margin: 0 0 8px; color: var(--winery-text-muted); }
+.react-docs .docs-refresh__empty { margin: 16px 4px 4px; font-size: 14px; color: var(--winery-text-secondary); }
+.react-docs .docs-refresh__outline { grid-area: outline; min-width: 0; padding: 12px 16px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface); }
+.react-docs .docs-refresh__outline h2 { margin: 0; font-family: var(--winery-font-body); font-size: 13px; font-weight: 600; line-height: 1.6; color: var(--winery-text-muted); }
+.react-docs .docs-refresh__outline nav { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.react-docs .docs-refresh__outline a { display: inline-flex; align-items: center; min-height: 44px; color: var(--winery-text-secondary); font-size: 13px; line-height: 1.5; text-decoration: none; }
+.react-docs .docs-refresh__outline a:hover, .react-docs .docs-refresh__outline a[aria-current] { color: var(--winery-accent); text-decoration: underline; text-underline-offset: 4px; }
+.react-docs .docs-refresh__content { grid-area: content; min-width: 0; }
+.react-docs .docs-refresh__component-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.react-docs .docs__title { margin: 4px 0 8px; font-family: var(--winery-font-body); font-size: 24px; font-weight: 650; line-height: 1.35; }
+.react-docs .docs-refresh__badge { flex-shrink: 0; padding: 4px 10px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-control); background: var(--winery-surface); font-size: 12px; color: var(--winery-text-secondary); }
+.react-docs .core-docs__lead { margin: 0 0 24px; font-size: 16px; line-height: 1.7; }
+.react-docs .docs-refresh__section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.react-docs .docs__subtitle { margin: 0 0 12px; font-family: var(--winery-font-body); font-size: 22px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
+.react-docs .docs-refresh__section-heading > span { margin-bottom: 12px; font-size: 12px; color: var(--winery-text-muted); }
+.react-docs .core-docs__source-note { margin: 0 0 18px; font-size: 14px; line-height: 1.7; }
+.react-docs .core-example { margin: 0 0 20px; border-radius: var(--winery-radius-card); box-shadow: var(--winery-shadow-card); }
+.react-docs .docs-refresh__example-header { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--winery-border); }
+.react-docs .docs-refresh__example-header > div { min-width: 0; }
+.react-docs .docs-refresh__example-number { flex: 0 0 auto; min-width: 28px; text-align: center; padding: 2px 4px; font-size: 12px; font-weight: 600; line-height: 1.8; color: var(--winery-accent); border: 1px solid var(--winery-border); border-radius: var(--winery-radius-control); background: var(--winery-surface-alt); }
+.react-docs .docs-refresh__example-header h3 { margin: 0 0 5px; padding: 0; border: 0; font-family: var(--winery-font-body); font-size: 16px; font-weight: 600; line-height: 1.5; }
+.react-docs .docs-refresh__example-header p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--winery-text-secondary); }
+.react-docs .core-example__preview { padding: 26px 20px; }
+.react-docs .core-example__toolbar { justify-content: space-between; gap: 8px 12px; padding: 10px 16px; }
+.react-docs .docs-refresh__source-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; color: var(--winery-text-muted); font-size: 12px; }
+.react-docs .docs-refresh__source-meta strong { color: var(--winery-text-secondary); font-size: 12px; font-weight: 600; }
+.react-docs .docs-refresh__source-meta code { overflow-wrap: anywhere; }
+.react-docs .docs-refresh__code-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.react-docs .core-example__code, .react-docs .docs__usage { box-sizing: border-box; display: block; min-width: 0; max-width: 100%; margin: 0; padding: 18px 20px; overflow: auto; overscroll-behavior-x: contain; white-space: pre; overflow-wrap: normal; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; line-height: 1.7; background: var(--winery-surface-alt); color: var(--winery-text); border-top: 1px solid var(--winery-border); border-radius: 0 0 var(--winery-radius-card) var(--winery-radius-card); }
+.react-docs .core-example__code code, .react-docs .docs__usage code { font: inherit; white-space: inherit; }
+.react-docs .docs-refresh__behavior { margin: 32px 0; padding: 20px; background: var(--winery-surface); border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); }
+.react-docs .docs-refresh__behavior dl { display: grid; gap: 16px; margin: 0; }
+.react-docs .docs-refresh__behavior dt { margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.react-docs .docs-refresh__behavior dd { margin: 0; font-size: 15px; line-height: 1.7; color: var(--winery-text-secondary); }
+.react-docs .core-docs__vue-link { display: inline-flex; align-items: center; min-height: 44px; margin: 12px 0 0; font-size: 14px; }
+.react-docs .docs-refresh__reference { margin-top: 32px; }
+.react-docs .docs-refresh__section-note { margin: 0 0 16px; font-size: 14px; line-height: 1.7; color: var(--winery-text-secondary); }
+.react-docs .docs-refresh__table-scroll { min-width: 0; max-width: 100%; overflow: auto; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface); }
+.react-docs .docs__table { width: 100%; min-width: 560px; margin: 0; border: 0; border-collapse: collapse; table-layout: fixed; font-family: var(--winery-font-body); }
+.react-docs .docs__table th, .react-docs .docs__table td { padding: 12px 14px; color: var(--winery-text-secondary); font-size: 14px; line-height: 1.65; text-align: left; overflow-wrap: anywhere; }
+.react-docs .docs__table th { color: var(--winery-text); font-weight: 600; background: var(--winery-surface-alt); }
+.react-docs .docs__table code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; color: var(--winery-text); }
+.react-docs .docs-refresh__adoption { margin-top: 32px; padding: 20px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface); }
+.react-docs .docs-refresh__adoption > p { margin: 0 0 16px; }
+.react-docs .docs-refresh__adoption .docs__usage { margin: 16px 0; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-control); }
+.react-docs .docs-refresh__adoption > p:last-child { margin-bottom: 0; }
+.react-docs .docs-refresh__notice { padding: 12px 16px; margin: 0 0 24px; border: 1px solid var(--winery-border-strong); border-radius: var(--winery-radius-control); background: var(--winery-surface-alt); color: var(--winery-text-secondary); font-size: 14px; }
+.react-docs .docs__example { margin-bottom: 16px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface); box-shadow: var(--winery-shadow-card); }
+.react-docs .docs__example-title { margin: 0; padding: 14px 18px; font-family: var(--winery-font-body); font-size: 16px; font-weight: 600; color: var(--winery-text); }
+.react-docs .docs__demo { padding: 18px; min-width: 0; border-top: 1px solid var(--winery-border); }
+.react-docs .docs__usage-wrapper { min-width: 0; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface); }
+.react-docs .docs__copy-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; font-size: 13px; color: var(--winery-text-secondary); }
+.react-docs .docs-refresh__footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--winery-border); font-size: 12px; color: var(--winery-text-muted); }
+.react-docs .docs-refresh__content section[id] { scroll-margin-top: 24px; }
+.react-docs .docs-refresh__content section:focus { outline: none; }
+.react-docs .docs-refresh__content section:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 6px; }
+.react-docs .docs-refresh__catalog summary:focus-visible, .react-docs .docs-refresh__table-scroll:focus-visible, .react-docs .docs__usage:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 3px; }
+@media (min-width: 1280px) {
+  .react-docs .docs-refresh__layout { grid-template-columns: 194px minmax(0, 1fr) 126px; grid-template-areas: 'catalog content outline'; }
+  .react-docs .docs-refresh__outline { position: sticky; top: 20px; padding: 0 0 0 14px; border: 0; border-left: 1px solid var(--winery-border); border-radius: 0; background: none; }
+  .react-docs .docs-refresh__outline nav { display: flex; flex-direction: column; gap: 0; }
+}
+@media (max-width: 1100px) {
+  .react-docs .docs-refresh__main { padding: 24px; }
+  .react-docs .docs-refresh__catalog { top: 88px; }
+  .react-docs .docs-refresh__catalog-body { max-height: calc(100dvh - 184px); }
+  .react-docs .docs-refresh__content section[id] { scroll-margin-top: 88px; }
+}
+@media (max-width: 900px) {
+  .react-docs .docs-refresh__layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'catalog' 'outline' 'content'; gap: 18px; }
+  .react-docs .docs-refresh__catalog { position: static; }
+  .react-docs .docs-refresh__catalog-body { max-height: 300px; padding: 14px; }
+  .react-docs .docs-refresh__catalog nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 600px) {
+  .react-docs .docs-refresh__main { padding: 18px 16px; }
+  .react-docs .docs-refresh__header { gap: 12px; margin-bottom: 20px; padding-bottom: 20px; }
+  .react-docs .docs-refresh__scope { gap: 6px; }
+  .react-docs .docs-refresh__outline { padding: 10px 14px; }
+  .react-docs .docs-refresh__outline nav { gap: 0 12px; }
+  .react-docs .docs-refresh__example-header, .react-docs .core-example__preview { padding: 16px; }
+  .react-docs .core-example__toolbar { padding: 10px 12px; }
+  .react-docs .docs-refresh__source-meta { flex-basis: 100%; }
+  .react-docs .core-example__code, .react-docs .docs__usage { padding: 14px; }
+  .react-docs .docs-refresh__behavior, .react-docs .docs-refresh__adoption { padding: 16px; }
+  .react-docs .docs__subtitle { font-size: 20px; }
+}

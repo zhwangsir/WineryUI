@@ -1,0 +1,71 @@
+/* WineryUI · Typography — 排印：Title / Text / Paragraph / Link。对标 antd Typography。 */
+.wui-typography {
+  font-family: var(--winery-font-body);
+  color: var(--winery-text);
+}
+
+.wui-typography-title {
+  font-family: var(--winery-font-display);
+  font-weight: var(--winery-text-heading-weight);
+  color: var(--winery-text);
+  margin: 0;
+}
+
+.wui-typography-title--1 { font-size: var(--winery-text-display-size); line-height: var(--winery-text-display-line-height); }
+.wui-typography-title--2 { font-size: var(--winery-text-heading-lg-size); line-height: var(--winery-text-heading-lg-line-height); }
+.wui-typography-title--3 { font-size: var(--winery-text-heading-size); line-height: var(--winery-text-heading-line-height); }
+.wui-typography-title--4 { font-size: var(--winery-text-subheading-size); line-height: var(--winery-text-subheading-line-height); }
+.wui-typography-title--5 { font-size: var(--winery-text-body-lg-size); line-height: var(--winery-text-body-lg-line-height); }
+
+.wui-typography-text,
+.wui-typography-paragraph {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+}
+
+.wui-typography-paragraph {
+  margin: 0 0 calc(var(--winery-layout-base-unit) * 2) 0;
+}
+
+.wui-typography-title--secondary { color: var(--winery-text-secondary); }
+.wui-typography-title--success { color: var(--winery-success); }
+.wui-typography-title--warning { color: var(--winery-warning); }
+.wui-typography-title--danger { color: var(--winery-danger); }
+
+.wui-typography-text--secondary,
+.wui-typography-paragraph--secondary { color: var(--winery-text-secondary); }
+.wui-typography-text--success,
+.wui-typography-paragraph--success { color: var(--winery-success); }
+.wui-typography-text--warning,
+.wui-typography-paragraph--warning { color: var(--winery-warning); }
+.wui-typography-text--danger,
+.wui-typography-paragraph--danger { color: var(--winery-danger); }
+.wui-typography-text--disabled,
+.wui-typography-paragraph--disabled { opacity: 0.5; cursor: not-allowed; }
+
+.wui-typography-text--mark,
+.wui-typography-paragraph--mark { background: var(--winery-surface-alt); }
+
+.wui-typography-text--code,
+.wui-typography-paragraph--code {
+  font-family: var(--winery-text-body-family);
+  background: var(--winery-surface-alt);
+  padding: 2px 4px;
+  border-radius: var(--winery-radius-control);
+}
+
+.wui-typography-link {
+  color: var(--winery-accent);
+  text-decoration: none;
+}
+
+.wui-typography-link:hover {
+  text-decoration: underline;
+}
+
+.wui-typography-link:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}

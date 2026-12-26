@@ -1,0 +1,18 @@
+{
+  "reportedAt": "2026-12-11T10:38:55+08:00",
+  "reportedBy": "Main",
+  "branch": "main",
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "worktreeEntries": 94,
+  "diffCheckExit": 0,
+  "node": "22.23.2",
+  "nonMutableSourcesChecked": 284,
+  "sourceDrift": [],
+  "previewProcesses": [
+    91333,
+    91355,
+    91356
+  ],
+  "listener5199": "unchanged",
+  "statusStdoutNote": "Main的status文本经过strip，不将其文本SHA与原始stdout直接比较；只引用已核实条目与来源指纹"
+}

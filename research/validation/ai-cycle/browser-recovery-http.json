@@ -1,0 +1,4433 @@
+{
+  "checkedAt": "2026-12-10T22:29:00.874946+00:00",
+  "baseUrl": "http://127.0.0.1:5199",
+  "revision": "d1b297402616cf502c213f76ca722c728d09ca8769e33aba26a8cfcbe0052e97",
+  "checksPassed": 421,
+  "htmlEntries": 13,
+  "staticPublicHtmlFiles": 1,
+  "canonicalSources": 181,
+  "compatibilitySources": 181,
+  "compatibilityWithoutMime": [
+    "/ai/source/components/flutter/alert.dart",
+    "/ai/source/components/flutter/badge.dart",
+    "/ai/source/components/flutter/button.dart",
+    "/ai/source/components/flutter/checkbox.dart",
+    "/ai/source/components/flutter/divider.dart",
+    "/ai/source/components/flutter/empty.dart",
+    "/ai/source/components/flutter/hairline_card.dart",
+    "/ai/source/components/flutter/message.dart",
+    "/ai/source/components/flutter/modal.dart",
+    "/ai/source/components/flutter/progress.dart",
+    "/ai/source/components/flutter/pull_quote.dart",
+    "/ai/source/components/flutter/radio.dart",
+    "/ai/source/components/flutter/section_label.dart",
+    "/ai/source/components/flutter/select.dart",
+    "/ai/source/components/flutter/skeleton.dart",
+    "/ai/source/components/flutter/switch_widget.dart",
+    "/ai/source/components/flutter/tabs.dart",
+    "/ai/source/components/flutter/text_field.dart",
+    "/ai/source/components/flutter/tooltip.dart",
+    "/ai/source/components/flutter/winery_theme.dart",
+    "/ai/source/components/vue/Form.vue",
+    "/ai/source/components/vue/Input.vue",
+    "/ai/source/components/vue/Table.vue",
+    "/ai/source/components/vue/alert.vue",
+    "/ai/source/components/vue/badge.vue",
+    "/ai/source/components/vue/button.vue",
+    "/ai/source/components/vue/checkbox.vue",
+    "/ai/source/components/vue/divider.vue",
+    "/ai/source/components/vue/empty.vue",
+    "/ai/source/components/vue/hairline-card.vue",
+    "/ai/source/components/vue/icon.vue",
+    "/ai/source/components/vue/link.vue",
+    "/ai/source/components/vue/message.vue",
+    "/ai/source/components/vue/modal.vue",
+    "/ai/source/components/vue/progress.vue",
+    "/ai/source/components/vue/pull-quote.vue",
+    "/ai/source/components/vue/radio-group.vue",
+    "/ai/source/components/vue/radio.vue",
+    "/ai/source/components/vue/section-label.vue",
+    "/ai/source/components/vue/select.vue",
+    "/ai/source/components/vue/skeleton.vue",
+    "/ai/source/components/vue/switch.vue",
+    "/ai/source/components/vue/tabs.vue",
+    "/ai/source/components/vue/text-field.vue",
+    "/ai/source/components/vue/textarea.vue",
+    "/ai/source/components/vue/tooltip.vue",
+    "/ai/source/showcase/src/AiGeneratedVue.vue",
+    "/ai/source/showcase/src/vue/examples/ButtonAction.vue",
+    "/ai/source/showcase/src/vue/examples/ButtonForm.vue",
+    "/ai/source/showcase/src/vue/examples/ButtonVariants.vue",
+    "/ai/source/showcase/src/vue/examples/ModalConfirm.vue",
+    "/ai/source/showcase/src/vue/examples/ModalForm.vue",
+    "/ai/source/showcase/src/vue/examples/ModalInfo.vue",
+    "/ai/source/showcase/src/vue/examples/SwitchControlled.vue",
+    "/ai/source/showcase/src/vue/examples/SwitchDisabled.vue",
+    "/ai/source/showcase/src/vue/examples/SwitchUncontrolled.vue",
+    "/ai/source/showcase/src/vue/examples/TabsBasic.vue",
+    "/ai/source/showcase/src/vue/examples/TabsControlled.vue",
+    "/ai/source/showcase/src/vue/examples/TabsDisabled.vue",
+    "/ai/source/showcase/src/vue/examples/TextFieldEdit.vue",
+    "/ai/source/showcase/src/vue/examples/TextFieldStates.vue",
+    "/ai/source/showcase/src/vue/examples/TextFieldValidation.vue"
+  ],
+  "note": "Canonical source mirrors require text/plain. Compatibility aliases preserve bytes; their extension-specific MIME is recorded, not promised. Compiled HTML is compared to dist, documentation/source mirrors to both repository originals and dist. public/404.html is a static copy, not a compiled entry. HTTP200 alone never counts.",
+  "results": [
+    {
+      "url": "/404.html",
+      "kind": "static-public-html",
+      "expectedPath": "showcase/public/404.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1462,
+      "sha256": "2af5e2d6eb44c486139ba2df750433b5d628fb52707ada62a24ab61b16604fed",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai-react.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/ai-react.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1575,
+      "sha256": "d80fbf9e8c5098c0cf8ef5ba5389b4a580bea898c0b16ebb3b7d3c9fb932aee4",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai-vue.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/ai-vue.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1350,
+      "sha256": "a79b83d5efd87bf1f8eb81d7ed7290e8ffebb98c60f00119e37363ea70f55076",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/ai.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1646,
+      "sha256": "1937f75aac1dafad14ecadde8090e2d095a45cb1934c2824ea6ca4211a71c32e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/changelog.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/changelog.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 2318,
+      "sha256": "055ca311d97faaa311a626171dc1c435f7999df24225da2ad90e9cdb6e00be4f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/docs.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/docs.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 4509,
+      "sha256": "85dd155bbf693532e712eeac5709321cf5abb64ec5c69e5e332a317e28ce4838",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ecosystem.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/ecosystem.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 2554,
+      "sha256": "bbf20c8cea88d6a856823b88ab78a4a82c852f6ca20bd265d47a63d85f7d431f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/guide.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/guide.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 2175,
+      "sha256": "96e1f4c3a7ca986978d217f0b97e10b7b40b70fa22bc2b5814e17ae752b49af7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/index.html",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 2219,
+      "sha256": "cf286010f07c2b1cd78742bd3bc43fc53087f4164024ee24251ee500660edd9f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/motion.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/motion.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 2772,
+      "sha256": "008e9417d07ebee882863943f00bf73e0d883237358e6f3d8418065dc8092818",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/playground.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/playground.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 3256,
+      "sha256": "b1b621fdcb9e3ec751dd587438d80cb44b6c0ffbecd7419aa7471832fa676346",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/theme.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/theme.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 3140,
+      "sha256": "d771b36ca75c15112f11cc6c527567fa5dc60df5afc7803bf92b3feeeca7f511",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/vanilla.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/vanilla.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 6478,
+      "sha256": "6e8d0e32fad2989c91e1355463d44f11c028fdffc4f1d371fb7d1ef03f039bcb",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/vue.html",
+      "kind": "entry",
+      "expectedPath": "showcase/dist/vue.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 2170,
+      "sha256": "69a3ec77f5669089e412fce8a8b6f087cc68991a92a6a52bcbfa07877437658b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/llms.txt",
+      "kind": "public",
+      "expectedPath": "llms.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1101,
+      "sha256": "543ace1a16100591f70970f8251fbcebce924eb8f1aeaa5ddf1c099540af33bc",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/CATALOG.md",
+      "kind": "public",
+      "expectedPath": "docs/ai/CATALOG.md",
+      "status": 200,
+      "contentType": "text/markdown",
+      "bytes": 8489,
+      "sha256": "857647d1a8cbb9975d8104649918ee1300b30a1b0e304e6b4d213fac8f71adcf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/README.md",
+      "kind": "public",
+      "expectedPath": "docs/ai/README.md",
+      "status": 200,
+      "contentType": "text/markdown",
+      "bytes": 8012,
+      "sha256": "2d8fc5d36da3920d032dfb1df9649865014a79d06d308c5f1df727e37019a0ff",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/contract-schema.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/contract-schema.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 2462,
+      "sha256": "13420575db20bc54e0037f642533ff3824b0b5652f7d5f0b2f6a23c745e459b2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/contracts/effects.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/contracts/effects.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 43038,
+      "sha256": "52a1e9301bdc8812781e336c99512aab3f4abdf429900f4c5d4d956115a8a24e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/contracts/other-platforms.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/contracts/other-platforms.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 59552,
+      "sha256": "24e4311003c337f9c59f59ff094d973f9813190d4edc4661eeff26ba7f457d3d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/contracts/react-core.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/contracts/react-core.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 68171,
+      "sha256": "d2915a10e3f74d1060cdb7f02bfba57557ddadfa05a829f3eea8e144396af006",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/contracts/vue-core.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/contracts/vue-core.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 50306,
+      "sha256": "edd250884ac208b991a3fb22ac8c2b22c0d056d811c6c413d6705f1a4d120bbc",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/effects.md",
+      "kind": "public",
+      "expectedPath": "docs/ai/effects.md",
+      "status": 200,
+      "contentType": "text/markdown",
+      "bytes": 34262,
+      "sha256": "51db62efd566bc18ceb74cb9ef2e57efaf13221a6faa0484acc3c99a75b959c2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/button-action.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/button-action.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 380,
+      "sha256": "2ce6b5a2aa8b0866990ce6d1fa05d08be1ed90702f03a80e0c343a311e737c16",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/button-form.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/button-form.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 704,
+      "sha256": "8a790a7e556e0aa0a2031d1c851edacaf6d4cae7426ae5bd1ace30c2245f9361",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/button-variants.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/button-variants.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 573,
+      "sha256": "32679b2806ab7a5de895acd56a1f36c523a2c56ef2246fc51189128dafb30347",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/modal-confirm.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/modal-confirm.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1039,
+      "sha256": "ae1eebb585e8874260e82885e035b173a6c725d649a09135e41c312201ad63c8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/modal-form.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/modal-form.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 951,
+      "sha256": "00f9817b05f3ba7cd3904e9174c04cfb157331282b0e656f417d1914250b5a60",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/modal-info.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/modal-info.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 652,
+      "sha256": "9c36ce7a513fce966e358ab5e2e656ee0bc46e2f739120d607542ed943dc2eae",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/switch-controlled.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/switch-controlled.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 480,
+      "sha256": "ad26e6da6c555dc2c0f4b961040f1ab0d017878fecaeef585f84a2a3b73b5889",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/switch-disabled.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/switch-disabled.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 313,
+      "sha256": "5050cb25295a7feb865d59e8c5b4d27e6f12f788a1712223239e5ae9fc567f8d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/switch-uncontrolled.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/switch-uncontrolled.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 464,
+      "sha256": "93c90ff5dcafedc8a04fb1f307658264ac72c105167688d32a908d11067481a2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/tabs-basic.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/tabs-basic.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 438,
+      "sha256": "17623287eff5289217f5db9ef40b1e3c5cad4fbfe0aa2df937e1afe369341633",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/tabs-controlled.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/tabs-controlled.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 754,
+      "sha256": "08e3585a27c69cfbafa271eb73fae470ad972e8221bb1e73bf35080fcea2c6f7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/tabs-disabled.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/tabs-disabled.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 462,
+      "sha256": "f547adbcbdabb9232841bf8a7da42a3835c0e0f17ab830478cfcd1ca18e07f90",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/text-field-edit.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/text-field-edit.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 499,
+      "sha256": "673ec5589f533d4d5193e5ea1dc3cfc1e380c9b3c2f792163886a1d6688da560",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/text-field-states.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/text-field-states.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 406,
+      "sha256": "c6f22797d30d7084c6d740f77acbfe5363ab4dbab5b5c77b00deceee0164b451",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/react/text-field-validation.jsx",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/react/text-field-validation.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 903,
+      "sha256": "7beae072431ab770d39a096bd825b973b6b5ecd35561574addffd627706de8f8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/ButtonAction.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/ButtonAction.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 379,
+      "sha256": "a5faa85bbd41f556bf6f1c7a187196c286f0b8e684eb09ed0d80a39e3b92c627",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/ButtonForm.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/ButtonForm.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 620,
+      "sha256": "dc4fb39721b9024137bf61748008ba089968f056702a1d9e77cc2f1a39198026",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/ButtonVariants.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/ButtonVariants.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 529,
+      "sha256": "e3443ded58104e0c218ebbcdd9fc83df1eb37a0edd0fc4a2d8d1dce90707c354",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/ModalConfirm.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/ModalConfirm.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 939,
+      "sha256": "d770699c3a4fc5f95cb3e073faa4c7cd50e4a9ef4f00ab098c2774b659462635",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/ModalForm.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/ModalForm.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 891,
+      "sha256": "5dd9221634b6ddc10f0bf80d01bdd4730f3fa4f79d165f8b8dc6312738f02686",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/ModalInfo.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/ModalInfo.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 623,
+      "sha256": "4c4b2c74b0b56c48fd20e9f56bed21eff056819eada59d03918e56e557161dba",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/SwitchControlled.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/SwitchControlled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 363,
+      "sha256": "923afcfe1b55962254b9b01106f807073d396452ded7c882ebb3c265b2e97aaf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/SwitchDisabled.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/SwitchDisabled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 318,
+      "sha256": "0df63dda838b65ebd75ab8c9b49c785f87350be255bcbc7f650dd1f49bab0335",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/SwitchUncontrolled.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/SwitchUncontrolled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 432,
+      "sha256": "f9e2e9242d73ddfb5d881f742a026f555950af44a81620cade20ee4b1dc36ebd",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/TabsBasic.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/TabsBasic.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 427,
+      "sha256": "5653788a28ad089304c139518db5694c4fc00a7bf587f613e5d75406c08c82cf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/TabsControlled.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/TabsControlled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 774,
+      "sha256": "30a50a6df9fcd75259652eb866260613ea3854c2ef46bf20d1f696dd0b91c65e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/TabsDisabled.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/TabsDisabled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 448,
+      "sha256": "d3fade46d8464bc69abb96f4b0094ed46072fe9a29bb463f3baed3ca83df5bb7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/TextFieldEdit.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/TextFieldEdit.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 459,
+      "sha256": "3285717ca08da4043d6b280df0a35ea5d62d3ad2193b31286b0b9239798496ce",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/TextFieldStates.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/TextFieldStates.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 363,
+      "sha256": "d59806db11e257af06cbc6d647095d7a9898a5d2ee57e7dbcb8970633e9d1ad6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/examples/vue/TextFieldValidation.vue",
+      "kind": "public",
+      "expectedPath": "docs/ai/examples/vue/TextFieldValidation.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 806,
+      "sha256": "49ed135f3fd65b271095c0acf4b66f7bcc95a447354e6b106dfd4c573a474ce4",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/generated-compositions.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/generated-compositions.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 1680,
+      "sha256": "49bc8c1919e72ea6b0d132d398ffc3b51f6308a5aeca0596c1f812889dc54854",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/index.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/index.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 187702,
+      "sha256": "9b9a5716175337439453f4d57855b1b6203209d31d0dc621daef2d42aa4ba513",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/other-platforms.md",
+      "kind": "public",
+      "expectedPath": "docs/ai/other-platforms.md",
+      "status": 200,
+      "contentType": "text/markdown",
+      "bytes": 40710,
+      "sha256": "791f6b7a7ecac79be4231cbab3abbee89d8b14855023d6609e1ce90a9324384f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/react-core.md",
+      "kind": "public",
+      "expectedPath": "docs/ai/react-core.md",
+      "status": 200,
+      "contentType": "text/markdown",
+      "bytes": 53946,
+      "sha256": "bc5304ab2e0cae0d3fe63e0190af16c37a26d02badbbea530a3149547090db97",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/verification.json",
+      "kind": "public",
+      "expectedPath": "docs/ai/verification.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 19971,
+      "sha256": "99253ba47f6216aef1026faacb97c25ee093207a54314d2b3be4167b3c393904",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/vue-core.md",
+      "kind": "public",
+      "expectedPath": "docs/ai/vue-core.md",
+      "status": 200,
+      "contentType": "text/markdown",
+      "bytes": 49572,
+      "sha256": "4056f0560946a110e3598a3af97316dc0238e49c68b8cff3e2a3493723b9a9e9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/alert.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/alert.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1674,
+      "sha256": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/alert.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/alert.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1674,
+      "sha256": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/avatar.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/avatar.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 473,
+      "sha256": "bbc2e45599eb026a5fb2140afcd1e14ca0d45760e33e9c39ea73b705a1913a1f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/avatar.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/avatar.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 473,
+      "sha256": "bbc2e45599eb026a5fb2140afcd1e14ca0d45760e33e9c39ea73b705a1913a1f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/badge.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/badge.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1251,
+      "sha256": "64c7dce847d23a4496c66466dcbe795fe48524f4c445d8f8d5addaa0845ad6d2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/badge.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/badge.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1251,
+      "sha256": "64c7dce847d23a4496c66466dcbe795fe48524f4c445d8f8d5addaa0845ad6d2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/breadcrumb.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/breadcrumb.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 346,
+      "sha256": "339a344c6089c3bd1d1d5d245ff7ff654dc30dc6fab396f8a0c093ea239799fe",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/breadcrumb.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/breadcrumb.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 346,
+      "sha256": "339a344c6089c3bd1d1d5d245ff7ff654dc30dc6fab396f8a0c093ea239799fe",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/button.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/button.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2233,
+      "sha256": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/button.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/button.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2233,
+      "sha256": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/calendar.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/calendar.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 336,
+      "sha256": "674e7bf31c38b38edf978320fed2550a499c466f966dd292a8e40bc451ca0999",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/calendar.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/calendar.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 336,
+      "sha256": "674e7bf31c38b38edf978320fed2550a499c466f966dd292a8e40bc451ca0999",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/card.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/card.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 355,
+      "sha256": "813ab2e1d770d17bea451d862971ee3ea715023c5c451b28b2f9c42e4c16d5ef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/card.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/card.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 355,
+      "sha256": "813ab2e1d770d17bea451d862971ee3ea715023c5c451b28b2f9c42e4c16d5ef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/carousel.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/carousel.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 337,
+      "sha256": "95da29686b9130f084b99ed3d93599d17524f490d766deb6a492f2624c42ac2c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/carousel.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/carousel.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 337,
+      "sha256": "95da29686b9130f084b99ed3d93599d17524f490d766deb6a492f2624c42ac2c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/checkbox.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/checkbox.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1942,
+      "sha256": "0ae1fc4ae06f75c55b372cf85dc0ca59555c495da9aba10fee42290c3c2d7cf8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/checkbox.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/checkbox.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1942,
+      "sha256": "0ae1fc4ae06f75c55b372cf85dc0ca59555c495da9aba10fee42290c3c2d7cf8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/collapse.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/collapse.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 348,
+      "sha256": "987c2a95632c6b50bc687c5608e4e67d5f355f79137284b7ad4b2fe501d2bc2a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/collapse.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/collapse.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 348,
+      "sha256": "987c2a95632c6b50bc687c5608e4e67d5f355f79137284b7ad4b2fe501d2bc2a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/divider.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/divider.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 528,
+      "sha256": "b0fa629859d6d9bf1fffc514d688dea6a80d900f6b95e8902b8b27dfcdf0f374",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/divider.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/divider.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 528,
+      "sha256": "b0fa629859d6d9bf1fffc514d688dea6a80d900f6b95e8902b8b27dfcdf0f374",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/drawer.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/drawer.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 245,
+      "sha256": "c08607ab616220556a0128c7b1e276fd1821fa8d5100a6df5d8519a25ec89486",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/drawer.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/drawer.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 245,
+      "sha256": "c08607ab616220556a0128c7b1e276fd1821fa8d5100a6df5d8519a25ec89486",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/dropdown.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/dropdown.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 439,
+      "sha256": "94c46ac793feb93ea1fd467418ca14c8247dda3c65d3d751414e157c05cb2127",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/dropdown.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/dropdown.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 439,
+      "sha256": "94c46ac793feb93ea1fd467418ca14c8247dda3c65d3d751414e157c05cb2127",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/empty.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/empty.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1358,
+      "sha256": "282eeb9915fe49ea0bf360895d92ccc34334065bec7ed567c1d86dafc372c671",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/empty.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/empty.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1358,
+      "sha256": "282eeb9915fe49ea0bf360895d92ccc34334065bec7ed567c1d86dafc372c671",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/form.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/form.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2721,
+      "sha256": "685ed38e551d0db2a5fbb807ee61c1a6230a8bded38604a9a98ba162cbebf55a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/form.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/form.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2721,
+      "sha256": "685ed38e551d0db2a5fbb807ee61c1a6230a8bded38604a9a98ba162cbebf55a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/hairline-card.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/hairline-card.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2169,
+      "sha256": "773c917cfe5eaf5192f7a9916287a74793d26091e1904f5967e494aea036933a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/hairline-card.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/hairline-card.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2169,
+      "sha256": "773c917cfe5eaf5192f7a9916287a74793d26091e1904f5967e494aea036933a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/icon.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/icon.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 470,
+      "sha256": "65273218104ce791064912e411034cf1cde6ae780fa5b0f1b8e8273d410f8021",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/icon.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/icon.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 470,
+      "sha256": "65273218104ce791064912e411034cf1cde6ae780fa5b0f1b8e8273d410f8021",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/input.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/input.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2031,
+      "sha256": "609ffeddba770086ba6047e28fd097b32fee473fc5edb649dc5fd512fac84706",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/input.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/input.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2031,
+      "sha256": "609ffeddba770086ba6047e28fd097b32fee473fc5edb649dc5fd512fac84706",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/link.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/link.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1392,
+      "sha256": "eda0aa557e62dfc3f09d8711871edeaac0aee676db0b1c7a4077dbc82d460475",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/link.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/link.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1392,
+      "sha256": "eda0aa557e62dfc3f09d8711871edeaac0aee676db0b1c7a4077dbc82d460475",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/message.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/message.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1688,
+      "sha256": "6f0412e9fa89099a098201c4bcad3ec2bcdff4cbe8393278292eca193ad29cd2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/message.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/message.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1688,
+      "sha256": "6f0412e9fa89099a098201c4bcad3ec2bcdff4cbe8393278292eca193ad29cd2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/modal.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/modal.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3025,
+      "sha256": "1df76a70d37e0e972acda7374f8038fcdcd9b13e4db99be1bdcc6e01516dd371",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/modal.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/modal.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 3025,
+      "sha256": "1df76a70d37e0e972acda7374f8038fcdcd9b13e4db99be1bdcc6e01516dd371",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/pagination.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/pagination.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 322,
+      "sha256": "fa09a7688b2b8b229d59b7f68d9d5ee08f0ff89fe770fc63917ea19d84781e9b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/pagination.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/pagination.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 322,
+      "sha256": "fa09a7688b2b8b229d59b7f68d9d5ee08f0ff89fe770fc63917ea19d84781e9b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/popover.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/popover.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 394,
+      "sha256": "bb78e02a6d468673dd7a677c1794286aed8d64e5a323a0ed5ec1ac1aefdffa0d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/popover.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/popover.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 394,
+      "sha256": "bb78e02a6d468673dd7a677c1794286aed8d64e5a323a0ed5ec1ac1aefdffa0d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/progress.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/progress.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1783,
+      "sha256": "79e4d5aede606711b3db3e155ca1fe2881f2eb332342b6cb01e06ef4d9ebc15b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/progress.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/progress.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1783,
+      "sha256": "79e4d5aede606711b3db3e155ca1fe2881f2eb332342b6cb01e06ef4d9ebc15b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/pull-quote.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/pull-quote.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1460,
+      "sha256": "c34c6cd89f1783f99f3dcc496e036ab10deca1d67c031335b9eeaa9a0258b787",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/pull-quote.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/pull-quote.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1460,
+      "sha256": "c34c6cd89f1783f99f3dcc496e036ab10deca1d67c031335b9eeaa9a0258b787",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/radio.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/radio.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2261,
+      "sha256": "7bd814f39a4899208ae622088c8f621e9c129d5455a0398897d7369499c73cfa",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/radio.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/radio.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2261,
+      "sha256": "7bd814f39a4899208ae622088c8f621e9c129d5455a0398897d7369499c73cfa",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/rate.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/rate.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 419,
+      "sha256": "c3e750e97b484d230beddc89600f0fdae8ad28042fc9b59901e15a87c5d7afb7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/rate.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/rate.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 419,
+      "sha256": "c3e750e97b484d230beddc89600f0fdae8ad28042fc9b59901e15a87c5d7afb7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/section-label.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/section-label.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1009,
+      "sha256": "d573b6150ee59ba8a664804db8539fd6b6d7dd85dc6f0643c27be5be898a5f81",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/section-label.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/section-label.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1009,
+      "sha256": "d573b6150ee59ba8a664804db8539fd6b6d7dd85dc6f0643c27be5be898a5f81",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/select.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/select.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2933,
+      "sha256": "1f112a283dc31ddd052c42e02f7649bbb396c3d392f233c8e8d49dc9b2051ee7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/select.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/select.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2933,
+      "sha256": "1f112a283dc31ddd052c42e02f7649bbb396c3d392f233c8e8d49dc9b2051ee7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/skeleton.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/skeleton.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1394,
+      "sha256": "66fc51a96e2bfdf77012306d2070bd650ccab740dc6f305c72f6230853e6704d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/skeleton.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/skeleton.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1394,
+      "sha256": "66fc51a96e2bfdf77012306d2070bd650ccab740dc6f305c72f6230853e6704d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/steps.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/steps.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 287,
+      "sha256": "45acf3804d27722c0181f3f4e62b1a9d495f30c34b472291b6ccef15291a9b5a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/steps.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/steps.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 287,
+      "sha256": "45acf3804d27722c0181f3f4e62b1a9d495f30c34b472291b6ccef15291a9b5a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/switch.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/switch.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2363,
+      "sha256": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/switch.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/switch.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2363,
+      "sha256": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/table.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/table.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3271,
+      "sha256": "096e7281c751bd2178914c13c1da14d7784db142819d093a85803e3b31b9510a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/table.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/table.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 3271,
+      "sha256": "096e7281c751bd2178914c13c1da14d7784db142819d093a85803e3b31b9510a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/tabs.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/tabs.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1924,
+      "sha256": "2227e657cc5b452ae0ab3a0b2378496e826e971679e70bc70589640e07841da9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/tabs.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/tabs.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1924,
+      "sha256": "2227e657cc5b452ae0ab3a0b2378496e826e971679e70bc70589640e07841da9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/text-field-extra.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/text-field-extra.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 515,
+      "sha256": "5672301e676ef07330b60ffbf16ff446766acc296878fd2f6207e506ab088563",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/text-field-extra.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/text-field-extra.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 515,
+      "sha256": "5672301e676ef07330b60ffbf16ff446766acc296878fd2f6207e506ab088563",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/text-field.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/text-field.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2806,
+      "sha256": "09ae5f857f90686dda5a685042612492b90d6ab070bda0b48e7588ab6725de88",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/text-field.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/text-field.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 2806,
+      "sha256": "09ae5f857f90686dda5a685042612492b90d6ab070bda0b48e7588ab6725de88",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/textarea.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/textarea.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 404,
+      "sha256": "a7029a3b1fe22d977afe926c23ef9f2ac07fb50ea889057f564a831531628a92",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/textarea.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/textarea.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 404,
+      "sha256": "a7029a3b1fe22d977afe926c23ef9f2ac07fb50ea889057f564a831531628a92",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/timeline.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/timeline.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 402,
+      "sha256": "ac09d5b3093686fbe1bc7a5317a6af44921f731814074e89a6d12a83ac12609a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/timeline.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/timeline.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 402,
+      "sha256": "ac09d5b3093686fbe1bc7a5317a6af44921f731814074e89a6d12a83ac12609a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/toast.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/toast.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 533,
+      "sha256": "b78dfe7777c01ac66130a6e3227540c573e4c76c21739ac2719e32863d84666d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/toast.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/toast.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 533,
+      "sha256": "b78dfe7777c01ac66130a6e3227540c573e4c76c21739ac2719e32863d84666d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/tooltip.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/tooltip.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1724,
+      "sha256": "7b5cfd0cd2883a8625bf81c1e801e382eb4468969ad14d3adee15c1d72570064",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/tooltip.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/tooltip.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 1724,
+      "sha256": "7b5cfd0cd2883a8625bf81c1e801e382eb4468969ad14d3adee15c1d72570064",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/transfer.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/transfer.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 406,
+      "sha256": "53d919dd96d733b7acd986910138284ec2a2ab134d450aa41db4982bd0a963f6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/transfer.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/transfer.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 406,
+      "sha256": "53d919dd96d733b7acd986910138284ec2a2ab134d450aa41db4982bd0a963f6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/tree.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/tree.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 400,
+      "sha256": "e2211955b33d55ed89ea192d9957222da57eaf2c6cfd702678bbbe8ffec15e52",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/tree.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/tree.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 400,
+      "sha256": "e2211955b33d55ed89ea192d9957222da57eaf2c6cfd702678bbbe8ffec15e52",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/upload.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/css/upload.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 347,
+      "sha256": "65875b6d1b0fdba3e98e6c787e0e37d5589ade808b0e8b1318a439209b69b8fd",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/css/upload.css",
+      "kind": "compatibility-source",
+      "expectedPath": "components/css/upload.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 347,
+      "sha256": "65875b6d1b0fdba3e98e6c787e0e37d5589ade808b0e8b1318a439209b69b8fd",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/alert.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/alert.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2070,
+      "sha256": "3b39c5c0e62d11137459300f1b86a9daf7201479e5c4370dbc607e525d3d6c06",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/alert.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/alert.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 2070,
+      "sha256": "3b39c5c0e62d11137459300f1b86a9daf7201479e5c4370dbc607e525d3d6c06",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/badge.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/badge.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1046,
+      "sha256": "a04a8ce94de66285dba1338d55257b43b10951ce8b23aaf0ce87195308d5ac72",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/badge.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/badge.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1046,
+      "sha256": "a04a8ce94de66285dba1338d55257b43b10951ce8b23aaf0ce87195308d5ac72",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/button.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/button.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2449,
+      "sha256": "54a9145af595b7b1df5f0792f67af7f49957e923dcd06f4ee71ebec38f2bdf95",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/button.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/button.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 2449,
+      "sha256": "54a9145af595b7b1df5f0792f67af7f49957e923dcd06f4ee71ebec38f2bdf95",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/checkbox.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/checkbox.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3384,
+      "sha256": "cf11888474411e4cd24a07dda4973e8108e066488f8e92872434fced7cae4e00",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/checkbox.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/checkbox.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 3384,
+      "sha256": "cf11888474411e4cd24a07dda4973e8108e066488f8e92872434fced7cae4e00",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/divider.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/divider.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 746,
+      "sha256": "c562f0110b7a47b31cffc4886295f1df1c856befe50aa479a047814c72d8ec49",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/divider.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/divider.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 746,
+      "sha256": "c562f0110b7a47b31cffc4886295f1df1c856befe50aa479a047814c72d8ec49",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/empty.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/empty.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1153,
+      "sha256": "bba32685de5bd7317af5864871a68a2dee8a53af28b69d9aee1ab3012d87a571",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/empty.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/empty.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1153,
+      "sha256": "bba32685de5bd7317af5864871a68a2dee8a53af28b69d9aee1ab3012d87a571",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/hairline_card.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/hairline_card.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2800,
+      "sha256": "8776cd77fa4f6879f5b7c0cbfb076afe97aa0202755886fe14f0aa0fb72b35ff",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/hairline_card.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/hairline_card.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 2800,
+      "sha256": "8776cd77fa4f6879f5b7c0cbfb076afe97aa0202755886fe14f0aa0fb72b35ff",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/message.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/message.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1268,
+      "sha256": "422402f8613c9f60af373dabdfaf92c0e6d0f57b539ea73906aaac80c0f6bcef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/message.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/message.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1268,
+      "sha256": "422402f8613c9f60af373dabdfaf92c0e6d0f57b539ea73906aaac80c0f6bcef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/modal.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/modal.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2815,
+      "sha256": "9bbdd885e57f244bd31567934de0e8dcb3421ef7d3d58ef7a236b7a748d926b7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/modal.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/modal.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 2815,
+      "sha256": "9bbdd885e57f244bd31567934de0e8dcb3421ef7d3d58ef7a236b7a748d926b7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/progress.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/progress.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1789,
+      "sha256": "7a4d3a475cd0a56968f094a8a9c1986cd65719fc6994d88455077e324d74018b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/progress.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/progress.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1789,
+      "sha256": "7a4d3a475cd0a56968f094a8a9c1986cd65719fc6994d88455077e324d74018b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/pull_quote.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/pull_quote.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1816,
+      "sha256": "3553ade18e769277967d61cdd88b9e714ffd52b17fd8e57e3712d232e0acd427",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/pull_quote.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/pull_quote.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1816,
+      "sha256": "3553ade18e769277967d61cdd88b9e714ffd52b17fd8e57e3712d232e0acd427",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/radio.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/radio.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4152,
+      "sha256": "b6a852e9168e3a608b0203326c827309420a5de5cb70b077ab05cdaeb7bf6464",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/radio.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/radio.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 4152,
+      "sha256": "b6a852e9168e3a608b0203326c827309420a5de5cb70b077ab05cdaeb7bf6464",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/section_label.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/section_label.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 883,
+      "sha256": "b27b137998635b3187c212bb67efd76f0fb9a941cbb5bf1141af8bd6c63ea542",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/section_label.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/section_label.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 883,
+      "sha256": "b27b137998635b3187c212bb67efd76f0fb9a941cbb5bf1141af8bd6c63ea542",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/select.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/select.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4076,
+      "sha256": "b0bf7a075d6f290cea7c203c743671a57cbbd905cee75ad0556d340fac61df99",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/select.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/select.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 4076,
+      "sha256": "b0bf7a075d6f290cea7c203c743671a57cbbd905cee75ad0556d340fac61df99",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/skeleton.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/skeleton.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1772,
+      "sha256": "73dca718ae919fabb73d9f2b87be4421b6d3dd7c66e478be1773f9f637f91a93",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/skeleton.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/skeleton.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1772,
+      "sha256": "73dca718ae919fabb73d9f2b87be4421b6d3dd7c66e478be1773f9f637f91a93",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/switch_widget.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/switch_widget.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3041,
+      "sha256": "ef05087f11b266f83bbedbd409a8163190220b90802fc253294975775b58c473",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/switch_widget.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/switch_widget.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 3041,
+      "sha256": "ef05087f11b266f83bbedbd409a8163190220b90802fc253294975775b58c473",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/tabs.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/tabs.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2250,
+      "sha256": "81b65b85444dd15219dd520a4f8fe3550d4dacb11df39299dc740817de8246c2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/tabs.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/tabs.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 2250,
+      "sha256": "81b65b85444dd15219dd520a4f8fe3550d4dacb11df39299dc740817de8246c2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/text_field.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/text_field.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2973,
+      "sha256": "1e75050a2735098ad351cd9815497d5af567a4bc9afe68b22479f7f9019fed55",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/text_field.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/text_field.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 2973,
+      "sha256": "1e75050a2735098ad351cd9815497d5af567a4bc9afe68b22479f7f9019fed55",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/tooltip.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/tooltip.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1677,
+      "sha256": "feffb1db98da3ebff5e4898fba0b71bdd97e16be4478607b7e8eabacd7277a3d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/tooltip.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/tooltip.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1677,
+      "sha256": "feffb1db98da3ebff5e4898fba0b71bdd97e16be4478607b7e8eabacd7277a3d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/winery_theme.dart.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/flutter/winery_theme.dart",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4024,
+      "sha256": "2832c57594ef0b1dcfbd4d0f983fdaa0ad1ad6d8e50b9c7c620611790f0fe207",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/flutter/winery_theme.dart",
+      "kind": "compatibility-source",
+      "expectedPath": "components/flutter/winery_theme.dart",
+      "status": 200,
+      "contentType": "",
+      "bytes": 4024,
+      "sha256": "2832c57594ef0b1dcfbd4d0f983fdaa0ad1ad6d8e50b9c7c620611790f0fe207",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/alert.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/alert.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1297,
+      "sha256": "10378f9d6360327c908fe558d41685992487cf20e41a3a8500b50a363e13a416",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/alert.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/alert.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1297,
+      "sha256": "10378f9d6360327c908fe558d41685992487cf20e41a3a8500b50a363e13a416",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/badge.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/badge.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 866,
+      "sha256": "c49774660d062354a17399825cee710f37a524e078816b837b58983cc2920a7e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/badge.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/badge.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 866,
+      "sha256": "c49774660d062354a17399825cee710f37a524e078816b837b58983cc2920a7e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/button.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/button.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 877,
+      "sha256": "1b3b0681aa423d37798b7ba124caf5653e10aabae03dc2ebbd3e03668e00a699",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/button.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/button.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 877,
+      "sha256": "1b3b0681aa423d37798b7ba124caf5653e10aabae03dc2ebbd3e03668e00a699",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/carousel.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/carousel.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2895,
+      "sha256": "4352c6aa6a81f9d9cfe9fbde4696ff6851aab37d449169db9f819294c6f3e3a6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/carousel.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/carousel.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 2895,
+      "sha256": "4352c6aa6a81f9d9cfe9fbde4696ff6851aab37d449169db9f819294c6f3e3a6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/checkbox.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/checkbox.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1896,
+      "sha256": "82fa93195ea5871dab6675132f4a04fd32400ba1a44d129903705a534b01298b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/checkbox.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/checkbox.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1896,
+      "sha256": "82fa93195ea5871dab6675132f4a04fd32400ba1a44d129903705a534b01298b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/collapse.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/collapse.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2236,
+      "sha256": "6fc13058efc2cdd5f97e33ed71ce8d8a41c59cad1ed1f233baf4e900d113ab93",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/collapse.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/collapse.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 2236,
+      "sha256": "6fc13058efc2cdd5f97e33ed71ce8d8a41c59cad1ed1f233baf4e900d113ab93",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/divider.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/divider.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 263,
+      "sha256": "83ac88bdc567b6376caf19ca600a43dabe3b17d449321b127146559026294ca5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/divider.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/divider.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 263,
+      "sha256": "83ac88bdc567b6376caf19ca600a43dabe3b17d449321b127146559026294ca5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/drawer.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/drawer.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2144,
+      "sha256": "b18051aa01da37179cf8d648fa933c7bd5012571233de865946b8d30b75df404",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/drawer.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/drawer.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 2144,
+      "sha256": "b18051aa01da37179cf8d648fa933c7bd5012571233de865946b8d30b75df404",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/dropdown.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/dropdown.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3023,
+      "sha256": "269368adc0af71c2f53833391c223938a4a5e3f68498f6df3aabfc616b829892",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/dropdown.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/dropdown.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 3023,
+      "sha256": "269368adc0af71c2f53833391c223938a4a5e3f68498f6df3aabfc616b829892",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/empty.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/empty.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 508,
+      "sha256": "cd23ef18a3795126994f93a9a15f299ec3005a143143ab53709f211097223fd2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/empty.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/empty.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 508,
+      "sha256": "cd23ef18a3795126994f93a9a15f299ec3005a143143ab53709f211097223fd2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/form.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/form.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2927,
+      "sha256": "0da214aa985be1607ea7d38a836dfce3e84ea371046d0d29265306849994dc55",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/form.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/form.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 2927,
+      "sha256": "0da214aa985be1607ea7d38a836dfce3e84ea371046d0d29265306849994dc55",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/hairline-card.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/hairline-card.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1114,
+      "sha256": "a5769b4396585b234cb621a8d44ad2c51c03de9df37ce9308035993663876c70",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/hairline-card.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/hairline-card.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1114,
+      "sha256": "a5769b4396585b234cb621a8d44ad2c51c03de9df37ce9308035993663876c70",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/icon.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/icon.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1512,
+      "sha256": "83af9feb9f385e00d5d076809c7259c5a10a601209b99e7702a51d9bc0ec778c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/icon.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/icon.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1512,
+      "sha256": "83af9feb9f385e00d5d076809c7259c5a10a601209b99e7702a51d9bc0ec778c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/input.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/input.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2280,
+      "sha256": "1469bbfc30088db42c84db939268580903fc5fc20b99c7c34f2e0ffcd343435f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/input.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/input.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 2280,
+      "sha256": "1469bbfc30088db42c84db939268580903fc5fc20b99c7c34f2e0ffcd343435f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/link.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/link.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 516,
+      "sha256": "f9d150a48f7507f893550028e0c6617c36c4f6cd61c7b4d19e29f7e6259ca3a9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/link.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/link.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 516,
+      "sha256": "f9d150a48f7507f893550028e0c6617c36c4f6cd61c7b4d19e29f7e6259ca3a9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/message.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/message.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 658,
+      "sha256": "e493de3bf06f72a8855495962f887fc6703361df91969f866108a2b9e7d8c711",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/message.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/message.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 658,
+      "sha256": "e493de3bf06f72a8855495962f887fc6703361df91969f866108a2b9e7d8c711",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/modal.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/modal.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4516,
+      "sha256": "981a6e0e9f647fbbb7fa08f01445123511fce2ea498630e415e1471742bc4531",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/modal.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/modal.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 4516,
+      "sha256": "981a6e0e9f647fbbb7fa08f01445123511fce2ea498630e415e1471742bc4531",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/pagination.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/pagination.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2076,
+      "sha256": "448415bc6438b2748bb9d60e27c191fefc1e3029ba96ec1ba7dfd6da65dcffee",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/pagination.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/pagination.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 2076,
+      "sha256": "448415bc6438b2748bb9d60e27c191fefc1e3029ba96ec1ba7dfd6da65dcffee",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/progress.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/progress.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1328,
+      "sha256": "d64e959d510145c926488108aaac3ba78c3489a6e5fa60169ec66cd325fb136c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/progress.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/progress.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1328,
+      "sha256": "d64e959d510145c926488108aaac3ba78c3489a6e5fa60169ec66cd325fb136c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/pull-quote.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/pull-quote.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 583,
+      "sha256": "bdc4ed0d85b7ce8db43acf6c012a5999ce299477dd1fdcdb524c0c361a6d99d9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/pull-quote.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/pull-quote.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 583,
+      "sha256": "bdc4ed0d85b7ce8db43acf6c012a5999ce299477dd1fdcdb524c0c361a6d99d9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/radio.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/radio.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1350,
+      "sha256": "bb77cf6dc8a481d65debd5b7a680e2729b3c581b43cbe92146b9a450671aa508",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/radio.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/radio.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1350,
+      "sha256": "bb77cf6dc8a481d65debd5b7a680e2729b3c581b43cbe92146b9a450671aa508",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/section-label.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/section-label.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 312,
+      "sha256": "2271083ca9ff215654f22c385e0a176546d47f7afa69c247314d6fe464ba33cb",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/section-label.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/section-label.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 312,
+      "sha256": "2271083ca9ff215654f22c385e0a176546d47f7afa69c247314d6fe464ba33cb",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/select.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/select.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4882,
+      "sha256": "ce85c4b41a1ff6f442c1122de14637d9a85353fef2f72770a9e24e8817e7d668",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/select.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/select.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 4882,
+      "sha256": "ce85c4b41a1ff6f442c1122de14637d9a85353fef2f72770a9e24e8817e7d668",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/skeleton.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/skeleton.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 437,
+      "sha256": "2795214acf42cbb993028c35b0a233036d662727d2cdf5e0a6c5bf83827eab13",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/skeleton.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/skeleton.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 437,
+      "sha256": "2795214acf42cbb993028c35b0a233036d662727d2cdf5e0a6c5bf83827eab13",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/switch.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/switch.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3033,
+      "sha256": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/switch.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/switch.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 3033,
+      "sha256": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/table.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/table.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 5151,
+      "sha256": "06e560ac1d8d5e9e966506866d8bf213cad29c2a80b8ff26b956084e8ecbc983",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/table.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/table.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 5151,
+      "sha256": "06e560ac1d8d5e9e966506866d8bf213cad29c2a80b8ff26b956084e8ecbc983",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/tabs.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/tabs.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3428,
+      "sha256": "daca878f5c1f9742efe0a468f9f4867cf7c2bebda6ed3b898db8e64b63d2e69e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/tabs.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/tabs.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 3428,
+      "sha256": "daca878f5c1f9742efe0a468f9f4867cf7c2bebda6ed3b898db8e64b63d2e69e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/text-field.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/text-field.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2099,
+      "sha256": "73c23da00c09846c583b8441fbc8d4e141d2ff2bfb47b11b266bd34985f06d93",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/text-field.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/text-field.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 2099,
+      "sha256": "73c23da00c09846c583b8441fbc8d4e141d2ff2bfb47b11b266bd34985f06d93",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/textarea.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/textarea.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3050,
+      "sha256": "29a303b5b887f2385feee6965b0d2df3e5304f4273f9df3a12d2f32e9bc8262e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/textarea.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/textarea.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 3050,
+      "sha256": "29a303b5b887f2385feee6965b0d2df3e5304f4273f9df3a12d2f32e9bc8262e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/tooltip.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/react/tooltip.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1548,
+      "sha256": "b383dcbe4c90d9226fe4dfcee4375b503a94f8b8c323c74c2c1583e6f7c849b8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/react/tooltip.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "components/react/tooltip.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 1548,
+      "sha256": "b383dcbe4c90d9226fe4dfcee4375b503a94f8b8c323c74c2c1583e6f7c849b8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/registry.json.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/registry.json",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 21965,
+      "sha256": "10c5b3405d5a6890606aea0f97cac74d56650a7c20270744aa998326528c5a07",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/registry.json",
+      "kind": "compatibility-source",
+      "expectedPath": "components/registry.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 21965,
+      "sha256": "10c5b3405d5a6890606aea0f97cac74d56650a7c20270744aa998326528c5a07",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vanilla/patterns.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vanilla/patterns.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3353,
+      "sha256": "c4c4a69b56d8d9fd042df6ac26cc76562c7e0379a51f8affa46ae5107416c0b4",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vanilla/patterns.html",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vanilla/patterns.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 3353,
+      "sha256": "c4c4a69b56d8d9fd042df6ac26cc76562c7e0379a51f8affa46ae5107416c0b4",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/Form.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/Form.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 950,
+      "sha256": "2c0c0698d5ee3fe677c0c86f808484389bef7d1c6746d97c9acc8e0026e9465b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/Form.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/Form.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 950,
+      "sha256": "2c0c0698d5ee3fe677c0c86f808484389bef7d1c6746d97c9acc8e0026e9465b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/Input.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/Input.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1776,
+      "sha256": "5a14749f6cec4bc8fa6bfa6bbd335a8eccbaed4f8b522fd55b10321880cb1d06",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/Input.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/Input.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1776,
+      "sha256": "5a14749f6cec4bc8fa6bfa6bbd335a8eccbaed4f8b522fd55b10321880cb1d06",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/Table.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/Table.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4020,
+      "sha256": "5aa14d22a60885d3dcdc7e2448e4d1a5ce46952718c657875df3789788607310",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/Table.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/Table.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 4020,
+      "sha256": "5aa14d22a60885d3dcdc7e2448e4d1a5ce46952718c657875df3789788607310",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/alert.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/alert.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 611,
+      "sha256": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/alert.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/alert.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 611,
+      "sha256": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/badge.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/badge.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 227,
+      "sha256": "0781b957bac2f709ee9fa165292eab0450f05a4ca243e0144567a52ba5101e4c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/badge.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/badge.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 227,
+      "sha256": "0781b957bac2f709ee9fa165292eab0450f05a4ca243e0144567a52ba5101e4c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/button.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/button.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 715,
+      "sha256": "6dd5f8bc4662f6007bdfee77281d77c464f033eb1a0a54877cc062f4a7cf3efe",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/button.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/button.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 715,
+      "sha256": "6dd5f8bc4662f6007bdfee77281d77c464f033eb1a0a54877cc062f4a7cf3efe",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/checkbox.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/checkbox.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 468,
+      "sha256": "304bfb28566fb7e7ce7ae14b5686fc15cc4fba34e5eaf06442962c7d9f856a34",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/checkbox.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/checkbox.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 468,
+      "sha256": "304bfb28566fb7e7ce7ae14b5686fc15cc4fba34e5eaf06442962c7d9f856a34",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/divider.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/divider.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 212,
+      "sha256": "618ccf57589f16855132cadfa26260032d44c0ecdf1ff3b02135750b5f450897",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/divider.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/divider.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 212,
+      "sha256": "618ccf57589f16855132cadfa26260032d44c0ecdf1ff3b02135750b5f450897",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/empty.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/empty.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 454,
+      "sha256": "9cc40dc57ed94e1c83224cc7ea7fc2809b9c0aacfc9b2503c7a4c98937a7ace2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/empty.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/empty.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 454,
+      "sha256": "9cc40dc57ed94e1c83224cc7ea7fc2809b9c0aacfc9b2503c7a4c98937a7ace2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/hairline-card.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/hairline-card.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 581,
+      "sha256": "375cb8b5b8d8daea47a71c67eff04453688bfecfd532a3bc3919f65ff83cfa3a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/hairline-card.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/hairline-card.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 581,
+      "sha256": "375cb8b5b8d8daea47a71c67eff04453688bfecfd532a3bc3919f65ff83cfa3a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/icon.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/icon.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1539,
+      "sha256": "ebbd457ee3160b20974f3fbfadc4d60ac3dafdc6796760682c6f68b8c26e1a19",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/icon.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/icon.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1539,
+      "sha256": "ebbd457ee3160b20974f3fbfadc4d60ac3dafdc6796760682c6f68b8c26e1a19",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/link.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/link.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 236,
+      "sha256": "47e50d740238f330000e26bc7eae92e71cc1d41d1513afac82e4c08be2e1f752",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/link.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/link.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 236,
+      "sha256": "47e50d740238f330000e26bc7eae92e71cc1d41d1513afac82e4c08be2e1f752",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/message.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/message.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 724,
+      "sha256": "03de319ef9da99baa628a390fab4cdc846dfaa9643542f749a8698033c983dc5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/message.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/message.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 724,
+      "sha256": "03de319ef9da99baa628a390fab4cdc846dfaa9643542f749a8698033c983dc5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/modal.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/modal.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4403,
+      "sha256": "48aa567ed076ca84c9ab3efe1b75200f016340584b4e037cb612eec9c4bbf018",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/modal.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/modal.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 4403,
+      "sha256": "48aa567ed076ca84c9ab3efe1b75200f016340584b4e037cb612eec9c4bbf018",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/progress.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/progress.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 936,
+      "sha256": "afc29cf7c443e28351c6d2e8c0c0725385b01e77a47f31fd9cb9644ad5dd40e8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/progress.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/progress.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 936,
+      "sha256": "afc29cf7c443e28351c6d2e8c0c0725385b01e77a47f31fd9cb9644ad5dd40e8",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/pull-quote.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/pull-quote.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 370,
+      "sha256": "ad41d122d1db868a43304b39896f7746482e6209d0089909eefb512ddff4e467",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/pull-quote.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/pull-quote.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 370,
+      "sha256": "ad41d122d1db868a43304b39896f7746482e6209d0089909eefb512ddff4e467",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/radio-group.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/radio-group.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 423,
+      "sha256": "6e17b8b8594af97c2fff7b7e02ba1d6ef618f8be18829c7f56d092faa7c89079",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/radio-group.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/radio-group.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 423,
+      "sha256": "6e17b8b8594af97c2fff7b7e02ba1d6ef618f8be18829c7f56d092faa7c89079",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/radio.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/radio.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 692,
+      "sha256": "bb2dc029b927bd4cd17e88cb0b96abc7c50299376595c0506d01bfca0f4ab70f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/radio.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/radio.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 692,
+      "sha256": "bb2dc029b927bd4cd17e88cb0b96abc7c50299376595c0506d01bfca0f4ab70f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/section-label.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/section-label.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 134,
+      "sha256": "8d8c720ec891cf2d322d493db3bce91878b4d7d22e4eebd16e76f19e0c81b344",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/section-label.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/section-label.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 134,
+      "sha256": "8d8c720ec891cf2d322d493db3bce91878b4d7d22e4eebd16e76f19e0c81b344",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/select.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/select.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3866,
+      "sha256": "d181aabc2baf9f72e797057d8c4efb41f4936f458d65a2a8b3005d50925a6e32",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/select.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/select.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 3866,
+      "sha256": "d181aabc2baf9f72e797057d8c4efb41f4936f458d65a2a8b3005d50925a6e32",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/skeleton.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/skeleton.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 434,
+      "sha256": "0638253855240c53125315d031e7103ac6bf58418c7414899d8a4fcb4d82d86a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/skeleton.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/skeleton.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 434,
+      "sha256": "0638253855240c53125315d031e7103ac6bf58418c7414899d8a4fcb4d82d86a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/switch.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/switch.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 2894,
+      "sha256": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/switch.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/switch.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 2894,
+      "sha256": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/tabs.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/tabs.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3385,
+      "sha256": "92c43adfa40714d72fd3a4778833dc0723de3eaa16cf751912da0e9d4eef0dd6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/tabs.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/tabs.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 3385,
+      "sha256": "92c43adfa40714d72fd3a4778833dc0723de3eaa16cf751912da0e9d4eef0dd6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/text-field.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/text-field.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1873,
+      "sha256": "c23eceb5e7e833348154278e538797dc3c64c3b96dfea0260d487cec831ffdd9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/text-field.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/text-field.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1873,
+      "sha256": "c23eceb5e7e833348154278e538797dc3c64c3b96dfea0260d487cec831ffdd9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/textarea.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/textarea.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1140,
+      "sha256": "04e7c26b4ee4f3aca623e5071f0cdbc07c9bf8c08535ef18e50cc6e681dc6692",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/textarea.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/textarea.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 1140,
+      "sha256": "04e7c26b4ee4f3aca623e5071f0cdbc07c9bf8c08535ef18e50cc6e681dc6692",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/tooltip.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "components/vue/tooltip.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 378,
+      "sha256": "4e53eeca1841194784113000cc17633bc905ce009fe3f37f906f3c3e7a02686d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/components/vue/tooltip.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "components/vue/tooltip.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 378,
+      "sha256": "4e53eeca1841194784113000cc17633bc905ce009fe3f37f906f3c3e7a02686d",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/docs/ai/generated-compositions.json.txt",
+      "kind": "canonical-source",
+      "expectedPath": "docs/ai/generated-compositions.json",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1680,
+      "sha256": "49bc8c1919e72ea6b0d132d398ffc3b51f6308a5aeca0596c1f812889dc54854",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/docs/ai/generated-compositions.json",
+      "kind": "compatibility-source",
+      "expectedPath": "docs/ai/generated-compositions.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 1680,
+      "sha256": "49bc8c1919e72ea6b0d132d398ffc3b51f6308a5aeca0596c1f812889dc54854",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/docs/manifest.json.txt",
+      "kind": "canonical-source",
+      "expectedPath": "docs/manifest.json",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 53218,
+      "sha256": "302353e0eaf022afc070a3ca37072116220eac4d46ccf388ba062199ec4a1d9c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/docs/manifest.json",
+      "kind": "compatibility-source",
+      "expectedPath": "docs/manifest.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 53218,
+      "sha256": "302353e0eaf022afc070a3ca37072116220eac4d46ccf388ba062199ec4a1d9c",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/package.json.txt",
+      "kind": "canonical-source",
+      "expectedPath": "package.json",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1092,
+      "sha256": "8b9e46b9c473dcd06046a97456cc9d70ec9e16408e02906402d813d0a76fa603",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/package.json",
+      "kind": "compatibility-source",
+      "expectedPath": "package.json",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 1092,
+      "sha256": "8b9e46b9c473dcd06046a97456cc9d70ec9e16408e02906402d813d0a76fa603",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/404.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/404.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 646,
+      "sha256": "8b6bf779ee7387496faa05b332d70a6969b2ded9eaf9d50fdcc0a526e966ee0a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/404.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/404.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 646,
+      "sha256": "8b6bf779ee7387496faa05b332d70a6969b2ded9eaf9d50fdcc0a526e966ee0a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ai-react.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/ai-react.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 576,
+      "sha256": "9276a4ab95022d644e65d0af711b6ff2e6af075e571ea8a860b226f64834e184",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ai-react.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/ai-react.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 576,
+      "sha256": "9276a4ab95022d644e65d0af711b6ff2e6af075e571ea8a860b226f64834e184",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ai-vue.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/ai-vue.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 579,
+      "sha256": "5682af85c9c8ab5e47191ed66ec1a5468a936d17be36f0621bc47b9a14a005ff",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ai-vue.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/ai-vue.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 579,
+      "sha256": "5682af85c9c8ab5e47191ed66ec1a5468a936d17be36f0621bc47b9a14a005ff",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ai.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/ai.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 630,
+      "sha256": "f61b15d5cc1f28d15beb5a88362c429c397f22264cc7c773929a98906b78cbec",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ai.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/ai.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 630,
+      "sha256": "f61b15d5cc1f28d15beb5a88362c429c397f22264cc7c773929a98906b78cbec",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/changelog.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/changelog.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1066,
+      "sha256": "4e54800d17f32f42290d2c1b5167f648f3387ee5d4cac1841c4398702fb3e8b9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/changelog.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/changelog.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1066,
+      "sha256": "4e54800d17f32f42290d2c1b5167f648f3387ee5d4cac1841c4398702fb3e8b9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/docs.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/docs.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1842,
+      "sha256": "c5be7ecd8ec1d7dacec84916dd89e21f96ecfef8a75a87a58edaa8e4dbd64daf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/docs.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/docs.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1842,
+      "sha256": "c5be7ecd8ec1d7dacec84916dd89e21f96ecfef8a75a87a58edaa8e4dbd64daf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ecosystem.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/ecosystem.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1609,
+      "sha256": "32c60bc5c036561b471b5d3000238f5cce2dc8857391fb9eff07ba0ccdbbf120",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/ecosystem.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/ecosystem.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1609,
+      "sha256": "32c60bc5c036561b471b5d3000238f5cce2dc8857391fb9eff07ba0ccdbbf120",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/guide.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/guide.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1535,
+      "sha256": "87ef791deb316346a2acd98730c229224a5aed8c1216a3459302986b3ff9b60b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/guide.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/guide.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1535,
+      "sha256": "87ef791deb316346a2acd98730c229224a5aed8c1216a3459302986b3ff9b60b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/index.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/index.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 702,
+      "sha256": "d739db7381d2407ab93f87427d03734fd36a1e69a672e6843f06c7d53a2bded0",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/index.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/index.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 702,
+      "sha256": "d739db7381d2407ab93f87427d03734fd36a1e69a672e6843f06c7d53a2bded0",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/motion.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/motion.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1600,
+      "sha256": "23619c6e0a50fd3b3bf31becbfdec0447c95f4b760256f868478ca96f17d29ae",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/motion.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/motion.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1600,
+      "sha256": "23619c6e0a50fd3b3bf31becbfdec0447c95f4b760256f868478ca96f17d29ae",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/playground.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/playground.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 955,
+      "sha256": "46961a7d9bf4f60092eb35f2f89d4df6227da916045c653e5f67178ca987430e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/playground.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/playground.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 955,
+      "sha256": "46961a7d9bf4f60092eb35f2f89d4df6227da916045c653e5f67178ca987430e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/AiGeneratedVue.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/AiGeneratedVue.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4082,
+      "sha256": "a234c9fa21293fd404df43e39deb2bf6a551b8c07575c916df8af2ea0395dfb6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/AiGeneratedVue.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/AiGeneratedVue.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 4082,
+      "sha256": "a234c9fa21293fd404df43e39deb2bf6a551b8c07575c916df8af2ea0395dfb6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/App.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/App.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 11706,
+      "sha256": "3ffe9e4d5a820162fbe52f833dd6346244f9efe9b4016dc567864f52f8cbf30b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/App.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/App.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 11706,
+      "sha256": "3ffe9e4d5a820162fbe52f833dd6346244f9efe9b4016dc567864f52f8cbf30b",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/CoreExamples.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/CoreExamples.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 7274,
+      "sha256": "53b45d76903e44e8287b25816fab8c5422f6711618f90b07a0fb8dd32e199935",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/CoreExamples.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/CoreExamples.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 7274,
+      "sha256": "53b45d76903e44e8287b25816fab8c5422f6711618f90b07a0fb8dd32e199935",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/GlassWebGL2.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/GlassWebGL2.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 17973,
+      "sha256": "1d8ff9d77e4376607862ec4ce88ff40beef67f28b329b4d0ceb1186825a13341",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/GlassWebGL2.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/GlassWebGL2.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 17973,
+      "sha256": "1d8ff9d77e4376607862ec4ce88ff40beef67f28b329b4d0ceb1186825a13341",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/Motion.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/Motion.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 9982,
+      "sha256": "507ee5a38b0338e7f75213cdd3df6fce869c9b555d6992beb871f4e4625918c5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/Motion.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/Motion.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 9982,
+      "sha256": "507ee5a38b0338e7f75213cdd3df6fce869c9b555d6992beb871f4e4625918c5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/ai-generated-react.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/ai-generated-react.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4202,
+      "sha256": "037edec8551527e74668f50c6dead879aa9aec018878bad961f79243c6dc3aa5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/ai-generated-react.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/ai-generated-react.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 4202,
+      "sha256": "037edec8551527e74668f50c6dead879aa9aec018878bad961f79243c6dc3aa5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/ai.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/ai.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 3863,
+      "sha256": "c3d62c3adaaebfac567445ffed14293e51137658144a842d4c0e107508621d84",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/ai.css",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/ai.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 3863,
+      "sha256": "c3d62c3adaaebfac567445ffed14293e51137658144a842d4c0e107508621d84",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/core-docs.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/core-docs.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 4489,
+      "sha256": "37f256084c4a2f5d796566c3e36eb69275fa288bf68466bb6c5707e1b94645a1",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/core-docs.css",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/core-docs.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 4489,
+      "sha256": "37f256084c4a2f5d796566c3e36eb69275fa288bf68466bb6c5707e1b94645a1",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/core-examples.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/core-examples.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 8257,
+      "sha256": "86e0b33ee4e363fc29d69d2b71637932104384872589a98f206ed78fa2c75ebb",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/core-examples.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/core-examples.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 8257,
+      "sha256": "86e0b33ee4e363fc29d69d2b71637932104384872589a98f206ed78fa2c75ebb",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/home-motion.js.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/home-motion.js",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1059,
+      "sha256": "8114b7f692185d3882bc8faaa8905a2f970d154b9265ce53ce2122f193613042",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/home-motion.js",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/home-motion.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 1059,
+      "sha256": "8114b7f692185d3882bc8faaa8905a2f970d154b9265ce53ce2122f193613042",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ai-react.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-ai-react.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 289,
+      "sha256": "2b0b6152583e8045f15f0740947a7938f9f1f2953ad769f387b64a9ae1a83aef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ai-react.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-ai-react.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 289,
+      "sha256": "2b0b6152583e8045f15f0740947a7938f9f1f2953ad769f387b64a9ae1a83aef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ai-vue.js.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-ai-vue.js",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 237,
+      "sha256": "87c7ffd38db9483e52848d0ac11636dad803db7bdd0993d5dac30381c74cd2e2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ai-vue.js",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-ai-vue.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 237,
+      "sha256": "87c7ffd38db9483e52848d0ac11636dad803db7bdd0993d5dac30381c74cd2e2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ai.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-ai.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 331,
+      "sha256": "86cfd2748f24b321b92102fefa49f75154b19253a07d613f2d69dc4816383ba2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ai.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-ai.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 331,
+      "sha256": "86cfd2748f24b321b92102fefa49f75154b19253a07d613f2d69dc4816383ba2",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-changelog.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-changelog.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 499,
+      "sha256": "3c21bcd85bd699aab650602cd6c26a8c805c860953ec6f45dd32ebd7565fd88a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-changelog.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-changelog.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 499,
+      "sha256": "3c21bcd85bd699aab650602cd6c26a8c805c860953ec6f45dd32ebd7565fd88a",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-docs.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-docs.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 358,
+      "sha256": "8afb12f3f0311f9fc7f0c178bcdce2022d2e134c720712d8b2cd6a2dda264c13",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-docs.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-docs.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 358,
+      "sha256": "8afb12f3f0311f9fc7f0c178bcdce2022d2e134c720712d8b2cd6a2dda264c13",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ecosystem.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-ecosystem.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 674,
+      "sha256": "f799d490e73a153a97c0ea3c962dd0028ad3162d88bd76c81ce96f4e6342a455",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-ecosystem.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-ecosystem.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 674,
+      "sha256": "f799d490e73a153a97c0ea3c962dd0028ad3162d88bd76c81ce96f4e6342a455",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-guide.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-guide.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 232,
+      "sha256": "6d3aab7926192b78f24f806835bf5ebb66eae4f797fc871d41efef34b585dbe1",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-guide.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-guide.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 232,
+      "sha256": "6d3aab7926192b78f24f806835bf5ebb66eae4f797fc871d41efef34b585dbe1",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-motion.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-motion.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 802,
+      "sha256": "752ac57932d94b7cc9e5e8d386404cea530c581da2482595b8c47b14a8d25361",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-motion.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-motion.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 802,
+      "sha256": "752ac57932d94b7cc9e5e8d386404cea530c581da2482595b8c47b14a8d25361",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-playground.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-playground.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 477,
+      "sha256": "97e5154fa061d1dab969e40549e51469d494856c1ac86750d1297a63beed3fb9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-playground.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-playground.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 477,
+      "sha256": "97e5154fa061d1dab969e40549e51469d494856c1ac86750d1297a63beed3fb9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-theme.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-theme.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 731,
+      "sha256": "2e0749e04ab9a6a0dbd0d8139449ad298246239272a7f4fca99fba8a6aef7654",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-theme.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-theme.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 731,
+      "sha256": "2e0749e04ab9a6a0dbd0d8139449ad298246239272a7f4fca99fba8a6aef7654",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-vue.js.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main-vue.js",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 401,
+      "sha256": "eaf82e1804f6f41242d18d3b371f6da8115787cacf03bb50ddcf66b20d45846f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main-vue.js",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main-vue.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 401,
+      "sha256": "eaf82e1804f6f41242d18d3b371f6da8115787cacf03bb50ddcf66b20d45846f",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main.jsx.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/main.jsx",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 490,
+      "sha256": "7048e614022fbad77d1f3d35c7c03b99c70a7007855ba392f0fab34699b49cf3",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/main.jsx",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/main.jsx",
+      "status": 200,
+      "contentType": "text/jsx",
+      "bytes": 490,
+      "sha256": "7048e614022fbad77d1f3d35c7c03b99c70a7007855ba392f0fab34699b49cf3",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/motion-catalog.js.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/motion-catalog.js",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 8608,
+      "sha256": "79ac1ed26789a92dcf45733d0a4fab72772ac4ecafad2c2f4a9a007d9c0213af",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/motion-catalog.js",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/motion-catalog.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 8608,
+      "sha256": "79ac1ed26789a92dcf45733d0a4fab72772ac4ecafad2c2f4a9a007d9c0213af",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/motion.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/motion.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 12314,
+      "sha256": "ad789b6c1b922598f927bd94dcf1e32b3ece09031f62d3bc3f81afacfc948bef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/motion.css",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/motion.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 12314,
+      "sha256": "ad789b6c1b922598f927bd94dcf1e32b3ece09031f62d3bc3f81afacfc948bef",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/showcase.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/showcase.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 21080,
+      "sha256": "83bb3816f92dbad693da75c7892d1fc5394fd05c22f31fcdf2f4be28b50c1db5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/showcase.css",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/showcase.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 21080,
+      "sha256": "83bb3816f92dbad693da75c7892d1fc5394fd05c22f31fcdf2f4be28b50c1db5",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/theme-init.js.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/theme-init.js",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 414,
+      "sha256": "fffdbab38d435a7630716879ff1fde3028c19618c386b8498f52e1d29649bfd7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/theme-init.js",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/theme-init.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 414,
+      "sha256": "fffdbab38d435a7630716879ff1fde3028c19618c386b8498f52e1d29649bfd7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/core-catalog.js.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/core-catalog.js",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 5863,
+      "sha256": "28562345425d6c9110895fcd293581f8e4c35025fac8d862047968a88a5b805e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/core-catalog.js",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/core-catalog.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 5863,
+      "sha256": "28562345425d6c9110895fcd293581f8e4c35025fac8d862047968a88a5b805e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ButtonAction.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/ButtonAction.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 379,
+      "sha256": "a5faa85bbd41f556bf6f1c7a187196c286f0b8e684eb09ed0d80a39e3b92c627",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ButtonAction.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/ButtonAction.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 379,
+      "sha256": "a5faa85bbd41f556bf6f1c7a187196c286f0b8e684eb09ed0d80a39e3b92c627",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ButtonForm.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/ButtonForm.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 620,
+      "sha256": "dc4fb39721b9024137bf61748008ba089968f056702a1d9e77cc2f1a39198026",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ButtonForm.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/ButtonForm.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 620,
+      "sha256": "dc4fb39721b9024137bf61748008ba089968f056702a1d9e77cc2f1a39198026",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ButtonVariants.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/ButtonVariants.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 529,
+      "sha256": "e3443ded58104e0c218ebbcdd9fc83df1eb37a0edd0fc4a2d8d1dce90707c354",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ButtonVariants.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/ButtonVariants.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 529,
+      "sha256": "e3443ded58104e0c218ebbcdd9fc83df1eb37a0edd0fc4a2d8d1dce90707c354",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ModalConfirm.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/ModalConfirm.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 939,
+      "sha256": "d770699c3a4fc5f95cb3e073faa4c7cd50e4a9ef4f00ab098c2774b659462635",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ModalConfirm.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/ModalConfirm.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 939,
+      "sha256": "d770699c3a4fc5f95cb3e073faa4c7cd50e4a9ef4f00ab098c2774b659462635",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ModalForm.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/ModalForm.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 891,
+      "sha256": "5dd9221634b6ddc10f0bf80d01bdd4730f3fa4f79d165f8b8dc6312738f02686",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ModalForm.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/ModalForm.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 891,
+      "sha256": "5dd9221634b6ddc10f0bf80d01bdd4730f3fa4f79d165f8b8dc6312738f02686",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ModalInfo.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/ModalInfo.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 623,
+      "sha256": "4c4b2c74b0b56c48fd20e9f56bed21eff056819eada59d03918e56e557161dba",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/ModalInfo.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/ModalInfo.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 623,
+      "sha256": "4c4b2c74b0b56c48fd20e9f56bed21eff056819eada59d03918e56e557161dba",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/SwitchControlled.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/SwitchControlled.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 363,
+      "sha256": "923afcfe1b55962254b9b01106f807073d396452ded7c882ebb3c265b2e97aaf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/SwitchControlled.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/SwitchControlled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 363,
+      "sha256": "923afcfe1b55962254b9b01106f807073d396452ded7c882ebb3c265b2e97aaf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/SwitchDisabled.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/SwitchDisabled.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 318,
+      "sha256": "0df63dda838b65ebd75ab8c9b49c785f87350be255bcbc7f650dd1f49bab0335",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/SwitchDisabled.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/SwitchDisabled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 318,
+      "sha256": "0df63dda838b65ebd75ab8c9b49c785f87350be255bcbc7f650dd1f49bab0335",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/SwitchUncontrolled.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/SwitchUncontrolled.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 432,
+      "sha256": "f9e2e9242d73ddfb5d881f742a026f555950af44a81620cade20ee4b1dc36ebd",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/SwitchUncontrolled.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/SwitchUncontrolled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 432,
+      "sha256": "f9e2e9242d73ddfb5d881f742a026f555950af44a81620cade20ee4b1dc36ebd",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TabsBasic.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/TabsBasic.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 427,
+      "sha256": "5653788a28ad089304c139518db5694c4fc00a7bf587f613e5d75406c08c82cf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TabsBasic.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/TabsBasic.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 427,
+      "sha256": "5653788a28ad089304c139518db5694c4fc00a7bf587f613e5d75406c08c82cf",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TabsControlled.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/TabsControlled.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 774,
+      "sha256": "30a50a6df9fcd75259652eb866260613ea3854c2ef46bf20d1f696dd0b91c65e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TabsControlled.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/TabsControlled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 774,
+      "sha256": "30a50a6df9fcd75259652eb866260613ea3854c2ef46bf20d1f696dd0b91c65e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TabsDisabled.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/TabsDisabled.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 448,
+      "sha256": "d3fade46d8464bc69abb96f4b0094ed46072fe9a29bb463f3baed3ca83df5bb7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TabsDisabled.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/TabsDisabled.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 448,
+      "sha256": "d3fade46d8464bc69abb96f4b0094ed46072fe9a29bb463f3baed3ca83df5bb7",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldEdit.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/TextFieldEdit.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 459,
+      "sha256": "3285717ca08da4043d6b280df0a35ea5d62d3ad2193b31286b0b9239798496ce",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldEdit.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/TextFieldEdit.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 459,
+      "sha256": "3285717ca08da4043d6b280df0a35ea5d62d3ad2193b31286b0b9239798496ce",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldStates.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/TextFieldStates.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 363,
+      "sha256": "d59806db11e257af06cbc6d647095d7a9898a5d2ee57e7dbcb8970633e9d1ad6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldStates.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/TextFieldStates.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 363,
+      "sha256": "d59806db11e257af06cbc6d647095d7a9898a5d2ee57e7dbcb8970633e9d1ad6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldValidation.vue.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/src/vue/examples/TextFieldValidation.vue",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 806,
+      "sha256": "49ed135f3fd65b271095c0acf4b66f7bcc95a447354e6b106dfd4c573a474ce4",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/src/vue/examples/TextFieldValidation.vue",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/src/vue/examples/TextFieldValidation.vue",
+      "status": 200,
+      "contentType": "",
+      "bytes": 806,
+      "sha256": "49ed135f3fd65b271095c0acf4b66f7bcc95a447354e6b106dfd4c573a474ce4",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/theme.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/theme.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 1595,
+      "sha256": "c4839bd0100dfabfd72f26d9ecc0a743cb6e1a2fd2ef9337f021257dd51e7225",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/theme.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/theme.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 1595,
+      "sha256": "c4839bd0100dfabfd72f26d9ecc0a743cb6e1a2fd2ef9337f021257dd51e7225",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/vanilla.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/vanilla.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 6549,
+      "sha256": "4254b87924c6d24d6debcb4e524aaa7d5efa06df65bb0e111f28d40abc7dc9a6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/vanilla.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/vanilla.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 6549,
+      "sha256": "4254b87924c6d24d6debcb4e524aaa7d5efa06df65bb0e111f28d40abc7dc9a6",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/vue.html.txt",
+      "kind": "canonical-source",
+      "expectedPath": "showcase/vue.html",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 682,
+      "sha256": "7e64e49b68124fc8ef77a2c978f9501a2bc6bb29d6c3b1db5a727789c40c92d9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/showcase/vue.html",
+      "kind": "compatibility-source",
+      "expectedPath": "showcase/vue.html",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 682,
+      "sha256": "7e64e49b68124fc8ef77a2c978f9501a2bc6bb29d6c3b1db5a727789c40c92d9",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/tokens/dist/wineryui.css.txt",
+      "kind": "canonical-source",
+      "expectedPath": "tokens/dist/wineryui.css",
+      "status": 200,
+      "contentType": "text/plain",
+      "bytes": 7976,
+      "sha256": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+      "matchesExpectedAndDist": true
+    },
+    {
+      "url": "/ai/source/tokens/dist/wineryui.css",
+      "kind": "compatibility-source",
+      "expectedPath": "tokens/dist/wineryui.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 7976,
+      "sha256": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+      "matchesExpectedAndDist": true
+    }
+  ],
+  "aiPageReferencedAssets": {
+    "checksPassed": 20,
+    "results": [
+      {
+        "url": "/assets/ErrorBoundary-De4HzxB8.js",
+        "bytes": 719,
+        "sha256": "00bf36f8d7b1a75f24c753ce5a7c36e46ec340ed9620865b6d02535751f1f599",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/Sidebar-BPbTVKct.js",
+        "bytes": 41840,
+        "sha256": "6a1bb76284bc034678d28b652de19fe8bb13c684d6493c29d014361f6eb681db",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/ai-CGDGMly8.js",
+        "bytes": 139585,
+        "sha256": "648b37cc9999f30f65e9cbef9498fd2252fb4514623c57d237f56be1594e36e9",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/ai-DfDNG4e6.css",
+        "bytes": 3440,
+        "sha256": "f9fb37d58848eeca8a28244f2a138120b1e3aa104f66213b772078d8b29e8e07",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/ai-react-BV5ki8D9.js",
+        "bytes": 3695,
+        "sha256": "2cf1a3b98be9f08c2ada6878781a09ad1e0e09410a7d2a06aaebc423e414b6d5",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/ai-vue-DMU3dGzc.js",
+        "bytes": 4145,
+        "sha256": "71be4a6d450e143b5dc2d05295dbb46bd722e1c22e66f1db5d625e436821fbd6",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/button-CbjWswaO.css",
+        "bytes": 8562,
+        "sha256": "4ce8c2cd45461d538c643e5a1f16aafb223feeb2860d4f544ae9a0266e830fac",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/button-cYgF27cG.js",
+        "bytes": 223525,
+        "sha256": "fea225f37aa4f0624f6a9798f46f7e0b16ca2216113f7a9c86af2aace26f9096",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/link-DQZERzX3.css",
+        "bytes": 1083,
+        "sha256": "f43ad7aa0ac05f7c69820d73cb3627b5bbbbf26e2e31161ec2ec635ab6d60286",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+        "bytes": 711,
+        "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/showcase-pEwSka0N.css",
+        "bytes": 17936,
+        "sha256": "b024dc834eaa866db5ab33f3b332294e5b83e3bdbb30951245592c2fad41d8f1",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/sidebar-B7teZNPL.css",
+        "bytes": 5919,
+        "sha256": "f1d6e5698b9c9ef6bad53428843ef91069b68c46c6dbefb6b090492a81fe4947",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/switch-CXkv-p9m.js",
+        "bytes": 1332,
+        "sha256": "81d1837fe1908afe4d20fc6cbac47c515e07254188a028a8d1030ae5046e4109",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/switch-dp-1AkBO.css",
+        "bytes": 1861,
+        "sha256": "605b802c7360dfb224a701b8ccac0056b71e9c2cb91d4c3c2eeb2e88c0db907f",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/tabs-44PEDgsN.css",
+        "bytes": 4011,
+        "sha256": "210ad7740e199f0fc55a8ba87be666e73f0eb9a6c7d7706bb9ec2cdebfa89cab",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/tabs-9RG3S2v9.js",
+        "bytes": 78123,
+        "sha256": "64032d188a8b9168f3acda683c448fd030c721d239b15f3adf8dc64c1c865903",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/tabs-CvXKYptW.js",
+        "bytes": 4246,
+        "sha256": "7d5657d732b389b368dfaf41dd66c60fae0bbdf2690ccb41185c48ef58a1a359",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/text-field-CDA2_8Np.js",
+        "bytes": 1097,
+        "sha256": "2ff08245af9a75438ab71e56ec81cec824adc914ba7a120d993739cb653039e5",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/text-field-MW-fgR45.css",
+        "bytes": 2114,
+        "sha256": "ee98c19ef1aab51bed845cfdb5ac34a32ff8cd95d55d6234aa2291a0e7fc3343",
+        "contentType": "text/css",
+        "matchesDist": true
+      },
+      {
+        "url": "/assets/theme-init-DGGzDoLg.js",
+        "bytes": 157,
+        "sha256": "ebba94ca13d7ef330552eaa8304a175189bd89f75067af97f0661c9495c6931b",
+        "contentType": "text/javascript",
+        "matchesDist": true
+      }
+    ],
+    "scope": "Three AI pages only; separate from the 421 public resource and entry checks."
+  }
+}

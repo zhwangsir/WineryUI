@@ -1,0 +1,161 @@
+/* WineryUI · AgentTimeline — Agent 步骤时间线：状态标记、标题与可折叠详情。令牌驱动，生态无关。 */
+.wui-agent-timeline {
+  --wui-agent-timeline-gap: calc(var(--winery-layout-base-unit) * 1);
+  --wui-agent-timeline-pad: calc(var(--winery-layout-base-unit) * 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wui-agent-timeline-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--winery-font-body);
+  color: var(--winery-text-secondary);
+}
+
+.wui-agent-timeline__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wui-agent-timeline-gap);
+  min-width: 0;
+}
+
+.wui-agent-timeline__marker {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--winery-layout-base-unit) * 2);
+  height: calc(var(--winery-layout-base-unit) * 2);
+  border-radius: var(--winery-radius-control);
+  border: calc(var(--winery-layout-base-unit) * 0.125) solid var(--winery-border-strong);
+  background: var(--winery-surface);
+}
+
+.wui-agent-timeline__step:not(:last-child) .wui-agent-timeline__marker::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--winery-layout-base-unit) * 2);
+  left: 50%;
+  width: calc(var(--winery-layout-base-unit) * 0.125);
+  height: calc(var(--winery-layout-base-unit) * 4);
+  background: var(--winery-border);
+  transform: translateX(-50%);
+}
+
+.wui-agent-timeline__marker--running {
+  border-color: var(--winery-accent);
+  background: var(--winery-accent);
+}
+
+.wui-agent-timeline__marker--done {
+  border-color: var(--winery-success);
+  background: var(--winery-success);
+}
+
+.wui-agent-timeline__marker--failed {
+  border-color: var(--winery-danger);
+  background: var(--winery-danger);
+}
+
+.wui-agent-timeline__marker--skipped {
+  border-color: var(--winery-border);
+  background: var(--winery-surface-alt);
+}
+
+.wui-agent-timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-bottom: var(--wui-agent-timeline-pad);
+}
+
+.wui-agent-timeline__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--wui-agent-timeline-gap);
+  flex-wrap: wrap;
+}
+
+.wui-agent-timeline__title {
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  overflow-wrap: anywhere;
+}
+
+.wui-agent-timeline__title:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.25);
+}
+
+.wui-agent-timeline__title--static {
+  cursor: default;
+}
+
+.wui-agent-timeline__duration {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  color: var(--winery-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wui-agent-timeline__status {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  letter-spacing: var(--winery-text-caption-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
+.wui-agent-timeline__step--active .wui-agent-timeline__title {
+  color: var(--winery-accent);
+}
+
+.wui-agent-timeline__step--done .wui-agent-timeline__status { color: var(--winery-success); }
+.wui-agent-timeline__step--failed .wui-agent-timeline__status { color: var(--winery-danger); }
+.wui-agent-timeline__step--running .wui-agent-timeline__status { color: var(--winery-accent); }
+
+.wui-agent-timeline__toggle {
+  align-self: flex-start;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  letter-spacing: var(--winery-text-caption-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
+.wui-agent-timeline__toggle:hover {
+  color: var(--winery-accent);
+}
+
+.wui-agent-timeline__toggle:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.25);
+}
+
+.wui-agent-timeline__detail {
+  padding: var(--wui-agent-timeline-pad);
+  background: var(--winery-surface-alt);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

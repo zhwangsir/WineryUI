@@ -1,0 +1,3529 @@
+{
+  "schemaVersion": 1,
+  "generator": "scripts/build-selection-index.mjs；语义字段来自 docs/ai/selection-seeds.json，API 事实来自 docs/ai/contracts/*.json 与 docs/manifest.json。",
+  "fields": {
+    "occasion": "适用场合（什么时候该用）",
+    "tone": "语气/风格标签",
+    "visualWeight": "视觉重量：low（文字/线条级）/ medium（常规控件）/ high（强视觉块）",
+    "notFor": "不适用场景；与 avoidWhen 互补，avoidWhen 来自契约",
+    "derived": "true 表示语义字段来自分类兜底，未经逐组件人工确认",
+    "contractStatus": "contract-reviewed（React+Vue 契约齐全）/ partial-contract / legacy-awaiting-contract"
+  },
+  "count": 88,
+  "entries": [
+    {
+      "id": "component.button",
+      "name": "button",
+      "registryName": "button",
+      "title": "Button",
+      "category": "通用",
+      "description": "原生操作按钮：solid/outline、明确type、禁用语义与可见焦点。 Product Studio主次操作：16px正常字距、8px控件圆角与44px最小目标；accent主操作与surface次操作即时反馈。",
+      "occasion": [
+        "主操作",
+        "表单提交",
+        "对话框确认",
+        "危险操作触发"
+      ],
+      "tone": [
+        "明确",
+        "果断"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "跳转 URL（用 link）",
+        "二态设置（用 switch）",
+        "页签切换（用 tabs）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "提交、确认、重试、打开对话框等操作；提交表单时显式传 type=submit。",
+        "需要原生禁用、键盘激活、可见焦点及真实 HTMLButtonElement ref。",
+        "需要执行一个明确的本地操作、提交或重置表单，并保留原生 button 键盘语义",
+        "需要 solid 主操作与 outline 次操作，以及真正不可激活的 disabled 状态"
+      ],
+      "avoidWhen": [
+        "跳转URL或下载资源应使用语义链接，不用Button模拟a。",
+        "二态设置使用Switch；互斥面板切换使用Tabs。",
+        "需要内置loading、请求去重、权限判定或自动通知时；当前Button不提供这些能力。",
+        "跨页面或下载导航应使用真实链接，不把 Button 的 href 当作导航 API",
+        "异步操作需要 loading、防重入或错误重试时，不能假定组件已内建这些业务状态"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.link",
+      "name": "link",
+      "registryName": "text-link",
+      "title": "TextLink",
+      "category": "通用",
+      "description": "Underline 文字链接：12px 大写；下划线 hover 展开 500ms emphasized。",
+      "occasion": [
+        "正文内跳转",
+        "辅助导航",
+        "文档引用"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "提交表单",
+        "主操作"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "正文内跳转、辅助导航或文档引用需要低视觉重量的文字链接。",
+        "需要把 href、target、rel、id、data-* 或原生 onClick 透传到根 <a>。",
+        "需要以 accent 切换强调色（--winery-accent）。",
+        "Vue 模板中需要下划线文字链接（正文跳转、辅助导航、文档引用）。",
+        "需要通过 accent 布尔 prop 切换强调色，或传 href/class/style/id/data-* 等原生 attrs。"
+      ],
+      "avoidWhen": [
+        "需要 small/large/underline/disabled 等修饰形态时不要依赖 props：link.css 预留类未接线。",
+        "需要保留基础类的同时追加 className 时不要直接传 className：...rest 在 className 之后展开，传入 className 会整体替换 wui-link。",
+        "提交表单或主操作应使用 Button；链接用于导航语义而非动作按钮。",
+        "需要 small/large/underline/disabled 尺寸或形态变体时不要使用；link.css 预留类未接线。",
+        "提交表单或主操作应使用 Button，而不是导航链接。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.section-label",
+      "name": "section-label",
+      "registryName": "section-label",
+      "title": "SectionLabel",
+      "category": "通用",
+      "description": "栏目标签：12px 全大写石墨色 + 前置 24px 墨黑横线。",
+      "occasion": [
+        "章节标记",
+        "栏目分组标题"
+      ],
+      "tone": [
+        "克制",
+        "编辑感"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "表单标签",
+        "页签文字"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要标记章节、栏目分组标题，且只需传入文本 children。",
+        "需要低视觉重量的栏目标签，避免堆叠全大写眉题时谨慎使用。",
+        "Vue 模板中需要标记章节/栏目分组标题，内容通过默认插槽传入。",
+        "需要 class/style/id/data-* 合并到根 span 以扩展布局样式。"
+      ],
+      "avoidWhen": [
+        "需要传 className、id、data-*、style 或事件时不要使用：组件未解构 ...rest，所有额外属性会被静默丢弃。",
+        "表单字段标签改用表单 Label；页签文字改用 Tabs。",
+        "需要尺寸或颜色变体时不要依赖 props：CSS 预留的 --large/--small/--primary/--secondary 均未接线。",
+        "表单字段标签应使用表单 Label；页签文字使用 Tabs。",
+        "需要尺寸或颜色变体 props 时不要使用：组件无 props，CSS 预留类未接线。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.hairline-card",
+      "name": "hairline-card",
+      "registryName": "hairline-card",
+      "title": "HairlineCard",
+      "category": "数据展示",
+      "description": "发丝线卡片：顶部 1px 边线；hover 线加深 /10→/40，图片 1→1.02 慢速放大。",
+      "occasion": [
+        "图文条目",
+        "文章列表"
+      ],
+      "tone": [
+        "克制",
+        "编辑感"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "承载表单",
+        "高密度数据"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要图文条目、文章列表卡片，展示封面图、标题、正文摘要与上下文字段（meta）。",
+        "需要 hover 微交互（上浮 2px + 顶边线加深 + 图片缓慢放大）并尊重 prefers-reduced-motion。",
+        "Vue 模板中需要文章列表/图文条目卡片，展示封面图、标题、正文插槽与 meta 上下文字段。",
+        "需要 CSS 悬停过渡（顶边线加深 + 图片放大）并尊重 prefers-reduced-motion。"
+      ],
+      "avoidWhen": [
+        "需要承载表单或高密度数据时改用 Card 或业务组件；本组件仅为轻量图文条目。",
+        "需要保留 wui-hairline-card 基础类同时追加自定义 className 时不要使用：...rest 在 className 之后展开，会整体替换基础类。",
+        "需要 size/elevated/bordered 等变体时不要依赖 props：hairline-card.css 预留类未接线。",
+        "需要 React 版的悬停上浮 2px motion 动画时不要使用 Vue 版：Vue 只保留 CSS 过渡。",
+        "需要承载表单或高密度数据时改用 Card 或业务组件。",
+        "需要 size/elevated/bordered 变体时不要依赖 props：hairline-card.css 预留类未接线。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.text-field",
+      "name": "text-field",
+      "registryName": "text-field",
+      "title": "TextField",
+      "category": "数据录入",
+      "description": "原生文本输入：可见标签、提示/错误关联与稳定实例ID。 完整strong边框与8px圆角输入面；16px文字、44px最小目标；错误优先并同步aria-describedby。",
+      "occasion": [
+        "单行文本录入",
+        "搜索框"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "多行文本（用 textarea）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "单行文本、邮箱、密码等原生input类型，且需要稳定标签与提示关联。",
+        "业务自行持有value及校验结果，通过error给出文字反馈。",
+        "需要单行原生输入、稳定可见标签、提示与错误描述",
+        "需要调用方用 :value + @input 同步预览，或使用原生默认值/只读/禁用状态"
+      ],
+      "avoidWhen": [
+        "多行文本使用独立Textarea实现，不给TextField虚构rows/resize API。",
+        "需要选择器、日期弹层、掩码或富文本时，不能凭原生type透传推断这些库级能力已实现。",
+        "只有装饰性占位符却没有label或aria-label的输入，不符合可访问命名要求。",
+        "多行内容应使用独立 Textarea，不能假设 TextField 存在 multiline prop",
+        "需要表单校验引擎、格式化、异步查重、自动提交时，不能把 hint/error 当成已执行验证"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.textarea",
+      "name": "textarea",
+      "registryName": "textarea",
+      "title": "Textarea",
+      "category": "数据录入",
+      "description": "与 TextField 同配方的多行版。",
+      "occasion": [
+        "多行文本录入",
+        "长内容编辑"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "单行短文本"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要多行文本录入并保留与 TextField 一致的边框、label 与 hint/error 视觉。",
+        "需要 rows 控制初始行数、resize: vertical 与聚焦时的 motion 下划线反馈。",
+        "需要在 Vue 中录入多行文本并使用 WineryUI TextField 边框与 label/hint/error 视觉。",
+        "需要通过 :value + @input 或原生表单属性（name、disabled、placeholder、maxlength）控制文本域。"
+      ],
+      "avoidWhen": [
+        "需要自动高度、字数统计或 maxLength 计数器时当前实现不提供。",
+        "不想引入 motion/react 或不需要 label 位移动画时不要默认选用。",
+        "需要可靠的唯一 id 关联且不方便显式传 id 时需谨慎：默认 id 由 label 文本拼接，同页同 label 会重复。",
+        "需要直接使用 v-model（modelValue + update:modelValue）时不要使用：组件未声明 modelValue prop，v-model 只会渲染出无效的 modelvalue HTML 属性而不绑定值。",
+        "需要自动高度、字数统计或聚焦位移动画时不要使用：Vue 版没有 motion 动画。",
+        "未显式传 id 且同页有多个相同 label 的 Textarea 时需谨慎：默认 id 由 label 拼接，会重复。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.checkbox",
+      "name": "checkbox",
+      "registryName": "checkbox",
+      "title": "Checkbox",
+      "category": "数据录入",
+      "description": "直角方框勾选：勾选 = 墨黑填充 + 纸色对勾；键盘焦点 outline。",
+      "occasion": [
+        "多选",
+        "协议勾选"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "互斥单选（用 radio）",
+        "即时开关（用 switch）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要单个布尔选项或原生表单复选框，并保留原生 checked/defaultChecked 语义。",
+        "需要 label 文本与方框整体可点击的 <label> 包裹结构。",
+        "需要原生布尔复选框，使用 :checked + @change（受控）或 defaultChecked（非受控）。",
+        "需要表单原生 name/value/required 提交能力。"
+      ],
+      "avoidWhen": [
+        "需要半选（indeterminate）状态时不要依赖组件 prop：当前未实现 indeterminate，仅 CSS 留有未接线的 .wui-checkbox--indeterminate。",
+        "需要尺寸变体时不要传 size：组件未实现 size prop（CSS 中 .wui-checkbox--large/--small 未接线）。",
+        "需要同时监听 onChange 并驱动勾选图标动画时需避开当前 bug（见 stateContract）。",
+        "需要 v-model / modelValue 时不要使用：组件未声明 modelValue，也不 emit update:modelValue。",
+        "需要父级拒绝勾选时自动回滚视觉状态时不要直接依赖 :checked=\"false\"：Vue 只在 checked VNode prop 变化时才 patch el.checked。",
+        "需要 indeterminate 或 size prop 时不要使用：当前未实现。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.switch",
+      "name": "switch",
+      "registryName": "switch",
+      "title": "Switch",
+      "category": "数据录入",
+      "description": "原生二态设置：受控父级值与非受控挂载初值明确分开。 原生表单默认重置后同步DOM/ARIA；尊重取消及动态form关联，不伪造change。44×26px胶囊轨道、18px圆形滑块按反馈token位移；颜色即时切换。",
+      "occasion": [
+        "即时二态设置"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要提交才生效的勾选（用 checkbox）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "偏好/通知等立即生效的开关，且开关文字能说明被控制的设置。",
+        "需要明确受控/非受控所有权、原生required/disabled或form.reset周期。",
+        "一个有明确标签、即时生效的二态设置",
+        "需要Vue v-model受控值，或非受控初值和原生表单reset行为"
+      ],
+      "avoidWhen": [
+        "多选列表、提交前统一确认的勾选使用Checkbox语义；不要只因视觉相似就替换。",
+        "需要三态、拖拽滑块或内建异步保存时，当前Switch未提供。",
+        "不允许用户操作但仍想保持普通交互外观时，不要用readOnly冒充禁用checkbox。",
+        "多选清单或必须统一提交的选择组通常应采用Checkbox，而非暗示立即生效的开关",
+        "三态/indeterminate、异步保存/失败回滚、滑动手势或loading并非本组件内建能力"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.badge",
+      "name": "badge",
+      "registryName": "badge",
+      "title": "Badge",
+      "category": "数据展示",
+      "description": "描边直角标签：大写 0.2em；accent 变体陈玫色（面积纪律同引文）。",
+      "occasion": [
+        "状态标记",
+        "计数"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "长文本",
+        "可点击按钮"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在列表、标题或操作区旁展示短状态词（如 New Issue、Archive、Coming Soon）。",
+        "需要用 accent 布尔值切换强调描边与文字色（--winery-accent）。",
+        "需要在 Vue 模板中展示短状态文本（如 <WuiBadge>New</WuiBadge>）。",
+        "需要通过 accent 布尔 prop 切换强调色描边与文字。",
+        "需要把 class、style、id、data-* 或原生事件直接透传到根 span。"
+      ],
+      "avoidWhen": [
+        "需要 small/large/outline/dot 等尺寸或形态变体时不要依赖 props：badge.css 虽有对应修饰类，组件并未接线。",
+        "需要透传 className、style、id、onClick 或 aria-label 等额外属性时不要使用：组件未收集 ...rest，未声明属性会被静默丢弃。",
+        "需要可关闭标签或彩色填充分类标签时改用 Tag。",
+        "需要 small/large/outline/dot 尺寸或形态时不要使用；CSS 预留类未接线。",
+        "需要可关闭或彩色填充的分类标签时改用 components/vue/tag.vue。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.pull-quote",
+      "name": "pull-quote",
+      "registryName": "pull-quote",
+      "title": "PullQuote",
+      "category": "数据展示",
+      "description": "引文：衬线斜体、左 2px 墨黑竖线、引号陈玫 1.5 倍；可带 cite。",
+      "occasion": [
+        "引文强调",
+        "编辑式排版"
+      ],
+      "tone": [
+        "编辑感"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "正文段落"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "文章或编辑式排版中需要强调一段引文，并可选显示出处（cite）。",
+        "需要语义化 <blockquote> 结构与装饰性引号（aria-hidden）。",
+        "Vue 模板中需要编辑式引文强调，并可选出处（cite）。",
+        "需要语义化 <blockquote> 与装饰性引号（aria-hidden）且透传 attrs。"
+      ],
+      "avoidWhen": [
+        "普通正文段落不要使用 PullQuote；它使用标题字级、斜体与引文边线。",
+        "需要传 className、style、data-* 等额外属性时不要使用：组件未解构 ...rest，会被静默丢弃。",
+        "需要 large/small/bordered/centered 变体时不要依赖 props：pull-quote.css 预留类未接线。",
+        "普通正文段落不要使用 PullQuote。",
+        "需要 large/small/bordered/centered 变体时不要依赖 props：CSS 预留类未接线。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.divider",
+      "name": "divider",
+      "registryName": "divider",
+      "title": "Divider",
+      "category": "布局",
+      "description": "发丝线分隔：1px /10，可选区块距。",
+      "occasion": [
+        "内容分隔",
+        "区块边界"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "作为主要视觉元素"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在上下内容块之间插入 1px 水平分隔线。",
+        "需要默认的区块级上下间距（--winery-layout-section-gap），或 spacing={false} 紧贴内容。",
+        "需要在 Vue 页面区块之间插入 1px 水平分隔线。",
+        "需要默认区块间距或 :spacing=\"false\" 无间距模式。"
+      ],
+      "avoidWhen": [
+        "需要大/中/小多档间距或虚线/点线/加粗/垂直分隔线时不要使用：divider.css 虽有预留类，组件仅支持 spacing 布尔值。",
+        "需要透传 className、style、id 或 data-* 时不要使用：组件未收集 ...rest。",
+        "需要多档间距（如 large）、虚线、点线、加粗或垂直分隔线时不要使用；对应 CSS 类未接线。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.radio",
+      "name": "radio",
+      "registryName": "radio",
+      "title": "Radio / RadioGroup",
+      "category": "数据录入",
+      "description": "圆形单选：16px 发丝圆环，选中 = 墨黑填充 + 纸色圆点；RadioGroup 经 context 下发 name，支持纵排与禁用。",
+      "occasion": [
+        "互斥单选",
+        "选项可见"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "选项 >5（用 select）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要一组互斥选项，并希望用 RadioGroup name 自动为子 Radio 提供相同的 name。",
+        "需要水平（默认 flex-wrap）或 vertical 垂直排列的单选组。",
+        "需要在 Vue 中用 <WuiRadioGroup name=\"...\"> 包裹多个 <WuiRadio value=\"...\" label=\"...\" /> 实现互斥单选。",
+        "需要 vertical 垂直排列或原生 name/value/checked/defaultChecked/disabled 语义。"
+      ],
+      "avoidWhen": [
+        "需要 RadioGroup 统一管理 value / onChange / disabled 时不要假设其存在：Group 只下发 name。",
+        "需要默认导入（import Radio from ...）时不可行：radio.jsx 没有 default 导出。",
+        "需要按钮式单选或卡片式单选时不要使用：CSS 中 .wui-radio--button 未接线。",
+        "需要 RadioGroup 提供 v-model 或组级 change 事件时不要使用：Group 仅提供 name。",
+        "需要动态修改 RadioGroup 的 name 并自动同步到子 Radio 时不要依赖 provide：当前 provide 的是非响应式快照。",
+        "需要组级 disabled 一键禁用所有子项时不要使用：未实现。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.alert",
+      "name": "alert",
+      "registryName": "alert",
+      "title": "Alert",
+      "category": "反馈",
+      "description": "提示条：发丝边框 + 2px 色条；变体 info / success / warning / danger，danger 带 role=alert。",
+      "occasion": [
+        "页面级状态提示",
+        "错误说明"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "一次性操作反馈（用 message/toast）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在页面或表单内联展示成功、警告、危险或一般提示信息。",
+        "需要危险错误以 role=alert 即时播报、其余状态以 role=status 礼貌播报。",
+        "需要在页面内联展示 info / success / warning / danger 提示。",
+        "需要用 description 纯文本或默认插槽富文本展示正文。"
+      ],
+      "avoidWhen": [
+        "需要组件内置关闭按钮（closable/onClose）、自动消失或全局顶部通知时不要用（可考虑 Message/Notification）。",
+        "需要向根节点透传 id、data-*、className 或 style 做自动化定位时不要用，当前 props 不解构也不转发 rest。",
+        "需要内置关闭按钮、自动消失或全局通知时不要用（可考虑 Message/Notification）。",
+        "需要外部 class、id、data-* 透传到告警根节点时不要用，当前根节点未绑定 $attrs。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.select",
+      "name": "select",
+      "registryName": "select",
+      "title": "Select",
+      "category": "数据录入",
+      "description": "发丝下拉：底部 1px 线触发器 + caret；菜单发丝描边直角盒；外点 / Escape 关闭。",
+      "occasion": [
+        "单选下拉",
+        "选项较多时"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "选项 ≤3（用 radio/segmented）",
+        "层级数据（用 cascader/tree-select）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在少量静态选项中做单项选择，并接受自定义 listbox 弹层。",
+        "需要受控值变更回调直接拿到选项 value（而非 DOM Event）。",
+        "需要在 Vue 中对少量静态选项进行单项选择，并接受自定义 listbox 弹层。",
+        "需要 @change 直接拿到选中的 value（而非 DOM Event）。"
+      ],
+      "avoidWhen": [
+        "需要禁用整个 Select 或禁用单个选项时不要使用：当前未实现 disabled，rest.disabled 只会落到根 div 上，触发器仍可点击和键盘操作。",
+        "需要原生 <select> 的移动端系统选择器、表单自动提交值或多选（multiple）时不要使用。",
+        "需要搜索过滤、分组选项或异步加载时不要使用。",
+        "同页需要渲染多个 Select 且依赖唯一 listbox id / aria-controls 时不要使用：selectIdCounter 定义在 <script setup> 内，每个实例都会生成 wui-select-1。",
+        "页面存在其他输入框且用户会在 Select 外部点击时不要忽视焦点问题：document mousedown 监听在 mounted 时即常驻，即使菜单关闭，点击组件外部也会把焦点抢到 Select 触发器上。",
+        "需要 disabled、原生 <select>、多选或搜索过滤时不要使用。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.progress",
+      "name": "progress",
+      "registryName": "progress",
+      "title": "Progress",
+      "category": "反馈",
+      "description": "发丝轨道 + 墨黑填充；label / 百分比可选；role=progressbar。",
+      "occasion": [
+        "已知总量进度",
+        "步骤进度"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "未知总量（用 spin）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "展示上传、同步、构建等可量化任务的完成进度（0–max）。",
+        "需要同时展示文本标签与整数百分比，或仅保留极简轨道。",
+        "需要文本标签、整数百分比，或通过 $attrs 补充 aria-label / id / data-*。"
+      ],
+      "avoidWhen": [
+        "max 可能为 0 且 value 也为 0 的场景需先在外部兜底：当前 pct 计算会产生 NaN，导致显示「NaN%」。",
+        "需要不确定进度（indeterminate）、环形进度、分段进度或自定义填充色时不要使用，当前不支持。",
+        "React 端需要透传 id / className / data-* 做自动化定位时不要用（未解构 ...rest）。",
+        "max 可能为 0 且 value 也为 0 时需外部兜底：pct 为 NaN，文本显示「NaN%」，且 CSSOM 会拒绝 NaN% 宽度（保留旧内联宽度或为空）。",
+        "需要不确定进度（indeterminate）、环形进度、分段进度或自定义填充色时不要使用。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.skeleton",
+      "name": "skeleton",
+      "registryName": "skeleton",
+      "title": "Skeleton",
+      "category": "反馈",
+      "description": "版面占位块：surface-alt + 透明度脉动；变体 text / title / circle。",
+      "occasion": [
+        "首屏加载占位",
+        "列表加载"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "短于 200ms 的加载"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "数据加载期间需要按最终版面轮廓展示文本行、标题或头像占位。",
+        "需要通过 width / height 快速覆盖占位块尺寸，且接受组件固定的「加载中」无障碍名称。",
+        "需要通过 width / height 覆盖尺寸，同时需要透传 id、class 或 data-* 做样式扩展与测试定位。"
+      ],
+      "avoidWhen": [
+        "需要向根节点透传 className、id、data-*、style 合并或 onClick 时不要直接用 React Skeleton（未解构 ...rest，额外 props 被静默丢弃）。",
+        "需要自定义骨架内部结构（多行组合、头像+段落插槽）或自定义可访问名称时，应在外层组合多个 Skeleton 或自行封装容器。",
+        "不要给 width / height 传裸 Number（如 :width=\"48\"）：Vue 3 对象语法 :style=\"{ width }\" 不会自动补 px，无单位值会被 CSSOM 丢弃，必须传带单位字符串（如 width=\"48px\"）。",
+        "需要自定义骨架内部结构（多行/头像组合插槽）时，应在外层组合多个 Skeleton。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.tooltip",
+      "name": "tooltip",
+      "registryName": "tooltip",
+      "title": "Tooltip",
+      "category": "反馈",
+      "description": "发丝描边浮层：hover / focus-within 浮现，透明度 160ms。",
+      "occasion": [
+        "补充说明",
+        "图标解释"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "关键信息",
+        "触屏无 hover 场景"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要为图标按钮或简短触发文本补充一句话解释（纯辅助说明）。",
+        "需要 hover 与键盘 focus 均能唤起的轻量提示。",
+        "需要零 JS 状态、纯 CSS 驱动的悬停/聚焦文字提示。",
+        "需要屏幕阅读器或测试在页面加载后即可查询到 role=tooltip 文本的场景。"
+      ],
+      "avoidWhen": [
+        "需要点击触发、可交互内容、自定义方位（placement）或受控开合时改用 Popover。",
+        "需要自动 aria-describedby 关联、Esc 键关闭或富文本/插槽内容时，当前实现不满足，需调用方自行补齐。",
+        "需要点击触发、受控开合（v-model:open）、动态挂载/卸载或退场动画时不要用（可考虑 Popover）。",
+        "需要富文本/HTML 提示内容或 content 插槽时不要用，content 仅支持 String 纯文本插值。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.modal",
+      "name": "modal",
+      "registryName": "modal",
+      "title": "Modal",
+      "category": "反馈",
+      "description": "受控对话框：明确标题、关闭请求、键盘闭环和焦点恢复。 12px圆角表面与overlay层次阴影，即时可见；没有启用透明入场。React footer可用ReactNode；Vue交互底部使用#footer。",
+      "occasion": [
+        "危险确认",
+        "需要聚焦的表单",
+        "中断式信息"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "非阻塞提示（用 message/toast）",
+        "高频重复操作"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "短暂确认、局部表单或信息阅读，需要阻止焦点进入背景并在关闭后尝试恢复打开者。",
+        "调用方能提供明确标题、可达的取消操作和onDismiss→open=false状态闭环。",
+        "确实需要中断当前流程的确认、简短说明或编辑；必须提供清楚标题与返回路径",
+        "需要由父级open控制显示，同时约束焦点并通过无参dismiss请求关闭"
+      ],
+      "avoidWhen": [
+        "长篇页面导航、大量持续编辑或非阻断提示不应强塞进Modal。",
+        "需要内置确认Promise、静态Modal.confirm、portal容器、滚动锁、maskClosable/关闭策略配置时，当前API均未提供。",
+        "无法明确取消/提交含义或打开者不可恢复时，先完善业务流程，不靠aria-modal声称完整可访问性。",
+        "页面初始加载就展示无关确认/假成功，或把长篇主体内容永久放入弹窗",
+        "需要已内建Teleport、body滚动锁、背景inert、拖动、全屏尺寸API或远端提交时，本组件不提供这些能力"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.message",
+      "name": "message",
+      "registryName": "message",
+      "title": "Message",
+      "category": "反馈",
+      "description": "顶部居中吐司：发丝描边 + 左侧 2px 语义色；可自动关闭。",
+      "occasion": [
+        "操作结果反馈"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要用户决策的阻断信息"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "保存、复制、发布等操作后需要在顶部居中显示一条简短成功/警告/危险反馈。",
+        "需要受控的轻提示：父级用条件渲染挂载 Message，在 onDone 中关闭。",
+        "需要受控轻提示：<WuiMessage v-if=\"open\" @done=\"open = false\">…</WuiMessage>。"
+      ],
+      "avoidWhen": [
+        "需要命令式 API（如 message.success('...')）、全局队列管理或多条消息自动错层排列时不要使用：当前无命令式导出，多条同时挂载会重叠在同一 fixed 位置。",
+        "需要 error 类型语义色时注意：message.css 只定义了 --success / --warning / --danger，没有 --error。",
+        "React 端需要透传 id / className / onClick 时不要使用（未解构 ...rest）。",
+        "需要命令式 API（如 ElMessage / message.success()）、全局队列管理或多条消息自动错层时不要使用：当前无命令式导出，多条并列会重叠在相同 fixed 坐标。",
+        "需要错误语义色时注意：message.css 只定义了 --success / --warning / --danger，没有 --error。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.tabs",
+      "name": "tabs",
+      "registryName": "tabs",
+      "title": "Tabs",
+      "category": "导航",
+      "description": "同上下文页签：键盘选择、禁用跳过、关联面板与单一roving tabindex。 分段表面与16px操作文字；选中项surface与accent下划线即时出现。React panel可用ReactNode；Vue panel为文本，无#panel插槽。",
+      "occasion": [
+        "同层内容切换",
+        "分组视图"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "步骤流程（用 steps）",
+        "页面级导航"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "同一上下文的少量可直接切换面板，且每项有唯一稳定value与清晰label。",
+        "需要ArrowLeft/Right、Home/End和disabled跳过，或父级用value/onChange控制选中项。",
+        "在同一上下文切换若干有名称的文本面板",
+        "需要受控value或非受控defaultValue、可跳过禁用项的水平键盘页签"
+      ],
+      "avoidWhen": [
+        "真正页面导航用链接/路由，不用Tabs冒充URL与历史管理。",
+        "需要竖向键盘模式、可关闭/拖拽重排、懒加载缓存或手动激活模式时，本API未提供。",
+        "面板含必须跨切换保留的局部组件状态时，需提升状态到父级；当前非活跃panel内容不保活。",
+        "跨页面导航应使用链接，不把页签当路由器",
+        "需要复杂VNode/表单面板、#panel scoped slot、垂直方向键语义或异步面板加载时，当前Vue实现并不具备这些API"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.empty",
+      "name": "empty",
+      "registryName": "empty",
+      "title": "Empty",
+      "category": "反馈",
+      "description": "空状态：发丝圆环 + 说明 + 可选动作。",
+      "occasion": [
+        "无数据状态",
+        "首次使用引导"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "错误状态（用 result）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在列表、搜索结果或面板无数据时展示居中的空状态说明。",
+        "需要在说明下方放置一个或多个操作按钮（如「新建条目」「查看全部组件」）。",
+        "需要在无数据列表、搜索结果下方展示居中空状态说明。",
+        "需要通过默认插槽放置「新建条目」等操作按钮。"
+      ],
+      "avoidWhen": [
+        "需要自定义插画、替换图标、加载失败重试图标或不同尺寸/虚线边框变体时不要使用：组件未提供 icon/image/size/bordered props。",
+        "需要透传 className、style、id 或 data-* 时不要使用：组件仅解构 { description, children }。",
+        "需要自定义插画/图标、尺寸变体或虚线边框时不要使用；组件未提供对应 props。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.icon",
+      "name": "icon",
+      "registryName": "icon",
+      "title": "Icon",
+      "category": "通用",
+      "description": "细线图标集：16 枚描边图标，方端点直角接合，继承文字色。",
+      "occasion": [
+        "辅助说明",
+        "状态标识"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "代替文字表达关键信息"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要使用内置 16 个线性图标（箭头、chevron、close、check、plus、minus、search、menu、info、warning、calendar、user）。",
+        "需要自定义像素尺寸（size）与描边宽度（strokeWidth），颜色随父级文字色变化。",
+        "需要遍历 ICON_NAMES 渲染图标选择器或文档画廊。",
+        "需要在 Vue 中使用内置 16 枚 24×24 细线图标并继承 currentColor。",
+        "需要通过 size（Number）与 strokeWidth（Number）调整尺寸和线宽。"
+      ],
+      "avoidWhen": [
+        "需要内置 16 枚以外的图标时不要使用；未知名称会直接返回 null，不渲染任何内容，也不支持自定义 path/slot。",
+        "需要图标自带文字标签、提示气泡或可点击按钮语义时不要单独使用；应配合 Button / Tooltip。",
+        "需要从组件模块导入 ICON_NAMES 或 ICON_PATHS 遍历时不要使用；二者是 <script setup> 内部私有常量，未导出。",
+        "需要未知名称占位或自定义 path 插槽时不要使用；未命中渲染空注释节点。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.descriptions",
+      "name": "descriptions",
+      "registryName": "descriptions",
+      "title": "Descriptions",
+      "category": "数据展示",
+      "description": "描述列表：标签 + 内容对，支持 bordered / vertical / size / 响应式 column，对标 antd Descriptions 与 Element Plus el-descriptions。",
+      "occasion": [
+        "键值详情",
+        "只读字段展示"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "可编辑字段"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "只读展示键值详情字段（如订单/用户详情面板）。",
+        "需要 bordered 网格、vertical 上下结构、small/middle/large 密度或随视口断点变化的列数。",
+        "需要在表头上方显示 title 与 extra 操作区，或通过 items 数组/Descriptions.Item 声明条目。",
+        "Vue 模板中只读展示键值详情字段（订单/用户详情等）。",
+        "需要 bordered 网格、vertical 上下结构、small/middle/large 密度或按视口断点变化的列数。",
+        "需要通过 items 数组（含 VNode label/children）或默认插槽 + WuiDescriptionsItem 声明条目，并在 #extra 插槽放操作区。"
+      ],
+      "avoidWhen": [
+        "需要可编辑字段时不要使用；请改用 Form 控件。",
+        "需要点击排序/筛选/多列数据表时使用 Table；Descriptions 仅用于键值描述且 table-layout: fixed。",
+        "需要给 DescriptionsItem 传 data-* 等额外属性时不要依赖：DescriptionsItem 未收集 ...rest，仅识别 label/span/children/className。",
+        "需要可编辑字段时改用表单控件；需要排序/筛选的多列数据表改用 Table。",
+        "需要 title 插槽时不要使用：组件只提供 extra 命名插槽，title 仅支持 String/Object prop。",
+        "不要在 items 中传普通对象作为 label/children 并期望作为组件渲染：非 VNode 走文本插值。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.image",
+      "name": "image",
+      "registryName": "image",
+      "title": "Image",
+      "category": "数据展示",
+      "description": "图片：加载占位 / 错误回退 / 点击预览（缩放、旋转、关闭），对标 antd Image 与 Element Plus el-image。",
+      "occasion": [
+        "图片展示",
+        "占位与加载"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "装饰性大图背景"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要图片加载占位/错误回退，以及点击或键盘（Enter/Space）打开放大预览。",
+        "需要把 data-*/aria-* 等原生 img 属性透传到 <img>，并通过 onLoad/onError/onClick 感知状态。",
+        "需要受控宽度/高度、object-fit 与懒加载 loading。",
+        "Vue 模板中需要图片加载占位/错误回退，以及点击或键盘（Enter/Space）打开放大预览。",
+        "需要 #placeholder / #error 插槽自定义占位内容，并通过 @load/@error/@click 感知事件。",
+        "需要受控宽度/高度（数字自动转 px）、object-fit 与懒加载 loading。"
+      ],
+      "avoidWhen": [
+        "仅作装饰性大图背景时不要使用（selection-index 标注不适用）；请用 CSS 背景。",
+        "需要自定义预览对话框文案/挂载到 Portal/锁定页面滚动时不要使用：当前对话框硬编码 aria-label 且内联渲染、无滚动锁。",
+        "需要给 img 传自定义 className 时不要依赖：className 落在包裹 div，img 的 class 固定；自定义 onKeyDown 也会被内部处理器覆盖。",
+        "仅作装饰性大图背景时不要使用；请用 CSS 背景。",
+        "需要自定义预览对话框标题、Portal 挂载或页面滚动锁时不要使用：对话框 aria-label 固定「图片预览」且内联渲染、无滚动锁。",
+        "需要把自定义 class/id/data-* 放到外层 .wui-image 包裹 div 时不要使用 class attr：inheritAttrs:false 后 $attrs 全部绑定到 <img>，只有 className prop 作用于包裹 div。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.list",
+      "name": "list",
+      "registryName": "list",
+      "title": "List",
+      "category": "数据展示",
+      "description": "列表：数据项 + Meta + 操作区 + 加载/空态，支持 bordered / split / size / grid，对标 antd List。",
+      "occasion": [
+        "条目列表",
+        "简单集合"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "多列数据（用 table）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "展示条目列表或简单集合，支持标题头/页脚、空态与加载骨架。",
+        "需要 ListItem 组合 meta（avatar/title/description）、extra 与 actions 操作区。",
+        "需要 bordered / split / small / large / vertical / grid 网格布局或透传原生 div 属性。",
+        "Vue 模板中展示条目列表或简单集合，支持头尾插槽、空态插槽与加载骨架。",
+        "需要 WuiListItem 的 meta（avatar/title/description）、extra 与 actions（props 或插槽）。",
+        "需要 bordered / split / small / large / vertical / grid 布局，并透传根 div 原生 attrs。"
+      ],
+      "avoidWhen": [
+        "多列结构化数据需要排序/筛选/表头时使用 Table，不要用 List。",
+        "dataSource 为非空对象数组且未提供 renderItem 时不要期望回退渲染：defaultRenderItem 对普通对象返回 null，ul 为空且不显示空态。",
+        "renderItem 返回值会被直接放进 <ul>；不要返回裸文本或 div 充当列表项，应返回 <li>（如 List.Item）。",
+        "需要 React 风格的 renderItem / rowKey API 时不要使用 Vue 版：Vue 列表无这两个 props，dataSource 依赖 #item 插槽且 key 固定为 index。",
+        "dataSource 非空但未提供 #item 插槽时不要使用：ul 会渲染为空，且默认插槽分支不会执行。",
+        "多列可排序/筛选数据改用 Table；不要用 List 替代数据表。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.layout",
+      "name": "layout",
+      "registryName": "layout",
+      "title": "Layout",
+      "category": "布局",
+      "description": "布局：Header / Footer / Sider / Content，自动检测 Sider 切换 flex 方向，对标 antd Layout 与 Element Plus el-container。",
+      "occasion": [
+        "页面骨架",
+        "多栏结构"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "承载业务状态"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "搭建页面骨架与多栏结构（Header/Content/Footer，或带 Sider 的侧边栏布局）。",
+        "需要由父级控制 Sider 的 width / collapsedWidth / collapsed 宽度，并透传 className/style/原生属性。",
+        "需要在直接子级包含 LayoutSider 时自动添加 wui-layout--has-sider（flex-direction: row）。",
+        "Vue 模板中搭建页面骨架与多栏结构（Header/Content/Footer 或带 Sider 的侧边栏布局）。",
+        "需要由父级通过 width / collapsedWidth / collapsed 控制 Sider 宽度（数值自动转 px），并透传 class/style/原生 attrs。",
+        "需要在 Layout 默认插槽直接放入 WuiLayoutSider 时自动添加 wui-layout--has-sider（flex-direction: row）。"
+      ],
+      "avoidWhen": [
+        "不要在 Layout 中承载业务状态；它仅提供结构容器与样式。",
+        "不要把 LayoutSider 包在 div、Fragment 或自定义组件中并期望自动识别 has-sider：仅检测直接子元素的 displayName === LayoutSider。",
+        "不要期望内置折叠触发按钮：collapsed 纯受控，需父级自行更新。",
+        "需要 Layout.Header / Layout.Sider 静态挂载时不要使用 Vue 版：5 个 SFC 各自默认导出，需分别导入。",
+        "不要把 LayoutSider 包在 div、子组件或 LayoutContent 中并期望自动识别 has-sider：只检查 Layout 默认插槽的直接 vnode，且其 type.name === \"LayoutSider\"。",
+        "不要期望内置折叠触发按钮：collapsed 纯受控布尔 prop，需父级自行更新。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.autocomplete",
+      "name": "autocomplete",
+      "registryName": "autocomplete",
+      "title": "AutoComplete",
+      "category": "数据录入",
+      "description": "自动完成：输入框 + 过滤下拉，键盘导航与外点关闭，对标 antd AutoComplete 与 Element Plus el-autocomplete。",
+      "occasion": [
+        "输入建议",
+        "远程搜索"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "固定选项（用 select）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要输入建议或远程搜索联想（输入中文/英文片段后过滤 options）。",
+        "需要 value 受控（父级提交）或 defaultValue 起步的非受控输入，并取得 onChange(next) 与 onSelect(value, option)。",
+        "需要 combobox/listbox + aria-activedescendant 的可访问键盘交互（↑↓、Home/End、Enter、Esc）。",
+        "需要把 name、data-*、aria-label 等原生属性透传到 input（除显式解构的 id/onFocus/onBlur 等）。",
+        "需要在 Vue 模板中实现输入建议/联想（WuiAutoComplete + v-model）。",
+        "需要 defaultValue 非受控起步、filterOption 布尔/函数过滤、键盘 ↑↓/Home/End/Enter/Esc 操作。",
+        "需要把 data-*、aria-label、name 等 attrs 透传到 input，同时用 open 受控展开态。"
+      ],
+      "avoidWhen": [
+        "需要固定选项单选/多选时改用 Select；AutoComplete 只提供文本输入 + 联想。",
+        "希望使用 open 受控时还能收到「用户请求打开」的回调时不要依赖本组件：源码没有 onOpenChange，受控 open 时聚焦/输入/按键调用 setOpen 不会改变 props.open，也不会通知父级。",
+        "希望把 className/style 应用到 input 时不要使用：React 端 className/style 只作用于根 div，input 固定为 wui-autocomplete__input；如需样式请外层覆盖或用 style 在根节点。",
+        "需要自定义选项渲染节点并在两端通用时不要依赖 label 为对象：Vue 模板以文本插值渲染 option.label ?? option.value。",
+        "需要虚拟滚动或大量选项时不要使用：组件全量渲染 filteredOptions，无虚拟化。",
+        "需要固定选项选择时改用 Select 组件；AutoComplete 允许任意输入文本。",
+        "希望 open 受控时还能收到用户请求打开的更新事件时不要依赖：源码 defineEmits 仅 update:modelValue/change/select，没有 update:open/onOpenChange。",
+        "希望把普通 class 属性应用到根 div 时注意：inheritAttrs:false 且 v-bind=\"$attrs\" 在 input 上，class 属性落到 input 并与 wui-autocomplete__input 合并；根 div 只接收 className/style。",
+        "需要自定义选项渲染或虚拟滚动时不要使用：选项只做文本插值，全量渲染。",
+        "需要失焦立即关闭时不要依赖：blur 后延迟 150ms 才关闭。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.mentions",
+      "name": "mentions",
+      "registryName": "mentions",
+      "title": "Mentions",
+      "category": "数据录入",
+      "description": "提及：textarea + 触发字符下拉，选中插入到光标处，对标 antd Mentions。",
+      "occasion": [
+        "@ 提及",
+        "引用知识库条目"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "普通文本输入"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在多行文本中用 @（或自定义 prefix）提及人、知识库条目或标签。",
+        "需要 value 受控或 defaultValue 非受控，并接收 onChange(next) 与 onSelect(value, option)。",
+        "需要触发字符仅在文本开头或空白后生效，避免 user@example.com 打开下拉。",
+        "需要在 Vue 模板中实现 @ 提及或自定义触发字符提及。",
+        "需要 modelValue 受控或 defaultValue 非受控，并监听 update:modelValue/change/select。",
+        "需要 textarea 的多行输入并将原生属性透传到 textarea。"
+      ],
+      "avoidWhen": [
+        "需要普通单行文本输入或固定选项选择时不要使用：改用 Input 或 Select。",
+        "需要程序化控制下拉展开/收起（open/defaultOpen）时不要使用：源码没有 open prop，展开完全由是否检测到触发字符决定。",
+        "需要 Home/End 键盘跳转时不要依赖：Mentions 只处理 ArrowUp/ArrowDown/Enter/Escape。",
+        "希望 Enter 在无高亮时关闭下拉时不要使用：无高亮项时直接 return，保留 textarea 默认换行。",
+        "希望 className/style 作用在 textarea 时不要使用：React 端落根 div；Vue 端普通 class 属性落 textarea。",
+        "需要 open/defaultOpen 程序化控制下拉时不要使用：源码无 open 状态 prop，展开由触发字符检测决定。",
+        "需要 Home/End 键盘跳转或 Enter 无高亮时关闭下拉时不要使用（源码不处理前者，后者保留换行）。",
+        "希望 class 属性落根容器时注意：attrs 落在 textarea 上，根容器只接收 className/style。",
+        "需要普通文本输入时不要使用：改用 Input/Textarea。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.qr-code",
+      "name": "qr-code",
+      "registryName": "qr-code",
+      "title": "QRCode",
+      "category": "数据展示",
+      "description": "二维码：纯 JS 字节模式编码器（版本 1–10，纠错 L/M/Q/H），SVG 渲染，无外部依赖。",
+      "occasion": [
+        "扫码入口",
+        "分享"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "长文本编码"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要把短到中等长度文本（受版本 1–10 容量限制）编码为二维码并作为 SVG 展示。",
+        "需要自定义 size、静区 margin、前景/背景颜色与纠错等级 level（L/M/Q/H）。",
+        "需要控制编码失败时的降级 UI（组件自动显示错误占位）。",
+        "需要在 Vue 模板中展示文本二维码 SVG（WuiQRCode value）。",
+        "需要自定义 size、margin、bgColor、fgColor 与纠错等级 level（L/M/Q/H）。",
+        "需要编码失败时自动降级为固定错误占位而非抛出渲染异常。"
+      ],
+      "avoidWhen": [
+        "需要编码超出版本 10 容量限制的长文本时不要使用：会降级为「内容过长，无法生成二维码」占位。",
+        "需要指定具体 QR 版本时不要使用：组件未暴露 version prop（仅底部生成器函数支持 version 选项）。",
+        "需要非字符串 value（如数字）时不要使用：生成器要求 string，非字符串会进入 catch 并显示「内容过长…」这一误导性错误文案。",
+        "需要验证/扫描级打印质量或自定义 logo 时不要使用：组件仅输出矩阵矩形，无内嵌图标或纠错叠加 API。",
+        "需要超出版本 10 容量长文本时不要使用：会降级为「内容过长，无法生成二维码」。",
+        "需要非字符串 value 时不要使用：编码器抛错被捕获，错误文案仍显示「内容过长…」。",
+        "需要指定 version 或自定义 SVG 子节点/logo 时不要使用：未暴露 version prop 与插槽。",
+        "需要依赖 level 非 L/M/Q/H 被严格拒绝时注意：Vue validator 仅开发期告警，运行时 LEVEL_MAP[level] ?? 1 静默回退 M。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.watermark",
+      "name": "watermark",
+      "registryName": "watermark",
+      "title": "Watermark",
+      "category": "数据展示",
+      "description": "水印：Canvas 生成重复纹理覆盖层，支持文字/图片、旋转、间距、防篡改，对标 antd Watermark。",
+      "occasion": [
+        "内容溯源",
+        "防泄漏标记"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主要视觉元素"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要给内容区域叠加文字或图片水印（溯源、防泄漏标记），支持旋转与重复平铺。",
+        "需要控制水印宽度/高度/间距/字号/颜色/字体/zIndex，并在覆盖层被外部移除时得到 onRemove 通知。",
+        "需要水印不拦截鼠标交互（覆盖层 pointer-events: none）并带 aria-hidden。",
+        "需要在 Vue 模板中给内容叠加文字/图片水印（WuiWatermark content）。",
+        "需要自定义尺寸/旋转/字号/颜色/字体/间距/zIndex 并监听 remove 事件。",
+        "需要水印覆盖层 aria-hidden 且 pointer-events:none。"
+      ],
+      "avoidWhen": [
+        "服务端渲染（SSR）或没有 Canvas 2D 上下文的环境不要直接使用：源码未判断 getContext(\"2d\") 是否为空，会直接调用 translate/rotate 抛错。",
+        "需要水印作为主要视觉元素或需要参与布局时不要使用：覆盖层 absolute inset 0 且 pointer-events none。",
+        "需要 content 与 image 同时生效时不要假定二者叠加：源码优先处理 image，存在 image 时忽略文本 content。",
+        "需要防止高权限用户从 DOM 删除水印时不要依赖：仅提供 onRemove 通知（React 且传入回调时启用观察），不会自动恢复。",
+        "无 Canvas 2D 上下文环境（SSR/缺 canvas 的 jsdom）不要直接使用：源码未判空 ctx 会直接调用 translate 报错。",
+        "需要 content 与 image 叠加时不要使用：image 存在时忽略文本。",
+        "需要移除后自动恢复水印时不要依赖：remove 只是事件通知，不自动重建。",
+        "需要 gap 非二元数组时不要使用：totalW/totalH 计算会得到 NaN。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.typography",
+      "name": "typography",
+      "registryName": "typography",
+      "title": "Typography",
+      "category": "数据展示",
+      "description": "排印：Title / Text / Paragraph / Link，语义化 HTML + 令牌驱动排印，对标 antd Typography。",
+      "occasion": [
+        "标题与正文排版",
+        "长文阅读"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "表单标签"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要语义化标题（h1–h5 样式，按 level 切换字号令牌）与 title 的 secondary/success/warning/danger 类型。",
+        "需要正文 Text/Paragraph 的语义标签切换（span/code/mark/u/del/strong）与 type/disabled/mark/code 修饰。",
+        "需要 Link 自动为 target=\"_blank\" 补充 rel=\"noopener noreferrer\"。",
+        "需要在 Vue 模板中使用 WuiTypographyTitle/Text/Paragraph/Link 实现语义化排印。",
+        "需要 type（secondary/success/warning/danger）、disabled、mark、code 等修饰以及 Text/Paragraph 的语义标签切换。",
+        "需要 Link 在 target=\"_blank\" 时自动获得 rel=\"noopener noreferrer\"。"
+      ],
+      "avoidWhen": [
+        "需要 strong/underline/delete 专属 CSS 类时不要依赖：源码只加语义标签，不生成对应修饰类。",
+        "需要同时启用多个语义修饰并精确控制优先级时注意：Text 与 Paragraph 的优先级不同（Text: code > mark > underline > delete > strong；Paragraph 内层: strong > underline > delete > code > mark）。",
+        "需要自定义 Link 的 rel 值时不要使用：源码在 ...rest 之后显式写 rel，会覆盖调用方传入的 rel，非 _blank 时该属性被置为 undefined。",
+        "需要 title level 仅限 1–5 时不要依赖校验：源码直接拼接 h${level}，任意值都会生成对应未知标签且 CSS 仅定义 1–5 样式。",
+        "需要表单标签样式时不要用 Typography 充当 Label。",
+        "独立导入 typography-title/text/paragraph/link.vue 时不要依赖自动样式：这 4 个 SFC 均未 import ../css/typography.css，只有 typography.vue 引入；需宿主加载共享 CSS 或同时引入 typography.vue。",
+        "不要在 Vue 中从 typography.vue 导入子组件：它只导出包装容器 SFC；子组件是独立文件默认导出。",
+        "需要 strong/underline/delete 专属样式类时不要依赖：源码仅切换语义标签，不生成对应修饰类。",
+        "同时传多个修饰时注意 Text 与 Paragraph 优先级不同：Text 为 code > mark > underline > delete > strong；Paragraph 内层为 strong > underline > delete > code > mark。",
+        "需要标题 level 仅 1–5 时不要依赖校验：动态 :is 拼 h${level} 任意值都会生成对应未知标签。",
+        "需要 form 标签时不要用 Typography 替代 Label。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.statistic",
+      "name": "statistic",
+      "registryName": "statistic",
+      "title": "Statistic",
+      "category": "数据展示",
+      "description": "统计数值：标题 + 前缀 + 值 + 后缀，支持 precision / groupSeparator / formatter / loading，对标 antd Statistic。",
+      "occasion": [
+        "关键指标",
+        "概览数字"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "趋势图（无图表组件）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示关键指标/概览数字，搭配标题、前后缀（货币符号、单位）。",
+        "需要控制小数位 precision 或千分位分隔符 groupSeparator，或用 formatter 完全自定义显示。",
+        "需要在加载中通过 loading 降低数值不透明度并标记 aria-busy。",
+        "需要在 Vue 模板中展示关键指标数值，搭配标题、前缀与后缀。",
+        "需要 title/prefix/suffix 命名插槽或传入 VNode 图标节点。",
+        "需要 precision/groupSeparator/formatter 数值显示控制与 loading 视觉态。"
+      ],
+      "avoidWhen": [
+        "需要趋势图/迷你图表时不要使用：Statistic 仅文本数值，无图表能力。",
+        "需要加载骨架/占位图形时不要依赖 loading：源码仅加 wui-statistic--loading（数值 opacity 0.5）与 aria-busy=true，不渲染 spinner/骨架。",
+        "希望 formatter 仍自动应用 precision/groupSeparator 时不要使用：源码中 formatter 直接接收原始 value，跳过格式化管线。",
+        "需要 children 或自定义标题/前后缀插槽时 React 端不要使用：仅支持 title/prefix/suffix props（Vue 端支持 title/prefix/suffix 命名插槽）。",
+        "需要 NaN/Infinity 格式化保护时不要使用：非 number 直接 String(value)，数字精度与分隔处理未覆盖特殊值。",
+        "需要 loading 骨架/占位动画时不要使用：仅数值 opacity + aria-busy。",
+        "需要 formatter 同时应用 precision/groupSeparator 时不要使用：formatter 直接接收原始 value。",
+        "需要默认插槽/children 时不要使用：Vue Statistic 只有 title/prefix/suffix 命名插槽，默认插槽未渲染。",
+        "formatter 返回 VNode 时不要依赖正确渲染：模板 mustache 插值会字符串化，跨端复用应返回字符串。",
+        "需要图表趋势时不要使用：Statistic 仅文本数值。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.spin",
+      "name": "spin",
+      "registryName": "spin",
+      "title": "Spin",
+      "category": "反馈",
+      "description": "加载旋转器：独立或覆盖内容，支持 spinning / delay / size / tip，对标 antd Spin。",
+      "occasion": [
+        "局部加载",
+        "按钮内加载"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "整页加载（用 skeleton）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "按钮、卡片或局部区域正在异步加载，需要旋转指示器或带遮罩的加载态。",
+        "需要 delay 延迟显示以避免短时请求造成加载图标闪烁。",
+        "局部区域或按钮正在异步加载，需要旋转指示器或带遮罩的内容加载态。",
+        "需要 delay 延迟显示以避免短时请求闪烁，或用 #tip 插槽定制加载提示。"
+      ],
+      "avoidWhen": [
+        "需要全屏模态加载并锁定焦点/滚动时不要直接用 Spin（遮罩仅 absolute 覆盖容器，无焦点管理或滚动锁定）。",
+        "React 端 children 为 0 或空字符串等 falsy 值时不会进入包裹模式；需要包裹数值 0 时应先包一层元素。",
+        "需要全屏模态加载并锁定焦点/滚动时不要直接用 Spin（遮罩仅 absolute 覆盖，无焦点管理或滚动锁定）。",
+        "仅用 #tip 插槽而不传 tip prop 时，根节点仍保留 aria-label=\"加载中\"，会覆盖插槽文本成为可访问名称；需要精确名称时请同时传 tip 字符串。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.segmented",
+      "name": "segmented",
+      "registryName": "segmented",
+      "title": "Segmented",
+      "category": "导航",
+      "description": "分段控制器：滑动指示器，键盘导航，block/size/disabled，对标 antd Segmented。",
+      "occasion": [
+        "视图模式切换",
+        "少量互斥选项"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "内容区切换（用 tabs）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在 2–5 个互斥选项间切换（视图模式、时间范围、排序方式），特别是需要 radiogroup 语义与键盘导航。",
+        "需要滑动高亮指示器随选中项移动，支持 block 占满宽度与 small/large 尺寸。",
+        "需要受控 value 或 defaultValue 非受控，并在 onChange 中获取选中值。",
+        "需要在 Vue 模板中切换 2–5 个互斥选项（视图模式/时间范围）并保持 radiogroup 可访问语义。",
+        "需要 block 占满宽度、small/large 尺寸、禁用项与滑动指示器。",
+        "需要受控 modelValue 或非受控 defaultValue，并监听 update:modelValue/change。"
+      ],
+      "avoidWhen": [
+        "需要内容区大面积切换/带面板懒加载时不要使用：改用 Tabs；Segmented 只返回值。",
+        "options 传字符串数组时不要使用：源码按 option.value/option.label/option.disabled 访问对象字段，不做字符串归一化。",
+        "需要键盘导航在全局 disabled 时也完全无副作用时注意：handleKeyDown 未检查 disabled prop，仍会 preventDefault 并尝试聚焦；只是 pick 内部阻止回调。",
+        "需要受控模式下焦点与选中同步时注意：键盘处理会 pick(next) 后聚焦下一项，但受控 value 未更新时 tabindex/aria-checked 仍指向旧值。",
+        "需要确保指示器不依赖布局测量时的 SSR/jsdom 精确像素：thumb 依赖 offsetLeft/offsetWidth（非布局环境为 0）。",
+        "需要内容面板切换与懒加载时不要使用：改用 Tabs。",
+        "options 传字符串数组时不要使用：源码按 option.value/label/disabled 字段访问，不做归一化。",
+        "需要全局 disabled 时键盘完全不 preventDefault/不尝试聚焦时注意：handleKeyDown 未检查 disabled，只由 pick 空转阻止回调。",
+        "受控模式下不要依赖键盘操作后 DOM 立即切换选中；需父级更新 modelValue。",
+        "需要精确首屏指示器位置时注意 thumb 依赖 offsetLeft/offsetWidth（无布局环境为 0）。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.result",
+      "name": "result",
+      "registryName": "result",
+      "title": "Result",
+      "category": "反馈",
+      "description": "结果页：状态图标 + 标题 + 副标题 + 操作区，对标 antd Result。",
+      "occasion": [
+        "操作成功/失败页",
+        "流程结束页"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "局部空态"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "操作完成、失败或异常页（404/403/500）需要居中的状态图标、标题、说明与后续操作按钮。",
+        "需要通过 icon prop 替换默认 Unicode 字形（✓ / ✗ / ℹ / ⚠ / 数字）。",
+        "需要通过 #icon / #title / #sub-title / #extra 插槽定制富文本或交互内容。"
+      ],
+      "avoidWhen": [
+        "需要轻量行内提示或自动消失的反馈时改用 Alert / Toast，Result 占用整块居中版面且无自动关闭。",
+        "需要自定义各区域布局结构或语义标题级别（h1–h6）时，当前固定为 div，需外层补充语义。",
+        "需要轻量行内提示或自动消失的反馈时改用 Alert / Toast，Result 无自动关闭。",
+        "需要语义标题级别（h1–h6）时，当前标题固定为 div.wui-result__title，需外层补充文档结构。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.toast",
+      "name": "toast",
+      "registryName": "toast",
+      "title": "Toast",
+      "category": "反馈",
+      "description": "轻量吐司通知：固定定位 + 自动关闭 + 语义色左边线，支持 6 种位置与 3 种尺寸。",
+      "occasion": [
+        "操作结果反馈",
+        "轻量通知"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要用户决策的阻断信息"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在顶部/底部、居中或左右角落显示简短操作反馈（成功、错误、警告、信息）。",
+        "需要在父组件重渲染更换 onClose 引用时保持计时不被意外重置（内部用 onCloseRef 读取最新回调）。",
+        "需要透传 id / class / data-* 并在 duration 变化时重新计时。"
+      ],
+      "avoidWhen": [
+        "需要命令式调用（toast.success()）、自动堆叠队列或组件自行消失时不要使用：当前为纯声明式组件，onClose 仅通知父级，不会自行卸载。",
+        "需要标题+描述+手动关闭按钮的富通知时改用 Notification。",
+        "需要命令式调用、自动堆叠队列或组件自行消失时不要使用：当前为纯声明式组件，close 事件仅通知父级，不会自行卸载。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.transfer",
+      "name": "transfer",
+      "registryName": "transfer",
+      "title": "Transfer",
+      "category": "数据录入",
+      "description": "穿梭框：双列表 + 移动按钮 + 搜索，对标 antd Transfer 与 Element Plus el-transfer。",
+      "occasion": [
+        "双列表穿梭",
+        "批量分配"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "少量选项（用 checkbox 组）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在来源列表与目标列表之间批量分配条目（双列表穿梭）并回传新 targetKeys。",
+        "需要两侧独立搜索（按 title 小写包含过滤）、选中计数、全禁用/单项禁用控制。",
+        "需要受控 targetKeys 或非受控 defaultTargetKeys，并与 Vue 端共享 change 载荷结构。",
+        "需要在 Vue 模板中做双列表批量分配（WuiTransfer + v-model 或 target-keys）。",
+        "需要两侧独立搜索、选中计数、单条禁用与全局禁用。",
+        "需要与 React 一致的 change(nextTargetKeys, direction, movedKeys) 载荷并同步 update:targetKeys/update:modelValue。"
+      ],
+      "avoidWhen": [
+        "选项很少时不要使用：少量二选/多选改用 checkbox 组更轻量。",
+        "需要自定义行渲染、selectAll/跨页勾选或大规模虚拟滚动时不要使用：组件无 renderItem prop/slot、无全选按钮与虚拟化。",
+        "需要搜索时选中项自动清理或移动按钮只移动可见项时注意：选中状态跨搜索保留，移动时包含被搜索隐藏的已选项。",
+        "需要 titles 长度校验时不要依赖：titles[0]/titles[1] 缺项会渲染空/undefined；dataSource 重复 key 未做去重校验。",
+        "需要 onChange 在无移动时也触发时不要依赖：选中为空或 moved 为空时直接 return。",
+        "少量选项时不要使用：改用 checkbox 组。",
+        "需要自定义行渲染、selectAll、全选/反选或虚拟滚动时不要使用：模板固定渲染 checkbox + title，无 slot/renderItem。",
+        "需要搜索变化自动清理已选项或仅移动可见项时注意：选中集合跨搜索保留，移动包含隐藏已选项。",
+        "需要 titles 缺项兜底或 dataSource 重复 key 去重时不要依赖：均未校验。",
+        "同时传 targetKeys 与 modelValue 时注意：源码优先 targetKeys，modelValue 被忽略。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.tree",
+      "name": "tree",
+      "registryName": "tree",
+      "title": "Tree",
+      "category": "数据展示",
+      "description": "树形控件：层级展开 + 复选 + 选择，对标 antd Tree 与 Element Plus el-tree。",
+      "occasion": [
+        "层级数据浏览",
+        "目录结构"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "平铺列表"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示可展开的层级数据（treeData 数组，节点含 key / title / children / disabled）。",
+        "需要复选级联与半选态（checkable 时父节点复选框 indeterminate 与 aria-checked=\"mixed\"）。",
+        "需要 checkedKeys / selectedKeys / expandedKeys 受控，或用 default*Keys / defaultExpandAll 非受控。",
+        "需要键盘操作：↑↓ 移动、→ 展开/进入、← 收起/回父级、Home/End、Enter 选择、空格勾选/选择。",
+        "Vue 3 模板或 h() 中需要层级数据浏览、目录树、可展开树。",
+        "需要复选级联与半选（默认收起/展开、受控 checkedKeys/selectedKeys/expandedKeys 或 default*Keys）。",
+        "需要键盘操作（↑↓/→/←/Home/End/Enter/空格）与单一 Tab 停靠点。",
+        "需要 className/style 与 attrs 透传到根 div。"
+      ],
+      "avoidWhen": [
+        "需要自定义节点渲染（图标、render/插槽）时不要使用：节点只渲染 node.title 文本、可选 checkbox 与固定 ▶/▼ 字形，没有 renderNode/节点插槽。",
+        "需要在 React 中用键盘可靠地让子节点保持 roving tabindex=0 时不要直接依赖：子节点 focus 冒泡到祖先 treeitem 的 onFocus 会把 focusedKey 重写为父节点（实测子项 tabIndex 仍为 -1）。",
+        "需要 disabled 后代在父节点勾选时保持原状时不要依赖：handleCheck 对 [node.key, ...collectDescendantKeys(node)] 全部级联，未过滤后代 disabled，与源码注释不一致。",
+        "不要用 checkedKeys={null} / selectedKeys={null} / expandedKeys={null} 表示非受控：显示层用 ?? 回退到内部状态，但写入判断用 === undefined，会停在内部值且不再更新。",
+        "需要异步加载子节点（loadData）或拖拽时不要使用：未实现。",
+        "需要自定义节点插槽/图标时不要使用：tree-node 固定渲染 node.title、checkbox 与 ▶/▼ 文本，没有节点插槽。",
+        "不要把 tree-node.vue 当作受控独立组件使用：没有 nav 时点击/键盘不会改变任何状态（源码注释已声明）。",
+        "需要 disabled 后代在父节点勾选时保持原状时不要依赖：handleCheck 级联全部后代，未过滤 disabled。",
+        "不要用 checkedKeys/selectedKeys/expandedKeys 传 null 表示非受控：显示用 ?? 回退内部值但写入判断 === undefined，会卡在内部值。",
+        "需要 v-model 语法糖用于树键时不要使用：组件没有 modelValue/update:* emits，只有受控数组 props。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.input",
+      "name": "input",
+      "registryName": "input",
+      "title": "Input",
+      "category": "数据录入",
+      "description": "单行输入：前缀/后缀、清空、密码切换与禁用态，对标 antd Input 与 Element Plus el-input。",
+      "occasion": [
+        "带标签与错误提示的输入",
+        "前后缀输入",
+        "密码输入",
+        "可清除输入"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "多行文本（用 textarea）",
+        "数值步进（用 input-number）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要单行文本、密码或带前后缀的输入框，并希望 label、hint、error 自动完成 aria 关联。",
+        "需要清空按钮（clearable）或密码明文切换（type=\"password\"）。",
+        "需要把原生 input 属性、aria-* 属性或 ref 直接透传到内部 <input>。",
+        "需要在 Vue 3 中使用 v-model（modelValue）或 defaultValue 进行单行文本/密码输入。",
+        "需要 label、hint、error 自动 aria 关联，以及清除按钮或密码明文切换。",
+        "需要把 class、style、原生 input 属性或事件监听器直接透传到内部 <input>。"
+      ],
+      "avoidWhen": [
+        "需要多行文本输入时用 Textarea。",
+        "需要数值步进、范围夹取或精度控制时用 InputNumber。",
+        "需要外部接管 Enter/Escape 等键盘事件时不要依赖 onKeyDown 透传：当前实现会用内部 onKeyDown 覆盖 rest.onKeyDown。",
+        "需要组件同时抛出 focus / blur 自定义 emit 时不要假设存在：当前 defineEmits 只有 update:modelValue 与 change（外部 @focus/@blur 经 $attrs 落到原生 input）。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.form",
+      "name": "form",
+      "registryName": "form",
+      "title": "Form",
+      "category": "数据录入",
+      "description": "表单布局与校验：vertical / horizontal / inline 三种布局、必填标记与错误提示，对标 antd Form。",
+      "occasion": [
+        "多字段录入",
+        "校验与提交"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "单字段即时设置"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要多字段表单布局（layout=\"vertical|horizontal|inline\"）与统一提交按钮（固定文案「提交」）。",
+        "需要在提交时用 onValidate(values) 校验：true/truthy 通过、false 不通过、{ field: message } 按字段显示错误。",
+        "需要用 FormItem 的 label/name/required/error 自动关联控件 id、aria-required、aria-invalid、aria-describedby 与 role=alert 错误提示。",
+        "控件是单个 React 元素时可让 FormItem 克隆注入属性；需要完全控制控件属性时使用函数子节点。",
+        "Vue 3 中需要多字段表单布局（layout vertical/horizontal/inline）与统一提交按钮（固定「提交」）。",
+        "需要使用 validate(values) 校验：true/truthy 通过、false 不通过、对象按字段报错；监听 @submit/@change/@invalid。",
+        "需要在默认插槽中读取 values/errors/touched/submitted 与 handleChange/handleBlur。",
+        "需要 FormItem 的 label/name/required/error 与作用域插槽自动生成 id/aria 关联。"
+      ],
+      "avoidWhen": [
+        "需要自定义提交按钮文案、隐藏提交按钮或放置额外操作按钮时不要依赖 props：固定渲染「提交」按钮，无 submitText / actions / footer props。",
+        "需要 FormItem 克隆元素时回填 value/checked 受控值时不要依赖：cloneElement 只注入 id/required/aria-*/onChange/onBlur，不注入 value 或 checked。",
+        "需要表单初始值（initialValues）、重置（resetFields）或字段级异步校验时不要使用：未实现。",
+        "不要用 error prop 与上下文错误同时存在时指望 prop 优先：fieldError = ctx.errors[name] ?? error ?? null，上下文错误非空时覆盖 error prop。",
+        "不要假设 Form 提供 onInvalid：React 版校验失败只不调用 onSubmit，不触发其他事件。",
+        "需要自定义提交按钮文案或隐藏提交按钮时不要使用：固定渲染 button.wui-form__submit「提交」。",
+        "需要 FormItem 像 React 一样自动为插槽控件绑定 onChange/onBlur 时不要使用：Vue 版只注入 aria/id 属性，必须由调用方绑定 slotProps.onChange/onBlur。",
+        "不要在 FormItem 中同时绑定 slotProps['aria-describedby'] 并期望单一 id：cloneVNode 会再次拼接同一 errorId，测试实测得到 \"id id\" 重复字符串。",
+        "需要初始值/重置/字段级异步校验/嵌套表单时未实现。",
+        "需要 onValidate prop 时改用 validate；Vue 没有 onValidate 命名。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.table",
+      "name": "table",
+      "registryName": "table",
+      "title": "Table",
+      "category": "数据展示",
+      "description": "数据表格：排序、分页与多选，对标 antd Table 与 Element Plus el-table。",
+      "occasion": [
+        "结构化数据浏览",
+        "多列对比"
+      ],
+      "tone": [
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "窄屏单列",
+        "少量字段（用 descriptions）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要结构化多列数据浏览，并按列配置 sortable / filters / onFilter / width / align / render。",
+        "需要客户端排序（字符串/数值比较，null/undefined 排最后）、按列多值 AND/OR 筛选与分页。",
+        "需要当前页多选与表头全选/半选，并通过 onSelectionChange(nextKeys, selectedRows) 回传。",
+        "Vue 3 中需要多列数据展示与客户端排序、列筛选、分页与多选。",
+        "需要监听 sort/filter/selection-change/page-change 事件并接收与 React 对齐的载荷。",
+        "需要数据源替换时自动回到第 1 页并清空选中（Vue 版特有行为）。"
+      ],
+      "avoidWhen": [
+        "需要受控排序、受控页码、受控选中或服务端分页时不要使用：没有 sortKey/current/selectedKeys 等受控 props。",
+        "需要 rowKey 缺失去重校验或重复 key 稳定时不要依赖：getRowKey 仅对 null/undefined 回退 row-<index>，重复 key 未处理。",
+        "不要传 pageSize=0 或负数：与 Pagination 不同，Table 未夹取 pageSize，slice(start, start+pageSize) 会得到空页且 totalPages 异常。",
+        "需要在 data 变化时自动清空选中或重置页码时不要依赖 React 版：React 仅在 currentPage > totalPages 时夹取页码，不监听 data 变化；Vue 版会重置（两端不一致）。",
+        "需要空状态自定义节点、loading、虚拟滚动或行展开时不要使用：仅 emptyText 文本。",
+        "需要 col.render 返回 VNode 时不要使用：模板用 {{ col.render ? ... : ... }} 插值，非字符串会显示为对象字符串；render 应返回纯文本。",
+        "需要受控排序/筛选/页码/选中时不要使用：全部内部状态，无对应 props。",
+        "不要传 pageSize<=0：未夹取，slice 结果异常。",
+        "需要 loading、空状态自定义 slot、虚拟滚动或行展开时未实现。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.carousel",
+      "name": "carousel",
+      "registryName": "carousel",
+      "title": "Carousel",
+      "category": "导航",
+      "description": "轮播：受控/非受控当前项、自动播放、循环与指示器，对标 antd Carousel。",
+      "occasion": [
+        "轮播展示",
+        "首屏推荐"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "关键信息（可能被忽略）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要少量推荐/展示内容的轮播，支持箭头、指示器与键盘切换。",
+        "需要受控 current + onChange 或非受控 defaultCurrent；需要 loop 控制边界。",
+        "需要自动播放并悬停暂停（autoplay / interval）。",
+        "Vue 3 中需要展示型轮播、自动播放、受控/非受控当前索引。",
+        "需要默认作用域插槽自定义幻灯片渲染，或 slides 为字符串/带 label 对象时使用内置回退文本。",
+        "需要监听 update:modelValue 与 change 事件（v-model 或显式监听）。"
+      ],
+      "avoidWhen": [
+        "需要竖向滚动轮播或自定义幻灯片动画时不要使用：仅水平 x 位移 + fade，无 orientation/effect props。",
+        "需要在点击后同步拿到新幻灯片 DOM 时不要依赖：React 使用 AnimatePresence mode=\"wait\"，旧项退场完成后新项才进入，旧幻灯片可能在过渡期间保留。",
+        "不要假设 onChange 只在索引变化时触发：goTo 即使 next === current 也会调用 onChange(next)。",
+        "关键信息不要放在轮播中（可被忽略/自动播放错过）。",
+        "需要同步拿到点击后新幻灯片 DOM 时不要依赖：Transition mode=\"out-in\" 会等待旧项离开再插入新项。",
+        "需要竖向滑动或自定义过渡效果时不要使用：仅有水平 fade/translate CSS 类。",
+        "不要假设 slides 为空会渲染空容器：v-if=\"count\" 使根节点不渲染。",
+        "不要期望 icon/自定义箭头内容 props：箭头字形固定 ‹ ›。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.collapse",
+      "name": "collapse",
+      "registryName": "collapse",
+      "title": "Collapse",
+      "category": "导航",
+      "description": "折叠面板：手风琴与多开两种模式，对标 antd Collapse 与 Element Plus el-collapse。",
+      "occasion": [
+        "折叠内容",
+        "FAQ"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "主流程内容"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要折叠/展开内容块（FAQ、设置分组），支持单开（accordion）或多开。",
+        "需要 activeKey + onChange 受控或 defaultActiveKey 非受控；键可为字符串或数字（按 String 比较）。",
+        "需要标题按钮 aria-expanded/aria-controls 与内容 role=region/aria-labelledby。",
+        "Vue 3 中需要 FAQ/设置分组等折叠面板，支持单开或多开。",
+        "需要用 title/default 作用域插槽自定义标题或内容（{item,index} 可用）。",
+        "需要 v-model:modelValue 或 defaultValue 非受控，并监听 change。"
+      ],
+      "avoidWhen": [
+        "需要自定义面板标题渲染函数或插槽（React）时不要使用：标题固定渲染 item.title，内容固定 item.content。",
+        "需要在点击后立即从 DOM 移除内容时不要依赖 React 版：AnimatePresence 会在 exit 动画期间保留内容节点。",
+        "不要在 item.disabled 为 true 时期望程序化调用 toggle 生效：按钮 disabled 阻止点击，但 toggle 内部没有 disabled 守卫。",
+        "需要嵌套 Collapse 或可拖拽排序时未实现。",
+        "需要点击后内容立即从 DOM 移除时不要依赖：Transition 离开阶段可能短暂保留节点。",
+        "不要假设 item.disabled 会在程序化调用 toggle 时被守卫：按钮 disabled 阻止用户点击，但 toggle 内部无 disabled 检查。",
+        "需要手风琴模式自动清理受控 modelValue 中的多个键时不要依赖：组件不修正外部传入数组，只按 String 比较显示。",
+        "需要嵌套折叠或拖拽排序时未实现。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.drawer",
+      "name": "drawer",
+      "registryName": "drawer",
+      "title": "Drawer",
+      "category": "反馈",
+      "description": "抽屉：右/左/下三个方向滑出，含遮罩、Escape 关闭与焦点管理，对标 antd Drawer。",
+      "occasion": [
+        "侧边详情",
+        "长表单",
+        "移动端导航"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "短确认（用 modal）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要侧边详情、长表单或移动端导航抽屉，支持 placement right/left/top/bottom。",
+        "需要 open + onClose 受控，在 onClose 中自行更新 open；需要遮罩点击、Escape 与焦点陷阱。",
+        "需要 width/height 数值(px)或字符串 CSS 值定制面板尺寸，以及 title/footer/closable/maskClosable/keyboard 控制。",
+        "Vue 3 中需要侧边详情/长表单/移动端导航抽屉，支持 right/left/top/bottom。",
+        "需要 v-model:open 或 open + @update:open/@close 控制展开；footer 可用 prop 或具名插槽。",
+        "需要 width/height 数值或字符串写入 CSS 变量，以及 keyboard/maskClosable/closable 控制。"
+      ],
+      "avoidWhen": [
+        "需要非受控 open/defaultOpen 时不要使用：源码只识别受控 open，组件不内部关闭。",
+        "需要 Portal 挂载到 body 或避免父级 overflow/transform 影响时不要使用：组件直接以 Fragment 渲染在当前位置。",
+        "需要在真实浏览器里完全依赖遮罩颜色令牌时注意：drawer.css 遮罩背景写死 rgba(28, 28, 28, 0.4)，不是 --winery-* 令牌。",
+        "不要通过 ...rest 传 style 期望覆盖面板尺寸变量：style 已被解构并与 width/height 合并，rest 中的其他属性可覆盖 role/aria-*/tabIndex。",
+        "不要假设传入 onClose 后组件会内部关闭：必须由调用方更新 open；AnimatePresence 在 open 变 false 时可能保留退场节点直到动画结束。",
+        "需要非受控 open/defaultOpen 时不要使用：props.open 为 Boolean 默认 false，组件不内部修改打开状态（只 emit）。",
+        "需要 Portal 到 body 或完全隔离父级层叠上下文时不要使用：组件以片段直接渲染在当前位置。",
+        "不要期望传入 onClose prop 生效：Vue 端通过 emits close/update:open；onClose 只会作为 attr 落到面板节点。",
+        "不要假设 footer prop 支持任意 VNode 渲染：类型声明 [String,Object,Array]，复杂 footer 请用 #footer 插槽。",
+        "drawer.css 遮罩背景 rgba(28, 28, 28, 0.4) 为硬编码，不是令牌。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.dropdown",
+      "name": "dropdown",
+      "registryName": "dropdown",
+      "title": "Dropdown",
+      "category": "导航",
+      "description": "下拉菜单：触发按钮 + 选项列表，支持键盘导航与外部点击关闭，对标 antd Dropdown。",
+      "occasion": [
+        "操作菜单",
+        "更多操作"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主导航"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要从少量互斥选项中单选（如下拉筛选、视图切换）。",
+        "需要完整的键盘操作（↑↓/Home/End 跳过禁用项、Enter/Space 选中、Escape/Tab 关闭）。",
+        "需要从扁平选项中单选并用 v-model 绑定 string | number。",
+        "需要键盘 ↑↓/Home/End 跳过禁用项、Enter/Space 选中、Escape/Tab/外部点击关闭。"
+      ],
+      "avoidWhen": [
+        "需要多选、搜索过滤、分组或远程分页加载时不要用，当前 options 仅支持扁平单选。",
+        "需要外部受控菜单开合（open + onOpenChange）或右键/悬停上下文菜单触发时不要用。",
+        "需要多选、搜索、分组或受控菜单开合（v-model:open）时不要用。",
+        "需要对禁用触发器做程序化 click 也绝对拦截的逻辑时不要只依赖 toggle()（其内部未检查 disabled）。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.pagination",
+      "name": "pagination",
+      "registryName": "pagination",
+      "title": "Pagination",
+      "category": "导航",
+      "description": "分页：上一页/下一页、页码与省略号，对标 antd Pagination 与 Element Plus el-pagination。",
+      "occasion": [
+        "分页浏览",
+        "长列表"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "无限滚动"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要长列表分页导航（上一页/下一页、页码、省略号）。",
+        "需要 current + onChange 受控或 defaultCurrent 非受控，pageSize + defaultPageSize 受控/非受控。",
+        "需要每页条数选择（showSizeChanger）与总数展示（showTotal）或居中对齐（centered）。",
+        "Vue 3 中需要长列表分页导航（页码/省略号/上一页/下一页）。",
+        "需要受控 modelValue/pageSize（v-model:model-value、v-model:page-size）或非受控 defaultValue/defaultPageSize。",
+        "需要每页条数选择（showSizeChanger）、总数（showTotal）、居中（centered）与 size 修饰。"
+      ],
+      "avoidWhen": [
+        "需要每页条数选择但 options 不受控时注意：select 为受控 value={pageSize}，只显示 pageSizeOptions 中值；传入不匹配的 pageSize 会显示空选。",
+        "不要在受控 current 下期望点击后自身高亮变化：受控时不写内部状态，必须由父级更新 current。",
+        "不要依赖禁用状态阻止程序化调用 goTo/changePageSize：函数本身无 disabled 守卫，只是按钮/选择器 disabled。",
+        "需要跳页输入框、迷你模式或前后翻页文案定制时未实现。",
+        "需要跳页输入、简约模式或自定义前后按钮内容时未实现。",
+        "不要在受控 modelValue 下期望点击后自身高亮变化：受控时不写 inner，必须由父级更新。",
+        "不要在受控 pageSize 下漏更新，否则 select 值会回弹且页码夹取基于旧值。",
+        "不要依赖 disabled 阻止程序化 goTo/changePageSize：函数内无 disabled 守卫，仅按钮/select disabled。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.input-number",
+      "name": "input-number",
+      "registryName": "input-number",
+      "title": "InputNumber",
+      "category": "数据录入",
+      "description": "数字输入：步进、上下限、精度与键盘上下键，对标 antd InputNumber。",
+      "occasion": [
+        "数值录入",
+        "带步进的数字"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "范围选择（用 slider）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要数量、金额等数值录入，并提供加减步进按钮与上下方向键调整。",
+        "需要 min/max 边界、precision 小数位舍入，且希望非法输入不触发 onChange。",
+        "需要在 Vue 中使用 v-model（modelValue）录入数值，并通过 @change 仅在提交（步进/失焦/回车）时响应。",
+        "需要 min/max、step、precision、readOnly 或 ↑/↓ 键盘步进。"
+      ],
+      "avoidWhen": [
+        "需要默认导入（import InputNumber from ...）时不可行：组件只有命名导出。",
+        "需要原生 input[type=number] 的浏览器步进器或表单 number 校验语义时不要使用（内部固定 type=\"text\" inputMode=\"numeric\"）。",
+        "需要滑块或区间双值输入时不要使用。",
+        "需要原生 input[type=number] 时不要使用（内部固定 type=\"text\" inputmode=\"numeric\"）。",
+        "需要在受控手动键入非法值或父级拒绝更新时自动回滚显示文本时不要假设支持：内部 text ref 会保留键入文本，直到 modelValue 实际变化。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.avatar",
+      "name": "avatar",
+      "registryName": "avatar",
+      "title": "Avatar",
+      "category": "数据展示",
+      "description": "头像：图片、文字回退、尺寸与形状，对标 antd Avatar 与 Element Plus el-avatar。",
+      "occasion": [
+        "用户标识",
+        "头像"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "代替姓名文本"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示用户头像图片（src），或在没有 src 时展示姓名首字母/图标（children）。",
+        "需要 small / medium / large 预设尺寸，或直接传数值 size 指定像素宽高与字号。",
+        "需要 circle / square 两种外形容器。",
+        "需要在 Vue 中展示头像图片或默认插槽（首字母/图标）。",
+        "需要 small/medium/large 预设类或 :size=\"48\" 数值像素尺寸。"
+      ],
+      "avoidWhen": [
+        "需要默认导入时不要使用：avatar.jsx 只有命名导出。",
+        "需要图片加载失败（404/网络错误）自动回退到首字母或占位图时不要使用：组件没有 onError 状态处理。",
+        "需要头像组堆叠（AvatarGroup）、状态角标或点击交互组件时不要使用；需外层自行组合。",
+        "需要图片加载失败自动回退到插槽内容时不要使用；组件未绑定 img error 处理。",
+        "需要头像组、在线状态点或内置点击交互时不要使用。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.breadcrumb",
+      "name": "breadcrumb",
+      "registryName": "breadcrumb",
+      "title": "Breadcrumb",
+      "category": "导航",
+      "description": "面包屑：层级路径，最后一项为当前页并带 aria-current，对标 antd Breadcrumb。",
+      "occasion": [
+        "层级路径",
+        "位置提示"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主导航"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要层级路径导航，最后一项通常用无 href 的 BreadcrumbItem 渲染为 aria-current=\"page\"。",
+        "需要统一分隔符（separator）或使用 slash / arrow 命名变体（CSS 伪元素绘制字形）。",
+        "需要把 id/data-*/style 等透传到 nav 或 li。",
+        "Vue 3 中需要层级路径导航，配合 breadcrumb-item.vue 渲染链接项与当前页项。",
+        "需要根 separator 统一分隔符或 slash/arrow 命名变体，条目可单独覆盖或置空。",
+        "需要通过 $attrs/className 洞传 data-*、id、class 到 nav 或 li。"
+      ],
+      "avoidWhen": [
+        "需要默认导入时不要使用：breadcrumb.jsx 只有 Breadcrumb 与 BreadcrumbItem 命名导出。",
+        "需要自动路由匹配、折叠/省略中间层级或 i18n 链接集成时不要使用：组件纯展示，无路由逻辑。",
+        "不要依赖 DOM 中末项没有分隔符节点：每个条目都会渲染 .wui-breadcrumb__separator，末项仅由 CSS :last-child 隐藏；自定义样式/无障碍读取时需注意。",
+        "需要条目自定义图标或下拉菜单时未实现。",
+        "需要从一个文件同时导入 Breadcrumb 与 Item 时不要使用：Vue 端 Items 在独立文件 breadcrumb-item.vue，breadcrumb.vue 仅默认导出根组件。",
+        "不要期望末项不输出分隔符 DOM：每个条目只要 glyph 非空就渲染 separator（含末项），仅 CSS :last-child 隐藏。",
+        "不要给无 href 的非末项期望不带 aria-current：任何无 href 条目都带 aria-current=\"page\"。",
+        "需要自动路由匹配或折叠中间项时未实现。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.card",
+      "name": "card",
+      "registryName": "card",
+      "title": "Card",
+      "category": "数据展示",
+      "description": "卡片：标题、内容区与元信息区，可选描边与悬浮态，对标 antd Card。",
+      "occasion": [
+        "内容卡片",
+        "图文条目"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "承载表单"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要将标题、描述与正文组织在 --winery-surface 背景与 --winery-radius-card 圆角容器中。",
+        "需要 bordered 控制 1px 边框，或 hoverable 提供悬停阴影与 translateY(-2px) 反馈。",
+        "需要在卡片底部展示 meta 信息（可组合命名导出的 CardMeta）。",
+        "需要在 Vue 中渲染带标题/描述头部的卡片容器。",
+        "需要通过 #meta 插槽在卡片底部（.wui-card__body 之外）渲染元信息区域。",
+        "需要 bordered / hoverable 视觉开关与根节点 attrs 透传。"
+      ],
+      "avoidWhen": [
+        "需要默认导入 Card 时不要使用；本文件只有 Card 与 CardMeta 两个命名导出。",
+        "需要毛玻璃 backdrop-filter 卡片时不要使用；本组件为不透明 --winery-surface 普通面板。",
+        "需要卡片整体可键盘聚焦/激活时不要仅开 hoverable；hoverable 只是视觉样式，不附带 tabIndex、role 或键盘事件。",
+        "需要在 title / description 中传入富文本 VNode 时不要使用；二者仅声明为 String（React 版支持 ReactNode）。",
+        "需要导入独立的 CardMeta 子组件时不要使用；Vue 版仅默认导出 Card SFC，meta 通过 #meta 插槽提供。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.menu",
+      "name": "menu",
+      "registryName": "menu",
+      "title": "Menu",
+      "category": "导航",
+      "description": "菜单：纵向菜单项、选中与禁用态，对标 antd Menu 与 Element Plus el-menu。",
+      "occasion": [
+        "侧边导航",
+        "操作菜单"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "少量平铺链接"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要垂直侧边导航或水平操作菜单，包含选中态（aria-current=\"true\"）与禁用项。",
+        "需要可展开子菜单（MenuSubmenu），open 受控 + onOpenChange 或 defaultOpen 非受控。",
+        "需要键盘导航：同级 ↑↓/Home/End 跳过禁用项，Enter/Space 激活，ArrowRight 进入子菜单，ArrowLeft/Escape 退出子菜单并还原焦点。",
+        "Vue 3 中需要垂直侧边导航或水平操作菜单（mode=\"vertical|horizontal\"）。",
+        "需要菜单项选中/禁用、图标、点击事件与键盘 roving（↑↓/Home/End/Enter/空格）。",
+        "需要用同一个 menu-item.vue 的 submenu prop 渲染可展开子菜单，支持 open 受控 + update:open/openChange。",
+        "需要在 Vue 中复用同构的键盘层级控制器 createMenuLevel（高级/内部用途）。"
+      ],
+      "avoidWhen": [
+        "需要默认导入时不要使用：menu.jsx 只有 Menu / MenuItem / MenuSubmenu 命名导出。",
+        "需要点击菜单外部关闭子菜单或悬停展开时不要使用：子菜单仅点击/键盘切换，无 outside-click 或 hover 逻辑。",
+        "不要依赖子菜单收起后其子项从 DOM 移除：ul.wui-menu__submenu-list 始终渲染，由 CSS display:none 隐藏（无 CSS 时子项可见/仍可聚焦）。",
+        "不要期望子菜单触发器有 aria-controls / aria-labelledby 关联或 roving 激活项在父级受控变化后保持服务端同步：源码未提供。",
+        "需要多级任意嵌套超过一层、菜单分组标题或危险操作样式时未实现。",
+        "需要为子菜单单独引入 MenuSubmenu 组件时不要使用：Vue 端没有独立 submenu 文件或导出，只有 menu-item.vue 的 submenu prop。",
+        "不要在子菜单分支依赖 icon 或 selected props：submenu 模板分支只渲染 label 与列表，忽略 icon/selected。",
+        "不要依赖运行时动态把 submenu 从 false 改为 true 仍提供子级上下文：provide(\"wui-menu-level\", childLevel) 只在 setup 时按初始 props.submenu 执行。",
+        "不要假设关闭的子菜单列表从 DOM 移除：ul.wui-menu__submenu-list 始终渲染，仅 CSS display:none 隐藏；无 outside-click/hover 关闭。",
+        "需要多级任意嵌套、菜单分组或路由集成时未实现。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.notification",
+      "name": "notification",
+      "registryName": "notification",
+      "title": "Notification",
+      "category": "反馈",
+      "description": "通知：带标题与内容的浮层提示，可自动关闭，对标 antd Notification。",
+      "occasion": [
+        "后台任务通知",
+        "系统消息"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "即时操作反馈"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "系统级或异步任务通知需要标题、描述、附加内容及显式关闭按钮。",
+        "需要组件内部管理可见性：点击关闭或 duration 到期后自动隐藏并触发一次 onClose。",
+        "需要组件内部管理可见性：点击关闭或 duration 到期后自动隐藏并 emit 一次 close。"
+      ],
+      "avoidWhen": [
+        "使用默认导入（import Notification from ...）会报错：react/notification.jsx 仅提供命名导出，没有 default 导出。",
+        "需要命令式 API（notification.open()）、多条通知堆叠队列或左下角/顶部居中位置时不要使用，当前固定右上角且无队列管理。",
+        "title / description 需要富文本或交互节点时不能传 Object/插槽（props 仅声明 String，且只有默认插槽），需在外部自行组合。",
+        "需要命令式 API、多条通知堆叠队列或右上角以外的位置时不要使用，当前固定右上角且无队列管理。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.popover",
+      "name": "popover",
+      "registryName": "popover",
+      "title": "Popover",
+      "category": "反馈",
+      "description": "气泡卡片：点击触发的浮层内容，对标 antd Popover 与 Element Plus el-popover。",
+      "occasion": [
+        "轻量浮层内容",
+        "操作菜单容器"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "复杂表单"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要点击或悬停触发一段补充说明、详情卡片或轻量操作面板。",
+        "需要受控（open + onOpenChange）或非受控（defaultOpen）的气泡开合。",
+        "需要点击或悬停展开补充说明、富文本或轻量交互内容（#content 插槽）。",
+        "需要 v-model:open 受控开合或 openChange 事件通知。"
+      ],
+      "avoidWhen": [
+        "需要模态焦点陷阱、遮罩或焦点自动移入浮层时改用 Modal/Drawer。",
+        "只需要纯文本 hover 提示且不需要点击/受控开合时可用更轻量的 Tooltip。",
+        "需要模态焦点陷阱、遮罩或打开后自动聚焦浮层时改用 Modal/Drawer。",
+        "只需要纯 CSS hover 文本提示时可用更轻量的 Tooltip。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.rate",
+      "name": "rate",
+      "registryName": "rate",
+      "title": "Rate",
+      "category": "数据录入",
+      "description": "评分：星级选择、半星与禁用态，对标 antd Rate 与 Element Plus el-rate。",
+      "occasion": [
+        "评分",
+        "星级反馈"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "精确分值展示"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要 1–N 星（可含 0.5 半星）的满意度/等级评分录入。",
+        "需要键盘方向键/Home/End 调整评分且保持单一 Tab 停靠点（roving tabindex）。",
+        "需要 1–N 星（可含 0.5 半星）的评分录入并用 v-model 绑定。",
+        "需要区分「每次值同步」（update:modelValue）与「值实际变化后的提交」（change）。"
+      ],
+      "avoidWhen": [
+        "需要点击已选星再次清零时不要用：当前实现再次点击同一星仍提交该星分值，不会切换为 0。",
+        "需要自定义图标（非 ★）或非按钮展示型评分时，当前结构固定渲染 button + ★。",
+        "需要点击当前星再次清零时不要用：再次点击同一星仍提交该星分值，不归零。",
+        "需要自定义图标插槽时不要用：星形固定为文本 ★。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.slider",
+      "name": "slider",
+      "registryName": "slider",
+      "title": "Slider",
+      "category": "数据录入",
+      "description": "滑块：拖拽与键盘调节，支持最小/最大/步长，对标 antd Slider 与 Element Plus el-slider。",
+      "occasion": [
+        "范围/连续值选择"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "精确数值录入"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在连续或离散步长范围内选择单个数值（如音量、透明度、阈值）。",
+        "需要同时支持指针拖拽与键盘精细调节（方向键 ±step、PageUp/PageDown ±10×step、Home/End 到边界）。",
+        "需要 v-model 双向绑定，同时监听 update:modelValue 与 change。"
+      ],
+      "avoidWhen": [
+        "需要双滑块区间选择（range）或多滑块时不要用；当前仅支持单 thumb。",
+        "需要输入精确数字并直接编辑时，应组合 InputNumber 而非期待 Slider 可键入文本。",
+        "需要触摸指针（touch/pointer events）优化时需注意：当前拖拽仅监听 mouse 事件。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.steps",
+      "name": "steps",
+      "registryName": "steps",
+      "title": "Steps",
+      "category": "导航",
+      "description": "步骤条：步骤状态、描述与横向/纵向方向，对标 antd Steps 与 Element Plus el-steps。",
+      "occasion": [
+        "流程步骤",
+        "向导"
+      ],
+      "tone": [
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "并行任务"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示多步骤流程的当前进度（如注册、向导、订单阶段）。",
+        "需要按 current 自动推导已完成/进行中/等待状态，或通过 Step 的 status 显式覆盖为 error 等。",
+        "需要把 data-*、id、onClick 等原生属性透传到 Steps 或 Step 根节点。",
+        "需要在 Vue 模板中展示水平/垂直步骤条并随 current prop 响应式更新状态。",
+        "需要 Step 自动推导已完成/进行中/等待状态，或通过 status 显式覆盖为 error 等。",
+        "需要通过 className prop 或 attrs（class/style/id/data-*/原生监听）扩展 Steps/Step 根节点。"
+      ],
+      "avoidWhen": [
+        "需要默认导入 Steps/Step 时不要使用：steps.jsx 无 export default。",
+        "需要点击步骤跳转或可点击步骤头时不要依赖本组件：没有 onClick 步骤切换或键盘交互实现。",
+        "需要动态在 Step 中显示复杂标题/描述节点时要注意：title/description 只是按真值渲染进 div，React 支持 ReactNode，但空字符串/false 时不渲染节点。",
+        "React 端不要传 status=\"\" 期望回退到自动推导：status 用 ?? 合并，空字符串会生成无样式类 wui-step-- 并让 indicator 为空；Vue 端对空字符串则回退自动推导。",
+        "需要默认组件名为 WuiSteps 之类包导出时不要依赖：仓库是源码分发，必须按相对路径导入 steps.vue / step.vue。",
+        "需要点击步骤切换、禁用步骤或键盘导航时不要使用：组件没有这些交互能力。",
+        "React 端 status=\"\" 会覆盖成空类名，Vue 端 resolved() 用 `if (props.status) return props.status`，空字符串会回退自动推导；跨端迁移时不要假设空字符串行为一致。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.tag",
+      "name": "tag",
+      "registryName": "tag",
+      "title": "Tag",
+      "category": "数据展示",
+      "description": "标签：预设状态色、尺寸与可关闭，对标 antd Tag 与 Element Plus el-tag。",
+      "occasion": [
+        "分类标签",
+        "可移除标记"
+      ],
+      "tone": [
+        "轻量"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "长文本",
+        "主操作"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示带语义底色的分类标签（default / accent / success / warning / danger）。",
+        "需要可聚焦的关闭按钮（closable），并在 onClose 中自行更新列表状态移除标签。",
+        "需要把 id、data-*、title 或原生事件透传到根 span 上。",
+        "需要带语义底色的分类标签（default / accent / success / warning / danger）与 small/medium/large 尺寸。",
+        "需要 closable 关闭按钮，并监听 @close 获取原生 MouseEvent 后由父级移除标签。"
+      ],
+      "avoidWhen": [
+        "需要默认导入（import Tag from ...）时不要使用：tag.jsx 只有命名导出。",
+        "需要组件点击关闭后自动从 DOM 消失时不要假设自动移除；必须父级受控移除。",
+        "需要禁用关闭按钮时不要用 disabled prop：它会落到根 span 上，内部 button 仍可点击。",
+        "仅需静态状态徽标且不需要颜色填充/关闭按钮时可用 Badge。",
+        "需要 v-model 或点击关闭自动消失时不要使用；组件不持有可见性状态。",
+        "需要禁用关闭按钮时不要用 disabled 属性：它会落到根 span，内部 button 仍可点击。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.timeline",
+      "name": "timeline",
+      "registryName": "timeline",
+      "title": "Timeline",
+      "category": "数据展示",
+      "description": "时间线：按时间排列的节点列表，对标 antd Timeline 与 Element Plus el-timeline。",
+      "occasion": [
+        "事件序列",
+        "进度记录"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "并行任务看板"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要按时间顺序展示事件列表（发布记录、活动轨迹、审批流程）。",
+        "需要 dot 颜色变体 blue / green / red / gray，或自定义 label 文本。",
+        "需要将 data-*、id、onClick 等原生属性透传到 Timeline 或 TimelineItem 根节点。",
+        "需要在 Vue 中按时间顺序展示事件轨迹、审批记录或版本历史。",
+        "需要圆点颜色变体 blue/green/red/gray、可选 label 字符串与任意默认插槽正文。",
+        "需要把 class/style/id/data-* 透传到 Timeline/TimelineItem 根节点。"
+      ],
+      "avoidWhen": [
+        "需要默认导入 Timeline/TimelineItem 时不要使用：timeline.jsx 只有命名导出。",
+        "需要横向时间线、时间戳字段、图标节点、连接线样式或可折叠项时不要使用：组件只有垂直布局和 color/label。",
+        "不要传入 CSS 未定义的颜色名并期望回退：wui-timeline__item--<color> 无匹配样式时圆点保留基础 --winery-accent 背景。",
+        "需要默认导入同时拿到 TimelineItem 时不要使用：Vue 端 Timeline 与 TimelineItem 是两个独立 SFC。",
+        "需要非字符串 label（节点/图标）时不要使用：Vue label prop 类型为 String（React 支持 ReactNode）。",
+        "需要横向时间线、图标圆点、连接线自定义或折叠交互时不要使用：只有垂直布局与 color/label。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.upload",
+      "name": "upload",
+      "registryName": "upload",
+      "title": "Upload",
+      "category": "数据录入",
+      "description": "上传：点击选择与拖拽上传、文件列表与移除，对标 antd Upload 与 Element Plus el-upload。",
+      "occasion": [
+        "文件上传",
+        "拖拽上传"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "图片编辑"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在表单或页面中接收本地文件（点击选择或拖拽）并展示已选文件列表。",
+        "需要按扩展名（.png）、MIME 通配（image/*）或精确 MIME 类型过滤文件。",
+        "需要在 onUpload / onRemove 中由父级接管后续上传逻辑，或需要自定义拖拽区内容。",
+        "需要在 Vue 表单中接收文件选择或拖拽，并通过 @upload/@remove 接管后续上传。",
+        "需要按扩展名、image/* 通配或精确 MIME 过滤文件，并展示已选文件与大小。",
+        "需要通过默认插槽自定义拖拽区内容，或通过 class/style/data-* attrs 扩展根节点。"
+      ],
+      "avoidWhen": [
+        "需要默认导入 Upload 时不要使用：upload.jsx 只有命名导出 export function Upload。",
+        "需要受控文件列表、进度条、上传失败重试、拖拽目录、大小限制提示或 error 提示时不要使用：组件无这些能力，列表只存在内部 state。",
+        "需要 disabled 时仍通过 input 选择文件触发 onChange 的场景不要假设会被拦截：原生 input 已 disabled，但组件未暴露 setFiles 等受控通道。",
+        "需要拖拽区完全不是按钮语义时不要使用：源码固定 role=\"button\"、tabIndex 与 aria-disabled。",
+        "需要 v-model 受控文件列表、上传进度/失败重试、大小限制提示或目录上传时不要使用：files 仅为内部 ref，无 modelValue prop 或事件。",
+        "需要默认 hint 有独立包装元素时不要使用：Vue 端 <slot>{{ hint }}</slot> 直接把 hint 文本放在 dropzone 内，没有 React 的 .wui-upload__hint span。",
+        "需要 disabled 时 input change 仍重置 value 时注意：Vue 的 onChange 在 disabled 时直接 return，不执行 event.target.value=\"\"。",
+        "需要拖拽事件在 dataTransfer 缺失时保持健壮时不要使用：onDrop 直接读取 event.dataTransfer.files，无空值保护。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.date-picker",
+      "name": "date-picker",
+      "registryName": "date-picker",
+      "title": "DatePicker",
+      "category": "数据录入",
+      "description": "日期选择：日期面板、年月切换与范围选择，对标 antd DatePicker 与 Element Plus el-date-picker。",
+      "occasion": [
+        "日期选择",
+        "日期范围"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "仅时间（用 time-picker）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要选择单个日期（DatePicker）或起止日期区间（RangePicker），并支持只读输入框点击弹出日历。",
+        "需要禁用某些日期（disabledDate）、快捷预设（presets）、自定义 YYYY/MM/DD 排列格式或 allowClear 清除。",
+        "需要键盘方向键/PageUp/PageDown/Home/End 在日历网格移动焦点，以及年/月/日视图切换。",
+        "需要在 Vue 表单中用 v-model 绑定单个 Date（date-picker.vue）或 [Date | null, Date | null] 数组（range-picker.vue）。",
+        "需要禁用日期、快捷预设、YYYY/MM/DD 格式、今天/清除按钮与键盘网格导航。",
+        "需要日期范围选择自动排序起止并即时 emit 数组。"
+      ],
+      "avoidWhen": [
+        "需要可编辑文本输入日期、时间选择、月份范围、多选日期或日期禁用的国际化文案时不要使用：输入框固定 readOnly，仅支持 YYYY/MM/DD token 替换。",
+        "需要点击相邻月份日期不改变当前月份视图时不要使用：other-month 日期按钮可点击并会选中对应日期。",
+        "需要受控且父级不更新时阻止面板关闭或选区即时回滚时不要使用：单选/范围选择完成后组件自行关闭面板，未受控内部值独立变化。",
+        "范围选择中需要点击任意顺序都先保持待选不提交时注意：若已有 pending 结束日期且新开始日期早于等于它，会立即提交；未设置结束日期时第一次点击开始只更新 pending 并切换到结束字段。",
+        "需要可输入日期文本、时间选择、月份/季度范围、双月面板或自定义面板插槽时不要使用：输入 readOnly，范围只有单月面板。",
+        "需要 update:modelValue 携带格式化字符串时不要使用：Vue 事件只传 Date/数组单参数（React onChange 才带第二参数格式化文本）。",
+        "需要受控校验阻止父级未更新时组件保持旧值不要使用：组件在提交后会关闭面板并更新内部 pending，v-model 由父级同步。",
+        "需要挂载后修改 defaultValue 生效时不要使用：defaultValue 只在初始化时读取，后续仅 modelValue 的 watch 更新视图。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.anchor",
+      "name": "anchor",
+      "registryName": "anchor",
+      "title": "Anchor",
+      "category": "导航",
+      "description": "锚点：目录导航与滚动高亮，可固定在视口，对标 antd Anchor。",
+      "occasion": [
+        "页内锚点导航",
+        "长文档目录"
+      ],
+      "tone": [
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "跨页面导航"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在长页面侧边或顶部生成目录锚点并随滚动高亮当前章节。",
+        "需要点击锚点平滑滚动到目标元素并设置 scrollMarginTop 偏移（targetOffset）。",
+        "需要 items 二级子链接、横向目录或 affix 吸顶/offsetTop 定位。",
+        "需要在 Vue 长页面中生成纵向/横向目录并随滚动高亮当前顶层章节。",
+        "需要点击锚点 emit click(item, event) 并平滑滚动到目标元素、设置 scrollMarginTop 偏移。",
+        "需要 affix 吸顶位置、自定义滚动容器 container 或 getCurrentAnchor 自定义当前项。"
+      ],
+      "avoidWhen": [
+        "需要超过两级的锚点层级时不要使用：item.children 仅渲染一层，computeActiveKey 也只遍历顶层 items。",
+        "需要滚动高亮能自动命中子链接时不要依赖 scrollspy：scrollspy 计算只把顶层 item.key 作为候选，子链接只能在点击时成为 activeKey。",
+        "container 传 CSS 选择器时若可能匹配不到元素不要使用：源码未判空，会在读取 scrollTop/绑定监听时抛错。",
+        "需要自定义每项点击阻止默认 hash 跳转时注意：handleClick 不调用 preventDefault，浏览器仍会跟随 href 的 hash 跳转（可能与 smooth scroll 冲突）。",
+        "需要超过两层目录或自动按子链接滚动高亮时不要使用：children 只渲染一层，computeActiveKey 只遍历顶层 props.items。",
+        "需要 items 变化后保留当前激活项时注意：Vue 端 watch(items, { deep: true }) 会在 items 任意变化时把 activeKey 重置为新 items[0]?.key ?? \"\"（React 无此重置）。",
+        "需要 attrs 中 role/aria-label 保持默认值不变时注意：Vue 模板 v-bind=\"$attrs\" 位于默认 role/aria-label 之后，外部同名 attrs 会覆盖默认值。",
+        "container 传不存在的选择器不要使用：getScrollContainer 返回 null 后 addEventListener/getBoundingClientRect 会抛错。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.cascader",
+      "name": "cascader",
+      "registryName": "cascader",
+      "title": "Cascader",
+      "category": "数据录入",
+      "description": "级联选择：多级选项展开、搜索与清空，对标 antd Cascader 与 Element Plus el-cascader。",
+      "occasion": [
+        "层级选择",
+        "省市区"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "单层选择"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要从多级树形 options 中逐级选择路径（省市区、分类目录）。",
+        "需要 changeOnSelect 让选中中间层也触发回调，或需要 isLeaf:false + onLoad 异步加载子节点。",
+        "需要 showSearch 过滤选项、displayRender 自定义路径文本，或 loading 时显示加载占位。",
+        "需要在 Vue 中从多级树选择路径，并用 v-model（modelValue）获取选中值。",
+        "需要 changeOnSelect 中间层回调、search 过滤、displayRender 自定义路径文本或 loading 占位。",
+        "需要通过 isLeaf:false + onLoad 异步加载子节点并在加载时显示单项 loading 标记。"
+      ],
+      "avoidWhen": [
+        "需要异步 options 到达后自动回显初始 value 时不要依赖：初始 selectedValues 只按首次 options 计算，后续 options 变化不会重新 findPath（除非 value 改变）。",
+        "需要搜索模式只展示叶子节点或层级面包屑时不要使用：filterOptions 借共享 result 数组把各层匹配节点压平到一个列表，children 命中的子项会排在父项之前；选中带 children 的父项在搜索态下不会展开列。",
+        "需要按回车直接确认当前项、级联多选（多路径）或虚拟滚动时不要使用：键盘只实现列内 Arrow/Home/End 移动与输入框打开；单选路径。",
+        "需要 onLoad 失败时展示错误文案时不要使用：onLoad 只 await 并忽略非数组返回值，无错误状态 UI。",
+        "需要异步 options 到达后自动回显已有 modelValue 时不要依赖：selectedValues 只在初始化与 modelValue watch 时由 findPath 计算，options 变化不会触发重算。",
+        "需要 showSearch 只显示叶子、搜索态继续展开父级列或自定义空状态时不要使用：搜索态 columns 固定为单列过滤结果；filterOptions 用共享 result 压平命中节点（子项先于父项出现）。",
+        "需要 onLoad 错误提示或重试 UI 时不要使用：onLoad 非数组返回值被忽略，异常未 catch（loading 在 finally 清理）。",
+        "需要在懒加载父节点且 changeOnSelect=false 时监听 change 时不要使用：加载完成后只展开子列不 emit。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.affix",
+      "name": "affix",
+      "registryName": "affix",
+      "title": "Affix",
+      "category": "布局",
+      "description": "固钉：滚动到阈值后固定在视口顶部或底部，对标 antd Affix。",
+      "occasion": [
+        "吸顶/吸底操作区",
+        "长页面导航"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "短页面"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要让工具栏、目录、操作条在滚动超过顶部/底部阈值时固定并保留原占位空间。",
+        "需要自定义滚动容器（元素、CSS 选择器或函数）或监听固定状态变化（onChange）。",
+        "需要在顶部 offsetTop 与底部 offsetBottom 两种固定方向之间选择。",
+        "需要在 Vue 页面或容器内让工具栏/目录滚动到阈值后固定并保留原占位。",
+        "需要 offsetTop 或 offsetBottom 或自定义 target（选择器、元素、函数）。",
+        "需要在固定状态变化时监听 change 事件。"
+      ],
+      "avoidWhen": [
+        "不要只传 offsetBottom 而忽略默认 offsetTop=0：affixed 时只要 offsetTop 非 null 就会同时加 wui-affix--top 类，再叠加 offsetBottom 会同时带有 --top 与 --bottom 两个类（CSS 同时设置 top:0 与 bottom:0），可能拉伸固定内容；需要纯底部固定时显式传 offsetTop={null}（Vue 传 :offset-top=\"null\"）。",
+        "需要 target 传 CSS 选择器时若不能保证选择器存在则不要使用：resolveTarget 返回 null 后会在 addEventListener / getBoundingClientRect 处抛错。",
+        "需要容器内部滚动且底部固定精度时注意：offsetBottom 固定计算使用 window.innerHeight 与 targetRect.bottom 混合，滚动容器不是视口时 bottom 值可能不符合预期。",
+        "需要内容尺寸变化时自动重新测量占位宽高时不要使用：没有 ResizeObserver，只在 scroll/resize 触发的 rAF 更新中读取 offsetWidth/offsetHeight。",
+        "不要只传 offsetBottom 而保持默认 offsetTop=0：affixed 时类名条件 `offsetTop !== null` 成立，会同时加 wui-affix--top 与 wui-affix--bottom（CSS top:0 与 bottom:0 同时存在），可能拉伸内容；纯底部固定需显式 :offset-top=\"null\" 并留意类型校验告警。",
+        "需要 target CSS 选择器保证命中的场景才可使用；解析返回 null 后 onMounted 绑定监听或 update 读取矩形会抛错。",
+        "需要挂载后更换 target 并使 scroll 监听自动迁移时不要使用：监听只在 onMounted 绑定一次，target 变更不重绑（resize/update 会按新 target 计算但滚动事件仍来自旧 target）。",
+        "需要内容尺寸变化时自动更新占位宽高时不要使用：无 ResizeObserver，只在 scroll/resize 触发的 update 中读取 offsetWidth/offsetHeight。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.color-picker",
+      "name": "color-picker",
+      "registryName": "color-picker",
+      "title": "ColorPicker",
+      "category": "数据录入",
+      "description": "颜色选择：色板、透明度与十六进制输入，对标 antd ColorPicker 与 Element Plus el-color-picker。",
+      "occasion": [
+        "颜色选择"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "主题级换肤"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要选择 hex / rgb / rgba 颜色、透明度，或从预设色板中快速选择颜色。",
+        "需要在 hex 与 rgb 输出格式之间切换，并支持文本输入严格校验与错误提示。",
+        "需要键盘调整色相/透明度/饱和度明度，或使用 React 端 parseColor 复用颜色解析。",
+        "需要在 Vue 中选择 hex/rgb/rgba 与透明度，并通过 v-model 获取字符串或 null。",
+        "需要预设色板、颜色文本输入严格校验与错误提示、HEX/RGB 输出格式切换。",
+        "需要键盘调整色相/透明度/饱和度明度与鼠标拖动滑块。"
+      ],
+      "avoidWhen": [
+        "需要 HSL、颜色名称、4 位 hex、alpha 百分比输入、取色器吸管或色板拖拽超出滑动条边界时不要使用：解析仅支持 3/6/8 位 hex（# 可选）与 rgb()/rgba()。",
+        "需要严格受控显示值（选择后由父级回写）时注意：触发按钮文本直接取 value prop/modelValue，而色块与滑块状态来自内部 hsv/alpha；不更新 prop 时文本与色块/滑块可不一致。",
+        "需要同时放置多个 ColorPicker 并保证错误提示 id 唯一时不要使用：错误 <p> 固定 id=\"wui-color-picker__input-error\"，多实例会产生重复 id。",
+        "需要触摸拖动或拖拽到元素外持续更新时不要使用：滑块只监听自身 mousedown/mousemove 且无 touch/pointer capture 逻辑。",
+        "需要 HSL/颜色名称/4 位 hex、吸管或 alpha 百分比输入时不要使用：parseColor 仅支持 3/6/8 位 hex（# 可选，因此 \"bad\" 等三字母词会被当作颜色）与 rgb()/rgba()。",
+        "需要触发按钮文本随内部选择即时更新时不要使用：文本读取 modelValue prop，色块与滑块来自内部 hsv/alpha；父级不回写 v-model 时二者可不一致。",
+        "需要同一页面多实例错误提示 id 唯一时不要使用：错误 p 固定 id=\"wui-color-picker__input-error\"。",
+        "需要在 mousedown 合成事件不带 buttons=1 时触发滑块更新时注意：Vue 的 mousedown 处理复用 move 函数并要求 event.buttons === 1。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.space",
+      "name": "space",
+      "registryName": "space",
+      "title": "Space",
+      "category": "布局",
+      "description": "间距容器：flex gap 控制水平或垂直间距，支持对齐、换行与分隔元素。",
+      "occasion": [
+        "一组元素的等距排列",
+        "行内或纵向分组"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要 24 栅格对齐（用 grid）",
+        "需要页面级骨架（用 layout）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "在一组相邻元素之间建立一致的水平或垂直间距。",
+        "需要按对齐方式（start/end/center/baseline）排列一组异构子元素。",
+        "需要在子元素之间插入分隔元素而不想自己写 flex 布局。",
+        "需要按对齐方式排列一组异构子元素。"
+      ],
+      "avoidWhen": [
+        "需要响应式断点或栅格占位时改用 Grid。",
+        "单个元素的外边距不需要容器；直接用外层元素控制。",
+        "单个元素的外边距不需要容器。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.grid",
+      "name": "grid",
+      "registryName": "grid",
+      "title": "Grid",
+      "category": "布局",
+      "description": "24 栅格：Grid 为行、GridItem 为列，支持 span、offset、gutter、justify 与 align。",
+      "occasion": [
+        "多列栅格布局",
+        "响应式分栏",
+        "卡片墙"
+      ],
+      "tone": [
+        "中性",
+        "秩序"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "只需要等距排列（用 space）",
+        "自由流式排版"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要 24 栅格的列宽与偏移布局。",
+        "需要控制行内对齐（justify/align）与列间距（gutter）。",
+        "需要控制行内对齐与列间距。"
+      ],
+      "avoidWhen": [
+        "只需要简单间距时用 Space。",
+        "需要响应式断点时当前实现不提供，不要假设会自动换行。",
+        "需要响应式断点时当前实现不提供。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.time-picker",
+      "name": "time-picker",
+      "registryName": "time-picker",
+      "title": "TimePicker",
+      "category": "数据录入",
+      "description": "时间选择：三列可键盘操作的面板，不使用原生 input[type=time]。",
+      "occasion": [
+        "选择时刻",
+        "日程与提醒设置"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "选择日期（用 date-picker）",
+        "需要时区选择"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要选择时、分（可选秒）且不希望使用原生 input[type=time]。",
+        "需要按 step 限制可选粒度，例如 15 分钟一档。",
+        "需要按 step 限制可选粒度。"
+      ],
+      "avoidWhen": [
+        "需要日期与时间一起选择时用 DatePicker。",
+        "需要自由文本输入时间时用普通受控输入框。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.calendar",
+      "name": "calendar",
+      "registryName": "calendar",
+      "title": "Calendar",
+      "category": "数据录入",
+      "description": "月视图日历：月份切换、今天按钮、当前月高亮与禁用日期。",
+      "occasion": [
+        "按月浏览日期",
+        "标记与禁用日期"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "只选一个日期（用 date-picker）",
+        "展示日程事件列表"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要独立月视图日历面板，不依赖输入框。",
+        "需要按日期禁用可选范围。"
+      ],
+      "avoidWhen": [
+        "需要日期与时间一起选择时用 DatePicker。",
+        "只需要展示不可交互的月份概览时不需要本组件。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.tree-select",
+      "name": "tree-select",
+      "registryName": "tree-select",
+      "title": "TreeSelect",
+      "category": "数据录入",
+      "description": "树选择：自带节点渲染，支持单选多选、展开收起、搜索与勾选联动半选态。",
+      "occasion": [
+        "层级数据选择",
+        "多选带父子联动"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "扁平选项（用 select）",
+        "只读展示层级（用 tree）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要从层级数据里选择节点，且选项数量大到不适合下拉列表。",
+        "需要多选并联动勾选子节点。",
+        "需要从层级数据里选择节点。"
+      ],
+      "avoidWhen": [
+        "层级只有一两层时用 Select 更简单。",
+        "需要展示完整树而不做选择时用 Tree。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.popconfirm",
+      "name": "popconfirm",
+      "registryName": "popconfirm",
+      "title": "PopConfirm",
+      "category": "反馈",
+      "description": "气泡确认：绝对定位气泡，支持四个方位、外部点击与 Esc 关闭及焦点管理。",
+      "occasion": [
+        "轻量二次确认",
+        "就地危险操作"
+      ],
+      "tone": [
+        "明确",
+        "克制"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "需要填写原因或复杂表单的确认（用 modal）",
+        "关键不可逆操作（用 modal）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "删除等破坏性操作需要就地二次确认。",
+        "确认文案很短，不需要完整对话框。"
+      ],
+      "avoidWhen": [
+        "需要填写表单或阅读长文时用 Modal。",
+        "需要常驻说明时用 Popover。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.conversation",
+      "name": "conversation",
+      "registryName": "conversation",
+      "title": "Conversation",
+      "category": "AI 对话",
+      "description": "会话滚动容器：内容变化自动跟随底部，用户上滚后出现回到底部按钮，并提供空态与加载态。",
+      "occasion": [
+        "渲染一串消息并自动跟随底部",
+        "空态与加载态占位"
+      ],
+      "tone": [
+        "中性"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "单条静态说明（用 typography）",
+        "需要持久化、重试或历史分支"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要把一串消息渲染成可滚动的会话区，并在新增消息时自动跟随底部。",
+        "需要空态与加载态占位，并希望滚动行为由组件自己掌控。"
+      ],
+      "avoidWhen": [
+        "只展示一条静态说明文字时不要用容器。",
+        "需要会话持久化、重试、历史分支等数据能力时不要指望本组件，它只负责渲染与滚动。",
+        "表单提交不在本组件职责内；输入请用 Composer。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.chat-message",
+      "name": "chat-message",
+      "registryName": "chat-message",
+      "title": "ChatMessage",
+      "category": "AI 对话",
+      "description": "角色气泡：user/assistant/system/tool 四种角色，含头像、署名、时间、发送状态与操作区。",
+      "occasion": [
+        "按角色区分的单条消息",
+        "展示头像、署名与发送状态"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "系统级通知（用 message / notification）",
+        "不是对话的普通卡片"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要区分用户、助手、系统与工具消息并给出不同视觉层级。",
+        "需要在气泡上显示署名、时间、发送状态或操作入口。"
+      ],
+      "avoidWhen": [
+        "需要顶部居中吐司提示时不要用本组件；那是 components/react/message.jsx（role=status 的浮层）。",
+        "需要整段会话的滚动与空态时用 Conversation。",
+        "需要操作按钮条时用 MessageActions，本组件只提供 actions 挂载点。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.composer",
+      "name": "composer",
+      "registryName": "composer",
+      "title": "Composer",
+      "category": "AI 对话",
+      "description": "提示词输入区：高度随内容自适应，Enter 发送、Shift+Enter 换行，加载时切换为停止按钮。",
+      "occasion": [
+        "提示词输入",
+        "Enter 发送、Shift+Enter 换行",
+        "生成中切换为停止"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "普通表单多行输入（用 textarea）",
+        "需要附件上传与富文本"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要多行提示词输入，且希望 Enter 发送、Shift+Enter 换行。",
+        "需要在流式生成期间提供停止按钮，或在发送期间禁止再次提交。"
+      ],
+      "avoidWhen": [
+        "单行输入请用 TextField。",
+        "需要富文本或代码编辑器时不要用本组件。",
+        "需要自动提交或防抖发送时不要指望本组件，它只在明确动作时发送。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.streaming-text",
+      "name": "streaming-text",
+      "registryName": "streaming-text",
+      "title": "StreamingText",
+      "category": "AI 对话",
+      "description": "流式文本渲染：自实现最小 Markdown 子集（标题、列表、粗斜体、行内代码、围栏代码块、链接），流式末尾显示光标。",
+      "occasion": [
+        "流式输出正文",
+        "最小 Markdown 子集渲染"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "完整 Markdown 或 HTML 渲染",
+        "静态正文（用 typography）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要逐字渲染模型输出，并在生成中显示光标。",
+        "需要把模型输出的 Markdown 以受控方式渲染（标题、列表、粗斜体、行内代码、围栏代码块、链接）。"
+      ],
+      "avoidWhen": [
+        "需要完整 Markdown（表格、引用块、嵌套列表、脚注）时不要用本组件，它只实现最小子集。",
+        "不可信 HTML 输入不要交给本组件渲染。",
+        "不需要任何格式化、只要纯文本时用 markdown=false。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.code-block",
+      "name": "code-block",
+      "registryName": "code-block",
+      "title": "CodeBlock",
+      "category": "数据展示",
+      "description": "代码块：语言标签、可选行号、复制与下载动作，支持换行模式与最大高度限制。",
+      "occasion": [
+        "展示代码片段",
+        "带语言标签、复制与下载"
+      ],
+      "tone": [
+        "中性",
+        "技术感"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "行内代码（用 typography 的 code）",
+        "需要语法高亮主题"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示代码或结构化文本，并提供复制按钮。",
+        "需要行号、语言标签、换行模式或限制可视高度。"
+      ],
+      "avoidWhen": [
+        "展示普通富文本时不要用代码块。",
+        "需要语法高亮时不要指望本组件，它只做等宽排版，不做高亮。",
+        "需要真实文件下载服务时用 downloadable 的尽力而为路径。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.message-actions",
+      "name": "message-actions",
+      "registryName": "message-actions",
+      "title": "MessageActions",
+      "category": "AI 对话",
+      "description": "消息操作条：copy/regenerate/edit/dislike/branch 预设动作，支持单条禁用与 sm/md 尺寸。",
+      "occasion": [
+        "消息下方的操作条",
+        "复制、重新生成、编辑、分支"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "主操作（用 button）",
+        "表单提交"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要在消息下方提供复制、重新生成、编辑、不喜欢、分支等动作。",
+        "需要自定义动作标签或单独禁用某一条动作。"
+      ],
+      "avoidWhen": [
+        "需要菜单式多选时用 Dropdown，不要用操作条。",
+        "需要真正执行动作时不要写在组件里，本组件只上报动作名。",
+        "需要整条消息的删除与编辑表单时用 Modal 或独立页面。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.thinking-block",
+      "name": "thinking-block",
+      "registryName": "thinking-block",
+      "title": "ThinkingBlock",
+      "category": "AI 对话",
+      "description": "Agent 思考折叠块：标题按钮 + 可展开的推理正文，带耗时与展开语义。",
+      "occasion": [
+        "折叠展示 Agent 推理过程",
+        "带耗时的思考块"
+      ],
+      "tone": [
+        "克制",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "最终答案正文",
+        "需要逐字流式输出的内容"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "把 Agent 的中间推理折叠起来，只在用户需要时展开原文。",
+        "需要展示本轮思考耗时（毫秒）并在标题上给出可读时间。"
+      ],
+      "avoidWhen": [
+        "最终回答或流式正文应放在消息正文，不应折叠隐藏。",
+        "需要用户确认的操作应使用 ApprovalCard，折叠块不承载审批语义。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.tool-call-card",
+      "name": "tool-call-card",
+      "registryName": "tool-call-card",
+      "title": "ToolCallCard",
+      "category": "AI 对话",
+      "description": "Agent 工具调用卡：工具名、状态徽标与可折叠的参数/结果/错误。",
+      "occasion": [
+        "展示一次工具调用",
+        "参数、结果与错误的折叠详情"
+      ],
+      "tone": [
+        "技术感",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "普通数据卡片（用 card）",
+        "不涉及工具调用的内容"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "展示 Agent 一次工具调用的名称、参数、结果或错误。",
+        "需要按状态区分待执行、执行中、成功与失败，并允许折叠长参数。"
+      ],
+      "avoidWhen": [
+        "纯文本回答或引用来源应分别使用消息正文与 CitationList。",
+        "需要用户批准的交互应使用 ApprovalCard。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.citation-list",
+      "name": "citation-list",
+      "registryName": "citation-list",
+      "title": "CitationList",
+      "category": "AI 对话",
+      "description": "Agent 引用面板：来源条目、命中高亮与超出条目的展开更多。",
+      "occasion": [
+        "展示回答的来源",
+        "命中高亮与展开更多"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "正文脚注（用 typography）",
+        "需要完整文献管理"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "展示回答所引用的来源条目，并允许用户点击定位到具体来源。",
+        "需要在来源标题与摘要中标出命中词。"
+      ],
+      "avoidWhen": [
+        "工具调用过程应使用 ToolCallCard，引用面板不承载调用状态。",
+        "只需要纯文本链接列表时无需本组件。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.model-selector",
+      "name": "model-selector",
+      "registryName": "model-selector",
+      "title": "ModelSelector",
+      "category": "AI 对话",
+      "description": "Agent 模型选择器：原生按钮触发的可搜索下拉，支持键盘上下移动与外部点击关闭。",
+      "occasion": [
+        "切换模型",
+        "可搜索的模型下拉"
+      ],
+      "tone": [
+        "中性",
+        "明确"
+      ],
+      "visualWeight": "medium",
+      "notFor": [
+        "通用单选（用 select）",
+        "多选"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "让用户在多个模型之间切换，且需要键盘可用的下拉。",
+        "模型数量多、需要按名称或描述过滤时开启 searchable。"
+      ],
+      "avoidWhen": [
+        "单选固定值用原生 select 或 Radio 组更简单。",
+        "需要多选模型时应另选组件，本组件只支持单选。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.agent-timeline",
+      "name": "agent-timeline",
+      "registryName": "agent-timeline",
+      "title": "AgentTimeline",
+      "category": "AI 对话",
+      "description": "Agent 步骤时间线：状态标记、步骤标题、耗时与可折叠详情。",
+      "occasion": [
+        "展示 Agent 执行步骤",
+        "状态标记与耗时"
+      ],
+      "tone": [
+        "信息优先",
+        "克制"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "简单进度（用 progress）",
+        "消息流（用 conversation）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "按顺序展示 Agent 的执行步骤、状态与耗时。",
+        "步骤有补充说明时，希望默认折叠以保持信息密度。"
+      ],
+      "avoidWhen": [
+        "单次工具调用的细节应使用 ToolCallCard。",
+        "纯步骤导航（可点击跳转）应使用既有 Steps/Timeline 组件。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.approval-card",
+      "name": "approval-card",
+      "registryName": "approval-card",
+      "title": "ApprovalCard",
+      "category": "AI 对话",
+      "description": "Agent 审批/接管卡：说明、原因输入与批准/拒绝动作，可要求拒绝必须填原因。",
+      "occasion": [
+        "人工审批或接管",
+        "批准 / 拒绝与必填原因"
+      ],
+      "tone": [
+        "明确",
+        "审慎"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "轻量确认（用 popconfirm）",
+        "无需留痕的自动流程"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "Agent 需要用户批准或拒绝一次操作时。",
+        "拒绝必须附带原因，便于宿主记录与审计。"
+      ],
+      "avoidWhen": [
+        "仅展示信息不需要动作时用普通卡片或 Alert。",
+        "工具调用过程与参数应使用 ToolCallCard。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.row",
+      "name": "row",
+      "registryName": "row",
+      "title": "Row",
+      "category": "布局",
+      "description": "flex 行基元：justify / align / gap / wrap 控制主轴与交叉轴，weights 按子元素顺序分配 flex-grow。",
+      "occasion": [
+        "横向排布一组元素",
+        "主轴对齐与两端分布"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要 24 栅格对齐（用 grid）",
+        "只需要等距间距（用 space）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要把一组子元素排成一行并控制主轴分布（justify）与交叉轴对齐（align）。",
+        "需要按顺序给不同子元素分配 flex 权重（weights 写 flex-grow）。",
+        "需要 A2UI Basic Catalog v1 的 Row 根：官方目录要求布局用 Row / Column 组织其它组件。"
+      ],
+      "avoidWhen": [
+        "需要 24 栅格列宽与 offset 时用 Grid。",
+        "只需要相邻元素之间的间距时用 Space。",
+        "需要响应式断点时当前实现不提供，不要假设会自动换行。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.column",
+      "name": "column",
+      "registryName": "column",
+      "title": "Column",
+      "category": "布局",
+      "description": "flex 列基元：justify / align / gap / wrap 控制主轴与交叉轴，weights 按子元素顺序分配 flex-grow。",
+      "occasion": [
+        "纵向排布一组元素",
+        "页面分区与卡片内部堆叠"
+      ],
+      "tone": [
+        "中性",
+        "克制"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "横向排布（用 row）",
+        "需要 24 栅格对齐（用 grid）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要把一组子元素排成一行并控制主轴分布（justify）与交叉轴对齐（align）。",
+        "需要按顺序给不同子元素分配 flex 权重（weights 写 flex-grow）。",
+        "需要 A2UI Basic Catalog v1 的 Row 根：官方目录要求布局用 Row / Column 组织其它组件。"
+      ],
+      "avoidWhen": [
+        "需要 24 栅格列宽与 offset 时用 Grid。",
+        "只需要相邻元素之间的间距时用 Space。",
+        "需要响应式断点时当前实现不提供，不要假设会自动换行。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.sparkline",
+      "name": "sparkline",
+      "registryName": "sparkline",
+      "title": "Sparkline",
+      "category": "数据可视化",
+      "description": "迷你趋势折线：无坐标轴，可带面积与平滑曲线；SVG 自研，默认 --winery-accent。",
+      "occasion": [
+        "表格单元格内的迷你趋势",
+        "卡片标题区的指标走势",
+        "空间有限的单序列概览"
+      ],
+      "tone": [
+        "克制",
+        "信息优先"
+      ],
+      "visualWeight": "low",
+      "notFor": [
+        "需要坐标轴或精确读数（用 line-chart）",
+        "多序列对比（用 line-chart）",
+        "分类占比（用 donut-chart）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "在卡片、表格单元格或指标旁展示单系列小型趋势（默认 120×32，可传 width/height）。",
+        "需要零依赖 SVG 展示折线，可选 area 面积（基线 h-pad、透明度 0.14）与 smooth 三次曲线。",
+        "需要以 color 或 style.color 覆盖默认 --winery-accent，或用 ariaLabel 自定义无障碍标签。",
+        "需要空数据与全部非有限值的占位展示：根 role=\"img\"、aria-label=\"迷你趋势图：暂无数据\" 与 — 占位。",
+        "在 Vue 3 页面、卡片或表格单元格内展示单系列小型趋势（默认 120×32）。",
+        "需要零依赖 SVG 展示折线，可选 area 面积（基线 h-pad）与 smooth 三次曲线。",
+        "需要通过 color 或 style.color 覆盖默认 --winery-accent，或用 ariaLabel 自定义无障碍标签。",
+        "允许通过 class 属性与 className prop 同时追加根类名，并通过 $attrs 透传 id/data-* 等属性。"
+      ],
+      "avoidWhen": [
+        "需要坐标轴、刻度、网格、图例、多系列或提示框时不要使用：请改用 LineChart。",
+        "需要点击/悬浮交互回调时不要使用：组件无任何 on* 回调与内部 hover 状态。",
+        "需要单点显示线段或面积时不要期待：buildLinePath/buildAreaPath 只闭合或绘制长度 >=2 的连续段，单点仅渲染 wui-sparkline__dot 圆点。",
+        "需要同时用 color 与 style.color 且期望 color 胜出时不要依赖：mergedStyle 先放 color 再放 style，style.color 覆盖 color。",
+        "不要把 width/height/strokeWidth 传 0 或负数期望零尺寸：toSize 会回退为 120/32/2。",
+        "需要 emit 或事件回调时不要使用：组件未声明任何 emits，也没有内部 hover 状态；监听器只能随 $attrs 落到根 div。",
+        "需要单点显示线段或面积时不要期待：只有连续段长度 >=2 才生成路径，单点仅渲染圆点。",
+        "需要同时传 color 与 style.color 且期望 color 胜出时不要依赖：mergedStyle 中 style.color 覆盖 color。",
+        "不要传 width/height/strokeWidth<=0 期望零尺寸：toSize 回退 120/32/2。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.line-chart",
+      "name": "line-chart",
+      "registryName": "line-chart",
+      "title": "LineChart",
+      "category": "数据可视化",
+      "description": "多系列折线 / 面积图：网格、图例、指针与键盘提示框；SVG 自研，支持 yMin / yMax 与自定义取值格式。",
+      "occasion": [
+        "随时间变化的趋势对比",
+        "多序列指标走势",
+        "带坐标轴的折线与面积图"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "单点或极窄单元格（用 sparkline）",
+        "分类大小比较（用 bar-chart）",
+        "部分与整体占比（用 donut-chart）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要多系列折线或面积图（series 数组含 name/color/data），默认 480×240、内边距 left 44 / right 16 / top 16 / bottom 28。",
+        "需要自动 Y 域（paddingRatio 0.1）、yMin/yMax 覆盖、yTicks 分段、formatValue 格式化刻度与提示框数值。",
+        "需要图例、网格、数据点与提示框开关（showLegend/showGrid/showPoints/showTooltip），以及 area/smooth 图形变体。",
+        "需要键盘与指针提示框：svg 可聚焦（showTooltip=true 时 tabIndex=0），方向键/Home/End 切换、Escape 清除，pointermove 按 SVG 宽度换算最近索引。",
+        "需要空数据/全非有限值展示 role=status 空态文案，或自定义 ariaLabel。",
+        "需要 Vue 3 多系列折线或面积图（series 数组含 name/color/data），默认 480×240，内边距 left 44 / right 16 / top 16 / bottom 28。",
+        "需要自动 Y 域、yMin/yMax 覆盖、yTicks 分段与 formatValue 格式化 Y 刻度及 tooltip 数值。",
+        "需要键盘与指针提示框：showTooltip=true 时 svg 可聚焦（tabindex=0），方向键/Home/End 切换、Escape 清除，pointermove 基于 getBoundingClientRect 换算索引。",
+        "需要空态 role=status、自定义 emptyText/ariaLabel，以及通过 $attrs/class 透传根属性。"
+      ],
+      "avoidWhen": [
+        "需要点击事件、选点回调、缩放/刷选、堆叠/柱状/饼图时不要使用：组件无 on* 回调，仅支持折线/面积与内部 hover。",
+        "需要图表库级动画、渐变填充或坐标轴标题时不要使用：当前仅基础 SVG 折线与语义属性。",
+        "需要严格 X 轴线性时间比例时不要使用：X 仅按索引等分 pointCount-1，不支持时间戳/不规则间距。",
+        "不要用 labels 长度短于数据点并期待 React 自动补数字标签：缺失项 labelList[i] 为 undefined，React 版 text 仍渲染为空字符串（Vue 版才回退为序号）。",
+        "不要依赖 area+includeZero 把 0 固定在底轴：自动域包含 0 后仍叠加 10% padding，正数数据下界可能为负。",
+        "需要 emit/回调（如 @hover、@point-click）时不要使用：组件未声明 emits，提示框仅内部状态。",
+        "需要点击选点、缩放、堆叠、时间轴比例或动画编排时不要使用：X 仅按索引等分。",
+        "不要依赖 React/Vue 行为完全一致地处理短 labels：Vue 版缺失项会回退为 String(i+1)，与 React 版空字符串不同。",
+        "不要依赖 area+includeZero 让 Y 轴从 0 开始：自动域仍叠加 10% padding。",
+        "需要完全受控 tooltip 状态时不要使用：hoverIndex 是内部 ref，无 v-model 或 props 控制。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.bar-chart",
+      "name": "bar-chart",
+      "registryName": "bar-chart",
+      "title": "BarChart",
+      "category": "数据可视化",
+      "description": "柱状图：vertical / horizontal 两种朝向，负值围绕 0 轴绘制，带网格与提示框；SVG 自研。",
+      "occasion": [
+        "分类数值比较",
+        "带负值的指标对比",
+        "横向类别排名"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "时间趋势（用 line-chart）",
+        "部分与整体占比（用 donut-chart）",
+        "表格内联迷你图（用 sparkline）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示分类数值对比（纵向或横向柱状图），支持负值与零轴。",
+        "需要用 min/max 显式控制数值域，或用 yTicks 调整刻度数量（含 0 共 yTicks+1 条网格）。",
+        "需要通过 color 或 data[i].color 覆盖柱色，并用 formatValue 定制刻度、aria 与 tooltip 数值格式。",
+        "需要可聚焦柱（tabIndex=0、role=img）以在键盘焦点或指针悬停时显示提示框并压暗其他柱。",
+        "Vue 3 模板或 h() 中需要分类数值对比（纵向或横向柱状图），支持负值与零轴。",
+        "需要通过 className/style 与 $attrs 透传 id、data-* 等属性到根 div。"
+      ],
+      "avoidWhen": [
+        "需要堆叠柱、分组多系列、折线/面积组合或图例时未实现：仅单序列柱。",
+        "需要点击选柱、onClick 或选中态回调时不要使用：组件没有组件回调，只有内部 hoverIndex。",
+        "不要把 value 写成字符串 \"12\"：isFiniteNumber 只接受 number，非数值项会被静默过滤，全部无效时显示空态。",
+        "需要空态上保留 svg 或默认 aria-label 时注意：items 为空时只渲染 .wui-bar-chart__empty role=status 文本。",
+        "不要把 width/height 当容器 CSS 尺寸：仅作为基础 viewBox 与内建坐标；容器窄于 width 时会按实测宽度重算 w/h 以保持轴标签可读，否则 svg 由 CSS width:100%/height:auto 伸缩。",
+        "需要命名导入 { BarChart } 时不要使用：bar-chart.vue 仅默认导出 SFC。",
+        "需要点击选柱、@click 选中态或组件 emit 回调时不要使用：组件未 defineEmits，外部监听器只作为根 div 原生事件透传。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    },
+    {
+      "id": "component.donut-chart",
+      "name": "donut-chart",
+      "registryName": "donut-chart",
+      "title": "DonutChart",
+      "category": "数据可视化",
+      "description": "环形占比图：非正数忽略，支持间隙、中心摘要、图例与提示框；SVG 自研。",
+      "occasion": [
+        "部分与整体占比",
+        "分类构成总览",
+        "有限类别（建议不超过 5 项）的份额展示"
+      ],
+      "tone": [
+        "中性",
+        "信息优先"
+      ],
+      "visualWeight": "high",
+      "notFor": [
+        "精确数值对比（用 bar-chart）",
+        "随时间变化的趋势（用 line-chart）",
+        "类别超过 6 项时（改用 bar-chart 或表格）"
+      ],
+      "derived": false,
+      "contractStatus": "contract-reviewed",
+      "useWhen": [
+        "需要展示分类占比（环形图），非正数自动忽略，仅保留有限正数项。",
+        "需要中心总量或自定义摘要（centerValue / centerLabel）与图例（showLegend）。",
+        "需要调整环厚 thickness、段间隙 gap（0..45 度 clamp，单段忽略间隙）。",
+        "需要聚焦每段（role=img、tabIndex=0、aria-label 含数值与一位小数百分比）并通过 formatValue 定制所有显示数值。",
+        "Vue 3 模板或 h() 中需要展示分类占比（环形图），非正数自动忽略，仅保留有限正数项。",
+        "需要通过 className/style 与 $attrs 透传 id、data-* 等属性到根 div，并用 formatValue 定制所有显示数值。"
+      ],
+      "avoidWhen": [
+        "需要零值或负值扇区时不要使用：value <= 0、非有限与字符串数值都会被过滤。",
+        "需要为单段扇形显示 gap 时不要依赖：items.length === 1 时 gapAngle=0，sweep 被 clamp 为近似完整环。",
+        "不要期望百分比严格合计 100：percentOf 各自四舍五入到一位小数（三等分各 33.3%）。",
+        "需要点击扇区/图例回调、选中态或自定义 tooltip/图例渲染时未实现：无组件回调、无插槽。",
+        "需要统一 color prop 改色时未实现：仅支持 data[i].color 或固定 CHART_PALETTE 轮换。",
+        "需要命名导入 { DonutChart } 时不要使用：donut-chart.vue 仅默认导出 SFC。",
+        "需要点击扇区/图例回调、组件 emit 或自定义 tooltip/图例渲染时未实现：未 defineEmits、无插槽。"
+      ],
+      "platforms": {
+        "react": "source-present",
+        "vue": "source-present"
+      }
+    }
+  ]
+}

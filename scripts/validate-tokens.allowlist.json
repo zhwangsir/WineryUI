@@ -1,0 +1,657 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-12-12",
+  "policy": "存量违规显式登记：每个 file+rule 必须写理由，计数只允许减少。新违规、计数超出、条目失效或理由仍为 TODO 时门禁失败。",
+  "entries": [
+    {
+      "file": "components/css/anchor.css",
+      "rule": "geometry",
+      "reason": "锚点活动指示条的宽高 2px，属于指示器几何，无对应令牌。",
+      "values": {
+        "2px": 2
+      }
+    },
+    {
+      "file": "components/css/anchor.css",
+      "rule": "radius",
+      "reason": "指示条 1px 圆角，小于 --winery-radius-* 的最小档位。",
+      "values": {
+        "1px": 1
+      }
+    },
+    {
+      "file": "components/css/autocomplete.css",
+      "rule": "geometry",
+      "reason": "下拉面板 max-height 256px，属于组件固有尺寸。",
+      "values": {
+        "256px": 1
+      }
+    },
+    {
+      "file": "components/css/autocomplete.css",
+      "rule": "shadow",
+      "reason": "用 box-shadow 画 2px 左侧高亮条；--winery-shadow-hairline 是 0 0 0 1px，没有等值令牌。",
+      "values": {
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/badge.css",
+      "rule": "geometry",
+      "reason": "状态点 8px 宽高，组件固有几何。",
+      "values": {
+        "8px": 2
+      }
+    },
+    {
+      "file": "components/css/card.css",
+      "rule": "geometry",
+      "reason": "hover 位移 translateY(-2px)，动效幅度字面量，不属于令牌档位。",
+      "values": {
+        "-2px": 1
+      }
+    },
+    {
+      "file": "components/css/carousel.css",
+      "rule": "geometry",
+      "reason": "large/small 变体高度与滑动位移，组件固有尺寸。",
+      "values": {
+        "200px": 1,
+        "24px": 1,
+        "400px": 1
+      }
+    },
+    {
+      "file": "components/css/cascader.css",
+      "rule": "font-size",
+      "reason": "14px 无等值字号令牌；12px 等值于 --winery-text-label-size，但替换需视觉复验。",
+      "values": {
+        "12px": 1,
+        "14px": 1
+      }
+    },
+    {
+      "file": "components/css/cascader.css",
+      "rule": "geometry",
+      "reason": "面板偏移、min-width、max-height 与 loading 指示器尺寸，组件固有几何。",
+      "values": {
+        "120px": 1,
+        "14px": 2,
+        "280px": 1,
+        "320px": 1,
+        "4px": 1
+      }
+    },
+    {
+      "file": "components/css/checkbox.css",
+      "rule": "geometry",
+      "reason": "对勾图形的 left/top/width/height，属于字形几何。",
+      "values": {
+        "1px": 1,
+        "4px": 1,
+        "5px": 1,
+        "9px": 1
+      }
+    },
+    {
+      "file": "components/css/color-picker.css",
+      "rule": "color",
+      "reason": "色板预设值与取色器渐变是数据而不是主题色；改成主题令牌会让取色器失去语义。",
+      "values": {
+        "#000": 2,
+        "#00f": 1,
+        "#0f0": 1,
+        "#0ff": 1,
+        "#f00": 2,
+        "#f0f": 1,
+        "#ff0": 1,
+        "#fff": 1,
+        "rgba(0,0,0,0.5)": 3
+      }
+    },
+    {
+      "file": "components/css/color-picker.css",
+      "rule": "geometry",
+      "reason": "面板尺寸与色块几何，组件固有尺寸。",
+      "values": {
+        "12px": 4,
+        "14px": 4,
+        "160px": 1,
+        "280px": 1,
+        "4px": 1
+      }
+    },
+    {
+      "file": "components/css/color-picker.css",
+      "rule": "radius",
+      "reason": "色块 6px 圆角，介于 --winery-radius-control(8px) 与更小档位之间，无等值令牌。",
+      "values": {
+        "6px": 2
+      }
+    },
+    {
+      "file": "components/css/color-picker.css",
+      "rule": "shadow",
+      "reason": "色块描边阴影 2px，无等值阴影令牌。",
+      "values": {
+        "2px": 3
+      }
+    },
+    {
+      "file": "components/css/color-picker.css",
+      "rule": "undefined-local",
+      "reason": "--wui-color-picker-alpha-color 由 react/vue 组件内联 style 在运行时写入，CSS 侧只给回退值。",
+      "values": {
+        "--wui-color-picker-alpha-color": 1
+      }
+    },
+    {
+      "file": "components/css/composer.css",
+      "rule": "shadow",
+      "reason": "0 0 0 2px var(--winery-focus) 焦点环；颜色已用令牌，2px 环宽无对应令牌。",
+      "values": {
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/date-picker.css",
+      "rule": "font-size",
+      "reason": "14px 无等值字号令牌；16px 等值于 --winery-text-body-lg-size，但替换需视觉复验。",
+      "values": {
+        "14px": 1,
+        "16px": 1
+      }
+    },
+    {
+      "file": "components/css/date-picker.css",
+      "rule": "geometry",
+      "reason": "面板偏移与 min-width，组件固有尺寸。",
+      "values": {
+        "280px": 1,
+        "320px": 1,
+        "4px": 1
+      }
+    },
+    {
+      "file": "components/css/date-picker.css",
+      "rule": "spacing",
+      "reason": "gap 2px 的紧凑间距，小于 --winery-layout-base-unit 的四分之一，替换需视觉复验。",
+      "values": {
+        "2px": 2
+      }
+    },
+    {
+      "file": "components/css/divider.css",
+      "rule": "geometry",
+      "reason": "分割线 2px/1px 粗细，属于线宽几何。",
+      "values": {
+        "1px": 1,
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/drawer.css",
+      "rule": "color",
+      "reason": "半透明遮罩色，tokens/dist 没有 scrim 令牌；新增令牌要改 tokens/base.json 与两套主题并重新复验，本轮不动。",
+      "values": {
+        "rgba(28, 28, 28, 0.4)": 1
+      }
+    },
+    {
+      "file": "components/css/drawer.css",
+      "rule": "geometry",
+      "reason": "large/small 变体宽度，组件固有尺寸。",
+      "values": {
+        "300px": 1,
+        "500px": 1
+      }
+    },
+    {
+      "file": "components/css/dropdown.css",
+      "rule": "geometry",
+      "reason": "入场位移 translateY(-8px)，动效幅度字面量。",
+      "values": {
+        "-8px": 1
+      }
+    },
+    {
+      "file": "components/css/empty.css",
+      "rule": "geometry",
+      "reason": "占位分隔线 1px 高度。",
+      "values": {
+        "1px": 1
+      }
+    },
+    {
+      "file": "components/css/form.css",
+      "rule": "geometry",
+      "reason": "label 列宽 120px 的栅格模板，布局固有尺寸。",
+      "values": {
+        "120px": 1
+      }
+    },
+    {
+      "file": "components/css/form.css",
+      "rule": "letter-spacing",
+      "reason": "0.2em 字距，tokens/dist 的 tracking 档位最大为 0.02em，没有等值令牌。",
+      "values": {
+        "0.2em": 2
+      }
+    },
+    {
+      "file": "components/css/hairline-card.css",
+      "rule": "color",
+      "reason": "阴影色 rgba(0,0,0,0.1)，--winery-shadow-* 三个档位都不含等值阴影。",
+      "values": {
+        "rgba(0, 0, 0, 0.1)": 1
+      }
+    },
+    {
+      "file": "components/css/hairline-card.css",
+      "rule": "shadow",
+      "reason": "0 2px 8px 阴影，--winery-shadow-card 是 0 4px 20px，没有等值档位。",
+      "values": {
+        "2px": 1,
+        "8px": 1
+      }
+    },
+    {
+      "file": "components/css/icon.css",
+      "rule": "geometry",
+      "reason": "vertical-align -0.125em 是图标基线对齐常量，与字号成比例。",
+      "values": {
+        "-0.125em": 1
+      }
+    },
+    {
+      "file": "components/css/image.css",
+      "rule": "color",
+      "reason": "半透明遮罩色，tokens/dist 没有 scrim 令牌；新增令牌要改 tokens/base.json 与两套主题并重新复验，本轮不动。",
+      "values": {
+        "rgba(28, 28, 28, 0.45)": 1
+      }
+    },
+    {
+      "file": "components/css/input-number.css",
+      "rule": "font-size",
+      "reason": "16px 等值于 --winery-text-body-lg-size，但替换需视觉复验。",
+      "values": {
+        "16px": 1
+      }
+    },
+    {
+      "file": "components/css/input.css",
+      "rule": "letter-spacing",
+      "reason": "0.2em 字距，没有等值 tracking 令牌。",
+      "values": {
+        "0.2em": 1
+      }
+    },
+    {
+      "file": "components/css/link.css",
+      "rule": "geometry",
+      "reason": "下划线伪元素的 bottom -2px 与 height 1px，属于线宽与偏移几何。",
+      "values": {
+        "-2px": 1,
+        "1px": 1
+      }
+    },
+    {
+      "file": "components/css/mentions.css",
+      "rule": "geometry",
+      "reason": "下拉面板 max-height 256px，组件固有尺寸。",
+      "values": {
+        "256px": 1
+      }
+    },
+    {
+      "file": "components/css/mentions.css",
+      "rule": "shadow",
+      "reason": "用 box-shadow 画 2px 左侧高亮条；--winery-shadow-hairline 是 0 0 0 1px，没有等值令牌。",
+      "values": {
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/message.css",
+      "rule": "geometry",
+      "reason": "入场位移 -8px，动效幅度字面量。",
+      "values": {
+        "-8px": 1
+      }
+    },
+    {
+      "file": "components/css/modal.css",
+      "rule": "color",
+      "reason": "半透明遮罩色，tokens/dist 没有 scrim 令牌；新增令牌要改 tokens/base.json 与两套主题并重新复验，本轮不动。",
+      "values": {
+        "rgba(28, 28, 28, 0.4)": 1
+      }
+    },
+    {
+      "file": "components/css/modal.css",
+      "rule": "geometry",
+      "reason": "入场位移与 max-width 档位，组件固有尺寸。",
+      "values": {
+        "400px": 1,
+        "800px": 1,
+        "8px": 1
+      }
+    },
+    {
+      "file": "components/css/notification.css",
+      "rule": "geometry",
+      "reason": "min-width/max-width 320/400px，组件固有尺寸。",
+      "values": {
+        "320px": 1,
+        "400px": 1
+      }
+    },
+    {
+      "file": "components/css/popover.css",
+      "rule": "geometry",
+      "reason": "min-width 150px 与四向偏移 8px，组件固有几何。",
+      "values": {
+        "150px": 1,
+        "8px": 4
+      }
+    },
+    {
+      "file": "components/css/progress.css",
+      "rule": "color",
+      "reason": "斜纹条纹的半透明白，属于图案数据而非主题色。",
+      "values": {
+        "rgba(255,255,255,.15)": 3
+      }
+    },
+    {
+      "file": "components/css/progress.css",
+      "rule": "geometry",
+      "reason": "条纹 background-size/position 1rem，属于图案周期。",
+      "values": {
+        "1rem": 3
+      }
+    },
+    {
+      "file": "components/css/radio.css",
+      "rule": "geometry",
+      "reason": "选中圆点 6px 宽高，组件固有几何。",
+      "values": {
+        "6px": 2
+      }
+    },
+    {
+      "file": "components/css/result.css",
+      "rule": "font-size",
+      "reason": "72px/48px 状态图标字号，tokens/dist 最大字号档位为 52px。",
+      "values": {
+        "48px": 1,
+        "72px": 1
+      }
+    },
+    {
+      "file": "components/css/section-label.css",
+      "rule": "geometry",
+      "reason": "标签分隔线 1px 高度。",
+      "values": {
+        "1px": 1
+      }
+    },
+    {
+      "file": "components/css/slider.css",
+      "rule": "geometry",
+      "reason": "min-width 32px，组件固有尺寸。",
+      "values": {
+        "32px": 1
+      }
+    },
+    {
+      "file": "components/css/spin.css",
+      "rule": "geometry",
+      "reason": "加载点 20/14/32px 尺寸，组件固有几何。",
+      "values": {
+        "14px": 2,
+        "20px": 2,
+        "32px": 2
+      }
+    },
+    {
+      "file": "components/css/switch.css",
+      "rule": "geometry",
+      "reason": "1px 隐藏输入、44px 触控宽度（AGENTS.md §3 的设计触点）与 3px 滑块偏移。",
+      "values": {
+        "18px": 3,
+        "1px": 2,
+        "26px": 1,
+        "3px": 2,
+        "44px": 1
+      }
+    },
+    {
+      "file": "components/css/switch.css",
+      "rule": "radius",
+      "reason": "999px 胶囊圆角，刻意大于任何 --winery-radius-* 档位。",
+      "values": {
+        "999px": 1
+      }
+    },
+    {
+      "file": "components/css/switch.css",
+      "rule": "spacing",
+      "reason": "margin -1px 用于抵消边框占位，属于对齐修正。",
+      "values": {
+        "-1px": 1
+      }
+    },
+    {
+      "file": "components/css/table.css",
+      "rule": "letter-spacing",
+      "reason": "0.2em 字距，没有等值 tracking 令牌。",
+      "values": {
+        "0.2em": 2
+      }
+    },
+    {
+      "file": "components/css/tabs.css",
+      "rule": "spacing",
+      "reason": "gap/padding 4px，等值于 base-unit 的一半，替换需视觉复验。",
+      "values": {
+        "4px": 2
+      }
+    },
+    {
+      "file": "components/css/timeline.css",
+      "rule": "geometry",
+      "reason": "时间轴线 1px/2px 粗细与对齐偏移。",
+      "values": {
+        "1px": 1,
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/toast.css",
+      "rule": "geometry",
+      "reason": "max-width 400px，组件固有尺寸。",
+      "values": {
+        "400px": 1
+      }
+    },
+    {
+      "file": "components/css/tooltip.css",
+      "rule": "geometry",
+      "reason": "箭头 8px 宽高，组件固有几何。",
+      "values": {
+        "8px": 2
+      }
+    },
+    {
+      "file": "components/css/transfer.css",
+      "rule": "geometry",
+      "reason": "面板 max-height 200px，组件固有尺寸。",
+      "values": {
+        "200px": 1
+      }
+    },
+    {
+      "file": "components/css/transfer.css",
+      "rule": "shadow",
+      "reason": "用 box-shadow 画 2px 左侧高亮条；--winery-shadow-hairline 是 0 0 0 1px，没有等值令牌。",
+      "values": {
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/tree-select.css",
+      "rule": "shadow",
+      "reason": "用 box-shadow 画 2px 左侧高亮条；--winery-shadow-hairline 是 0 0 0 1px，没有等值令牌。",
+      "values": {
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/tree.css",
+      "rule": "font-size",
+      "reason": "10px 字号，tokens/dist 最小字号档位为 12px。",
+      "values": {
+        "10px": 1
+      }
+    },
+    {
+      "file": "components/css/tree.css",
+      "rule": "geometry",
+      "reason": "展开图标 16px 宽高，组件固有几何。",
+      "values": {
+        "16px": 2
+      }
+    },
+    {
+      "file": "components/css/tree.css",
+      "rule": "shadow",
+      "reason": "用 box-shadow 画 2px 左侧高亮条；--winery-shadow-hairline 是 0 0 0 1px，没有等值令牌。",
+      "values": {
+        "2px": 1
+      }
+    },
+    {
+      "file": "components/css/typography.css",
+      "rule": "spacing",
+      "reason": "行内代码 padding 2px 4px，小于 base-unit 的四分之一，替换需视觉复验。",
+      "values": {
+        "2px": 1,
+        "4px": 1
+      }
+    },
+    {
+      "file": "components/react/color-picker.jsx",
+      "rule": "color",
+      "reason": "色板预设值与取色器渐变是数据而不是主题色；改成主题令牌会让取色器失去语义。",
+      "values": {
+        "#000000": 2,
+        "#40a9ff": 1,
+        "#597ef7": 1,
+        "#5cdbd3": 1,
+        "#9254de": 1,
+        "#95de64": 1,
+        "#f759ab": 1,
+        "#ff4d4f": 1,
+        "#ff7a45": 1,
+        "#ffa940": 1,
+        "#ffd666": 1,
+        "#fff566": 1,
+        "#ffffff": 1,
+        "rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})": 1,
+        "rgb(0, 0, 0)": 1,
+        "rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${Number(alpha.toFixed(2)": 1
+      }
+    },
+    {
+      "file": "components/react/list.jsx",
+      "rule": "geometry",
+      "reason": "栅格 gutter 的默认字符串 16px，属于组件默认值。",
+      "values": {
+        "16px": 1
+      }
+    },
+    {
+      "file": "components/react/qr-code.jsx",
+      "rule": "color",
+      "reason": "二维码前景/背景默认值是编码数据要求（对比度），不是主题色。",
+      "values": {
+        "#000000": 1,
+        "#ffffff": 1
+      }
+    },
+    {
+      "file": "components/react/segmented.jsx",
+      "rule": "geometry",
+      "reason": "滑块宽度初始化为 0px，属于测量前的占位值。",
+      "values": {
+        "0px": 1
+      }
+    },
+    {
+      "file": "components/react/watermark.jsx",
+      "rule": "color",
+      "reason": "水印默认色 rgba(0,0,0,0.15) 是内容数据默认值，由调用方覆盖。",
+      "values": {
+        "rgba(0,0,0,0.15)": 1
+      }
+    },
+    {
+      "file": "components/vue/color-picker.vue",
+      "rule": "color",
+      "reason": "色板预设值与取色器渐变是数据而不是主题色；改成主题令牌会让取色器失去语义。",
+      "values": {
+        "#000000": 2,
+        "#40a9ff": 1,
+        "#597ef7": 1,
+        "#5cdbd3": 1,
+        "#9254de": 1,
+        "#95de64": 1,
+        "#f759ab": 1,
+        "#ff4d4f": 1,
+        "#ff7a45": 1,
+        "#ffa940": 1,
+        "#ffd666": 1,
+        "#fff566": 1,
+        "#ffffff": 1,
+        "rgb(\" + rgb[0] + \", \" + rgb[1] + \", \" + rgb[2] + \")": 1,
+        "rgb(0, 0, 0)": 1,
+        "rgba(\" + rgb[0] + \", \" + rgb[1] + \", \" + rgb[2] + \", \" + Number(alpha.toFixed(2)": 1
+      }
+    },
+    {
+      "file": "components/vue/list.vue",
+      "rule": "geometry",
+      "reason": "栅格 gutter 的默认字符串 16px，属于组件默认值。",
+      "values": {
+        "16px": 1
+      }
+    },
+    {
+      "file": "components/vue/qr-code.vue",
+      "rule": "color",
+      "reason": "二维码前景/背景默认值是编码数据要求（对比度），不是主题色。",
+      "values": {
+        "#000000": 1,
+        "#ffffff": 1
+      }
+    },
+    {
+      "file": "components/vue/segmented.vue",
+      "rule": "geometry",
+      "reason": "滑块宽度初始化为 0px，属于测量前的占位值。",
+      "values": {
+        "0px": 1
+      }
+    },
+    {
+      "file": "components/vue/watermark.vue",
+      "rule": "color",
+      "reason": "水印默认色 rgba(0,0,0,0.15) 是内容数据默认值，由调用方覆盖。",
+      "values": {
+        "rgba(0,0,0,0.15)": 1
+      }
+    }
+  ]
+}

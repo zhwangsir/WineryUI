@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-12-11T08:44:43+08:00",
+  "reportedBy": "Main",
+  "reportTimeAnchor": "2026-12-11T08:40:04+08:00",
+  "trigger": "同一定时任务08:37轮",
+  "attempts": [
+    {
+      "request": "一次当前页面结构观察",
+      "result": "BrowserUse sending window binding timed out",
+      "pageObserved": false,
+      "codeOutputReturned": false
+    }
+  ],
+  "navigationIssued": false,
+  "reloadIssued": false,
+  "resyncAttempted": false,
+  "screenshots": [],
+  "newRecoveryEvidence": false,
+  "browserReturned": true,
+  "browserActionsStopped": true,
+  "isMcpInstallationTest": false,
+  "mcpInstallationRetried": false,
+  "replacementControlChainStarted": false,
+  "mainBaseline": {
+    "reportedTime": "08:38–08:39",
+    "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+    "branch": "main",
+    "worktreeEntries": 94,
+    "gitDiffCheck": 0,
+    "node": "v22.23.2",
+    "nonMutableSourcesMatched": 284,
+    "pages": [
+      {
+        "route": "/",
+        "status": 200,
+        "matchesDist": true,
+        "sha256": "0b201eec5e427ba9dc15c1f145e1c04f03b2fa0a3a4f9387f3a588e8473b341f"
+      },
+      {
+        "route": "/docs.html",
+        "status": 200,
+        "matchesDist": true,
+        "sha256": "93fa40436cf367b7edd8e158b453112eae81970a04e4ca20dc953a1a30b4f55b"
+      },
+      {
+        "route": "/vue.html",
+        "status": 200,
+        "matchesDist": true,
+        "sha256": "d6527f5198cb405b49b6bbaedfd5a3753d8e90830652dd1704d8a80df53338d3"
+      }
+    ],
+    "scope": "Main本轮身份/HTTP只读核对；不是新构建或页面执行"
+  },
+  "attribution": "观察前连接失败，无权限或页面根因结论。"
+}

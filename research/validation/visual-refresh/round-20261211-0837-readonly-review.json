@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-11T08:44:43+08:00",
+  "mode": "bounded-read-only",
+  "scope": "仅React/Vue Button/Switch原生表单、公开事件与现有测试/例",
+  "ledger": [
+    {
+      "stage": "Button原生按钮与表单职责",
+      "locators": [
+        "components/react/button.jsx:9-24",
+        "components/vue/button.vue:5-29",
+        "showcase/src/core-examples.jsx:37-53",
+        "showcase/src/vue/examples/ButtonForm.vue:5-18",
+        "tests/core-controls.test.jsx:77-97"
+      ],
+      "observation": "两端实际button默认type=button；显式submit示例在form处理提交，禁用由原生disabled承担；已有默认/提交/禁用回归。",
+      "scope": "本轮只读源码/示例/测试，未重跑或实测提交",
+      "status": "confirmed"
+    },
+    {
+      "stage": "Switch原生输入与真实事件",
+      "locators": [
+        "components/react/switch.jsx:10-19,45-66",
+        "components/vue/switch.vue:6-18,40-68",
+        "docs/ai/react-core.md:370-403",
+        "docs/ai/vue-core.md:387-423",
+        "tests/core-controls.test.jsx:195-260,454-469"
+      ],
+      "observation": "实际为input type=checkbox；name/value/form到原生input，required/disabled非仅ARIA；React事件参数与Vue布尔update:modelValue/原生change分别说明，未套Radix签名。",
+      "scope": "当前接线与声明一致；不是FormData/全部原生提交场景的运行证明",
+      "status": "confirmed"
+    },
+    {
+      "stage": "受控与非受控示例",
+      "locators": [
+        "showcase/src/core-examples.jsx:117-155",
+        "showcase/src/vue/examples/SwitchControlled.vue:5-11",
+        "docs/ai/vue-core.md:399-421"
+      ],
+      "observation": "React从event.target.checked取值；Vue v-model对应布尔更新。Vue回调同步读取及尾部DOM归一化边界已有明确契约，未把框架差异本身认作新故障。",
+      "scope": "源码/说明对照，未新增时序实验",
+      "status": "confirmed"
+    },
+    {
+      "stage": "排除已修复reset候选",
+      "locators": [
+        "components/react/switch.jsx:22-43",
+        "components/vue/switch.vue:20-39",
+        "tests/core-controls.test.jsx:263-429"
+      ],
+      "observation": "已有初值恢复/受控父值、取消reset、当前外部form归属、重复/禁用reset、卸载微任务失效的实现和对应测试；不重做既有修复。",
+      "scope": "测试内容只读；通过数量仍归历史，不冒称本轮通过",
+      "status": "confirmed"
+    }
+  ],
+  "confirmedReproducibleDefects": [],
+  "selectedEngineeringCandidate": null,
+  "boundSourcesMatched": 32,
+  "mainReportedWorkbenchReview": "Main只读App.jsx:46-95及home.test.jsx，紧凑预览标签固定、布局/状态文案由compact派生，未确认新问题；未执行测试。",
+  "references": [
+    {
+      "url": "https://www.radix-ui.com/primitives/docs/components/switch",
+      "source": "Main本轮官方实读",
+      "boundary": "分别审查checked/defaultChecked、状态回调、name/value/required/disabled与表单输入；不能仅靠外观/aria-checked宣称原生表单通过，不能强套第三方签名。"
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
+      "source": "Main随后对带尾斜杠地址完整实读；此前失败抓取不作为来源",
+      "boundary": "Space切换要求、Enter可选、标签不随状态改变、原生checkbox使用checked；不据可选Enter或实现差异强造缺陷。"
+    }
+  ],
+  "testsRun": false,
+  "buildsRun": false,
+  "newTestsAdded": 0,
+  "runtimeSourceChanged": false,
+  "processesAtCloseout": [
+    {
+      "pid": 91333,
+      "ppid": 1,
+      "command": "npm run preview"
+    },
+    {
+      "pid": 91355,
+      "ppid": 91333,
+      "command": "node /Volumes/NAS/WineryUI/node_modules/.bin/vite preview --host 127.0.0.1 --port 5199 --strictPort"
+    },
+    {
+      "pid": 91356,
+      "ppid": 91355,
+      "command": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild --service=0.25.12 --ping"
+    }
+  ],
+  "limitations": [
+    "只在限定范围未确认可安全复现小项，不证明全库无缺陷",
+    "没有执行FormData序列化、真实浏览器原生提交/键盘或新视觉矩阵",
+    "不以checked/aria/属性存在本身宣称全部表单能力已通过",
+    "不新增可选Enter拦截，不照搬第三方API，不扩到旧排除项"
+  ]
+}

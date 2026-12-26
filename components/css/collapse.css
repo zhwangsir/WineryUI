@@ -1,17 +1,121 @@
-
-/* Additional collapse.css polish */
-.wui-collapse--large {
-  font-size: var(--winery-text-body-size);
+/* WineryUI · Collapse — 手风琴折叠面板：标题按钮 + 展开内容区。令牌驱动，生态无关。 */
+.wui-collapse {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--winery-font-body);
 }
 
-.wui-collapse--small {
-  font-size: var(--winery-text-caption-size);
+.wui-collapse__item {
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.wui-collapse__heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.wui-collapse__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  width: 100%;
+  padding: calc(var(--winery-layout-base-unit) * 2) 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-lg-size);
+  font-weight: var(--winery-text-label-weight);
+  line-height: var(--winery-text-body-lg-line-height);
+  letter-spacing: var(--winery-text-body-lg-tracking);
+  color: var(--winery-text);
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-collapse__label { min-width: 0; overflow-wrap: anywhere; }
+
+.wui-collapse__header:hover:not(:disabled) { color: var(--winery-accent); }
+
+.wui-collapse__header:disabled {
+  color: var(--winery-text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.wui-collapse__header:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+.wui-collapse__arrow {
+  flex-shrink: 0;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  transition: transform var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-collapse__header[aria-expanded="true"] .wui-collapse__arrow { transform: rotate(180deg); }
+
+.wui-collapse__content {
+  overflow: hidden;
+  transform-origin: top;
+}
+
+.wui-collapse__panel {
+  padding: 0 0 calc(var(--winery-layout-base-unit) * 2);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+/* 手风琴模式同时只展开一个面板，用强调色标出当前项 */
+.wui-collapse--accordion .wui-collapse__header[aria-expanded="true"] {
+  color: var(--winery-accent);
 }
 
 .wui-collapse--bordered {
+  padding: 0 calc(var(--winery-layout-base-unit) * 3);
   border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
 }
 
-.wui-collapse--accordion .wui-collapse__item {
-  border-bottom: 1px solid var(--winery-border);
+.wui-collapse--bordered .wui-collapse__item:last-child { border-bottom: none; }
+
+.wui-collapse--large .wui-collapse__header { font-size: var(--winery-text-body-lg-size); }
+.wui-collapse--small .wui-collapse__header { font-size: var(--winery-text-caption-size); }
+.wui-collapse--small .wui-collapse__panel { font-size: var(--winery-text-caption-size); }
+
+.wui-collapse-reveal-enter-active,
+.wui-collapse-reveal-leave-active {
+  transition: opacity var(--winery-motion-surface-duration) var(--winery-motion-surface-easing),
+    transform var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+.wui-collapse-reveal-enter-from,
+.wui-collapse-reveal-leave-to {
+  opacity: 0;
+  transform: scaleY(0);
+}
+
+/* 终态显式声明：与 -enter-from / -leave-to 成对，保证展开与收起都有确定终态。 */
+.wui-collapse-reveal-enter-to,
+.wui-collapse-reveal-leave-from {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-collapse__header,
+  .wui-collapse__arrow { transition: none; }
+  .wui-collapse-reveal-enter-active,
+  .wui-collapse-reveal-leave-active { transition: none; }
 }

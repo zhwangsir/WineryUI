@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-11T08:18:18+08:00",
+  "mode": "bounded-read-only",
+  "candidateScope": "Vue Tabs/Modal文档、真实事件、选中示例及公开来源",
+  "ledger": [
+    {
+      "stage": "Vue Tabs事件与父级状态",
+      "locators": [
+        "components/vue/tabs.vue:28-46",
+        "showcase/src/vue/examples/TabsControlled.vue:6-23",
+        "docs/ai/vue-core.md:737-767"
+      ],
+      "observation": "pick传所选value；disabled提前返回。受控示例接nextValue并更新ref；公开说明不是DOM事件。",
+      "status": "confirmed",
+      "scope": "源码/说明一致，未执行键盘或页面"
+    },
+    {
+      "stage": "Vue Tabs面板能力",
+      "locators": [
+        "components/vue/tabs.vue:17-26,74-85",
+        "docs/ai/vue-core.md:708-715,749-761"
+      ],
+      "observation": "panel字段文本插值，未宣称Vue panel插槽或VNode支持；受控回退边界已有说明。",
+      "status": "confirmed",
+      "scope": "静态契约边界，不是原生ARIA/视觉验收"
+    },
+    {
+      "stage": "Vue Modal关闭与footer",
+      "locators": [
+        "components/vue/modal.vue:7-12,53-59,96-115",
+        "showcase/src/vue/examples/ModalConfirm.vue:6-24",
+        "docs/ai/vue-core.md:562-575"
+      ],
+      "observation": "dismiss无参且父级改变open；truthy footer优先，交互示例使用footer插槽。已读示例与公开说明相符。",
+      "status": "confirmed",
+      "scope": "源码与声明对应，未重做焦点或真实浏览器验证"
+    },
+    {
+      "stage": "文档真实绑定",
+      "locators": [
+        "showcase/src/vue/core-catalog.js:3-8,45-65",
+        "showcase/src/vue/App.vue:7-18,138-165"
+      ],
+      "observation": "编译SFC与raw源码使用同一例文件；API表从Vue契约props/events/slots读取。",
+      "status": "confirmed",
+      "scope": "已选绑定源码，未观察页面渲染或复制操作"
+    },
+    {
+      "stage": "公开来源身份",
+      "locators": [
+        "docs/ai/contracts/vue-core.json:reviewedSourceHashes",
+        "research/validation/visual-refresh/round-20261211-0737-fingerprints.json"
+      ],
+      "observation": "Tabs/Modal条目合并26份绑定来源当前SHA匹配；284份非可变接力来源无漂移。",
+      "status": "confirmed",
+      "scope": "字节身份检查，不是本轮测试/构建或新UI通过"
+    }
+  ],
+  "confirmedReproducibleDefects": [],
+  "engineeringCandidateSelected": null,
+  "mainReportedReadOnlyFindings": [
+    "当前verification明确新版blocked，旧9场景归历史",
+    "CATALOG契约锚点由renderBundle生成且已有回归，不是断链",
+    "React/Vue复制已有并发保护、拒绝展开源码与状态提示",
+    "两端TextField描述合并/原生属性转发未读到新的确定缺陷"
+  ],
+  "mainFindingsProvenance": "Main本轮只读反馈；未冒称记录方重新执行",
+  "limitation": "只在上述限定范围未确认安全可复现小项；不证明全库无缺陷，也不把可扩展功能当缺陷。",
+  "testsRun": false,
+  "buildsRun": false,
+  "browserActionsByRecorder": false,
+  "mainAndTeamStopped": true,
+  "processCheck": [
+    {
+      "pid": 91333,
+      "ppid": 1,
+      "command": "npm run preview"
+    },
+    {
+      "pid": 91355,
+      "ppid": 91333,
+      "command": "node /Volumes/NAS/WineryUI/node_modules/.bin/vite preview --host 127.0.0.1 --port 5199 --strictPort"
+    },
+    {
+      "pid": 91356,
+      "ppid": 91355,
+      "command": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild --service=0.25.12 --ping"
+    }
+  ],
+  "notExpanded": [
+    "404",
+    "旧兼容alias",
+    "不相关样式",
+    "inert/Glass",
+    "新UI功能",
+    "MCP安装或替代控制链"
+  ]
+}

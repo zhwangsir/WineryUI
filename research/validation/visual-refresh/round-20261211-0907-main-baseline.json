@@ -1,0 +1,30 @@
+{
+  "reportedBy": "Main",
+  "checkedAt": "2026-12-11T09:16:20.564481+08:00",
+  "trigger": "同一定时任务09:07轮",
+  "branch": "main",
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "worktreeEntries": 94,
+  "diffCheckExit": 0,
+  "node": "v22.23.2",
+  "repositoryProcesses": [
+    {"pid": 91333, "executable": "npm preview"},
+    {"pid": 91355, "executable": "node"},
+    {"pid": 91356, "executable": "esbuild"}
+  ],
+  "listener": {"port": 5199, "pid": 91355},
+  "sourceBaseline": "round-20261211-0837-fingerprints.json",
+  "excludedMutableRecords": ["PROGRESS.md", ".maintenance/active-work.json"],
+  "nonMutableSourcesChecked": 284,
+  "sourceDrift": [],
+  "pages": [
+    {"bytes": 2293, "matchesDist": true, "route": "/", "sha256": "0b201eec5e427ba9dc15c1f145e1c04f03b2fa0a3a4f9387f3a588e8473b341f", "status": 200},
+    {"bytes": 4509, "matchesDist": true, "route": "/docs.html", "sha256": "93fa40436cf367b7edd8e158b453112eae81970a04e4ca20dc953a1a30b4f55b", "status": 200},
+    {"bytes": 2170, "matchesDist": true, "route": "/vue.html", "sha256": "d6527f5198cb405b49b6bbaedfd5a3753d8e90830652dd1704d8a80df53338d3", "status": 200}
+  ],
+  "mainSourceWrites": false,
+  "mainHandoffWrites": false,
+  "testsRun": false,
+  "buildsRun": false,
+  "scope": "Main本轮身份与HTTP只读核对；不是新构建、页面观察、视觉验收或MCP功能测试。"
+}

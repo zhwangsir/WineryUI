@@ -1,0 +1,128 @@
+[
+  {
+    "name": "thinking-block",
+    "type": "registry:ui",
+    "title": "ThinkingBlock",
+    "description": "Agent 思考折叠块：标题按钮 + 可展开的推理正文，带耗时与展开语义。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/thinking-block.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/thinking-block.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/thinking-block.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "tool-call-card",
+    "type": "registry:ui",
+    "title": "ToolCallCard",
+    "description": "Agent 工具调用卡：工具名、状态徽标与可折叠的参数/结果/错误。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/tool-call-card.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/tool-call-card.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/tool-call-card.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "citation-list",
+    "type": "registry:ui",
+    "title": "CitationList",
+    "description": "Agent 引用面板：来源条目、命中高亮与超出条目的展开更多。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/citation-list.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/citation-list.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/citation-list.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "model-selector",
+    "type": "registry:ui",
+    "title": "ModelSelector",
+    "description": "Agent 模型选择器：原生按钮触发的可搜索下拉，支持键盘上下移动与外部点击关闭。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/model-selector.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/model-selector.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/model-selector.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "agent-timeline",
+    "type": "registry:ui",
+    "title": "AgentTimeline",
+    "description": "Agent 步骤时间线：状态标记、步骤标题、耗时与可折叠详情。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/agent-timeline.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/agent-timeline.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/agent-timeline.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "approval-card",
+    "type": "registry:ui",
+    "title": "ApprovalCard",
+    "description": "Agent 审批/接管卡：说明、原因输入与批准/拒绝动作，可要求拒绝必须填原因。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/approval-card.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/approval-card.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/approval-card.vue",
+        "type": "registry:ui"
+      }
+    ]
+  }
+]

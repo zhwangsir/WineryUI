@@ -1,0 +1,101 @@
+/* WineryUI · Form — editorial「Form Layout」配方。
+   随 tokens/dist/wineryui.css 一起拷入目标项目；数值全部来自 --winery-* 令牌。生态无关，React/Vue 共享。 */
+.wui-form {
+  width: 100%;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text);
+}
+
+.wui-form--vertical .wui-form__item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-form--horizontal .wui-form__item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  align-items: start;
+  margin-bottom: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-form--inline .wui-form__item {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  margin-right: calc(var(--winery-layout-base-unit) * 3);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-form__label {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--winery-text-secondary);
+}
+
+.wui-form--horizontal .wui-form__label {
+  text-align: right;
+  padding-top: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-form__required {
+  color: var(--winery-danger);
+  margin-left: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-form__control {
+  width: 100%;
+}
+
+.wui-form__error {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-danger);
+  margin-top: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-form__item--error .wui-form__control input,
+.wui-form__item--error .wui-form__control textarea,
+.wui-form__item--error .wui-form__control select {
+  border-color: var(--winery-danger);
+}
+
+.wui-form__actions {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-base-unit) * 4);
+}
+
+.wui-form__submit {
+  padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 4);
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--winery-accent-contrast);
+  background: var(--winery-accent);
+  border: 1px solid var(--winery-accent);
+  border-radius: var(--winery-radius-base);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.wui-form__submit:hover {
+  opacity: 0.9;
+}
+
+.wui-form__submit:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .wui-form__submit {
+    transition: none;
+  }
+}

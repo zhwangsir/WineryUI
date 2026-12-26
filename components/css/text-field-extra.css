@@ -14,7 +14,7 @@
 }
 
 .wui-text-field-extra--error {
-  color: var(--winery-error);
+  color: var(--winery-danger);
 }
 
 .wui-text-field-extra--success {

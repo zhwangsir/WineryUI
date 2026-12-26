@@ -1,19 +1,87 @@
-
-/* Additional tree.css polish */
-.wui-tree--large {
+/* WineryUI · Tree — 树形控件：层级展开 + 复选 + 选择。对标 antd Tree / Element Plus el-tree。 */
+.wui-tree {
+  font-family: var(--winery-font-body);
   font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
 }
 
-.wui-tree--small {
-  font-size: var(--winery-text-caption-size);
+.wui-tree__node {
+  outline: none;
+  border-radius: var(--winery-radius-control);
 }
 
-.wui-tree--show-checkbox .wui-tree__node {
+.wui-tree__node:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: -2px;
+}
+
+.wui-tree__node-content {
   display: flex;
   align-items: center;
   gap: calc(var(--winery-layout-base-unit) * 0.5);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 0.5);
+  cursor: pointer;
+  border-radius: var(--winery-radius-control);
 }
 
-.wui-tree--indent .wui-tree__node {
-  padding-left: calc(var(--winery-layout-base-unit) * 2);
+.wui-tree__node-content:hover {
+  background: var(--winery-surface-alt);
+}
+
+.wui-tree__node--selected > .wui-tree__node-content {
+  background: var(--winery-surface-alt);
+  box-shadow: inset 2px 0 0 var(--winery-accent);
+}
+
+.wui-tree__switcher {
+  width: calc(var(--winery-layout-base-unit) * 3);
+  height: calc(var(--winery-layout-base-unit) * 3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--winery-text-secondary);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.wui-tree__switcher--leaf {
+  cursor: default;
+}
+
+.wui-tree__checkbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--winery-accent);
+}
+
+.wui-tree__checkbox:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+.wui-tree__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.wui-tree__node--disabled > .wui-tree__node-content {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-tree__children {
+  padding-left: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-tree--show-line .wui-tree__children {
+  border-left: 1px solid var(--winery-border);
+  margin-left: calc(var(--winery-layout-base-unit) * 1.5);
+  padding-left: calc(var(--winery-layout-base-unit) * 1.5);
+}
+
+.wui-tree--block .wui-tree__node-content {
+  width: 100%;
 }

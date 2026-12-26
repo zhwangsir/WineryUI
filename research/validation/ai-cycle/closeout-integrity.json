@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-11T05:43:54+08:00",
+  "sourceFilesStable": 235,
+  "changed": [],
+  "contracts": {
+    "effects": {
+      "entries": 5,
+      "reviewedSources": 18
+    },
+    "other-platforms": {
+      "entries": 10,
+      "reviewedSources": 47
+    },
+    "react-core": {
+      "entries": 5,
+      "reviewedSources": 16
+    },
+    "vue-core": {
+      "entries": 5,
+      "reviewedSources": 30
+    }
+  },
+  "frozenPublicInputsUnchanged": 8,
+  "tokenCssSha256": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+  "packageLockSha256": "d8ba02e801da0b1c9545e914ba5d0ad500a4403f14ba7e7ab9402321bca9019a",
+  "repositoryTestBuildProcessesObserved": 0,
+  "production5199Listening": true,
+  "temporary5200Listening": false
+}

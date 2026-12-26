@@ -15,7 +15,7 @@
 }
 
 .wui-icon--primary {
-  color: var(--winery-primary);
+  color: var(--winery-accent);
 }
 
 .wui-icon--secondary {

@@ -1,0 +1,21 @@
+{
+  "reportedAt": "2026-12-11T13:09:07.373350+08:00",
+  "reportedBy": "Main",
+  "branch": "main",
+  "head": "779c10b42f08ff84c4d17159d7f0e88f258fbf0c",
+  "worktreeEntries": 94,
+  "rawStatusSha256": "9f123b2f89363ff7edd2cab16fccdcddf7eb3852951b91eb39f1944a44a07d78",
+  "statusEncoding": "原始stdout，未strip",
+  "diffCheckExit": 0,
+  "node": "22.23.2",
+  "nonMutableSourcesChecked": 284,
+  "sourceDrift": [],
+  "previewProcesses": [
+    91333,
+    91355,
+    91356
+  ],
+  "listener5199": "unchanged",
+  "diagnosticNote": "Main首次只读基线检查器在ps stdout UTF-8解码失败，无输出结果；随后读取原始bytes并转义无效字节完成核对。属于检查器解码处理，不是产品失败、工程RED、权限问题或进程修改。",
+  "historicalFileBoundary": "泛名integration/final-fingerprints/production-http/browser-blocker仍为07:30前历史，不当本轮证据"
+}

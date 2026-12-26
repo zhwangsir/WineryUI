@@ -1,0 +1,72 @@
+{
+  "registeredAt": "2026-12-11T09:24:31+08:00",
+  "authority": "Main已授权：先真实DOM行为RED，再最小修复；不复现则不改运行源",
+  "scope": [
+    "showcase/src/Docs.jsx 的清空后输入焦点",
+    "tests/core-docs.test.jsx 的现有搜索恢复用例",
+    "必要的来源指纹/派生公开资料与验证证据"
+  ],
+  "notInScope": [
+    "React/Vue目录Escape扩展",
+    "全站导航",
+    "TextField公开接口",
+    "依赖、CSS、tokens、浏览器或MCP"
+  ],
+  "traces": [
+    {
+      "number": 1,
+      "symbol": "ComponentDirectory 清空搜索",
+      "input": "无匹配查询 → 显式聚焦清空按钮 → 点击 → 按钮卸载",
+      "expected": "搜索为空，22条目录恢复，焦点位于同一个搜索输入",
+      "distinctFault": "当前按钮移出DOM后没有管理焦点，焦点落到body",
+      "test": "tests/core-docs.test.jsx: filters the directory, recovers empty results and preserves all seventeen legacy routes and JSX copy"
+    }
+  ],
+  "reference": {
+    "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+    "section": "Persistence of focus",
+    "readBy": "Main定向读取Persistence of focus相关段落，非整页完整实读",
+    "finding": "活动元素移出DOM前后需管理焦点，不能让界面内焦点丢失到body"
+  },
+  "before": {
+    "showcase/src/Docs.jsx": {
+      "sha256": "334ec8544922db1fdd9b4ba995c710fcf994a535f31b0ee041fc26d8fbb717f8",
+      "backup": "research/validation/visual-refresh/round-20261211-0907-before-showcase__src__Docs.jsx.snapshot"
+    },
+    "tests/core-docs.test.jsx": {
+      "sha256": "268dddbbefc28f06929b29c953bad826bbb2ae7994878ece6dfb248ee516f275",
+      "backup": "research/validation/visual-refresh/round-20261211-0907-before-tests__core-docs.test.jsx.snapshot"
+    },
+    "docs/ai/contracts/react-core.json": {
+      "sha256": "06e62e8a20c2ff0ff9ad0f341374980bf724998f68062b0529357a5909a845e7",
+      "backup": "research/validation/visual-refresh/round-20261211-0907-before-docs__ai__contracts__react-core.json.snapshot"
+    },
+    "docs/ai/verification.json": {
+      "sha256": "4396d22ce475e5e9d767dbec18b74d79f6bb6e1eec77a172c427599b3e5303e2",
+      "backup": "research/validation/visual-refresh/round-20261211-0907-before-docs__ai__verification.json.snapshot"
+    },
+    "research/validation/results.json": {
+      "sha256": "19903b64a32e4e4ace221665e71693f75d826e9c114c3a2a72a37c9b46058ae4",
+      "backup": "research/validation/visual-refresh/round-20261211-0907-before-research__validation__results.json.snapshot"
+    }
+  },
+  "processes": [
+    {
+      "pid": 91333,
+      "executable": "npm run preview",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91355,
+      "executable": "node",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91356,
+      "executable": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "cwd": "/Volumes/NAS/WineryUI"
+    }
+  ],
+  "browserBlocked": true,
+  "releaseBefore": "2026-12-11T09:37:00+08:00"
+}

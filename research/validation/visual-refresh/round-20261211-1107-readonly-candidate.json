@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-11T11:12:27+08:00",
+  "candidate": "Vue已接受的百分号编码深链与目录/框架上下文一致性",
+  "status": "static-divergence-found-runtime-counterexample-not-yet-run",
+  "runtimeSourceSha": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+  "claimLedger": [
+    {
+      "stage": "入口",
+      "locator": "showcase/src/vue/App.vue:onMounted/onHashChange:51-55,72-75",
+      "observed": "初始装载/hashchange均先把原始location.hash给activeHash；decodeURIComponent得到定位ID，异常已catch返回",
+      "scope": "静态已读；不存在未捕获decode异常候选",
+      "status": "confirmed"
+    },
+    {
+      "stage": "定位",
+      "locator": "showcase/src/vue/App.vue:reveal/knownAnchors:35-45",
+      "observed": "仅已知组件/示例ID清空筛选、关闭目录，nextTick后滚动/聚焦；卸载disposed时返回",
+      "scope": "可达静态路径，不代表本轮已运行",
+      "status": "confirmed"
+    },
+    {
+      "stage": "上下文",
+      "locator": "showcase/src/vue/App.vue:activeGroup/frameworkHash:23-26; template:92-93,106,113",
+      "observed": "以原始activeHash精确匹配规范ID，驱动当前目录标记及React/Vue框架href",
+      "scope": "可能与已解码定位结果分歧",
+      "status": "inferred"
+    },
+    {
+      "stage": "既有要求",
+      "locator": "showcase/src/vue/App.vue:121; tests/vue-docs.test.js:137-141,427-461",
+      "observed": "界面说明切换框架对照当前组件；既有普通hash断言保留当前组件、框架href、焦点和状态",
+      "scope": "已有上下文一致性要求，不增加新的导航功能",
+      "status": "confirmed"
+    }
+  ],
+  "plannedTrace": "合法编码#%64oc-tabs初始装载→真实目标doc-tabs已获焦但应保留Tabs目录/框架href；再hashchange到#%65xample-modal-info检查Modal上下文；异常编码/未知hash沿用现有无操作边界",
+  "testsRun": false,
+  "runtimeModified": false,
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "excluded": [
+    "React/Vue既有Escape/清空修复",
+    "复制闭环",
+    "404",
+    "inert/Glass",
+    "新组件或全局导航"
+  ],
+  "limits": "只接受可达DOM状态与链接反例；不宣称真实浏览器滚动/历史导航或跨平台通过"
+}

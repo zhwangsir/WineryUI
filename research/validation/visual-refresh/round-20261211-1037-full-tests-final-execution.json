@@ -1,0 +1,20 @@
+{
+  "stage": "full-tests-final",
+  "startedAt": "2026-12-11T10:49:11+08:00",
+  "completedAt": "2026-12-11T10:51:25+08:00",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "/Volumes/NAS/WineryUI/tests"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 133.96,
+  "sourceSha": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+  "testSha": "bd98c1ba6daab750915a02d62a3b8058577821c613a15fbbd3b66c0bd3eb8d17",
+  "sourceUnchanged": true,
+  "testUnchanged": true,
+  "reactActWarnings": 0,
+  "vueWarnings": 0
+}

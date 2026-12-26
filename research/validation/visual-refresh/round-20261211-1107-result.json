@@ -1,0 +1,140 @@
+{
+  "releasedAt": "2026-12-11T11:23:44+08:00",
+  "trigger": "WineryUI进展巡检与持续优化",
+  "scheduledRound": "2026-12-11 11:07",
+  "status": "bounded-vue-hash-context-verified-browser-blocked",
+  "occupation": "RELEASED",
+  "engineering": {
+    "status": "bounded-hash-context-dom-verified-browser-blocked",
+    "runtimeFiles": [
+      "showcase/src/vue/App.vue"
+    ],
+    "testFiles": [
+      "tests/vue-docs.test.js"
+    ],
+    "newTestsAdded": 0,
+    "red": {
+      "failed": 1,
+      "skipped": 13,
+      "observed": "#%64oc-tabs已使doc-tabs真实获焦，但React框架href为/docs.html，未保留期望#doc-tabs上下文",
+      "log": "research/validation/visual-refresh/round-20261211-1107-hash-red.log",
+      "sourceUnchanged": true,
+      "testUnchanged": true,
+      "sourceSha": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b"
+    },
+    "green": {
+      "files": 1,
+      "tests": 14,
+      "exitCode": 0,
+      "log": "research/validation/visual-refresh/round-20261211-1107-hash-green.log",
+      "reactActWarnings": 0,
+      "vueWarnings": 0
+    },
+    "sourceSha": "68e78e6d58e05d4da0cc4203fe8dc6adbf29cc105129c4ce9556fee26e1d39a0",
+    "testSha": "70440db489ff5c225b54ff6c63b22cd1bc88b2b1ffe0ba8613e240c619f4fec2",
+    "reference": {
+      "repositoryContract": {
+        "source": "showcase/src/vue/App.vue:23-26,35-55,92-93,106,113,121; tests/vue-docs.test.js:137-141,427-497",
+        "scope": "已经接受的同一深链目标应驱动一致的当前组件和框架链接，不改变地址或增加新导航"
+      },
+      "locationHash": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Location/hash",
+        "reading": "Main本轮实读对应条款",
+        "scope": "#fragment及无片段为空，链接至URL.hash"
+      },
+      "urlHash": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/hash",
+        "reading": "Main本轮实读对应条款",
+        "scope": "读取hash不进行百分号解码"
+      },
+      "decodeURIComponent": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent",
+        "reading": "Main本轮实读对应条款",
+        "scope": "成功解码结果与非法百分号/UTF8抛URIError；保留既有catch，只复用已有成功解码结果，不重写URL或扩大接受范围"
+      }
+    },
+    "fullRegression": {
+      "command": "npm test -- --no-cache /Volumes/NAS/WineryUI/tests",
+      "files": 20,
+      "tests": 190,
+      "exitCode": 0,
+      "durationSeconds": 107.31,
+      "wallDurationSeconds": 116.14,
+      "log": "research/validation/visual-refresh/round-20261211-1107-full-tests.log",
+      "scope": "11:07本轮实际190项；只增强既有Vue hash用例，不新增数量，不是浏览器原生导航证明。"
+    },
+    "codeBuild": {
+      "command": "npm run build",
+      "modules": 651,
+      "htmlEntries": 13,
+      "additionalStaticPublicHtml": 1,
+      "exitCode": 0,
+      "durationSeconds": 52.46,
+      "wallDurationSeconds": 64.28,
+      "log": "research/validation/visual-refresh/round-20261211-1107-production-build.log",
+      "note": "11:07实际本地运行源构建；后续验收元数据复建单列，不部署外部环境。"
+    },
+    "implementation": "仅在onHashChange成功解码且knownAnchors命中时，用同一个已知ID同步activeHash；运行源一行，不改URL/history、catch或reveal。",
+    "verifiedScope": [
+      "编码组件深链初次挂载：目标焦点、当前目录标记、React/Vue框架href一致，地址编码原文保留",
+      "编码示例hashchange：恢复筛选、定位并保持所属组件上下文，地址不改",
+      "非法编码、未知编码锚点、空hash：保留查询、输入焦点、目录展开；无错误当前标记或旧上下文",
+      "随后普通hash仍可恢复筛选、关闭目录、聚焦并保留既有示例状态",
+      "原14项包含普通hash、搜索Escape标记保护、受控matchMedia目录边界与真实SFC/API/复制回归"
+    ],
+    "limits": [
+      "仅证明真实createApp与程序化DOM导航通知模型，不是浏览器滚动、后退前进或地址栏操作证明",
+      "既有接受范围不变；不新增路由器、全局导航或组件，不宣称WCAG违规",
+      "原目录≤820/821仅受控matchMedia边界回归，非真实视口/像素通过",
+      "新版视觉、原生type=search默认行为、真实IME/键盘/读屏触控和跨平台仍未验证",
+      "未改React、原Escape处理器、CSS/tokens、核心组件接口或依赖；复制只读未见新反例，不计新修复"
+    ]
+  },
+  "metadataPublication": {
+    "stage": "metadata-build",
+    "startedAt": "2026-12-11T11:22:17+08:00",
+    "completedAt": "2026-12-11T11:23:18+08:00",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 61.16
+  },
+  "checkAi": {
+    "stage": "check-ai",
+    "startedAt": "2026-12-11T11:23:18+08:00",
+    "completedAt": "2026-12-11T11:23:23+08:00",
+    "command": [
+      "npm",
+      "run",
+      "check:ai"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 4.92
+  },
+  "http": {
+    "indexRevision": "13850186a34ec361ed796a70abbf6e6c9b03a9ce2d8de4bed3d2a37d2ad76e00",
+    "checks": 241,
+    "canonicalSources": 194,
+    "directAssets": 41,
+    "scope": "仅原本地preview：三页HTML与直接资产、AI index/Vue契约/verification、全部规范源码镜像字节与类型；不含兼容alias/404专项，不是页面执行或外部部署。"
+  },
+  "preReleaseGate": "research/validation/visual-refresh/round-20261211-1107-pre-release-gate.json",
+  "gateCompletedAt": "2026-12-11T11:23:44+08:00",
+  "browserRecord": "research/validation/visual-refresh/round-20261211-1107-main-browser-blocker.json",
+  "mainBaseline": "research/validation/visual-refresh/round-20261211-1107-main-baseline.json",
+  "copyReadonlyExclusion": "research/validation/visual-refresh/round-20261211-1107-copy-readonly-exclusion.json",
+  "mcp": "独立停步骤2，未启动；不是本轮绑定失败根因结论",
+  "runtimeSourceChanges": [
+    "showcase/src/vue/App.vue"
+  ],
+  "testChanges": [
+    "tests/vue-docs.test.js"
+  ],
+  "dependenciesChanged": false,
+  "externalDeployment": false,
+  "visualValidated": false,
+  "fingerprints": "research/validation/visual-refresh/round-20261211-1107-fingerprints.json"
+}

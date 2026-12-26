@@ -1,0 +1,17 @@
+
+/* Additional carousel.css polish */
+.wui-carousel--large {
+  height: 400px;
+}
+
+.wui-carousel--small {
+  height: 200px;
+}
+
+.wui-carousel--autoplay .wui-carousel__indicator {
+  opacity: 0.5;
+}
+
+.wui-carousel--loop .wui-carousel__item {
+  transition: transform var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}

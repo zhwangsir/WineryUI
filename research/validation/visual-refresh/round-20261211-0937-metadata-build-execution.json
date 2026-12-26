@@ -1,0 +1,12 @@
+{
+  "stage": "metadata-build",
+  "startedAt": "2026-12-11T09:54:44+08:00",
+  "completedAt": "2026-12-11T09:55:48+08:00",
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 64.19
+}

@@ -6,7 +6,7 @@
   font-size: var(--winery-text-body-size);
   color: var(--winery-text);
   border: 1px solid var(--winery-border);
-  border-radius: var(--winery-radius-base);
+  border-radius: var(--winery-radius-card);
   overflow: hidden;
 }
 
@@ -21,6 +21,10 @@
   border-bottom: 1px solid var(--winery-border);
 }
 
+.wui-table__body {
+  background: var(--winery-surface);
+}
+
 .wui-table__th {
   padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
   text-align: left;
@@ -32,24 +36,65 @@
   user-select: none;
 }
 
-.wui-table__th--sortable {
-  cursor: pointer;
-  transition: background-color 200ms ease;
-}
-
 .wui-table__th--sortable:hover {
   background: var(--winery-surface);
 }
 
+/* Sortable headers expose a real button so the control is keyboard reachable. */
+.wui-table__sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.wui-table__sort-btn:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
 .wui-table__sort-icon {
-  margin-left: calc(var(--winery-layout-base-unit) * 1);
   opacity: 0.6;
   font-size: var(--winery-text-caption-size);
 }
 
+/* Column filters */
+.wui-table__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  margin-top: calc(var(--winery-layout-base-unit) * 0.75);
+}
+.wui-table__filter-btn {
+  padding: calc(var(--winery-layout-base-unit) * 0.25) calc(var(--winery-layout-base-unit) * 0.75);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: transparent;
+  color: var(--winery-text-secondary);
+  font-size: var(--winery-text-caption-size);
+  cursor: pointer;
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+              color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.wui-table__filter-btn:hover { background: var(--winery-surface-alt); color: var(--winery-text); }
+.wui-table__filter-btn--active {
+  border-color: var(--winery-accent);
+  color: var(--winery-accent);
+}
+.wui-table__filter-btn:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 1px;
+}
+
 .wui-table__row {
   border-bottom: 1px solid var(--winery-border);
-  transition: background-color 160ms ease;
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
 .wui-table__row:last-child {
@@ -60,6 +105,12 @@
   padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
   color: var(--winery-text);
   vertical-align: middle;
+}
+
+.wui-table__td--empty {
+  padding: calc(var(--winery-layout-base-unit) * 6) calc(var(--winery-layout-base-unit) * 3);
+  text-align: center;
+  color: var(--winery-text-muted);
 }
 
 .wui-table__th--checkbox,
@@ -93,9 +144,10 @@
   color: var(--winery-text);
   background: transparent;
   border: 1px solid var(--winery-border);
-  border-radius: var(--winery-radius-base);
+  border-radius: var(--winery-radius-control);
   cursor: pointer;
-  transition: all 200ms ease;
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+              border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
 .wui-table__page-btn:hover:not(:disabled) {
@@ -108,22 +160,20 @@
   cursor: not-allowed;
 }
 
-.wui-table__page-info {
-  font-size: var(--winery-text-body-size);
-  color: var(--winery-text-secondary);
-}
-
-/* Focus visible */
-.wui-table__th--sortable:focus-visible,
 .wui-table__page-btn:focus-visible {
   outline: 2px solid var(--winery-focus);
   outline-offset: 2px;
 }
 
+.wui-table__page-info {
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text-secondary);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .wui-table__th--sortable,
   .wui-table__row,
+  .wui-table__filter-btn,
   .wui-table__page-btn {
     transition: none;
   }

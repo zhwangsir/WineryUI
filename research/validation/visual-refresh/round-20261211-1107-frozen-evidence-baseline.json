@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-11T11:22:03+08:00",
+  "scope": "冻结本轮原始RED、GREEN、AI生成、全量、首次代码构建、before快照和只读复核；此前均未覆盖重跑",
+  "files": {
+    "round-20261211-1107-ai-generate-execution.json": "24c3416d3aaad4d5a37bf5e9581085d54d6e5300f27514967469073f2deff401",
+    "round-20261211-1107-ai-generate.log": "297e5a42e0a94280dc45966808ea09880f4c1ab3409da375dc2fd1ba506ae90e",
+    "round-20261211-1107-baseline.json": "1e70269132517638fb0cd6037b29987ca117cd75551d084cb97591e8741d41fc",
+    "round-20261211-1107-before-docs__ai__contracts__vue-core.json.snapshot": "416ba834ae19ea8d311eb1ffd99ddcd45f1e5225ee6ac968cae44c9ccfa382a1",
+    "round-20261211-1107-before-docs__ai__verification.json.snapshot": "9e52ffdc13fd366abbad3a20c1af0223de9cb1a25261b5685f36146121d8445b",
+    "round-20261211-1107-before-research__validation__results.json.snapshot": "bfbca87a81eaabf8e782f52b73756a622af240fb1a8e5bc1d6c6c59f1ed193ee",
+    "round-20261211-1107-before-showcase__src__vue__App.vue.snapshot": "e899226e6bd6025757a6704872f37574b428d57d4cb38a56b47c733540a7f32b",
+    "round-20261211-1107-before-tests__vue-docs.test.js.snapshot": "bd98c1ba6daab750915a02d62a3b8058577821c613a15fbbd3b66c0bd3eb8d17",
+    "round-20261211-1107-closeout.py": "49dc499938f80b8f4da6a0d0770e6e1224064a7feb652482f0cfbad023442398",
+    "round-20261211-1107-copy-readonly-exclusion.json": "9b60d9b14656b18fe7e7af7a0e53860f32d9bdc88a475cef0b06df5bca11b447",
+    "round-20261211-1107-engineering-lease.json": "384c9425e10132bcaf9c178c7bced580594d23b0d6f5b9e95da0532482b6f888",
+    "round-20261211-1107-full-tests-execution.json": "60ec037fa261ee26ec892bdb22a6e86b77a71b2d8023cbd832d23016d810224b",
+    "round-20261211-1107-full-tests.log": "ca7882e840ad61712f907d6f6d67d58d63fa8ecaa8dff3dca2b469c912dd41ae",
+    "round-20261211-1107-hash-green-execution.json": "b0e4c3e3869afcc152676ff640fbab2243c03d6cb43a92256629c0921996d472",
+    "round-20261211-1107-hash-green.log": "98a03241cc2236f6c6804acfde614bb9e749766445ca3506d6abb736ab213d45",
+    "round-20261211-1107-hash-red-execution.json": "5cf9f9a09d088533c8364fb53447f4f5bad8635e766cda694d7dc75d927ef75f",
+    "round-20261211-1107-hash-red.log": "b9a926ea501278afb2c8bfaec3a4ee5dd3568a32de50a52a5ecf1ad65c468395",
+    "round-20261211-1107-lease.json": "6c6c954102279420bb2e1d95511d0f0bc687712e721b7178fb3f283735402e3f",
+    "round-20261211-1107-main-baseline.json": "4bc6adaf2f49a84544f0e441c3ae17464e58da01b5f7e07890f507a7569bb3e7",
+    "round-20261211-1107-main-browser-blocker.json": "48c923c7fb7b8ecc7cf105e74c8a4896ccf335d8bb844d7bc98f65e80493ef92",
+    "round-20261211-1107-main-scope-review.json": "f7fa322a3d1714d021acd7c4082f39afaa99b44f7832b24f634fe998f82d54d3",
+    "round-20261211-1107-production-build-execution.json": "50bec896ac3054ce4d4ebf0f4cdd1df7c718bb140e9038f6a2a5ded12389b4fa",
+    "round-20261211-1107-production-build.log": "954bb83744b29661ef2232080454e1ee6b6b5906f6c8af0fcb69eea780e2c5e3",
+    "round-20261211-1107-readonly-candidate.json": "83c9f2fd4c81ec30240dcdd78c335b069645a58c134fe8b6725492e25dbda859"
+  }
+}

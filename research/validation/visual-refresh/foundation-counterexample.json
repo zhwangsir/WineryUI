@@ -1,0 +1,17 @@
+{
+  "scope": "static-recipe-declaration-only",
+  "fixture": "/var/folders/gb/h9zvx8yx6dqg3dkm5ylqjkkc0000gn/T/winery-studio-counterexample-3qr18ht0",
+  "fault": "仅隔离副本的Button圆角退回0；真实仓库未变异",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--no-cache",
+    "/Volumes/NAS/WineryUI/tests/core-recipes.test.js",
+    "-t",
+    "shared Studio shape"
+  ],
+  "exitCode": 1,
+  "behaviorFailure": true,
+  "fixtureButtonSHA256": "a3d4bbf1a4d54cea334d436c7e480a035b7d937df49c819e430e401dc2d49590"
+}

@@ -1,96 +1,109 @@
-import { useEffect, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import "../css/modal.css";
 
-let modalIdCounter = 0;
+// Check visibility without layout metrics (also works before the first paint).
+function isAvailable(element, dialog) {
+  if (element.matches(":disabled") || element.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+  for (let node = element; node; node = node.parentElement) {
+    const style = node.ownerDocument.defaultView.getComputedStyle(node);
+    if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return false;
+    if (node === dialog) break;
+  }
+  return true;
+}
 
-/**
- * WineryUI · Modal — 受控：open + onDismiss；footer 放动作按钮。点遮罩或 × 关闭。
- * Motion 微交互：遮罩 fade + 对话框 scale 0.96→1 + y 8→0，surface 档 280ms emphasized。
- * 无障碍：焦点陷阱、Escape 关闭、关闭后焦点返回触发元素、aria-labelledby 关联标题。
- */
-export function Modal({ open, title, onDismiss, footer, children }) {
-  const reduced = useReducedMotion();
-  const surface = { duration: 0.28, ease: [0.16, 1, 0.3, 1] };
-  const noAnim = { duration: 0 };
+function tabbableElements(dialog) {
+  return Array.from(dialog.querySelectorAll('button, a[href], area[href], input, select, textarea, summary, [tabindex], [contenteditable="true"], audio[controls], video[controls]'))
+    .filter((element) => element.tabIndex >= 0 && isAvailable(element, dialog))
+    .sort((a, b) => (a.tabIndex || Infinity) - (b.tabIndex || Infinity));
+}
+
+function ModalSurface({ title, onDismiss, footer, children }) {
   const dialogRef = useRef(null);
-  const previouslyFocused = useRef(null);
-  const titleId = useRef(`wui-modal-title-${++modalIdCounter}`);
+  const dismissRef = useRef(onDismiss);
+  const titleId = `wui-modal-title-${useId()}`;
 
+  useLayoutEffect(() => { dismissRef.current = onDismiss; }, [onDismiss]);
+  // Passive cleanup runs after React's own commit-time focus restoration.
   useEffect(() => {
-    if (!open) return;
-    previouslyFocused.current = document.activeElement;
-    dialogRef.current?.focus();
+    const dialog = dialogRef.current;
+    const doc = dialog.ownerDocument;
+    const previouslyFocused = doc.activeElement;
+    const isTopDialog = () => {
+      const dialogs = doc.querySelectorAll('[data-wui-modal-open="true"]');
+      return dialogs[dialogs.length - 1] === dialog;
+    };
+    const focusFirst = () => (tabbableElements(dialog)[0] || dialog).focus();
+    if (isTopDialog() && !dialog.contains(doc.activeElement)) focusFirst();
 
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
-        onDismiss?.();
-        return;
-      }
-      if (e.key === "Tab" && dialogRef.current) {
-        const focusables = dialogRef.current.querySelectorAll(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
+    const onKeyDown = (event) => {
+      if (event.defaultPrevented || !isTopDialog()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        dismissRef.current?.();
+      } else if (event.key === "Tab") {
+        const items = tabbableElements(dialog);
+        const first = items[0];
+        const last = items[items.length - 1];
+        const current = doc.activeElement;
+        if (!items.length) {
+          event.preventDefault();
+          dialog.focus();
+        } else if (!items.includes(current) || (event.shiftKey ? current === first : current === last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
         }
       }
     };
-    document.addEventListener("keydown", onKeyDown);
+    const onFocusIn = (event) => {
+      if (isTopDialog() && !dialog.contains(event.target)) focusFirst();
+    };
+    doc.addEventListener("keydown", onKeyDown);
+    doc.addEventListener("focusin", onFocusIn);
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      if (previouslyFocused.current && typeof previouslyFocused.current.focus === "function") {
-        previouslyFocused.current.focus();
+      doc.removeEventListener("keydown", onKeyDown);
+      doc.removeEventListener("focusin", onFocusIn);
+      // Do not steal a focus destination deliberately chosen by the caller.
+      if ((dialog.contains(doc.activeElement) || doc.activeElement === doc.body) &&
+          previouslyFocused?.isConnected && !dialog.contains(previouslyFocused) &&
+          typeof previouslyFocused.focus === "function" && isAvailable(previouslyFocused)) {
+        previouslyFocused.focus();
       }
     };
-  }, [open]);
+  }, []);
 
+  // Critical content is visible immediately and uses the same CSS as Vue.
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="wui-modal"
-          style={{ animation: "none" }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={reduced ? noAnim : surface}
-          onClick={onDismiss}
-        >
-          <motion.div
-            ref={dialogRef}
-            className="wui-modal__dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId.current}
-            tabIndex={-1}
-            style={{ animation: "none" }}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-            transition={reduced ? noAnim : surface}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="wui-modal__head">
-              <span id={titleId.current} className="wui-modal__title">{title}</span>
-              <button type="button" className="wui-modal__close" aria-label="关闭" onClick={onDismiss}>
-                ×
-              </button>
-            </div>
-            {children ? <div className="wui-modal__body">{children}</div> : null}
-            {footer ? <div className="wui-modal__foot">{footer}</div> : null}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className="wui-modal" onClick={onDismiss}>
+      <div
+        ref={dialogRef}
+        className="wui-modal__dialog"
+        data-wui-modal-open="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
+        aria-label={title ? undefined : "对话框"}
+        tabIndex={-1}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="wui-modal__head">
+          <span id={titleId} className="wui-modal__title">{title}</span>
+          <button type="button" className="wui-modal__close" aria-label="关闭" onClick={onDismiss}>×</button>
+        </div>
+        {children ? <div className="wui-modal__body">{children}</div> : null}
+        {footer ? <div className="wui-modal__foot">{footer}</div> : null}
+      </div>
+    </div>
   );
+}
+
+/**
+ * WineryUI · Modal — 受控 open/onDismiss；footer 放动作按钮。
+ * Escape 请求关闭；焦点在打开时进入并在关闭时恢复。内容不依赖入场动画才可见。
+ */
+export function Modal({ open, ...props }) {
+  return open ? <ModalSurface {...props} /> : null;
 }
 
 export default Modal;

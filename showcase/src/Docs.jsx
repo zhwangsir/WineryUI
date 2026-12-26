@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import CoreExamples, { CORE_COMPONENTS } from "./CoreExamples.jsx";
 import manifest from "../../docs/manifest.json";
 import Button from "../../components/react/button.jsx";
 import { TextLink } from "../../components/react/link.jsx";
@@ -23,72 +24,26 @@ import { Tabs } from "../../components/react/tabs.jsx";
 import { Empty } from "../../components/react/empty.jsx";
 import { Icon } from "../../components/react/icon.jsx";
 import { Table } from "../../components/react/table.jsx";
+import Sparkline from "../../components/react/sparkline.jsx";
+import LineChart from "../../components/react/line-chart.jsx";
+import BarChart from "../../components/react/bar-chart.jsx";
+import DonutChart from "../../components/react/donut-chart.jsx";
 import { Form, FormItem } from "../../components/react/form.jsx";
 import { Input } from "../../components/react/input.jsx";
 import Sidebar from "./Sidebar.jsx";
+import './docs-refresh.css';
 
 const noop = (e) => e.preventDefault();
 
 function CopyButton({ text }) {
-  const [copied, setCopied] = useState(false);
-  const [showMenu, setShowMenu] = useState(false);
-  const [showFormatted, setShowFormatted] = useState(false);
-  
-  const formatCode = (code) => {
-    // 简易格式化：缩进 + 换行
-    const lines = code.split('\n');
-    let indent = 0;
-    return lines.map(line => {
-      const trimmed = line.trim();
-      if (trimmed.startsWith('</')) indent = Math.max(0, indent - 1);
-      const result = '  '.repeat(indent) + trimmed;
-      if (trimmed.endsWith('>') && !trimmed.endsWith('/>') && !trimmed.startsWith('</')) indent++;
-      return result;
-    }).join('\n');
-  };
-  
-  const addLineNumbers = (code) => {
-    const lines = code.split('\n');
-    return lines.map((line, i) => `${String(i + 1).padStart(3, ' ')} | ${line}`).join('\n');
-  };
-  
-  const handleCopy = async (format) => {
+  const [message, setMessage] = useState('');
+  async function copy() {
     try {
-      let content = text;
-      if (format === "html") {
-        content = text
-          .replace(/className=/g, "class=")
-          .replace(/<([A-Z][a-zA-Z]*)/g, "<$1".toLowerCase())
-          .replace(/\/>/g, ">");
-      } else if (format === "formatted") {
-        content = formatCode(text);
-      } else if (format === "numbered") {
-        content = addLineNumbers(text);
-      }
-      await navigator.clipboard.writeText(content);
-      setCopied(true);
-      setShowMenu(false);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Copy failed:", err);
-    }
-  };
-  
-  return (
-    <div className="docs__copy-wrap">
-      <button className="docs__copy-btn" onClick={() => setShowMenu(!showMenu)} aria-label="复制代码" aria-expanded={showMenu}>
-        {copied ? "已复制" : "复制 ▾"}
-      </button>
-      {showMenu && (
-        <div className="docs__copy-menu" role="menu">
-          <button role="menuitem" onClick={() => handleCopy("jsx")}>复制 JSX</button>
-          <button role="menuitem" onClick={() => handleCopy("html")}>复制 HTML</button>
-          <button role="menuitem" onClick={() => handleCopy("formatted")}>复制（格式化）</button>
-          <button role="menuitem" onClick={() => handleCopy("numbered")}>复制（带行号）</button>
-        </div>
-      )}
-    </div>
-  );
+      await navigator.clipboard.writeText(text);
+      setMessage('已复制原始 JSX');
+    } catch { setMessage('未能复制，请手动选择下方代码。'); }
+  }
+  return <div className="docs__copy-wrap"><Button variant="outline" onClick={copy}>复制 JSX</Button><span role="status">{message}</span></div>;
 }
 
 const ICON_NAMES = [
@@ -114,7 +69,7 @@ function DocsModalDemo() {
           </>
         }
       >
-        发布后，风格包写入 db.json，Showcase 同步刷新。
+        此例仅关闭本地对话框，不会发布或写入任何数据。
       </Modal>
     </>
   );
@@ -151,14 +106,14 @@ function DocsModalLong() {
           </>
         }
       >
-        <p>WineryUI 是一个编辑风格的 UI 组件库，遵循以下原则：</p>
+        <p>WineryUI 当前采用 Product Studio，遵循以下原则：</p>
         <ul>
-          <li>四色板：墨黑、纸色、陈玫、石墨</li>
-          <li>零圆角：所有组件直角</li>
-          <li>零阴影：用发丝线代替阴影</li>
+          <li>自研语义色：操作、文字、表面与功能状态分层</li>
+          <li>圆角与几何：由共享控件和面板令牌驱动</li>
+          <li>层次：明确边界与轻表面阴影</li>
           <li>单一真源：所有颜色来自 tokens</li>
         </ul>
-        <p>组件四生态交付：React / Vue / Flutter / vanilla。</p>
+        <p>React / Vue 核心示例使用共享配方；其他平台以各自验证记录为准。</p>
       </Modal>
     </>
   );
@@ -217,7 +172,7 @@ const examples = {
   ],
   "text-field": [
     { title: "基础输入框", demo: <TextField label="Email" placeholder="you@example.com" /> },
-    { title: "带提示", demo: <TextField label="Email" placeholder="you@example.com" hint="底部 1px 发丝线，聚焦加深 200ms" /> },
+    { title: "带提示", demo: <TextField label="Email" placeholder="you@example.com" hint="完整边框、独立焦点轮廓与即时错误反馈" /> },
     { title: "错误状态", demo: <TextField label="Password" type="password" error="必填" /> },
   ],
   textarea: [
@@ -291,198 +246,211 @@ const examples = {
     { title: "不同尺寸", demo: <div className="showcase__row"><Icon name="check" size={16} /><Icon name="check" size={24} /><Icon name="check" size={32} /></div> },
     { title: "不同线宽", demo: <div className="showcase__row"><Icon name="check" size={24} strokeWidth={1} /><Icon name="check" size={24} strokeWidth={1.5} /><Icon name="check" size={24} strokeWidth={2} /></div> },
   ],
+  sparkline: [
+    { title: "基础趋势", demo: <Sparkline data={[12, 18, 14, 22, 26, 21, 30]} /> },
+    { title: "面积与平滑", demo: <Sparkline data={[12, 18, 14, 22, 26, 21, 30]} width={160} height={40} area smooth color="var(--winery-success)" /> },
+    { title: "空数据", demo: <Sparkline data={[]} /> },
+  ],
+  "line-chart": [
+    { title: "多系列折线", demo: <LineChart labels={["周一", "周二", "周三", "周四", "周五", "周六", "周日"]} series={[{ name: "访问", data: [120, 180, 150, 220, 260, 210, 290] }, { name: "注册", data: [40, 60, 55, 80, 95, 88, 120] }]} /> },
+    { title: "面积与平滑", demo: <LineChart area smooth labels={["一月", "二月", "三月", "四月", "五月", "六月"]} series={[{ name: "活跃会话", data: [320, 410, 380, 520, 610, 580] }]} /> },
+    { title: "空数据", demo: <LineChart series={[]} /> },
+  ],
+  "bar-chart": [
+    { title: "纵向柱状", demo: <BarChart data={[{ label: "一月", value: 32 }, { label: "二月", value: 48 }, { label: "三月", value: 27 }, { label: "四月", value: 61 }]} /> },
+    { title: "横向柱状", demo: <BarChart orientation="horizontal" data={[{ label: "华东", value: 86 }, { label: "华南", value: 64 }, { label: "华北", value: 52 }, { label: "西南", value: 39 }]} /> },
+    { title: "含负值", demo: <BarChart data={[{ label: "一季度", value: 18 }, { label: "二季度", value: -9 }, { label: "三季度", value: 24 }]} /> },
+  ],
+  "donut-chart": [
+    { title: "占比环图", demo: <DonutChart centerLabel="总计" data={[{ label: "桌面端", value: 48 }, { label: "移动端", value: 36 }, { label: "平板", value: 16 }]} /> },
+    { title: "自定义中心文本", demo: <DonutChart centerValue="82%" centerLabel="完成率" data={[{ label: "已完成", value: 82 }, { label: "剩余", value: 18 }]} /> },
+    { title: "空数据", demo: <DonutChart data={[]} /> },
+  ],
 };
 
-export default function Docs() {
-  const [search, setSearch] = useState("");
-  const filtered = manifest.components.filter((c) =>
-    c.title.toLowerCase().includes(search.toLowerCase()) ||
-    c.category.toLowerCase().includes(search.toLowerCase()) ||
-    c.description.toLowerCase().includes(search.toLowerCase())
+function readDocLocation() {
+  const anchor = window.location.hash.slice(1);
+  const component = manifest.components.find(({ name }) =>
+    anchor === `doc-${name}` || anchor.startsWith(`doc-${name}--`) || anchor === `title-${name}`
   );
+  const exampleOwner = Object.entries(CORE_COMPONENTS).find(([, spec]) =>
+    spec.examples.some(([key]) => anchor === `example-${key}` || anchor === `code-${key}`)
+  );
+  return { name: component?.name || exampleOwner?.[0] || 'button', anchor };
+}
+
+function ComponentDirectory({ selected, search, setSearch, matches }) {
+  const [open, setOpen] = useState(() => window.innerWidth > 900);
+  const searchInput = useRef(null);
+  const clearSearch = () => {
+    setSearch('');
+    searchInput.current?.focus();
+  };
+  const onSearchKeyDown = (event) => {
+    if (event.key !== 'Escape' || !search || event.defaultPrevented ||
+        event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    event.preventDefault();
+    clearSearch();
+  };
+  const groups = [
+    ['核心组件', matches.filter(component => CORE_COMPONENTS[component.name])],
+    ['其他组件', matches.filter(component => !CORE_COMPONENTS[component.name])],
+  ];
   return (
-    <div className="wui-layout">
-      <Sidebar active="docs" showCategories={true} showComponents={true} />
-      <main className="wui-main">
-        
-      <nav className="showcase__breadcrumbs" aria-label="面包屑导航">
-        <a href="/index.html">首页</a>
-        <span className="showcase__breadcrumbs-sep">/</span>
-        <span>组件文档</span>
-      </nav>
-      <header className="showcase__header">
-        <SectionLabel>{"WineryUI · Component Docs · " + manifest.count + " components"}</SectionLabel>
-        <h1 className="showcase__display">组件文档</h1>
-        <p className="showcase__lede">
-          每组件四生态（React / Vue / Flutter / vanilla）共享同一份 CSS 配方。
-          props 签名核对自 components/react/*.jsx 源码；元数据由 scripts/build-docs-manifest.mjs 生成。
-        </p>
-        <div className="docs__search">
-          <input
-            type="text"
-            placeholder="搜索组件…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="docs__search-input"
-          />
-        </div>
-      </header>
+    <details className="docs-refresh__catalog" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>组件目录 <span>{manifest.components.length}</span></summary>
+      <div className="docs-refresh__catalog-body">
+        <TextField ref={searchInput} label="查找组件" placeholder="名称、分类或关键词" value={search} onChange={event => setSearch(event.target.value)} onKeyDown={onSearchKeyDown} />
+        {search && <div className="docs-refresh__search-feedback">
+          <p role="status">找到 {matches.length} 个条目</p>
+          <Button variant="outline" onClick={clearSearch}>清空搜索</Button>
+        </div>}
+        <nav aria-label="组件目录">
+          {groups.map(([title, components]) => components.length > 0 && <div className="docs-refresh__catalog-group" key={title}>
+            <h2>{title}</h2>
+            {components.map(component => <a
+              key={component.name}
+              href={`#doc-${component.name}`}
+              aria-current={selected.name === component.name ? 'page' : undefined}
+            >{component.title}</a>)}
+          </div>)}
+          {matches.length === 0 && <p className="docs-refresh__empty">没有匹配项。尝试组件名称，或清空搜索查看完整目录。</p>}
+        </nav>
+      </div>
+    </details>
+  );
+}
 
-      {filtered.map((c) => (
-        <section className="showcase__section" key={c.name} id={"doc-" + c.name}>
-          <SectionLabel>{c.category + " · " + c.title}</SectionLabel>
-          <h2 className="docs__title">{c.title}</h2>
-          <p className="docs__desc">{c.description}</p>
-          <p className="showcase__hint">{c.designNotes}</p>
-          {(examples[c.name] || []).map((ex, i) => (
-            <div key={i} className="docs__example">
-              <h4 className="docs__example-title">{ex.title}</h4>
-              <div className="docs__demo">{ex.demo}</div>
-            </div>
-          ))}
-          <h3 className="docs__subtitle">Props</h3>
-          <table className="docs__table">
-            <thead>
-              <tr>
-                <th>属性</th>
-                <th>类型</th>
-                <th>默认值</th>
-                <th>说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              {c.props.map((p) => (
-                <tr key={p.name}>
-                  <td><code>{p.name}</code></td>
-                  <td><code>{p.type}</code></td>
-                  <td><code>{p.default}</code></td>
-                  <td>{p.description}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {c.events && c.events.length > 0 && (
-            <>
-              <h3 className="docs__subtitle">Events</h3>
-              <table className="docs__table">
-                <thead>
-                  <tr>
-                    <th>事件</th>
-                    <th>参数</th>
-                    <th>说明</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {c.events.map((e) => (
-                    <tr key={e.name}>
-                      <td><code>{e.name}</code></td>
-                      <td><code>{e.params}</code></td>
-                      <td>{e.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )}
-          {c.slots && c.slots.length > 0 && (
-            <>
-              <h3 className="docs__subtitle">Slots</h3>
-              <table className="docs__table">
-                <thead>
-                  <tr>
-                    <th>插槽</th>
-                    <th>说明</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {c.slots.map((s) => (
-                    <tr key={s.name}>
-                      <td><code>{s.name}</code></td>
-                      <td>{s.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )}
-          {c.cssVariables && c.cssVariables.length > 0 && (
-            <>
-              <h3 className="docs__subtitle">CSS Variables</h3>
-              <table className="docs__table">
-                <thead>
-                  <tr>
-                    <th>变量</th>
-                    <th>说明</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {c.cssVariables.map((v) => (
-                    <tr key={v.name}>
-                      <td><code>{v.name}</code></td>
-                      <td>{v.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )}
-          <div className="docs__usage-wrapper">
-            <CopyButton text={c.usage} />
-            <pre className="docs__usage"><code dangerouslySetInnerHTML={{__html: highlightJSX(c.usage)}} /></pre>
+export default function Docs() {
+  const [search, setSearch] = useState('');
+  const [location, setLocation] = useState(readDocLocation);
+  useEffect(() => {
+    const change = () => { setLocation(readDocLocation()); setSearch(''); };
+    window.addEventListener('hashchange', change);
+    return () => window.removeEventListener('hashchange', change);
+  }, []);
+  useEffect(() => {
+    if (!location.anchor) return;
+    const target = document.getElementById(location.anchor) || document.getElementById(`doc-${location.name}`);
+    target?.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+    target?.focus({ preventScroll: true });
+  }, [location]);
+  const matches = manifest.components.filter(component =>
+    `${component.title} ${component.category} ${component.description}`.toLowerCase().includes(search.trim().toLowerCase())
+  );
+  const c = manifest.components.find(component => component.name === location.name) || manifest.components[0];
+  const spec = CORE_COMPONENTS[c.name];
+  const api = spec?.api.map(([name, type, initial, description]) => ({ name, type, default: initial, description })) || c.props;
+  const events = spec?.events || c.events || [];
+  const sectionId = suffix => `doc-${c.name}--${suffix}`;
+  // 没有示例的条目（源码派生）不渲染空的「预览与源码」区块，也不进本页大纲。
+  const hasExamples = Boolean(spec) || (examples[c.name] || []).length > 0;
+  const pageSections = [
+    ...(hasExamples ? [['预览与源码', 'examples']] : []), ...(spec ? [['状态与键盘', 'behavior']] : []),
+    ['API 契约', 'api'], ...(events.length ? [['事件', 'events']] : []),
+    ...(!spec && c.slots?.length ? [['Slots', 'slots']] : []),
+    ...(c.cssVariables?.length ? [['设计变量', 'tokens']] : []),
+    ...(!spec && c.usage ? [['JSX 用法', 'usage']] : []), ['接入项目', 'source'],
+  ];
+  const adoptionSource = `// 相对目录：本仓库 showcase/src\nimport '../../tokens/dist/wineryui.css';\nimport ${spec ? c.title : 'Button'} from '../../components/react/${spec ? c.name : 'button'}.jsx';`;
+  return (
+    <div className="wui-layout core-docs react-docs">
+      <Sidebar active="docs" showComponents={false} />
+      <main className="wui-main docs-refresh__main" id="main" tabIndex={-1}>
+        <nav className="showcase__breadcrumbs" aria-label="面包屑导航">
+          <a href="/index.html">首页</a><span aria-hidden="true">/</span><span>组件文档</span>
+        </nav>
+        <header className="docs-refresh__header">
+          <div>
+            <p className="docs-refresh__eyebrow">React · 源码交付</p>
+            <h1 className="core-docs__title">组件文档</h1>
+            <p className="core-docs__intro">先操作预览，再查看源码与接口。把组件接入真实产品，而不是停留在静态展示。</p>
           </div>
-        </section>
-      ))}
-
-      <section className="showcase__section">
-        <SectionLabel>安装</SectionLabel>
-        <h2 className="docs__title">安装 WineryUI</h2>
-        <p className="docs__desc">WineryUI 提供四种生态的组件实现，共享同一份 CSS 令牌配方。</p>
-        
-        <h3 className="docs__subtitle">React</h3>
-        <pre className="docs__usage"><code>npm install wineryui-react</code></pre>
-        
-        <h3 className="docs__subtitle">Vue</h3>
-        <pre className="docs__usage"><code>npm install wineryui-vue</code></pre>
-        
-        <h3 className="docs__subtitle">Flutter</h3>
-        <pre className="docs__usage"><code>flutter pub add wineryui_flutter</code></pre>
-        
-        <h3 className="docs__subtitle">Vanilla CSS</h3>
-        <pre className="docs__usage"><code>npm install wineryui-tokens</code></pre>
-        
-        <h3 className="docs__subtitle">快速开始</h3>
-        <pre className="docs__usage"><code>{`import { Button } from 'wineryui-react';
-
-function App() {
-  return <Button>Read Story</Button>;
-}`}</code></pre>
-      </section>
-
-      <section className="showcase__section">
-        <SectionLabel>高级用法</SectionLabel>
-        <h2 className="docs__title">高级用法</h2>
-        <p className="docs__desc">以下高级实践源自 Radix UI、Material Design 3、Ant Design 5 等生态，已在 WineryUI 中落地。</p>
-        
-        <h3 className="docs__subtitle">Portal 与浮层模式</h3>
-        <p className="docs__desc">Modal、Tooltip、Popover 等浮层组件使用 React Portal 渲染到 document.body，脱离父容器的层叠上下文和溢出裁剪。（源自 Radix UI）</p>
-        
-        <h3 className="docs__subtitle">动态色彩与色调面板</h3>
-        <p className="docs__desc">Material Design 3 使用 HCT 色彩空间从一个种子色生成完整色板，每个色相有 13 个色调，表面变体从中选取色调以保证对比度。（源自 Material Design 3）</p>
-        
-        <h3 className="docs__subtitle">主题算法管道</h3>
-        <p className="docs__desc">Ant Design 5 的令牌管道：Seed → Map → Alias → Component。一个种子色通过算法自动派生完整主题，而非手动覆盖每个变量。（源自 Ant Design 5）</p>
-        
-        <h3 className="docs__subtitle">组合模式与 asChild</h3>
-        <p className="docs__desc">Radix UI 的复杂组件由简单基元组合而成。asChild 让基元将行为合并到任意元素上，避免多余的 wrapper div。（源自 Radix UI）</p>
-        
-        <h3 className="docs__subtitle">状态层</h3>
-        <p className="docs__desc">Material Design 3 的状态层：hover / focus / pressed 在组件上方叠加同色半透明遮罩，而非切换为不同颜色。（源自 Material Design 3）</p>
-      </section>
-
-      <footer className="showcase__footer">
-        <SectionLabel>WineryUI</SectionLabel>
-        <span className="showcase__footer-text">docs · manifest.json · {manifest.count} components</span>
-      </footer>
+          <div className="docs-refresh__scope" aria-label="文档范围">
+            <span>{Object.keys(CORE_COMPONENTS).length} 个核心组件</span>
+            <span>{Object.values(CORE_COMPONENTS).reduce((total, component) => total + component.examples.length, 0)} 份同源 JSX</span>
+            <a href="/ai.html">AI 契约与复现 →</a>
+          </div>
+        </header>
+        <div className="docs-refresh__layout">
+          <ComponentDirectory selected={c} search={search} setSearch={setSearch} matches={matches} />
+          <aside className="docs-refresh__outline">
+            <h2>本页内容</h2>
+            <nav aria-label="本页导航">
+              {pageSections.map(([label, suffix]) => <a key={suffix} href={`#${sectionId(suffix)}`}
+                aria-current={location.anchor === sectionId(suffix) ? 'location' : undefined}>{label}</a>)}
+            </nav>
+          </aside>
+          <div className="docs-refresh__content">
+            <section className="showcase__section docs-refresh__component" key={c.name} id={`doc-${c.name}`} tabIndex={-1} aria-labelledby={`title-${c.name}`}>
+              <header className="docs-refresh__component-header">
+                <div><p className="docs-refresh__eyebrow">{c.category} / React</p><h2 className="docs__title" id={`title-${c.name}`}>{c.title}</h2></div>
+                <span className="docs-refresh__badge">{spec ? '核心组件' : c.reviewStatus === 'generated-from-source' ? '源码派生' : '旧版参考'}</span>
+              </header>
+              {spec ? <CoreExamples key={c.name} name={c.name} /> : <>
+                <p className="docs__desc">{c.description}</p>
+                <p className="docs-refresh__notice">{c.reviewStatus === 'generated-from-source'
+                  ? '源码派生条目：属性、事件与设计变量由组件源码自动提取，未经逐项人工复核；类型列为按默认值推断。'
+                  : '旧版参考条目：以下示例与 API 尚未完成本轮交互和跨端复核。'}</p>
+                {hasExamples && <section id={sectionId('examples')} tabIndex={-1} aria-labelledby={`examples-title-${c.name}`}>
+                  <h3 className="docs__subtitle" id={`examples-title-${c.name}`}>预览与源码</h3>
+                  {(examples[c.name] || []).map((example, index) => <div key={index} className="docs__example">
+                    <h4 className="docs__example-title">{example.title}</h4><div className="docs__demo">{example.demo}</div>
+                  </div>)}
+                </section>}
+              </>}
+              <section className="docs-refresh__reference" id={sectionId('api')} tabIndex={-1} aria-label={`${c.title} API`}>
+                <h3 className="docs__subtitle">API 契约</h3>
+                <p className="docs-refresh__section-note">{spec ? '以下仅为 React 接口，属性与默认值读取本仓库 React 契约。原生透传范围以各属性说明为准。'
+                  : c.reviewStatus === 'generated-from-source' ? '属性与默认值读取组件源码签名；类型为推断值，未逐项复核。'
+                  : '保留原有参考接口；不代表本轮已逐项复核。'}</p>
+                <div className="docs-refresh__table-scroll" tabIndex={0} role="region" aria-label={`${c.title} 属性表`}>
+                  <table className="docs__table"><thead><tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead>
+                    <tbody>{api.map(prop => <tr key={prop.name}>
+                      <td><code>{prop.name}</code></td><td><code>{prop.type}</code></td><td><code>{prop.default}</code></td><td>{prop.description}</td>
+                    </tr>)}</tbody>
+                  </table>
+                </div>
+              </section>
+              {events.length > 0 && <section className="docs-refresh__reference" id={sectionId('events')} tabIndex={-1} aria-labelledby={`events-title-${c.name}`}>
+                <h3 className="docs__subtitle" id={`events-title-${c.name}`}>事件</h3>
+                <div className="docs-refresh__table-scroll" tabIndex={0} role="region" aria-label={`${c.title} 事件表`}>
+                  <table className="docs__table"><thead><tr><th scope="col">事件</th><th scope="col">签名 / 参数</th><th scope="col">说明</th></tr></thead>
+                    <tbody>{events.map(event => <tr key={event.name}><td><code>{event.name}</code></td><td><code>{event.signature || event.params}</code></td><td>{event.notes || event.description}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              </section>}
+              {!spec && c.slots?.length > 0 && <section className="docs-refresh__reference" id={sectionId('slots')} tabIndex={-1} aria-labelledby={`slots-title-${c.name}`}>
+                <h3 className="docs__subtitle" id={`slots-title-${c.name}`}>Slots</h3>
+                <div className="docs-refresh__table-scroll" tabIndex={0} role="region" aria-label={`${c.title} Slots 表`}>
+                  <table className="docs__table"><thead><tr><th scope="col">插槽</th><th scope="col">说明</th></tr></thead>
+                    <tbody>{c.slots.map(slot => <tr key={slot.name}><td><code>{slot.name}</code></td><td>{slot.description}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              </section>}
+              {c.cssVariables?.length > 0 && <section className="docs-refresh__reference" id={sectionId('tokens')} tabIndex={-1} aria-labelledby={`tokens-title-${c.name}`}>
+                <h3 className="docs__subtitle" id={`tokens-title-${c.name}`}>设计变量</h3>
+                <p className="docs-refresh__section-note">通过 WineryUI tokens 定制，不改写组件的交互语义。</p>
+                <div className="docs-refresh__table-scroll" tabIndex={0} role="region" aria-label={`${c.title} 设计变量表`}>
+                  <table className="docs__table"><thead><tr><th scope="col">CSS Variable</th><th scope="col">说明</th></tr></thead>
+                    <tbody>{c.cssVariables.map(variable => <tr key={variable.name}><td><code>{variable.name}</code></td><td>{variable.description}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              </section>}
+              {!spec && c.usage && <section className="docs-refresh__reference" id={sectionId('usage')} tabIndex={-1} aria-labelledby={`usage-title-${c.name}`}>
+                <h3 className="docs__subtitle" id={`usage-title-${c.name}`}>JSX 用法</h3>
+                <div className="docs__usage-wrapper"><CopyButton text={c.usage} /><pre className="docs__usage" tabIndex={0}><code>{c.usage}</code></pre></div>
+              </section>}
+            </section>
+            <section className="docs-refresh__adoption" id={sectionId('source')} tabIndex={-1} aria-labelledby="docs-source-title">
+              <div className="docs-refresh__section-heading"><h2 className="docs__subtitle" id="docs-source-title">接入项目</h2><span>当前仓库</span></div>
+              <p>按源码交付。复制组件时同时保留其引用的共享 CSS，并在应用入口引入 tokens。以下导入相对于 <code>showcase/src</code>。</p>
+              <pre className="docs__usage" tabIndex={0} aria-label="源码接入导入"><code>{adoptionSource}</code></pre>
+              <p className="docs-refresh__section-note">React / Vue 接口需分别核对；共享 CSS 不代表已完成所有平台的视觉与运行验收。</p>
+            </section>
+          </div>
+        </div>
+        <footer className="docs-refresh__footer"><span>WineryUI / React 文档</span><span>{manifest.components.length} 个目录条目 · 其中 {manifest.components.filter(component => component.reviewStatus === 'generated-from-source').length} 项由源码派生</span></footer>
       </main>
     </div>
   );

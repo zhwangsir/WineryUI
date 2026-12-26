@@ -1,0 +1,1546 @@
+{
+  "$schema": "../contract-schema.json",
+  "schemaVersion": 1,
+  "platform": "vue",
+  "reviewedAt": "2026-12-19T16:50:00+08:00",
+  "reviewedRevision": "E1 批源码复核；身份以 reviewedSourceHashes 为准",
+  "entries": [
+    {
+      "id": "component.input",
+      "kind": "component",
+      "name": "Input",
+      "title": "Input",
+      "description": "Vue 3 单行文本输入 SFC（默认导出）：支持 label/hint/error 关联、前后缀、清除与密码切换；v-model 使用 modelValue + update:modelValue，change 事件携带原生 Event（清除时为普通对象）。",
+      "sourceFiles": [
+        "components/vue/input.vue",
+        "components/css/input.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 3 中使用 v-model（modelValue）或 defaultValue 进行单行文本/密码输入。",
+        "需要 label、hint、error 自动 aria 关联，以及清除按钮或密码明文切换。",
+        "需要把 class、style、原生 input 属性或事件监听器直接透传到内部 <input>。"
+      ],
+      "avoidWhen": [
+        "需要多行文本输入时用 Textarea。",
+        "需要数值步进、范围夹取或精度控制时用 InputNumber。",
+        "需要组件同时抛出 focus / blur 自定义 emit 时不要假设存在：当前 defineEmits 只有 update:modelValue 与 change（外部 @focus/@blur 经 $attrs 落到原生 input）。"
+      ],
+      "requiredContext": [
+        "入口加载 tokens/dist/wineryui.css；组件自动引入 ../css/input.css。",
+        "defineOptions({ inheritAttrs: false })，v-bind=\"$attrs\" 只绑定在内部 <input> 上：传入的 class 会落到 input.wui-input__field，而不是根 div.wui-input。",
+        "受控判定为 props.modelValue !== undefined；父级拒绝更新 modelValue 时，仅当组件发生重渲染才会把 DOM value patch 回原值（若父级传入的 props/attrs 完全未变，Vue 会跳过子组件更新）。",
+        "v-bind=\"$attrs\" 位于 @input/@focus/@blur/@keydown 之前，Vue 会合并外部监听器与内部监听器，两者都会执行（与 React Input 覆盖 onKeyDown 不同）。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiInput from '../components/vue/input.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/input.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup、computed/ref/useAttrs/useId；版本来自根 package.json"
+        },
+        {
+          "path": "components/css/input.css",
+          "moduleSpecifier": "../css/input.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1a-forms.test.jsx",
+          "exportName": "Vue Input forwards attrs (including class) to the inner input and associates hint",
+          "minimal": true,
+          "scenario": "最小可用：<WuiInput v-model=\"text\" label=\"邮箱\" hint=\"提示\" placeholder=\"输入邮箱\" />"
+        },
+        {
+          "path": "tests/batch-e1a-forms.test.jsx",
+          "exportName": "Vue Input emits update:modelValue (string) and change (native Event) without mutating controlled modelValue",
+          "minimal": false,
+          "scenario": "受控 modelValue + clearable + update:modelValue / change"
+        }
+      ],
+      "props": [
+        {
+          "name": "type",
+          "type": "String",
+          "default": "\"text\"",
+          "notes": "为 'password' 时渲染明文切换按钮，showPassword 为真时实际 type 为 'text'。"
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "非空时渲染 <label class=\"wui-input__label\" :for=\"inputId\">。"
+        },
+        {
+          "name": "hint",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "无 error 时渲染 <p class=\"wui-input__hint\"> 并通过 aria-describedby 关联。"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "根节点加 wui-input--error；<p role=\"alert\" :id=\"inputId + '-error'\">；input 设 aria-invalid=true 与 aria-errormessage。"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "default": "undefined",
+          "notes": "未传时使用 Vue 3.5 useId() 生成 `wui-input-${generatedId}`。"
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "透传到 <input>（React 端默认 undefined）。"
+        },
+        {
+          "name": "prefix",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "非空时渲染 <span class=\"wui-input__prefix\">（纯文本插值）。"
+        },
+        {
+          "name": "suffix",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "非空时渲染 <span class=\"wui-input__suffix\">（纯文本插值）。"
+        },
+        {
+          "name": "clearable",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "currentValue 非空且未禁用时显示清除按钮；Escape 键也会清空。"
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "禁用 input 与密码切换按钮、隐藏清除按钮，根节点加 wui-input--disabled。"
+        },
+        {
+          "name": "modelValue",
+          "type": "String",
+          "default": "undefined",
+          "notes": "!== undefined 时为受控；注意类型声明仅为 String。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "非受控 innerValue 初始值。"
+        },
+        {
+          "name": "$attrs（含 class / style / name / onFocus / onBlur / onKeydown）",
+          "type": "原生 input 属性与监听器",
+          "default": "未提供",
+          "notes": "inheritAttrs: false，全部经 v-bind=\"$attrs\" 落到内部 <input>；class 合并到 wui-input__field 上。"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(value: string) => void",
+          "notes": "输入时回传 event.target.value 字符串；清除或 Escape 清空时回传 ''。支持 v-model。"
+        },
+        {
+          "name": "change",
+          "signature": "(event: Event | { target: { value: string } }) => void",
+          "notes": "原生 @input 时抛出原生 InputEvent（event.target.value）；点击清除或 Escape 时抛出普通对象 { target: { value: '' } }（注意与 React 端相比少了 currentTarget 字段）。"
+        },
+        {
+          "name": "原生 focus / blur / keydown（经 $attrs）",
+          "signature": "(event: FocusEvent | KeyboardEvent) => void",
+          "notes": "未声明为组件 emit，经 $attrs 绑定到 <input>，与内部处理器合并执行。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "prefix / suffix / label / hint / error 均只接受 String prop，不支持插槽自定义内容。"
+        }
+      ],
+      "stateContract": [
+        "受控（modelValue !== undefined）：currentValue 等于 props.modelValue；onInput 不更新 innerValue，只发事件。",
+        "非受控：innerValue 初始为 defaultValue，输入或清除时更新。",
+        "focused 与 showPassword 为内部 ref；disabled 时不显示清除按钮且禁用密码切换。",
+        "Vue 的 patchProps 每次组件重渲染都会重设 input.value；但若父级拒绝更新且未引起本组件重渲染，DOM 会暂时保留用户键入文本。"
+      ],
+      "composition": [
+        "label 通过 :for=\"inputId\" 关联；外部 $attrs['aria-describedby'] 与 hint/error id 拼接。",
+        "showcase/src/vue/LegacyExamples.vue 中有 Vue 旧版示例入口。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "间距、前后缀内边距与按钮 6× 尺寸基数"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "根节点与输入框字体"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "根节点、输入框与按钮字号"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "输入文字与按钮 hover 颜色"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "label 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "label 字重"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "label、前后缀与按钮默认颜色"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "前后缀、hint 与 error 字号"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "placeholder 与 hint 颜色"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "field-wrap 默认边框"
+        },
+        {
+          "name": "--winery-radius-input",
+          "usage": "field-wrap 圆角"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "field-wrap 背景"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "聚焦边框与按钮 focus-visible 轮廓"
+        },
+        {
+          "name": "--winery-danger",
+          "usage": "错误边框与错误文本"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "边框与按钮颜色过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "过渡缓动"
+        }
+      ],
+      "customization": [
+        "用 class 或 style 经 $attrs 扩展内部 input；根容器布局请用外层包裹元素。",
+        "组件未定义 --wui-input-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要把清除事件的参数当作完整的原生 Event 使用（没有 preventDefault / nativeEvent）。",
+        "不要传 Number 类型的 modelValue 并依赖类型检查；props 仅声明 String。",
+        "不要假设 class 会作用到根 div.wui-input 上；它落在内部 <input>。",
+        "不要期望存在 prefix/suffix 插槽或 focus/blur 组件 emit。"
+      ],
+      "adaptation": [
+        "Vue 3.5 SFC 默认导出；v-model 对应 modelValue / update:modelValue。",
+        "与 React 差异：外部 @keydown 不会被内部 Escape 清空逻辑覆盖；prefix/suffix/label 只支持字符串。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/input.vue:1-115",
+            "components/css/input.css:1-120"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1a-forms.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
+          "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：$attrs/class 落到内部 input、受控 modelValue 与事件载荷/清除对象、非受控默认值与禁用密码切换）。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面或执行 AI 生成代码。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、读屏、触屏、prefers-reduced-motion 或 Flutter 验收；仅 jsdom 验证。"
+        },
+        "gaps": [
+          "未验证真实浏览器视觉与屏幕阅读器朗读。"
+        ]
+      }
+    },
+    {
+      "id": "component.textarea",
+      "kind": "component",
+      "name": "Textarea",
+      "title": "Textarea",
+      "description": "Vue 3 多行文本输入 SFC（默认导出）：复用 TextField 样式，支持 label/hint/error 与 rows；无内部值状态、无 motion 动画，value 与事件经 $attrs 透传到原生 <textarea>。",
+      "sourceFiles": [
+        "components/vue/textarea.vue",
+        "components/css/text-field.css",
+        "components/css/text-field-extra.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 中录入多行文本并使用 WineryUI TextField 边框与 label/hint/error 视觉。",
+        "需要通过 :value + @input 或原生表单属性（name、disabled、placeholder、maxlength）控制文本域。"
+      ],
+      "avoidWhen": [
+        "需要直接使用 v-model（modelValue + update:modelValue）时不要使用：组件未声明 modelValue prop，v-model 只会渲染出无效的 modelvalue HTML 属性而不绑定值。",
+        "需要自动高度、字数统计或聚焦位移动画时不要使用：Vue 版没有 motion 动画。",
+        "未显式传 id 且同页有多个相同 label 的 Textarea 时需谨慎：默认 id 由 label 拼接，会重复。"
+      ],
+      "requiredContext": [
+        "组件自动引入 ../css/text-field.css 与 ../css/text-field-extra.css（无独立 textarea.css）。",
+        "defineOptions({ inheritAttrs: false })，v-bind=\"$attrs\" 位于 <textarea> 上：value、defaultValue、disabled、placeholder、onInput、onChange、class 均透传到 <textarea>。",
+        "传入 class 会追加合并到 wui-text-field__input wui-text-field__textarea 之后（Vue class 合并，不像 React rest 展开那样覆盖）。",
+        "未传 id 且未传 label 时，error/hint <p> 的 id 为字面量 \"undefined-error\" / \"undefined-hint\"，而 textarea 的 aria-describedby 为 undefined。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiTextarea from '../components/vue/textarea.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/textarea.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup 与模板编译"
+        },
+        {
+          "path": "components/css/text-field.css",
+          "moduleSpecifier": "../css/text-field.css",
+          "relativeTo": "components/vue",
+          "role": "TextField / Textarea 共享样式"
+        },
+        {
+          "path": "components/css/text-field-extra.css",
+          "moduleSpecifier": "../css/text-field-extra.css",
+          "relativeTo": "components/vue",
+          "role": "wui-text-field__textarea 的 resize 与最小高度"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1a-forms.test.jsx",
+          "exportName": "Vue Textarea emits native input events and syncs value when parent updates on input",
+          "minimal": true,
+          "scenario": "<WuiTextarea label=\"简介\" :value=\"text\" @input=\"e => text = e.target.value\" :rows=\"3\" />"
+        },
+        {
+          "path": "showcase/src/vue/LegacyExamples.vue",
+          "exportName": "LegacyExamples WuiTextarea (line 57)",
+          "minimal": false,
+          "scenario": "showcase 中 <WuiTextarea label=\"Message\" placeholder=\"Vue 版多行输入\" :rows=\"3\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "String",
+          "default": "undefined",
+          "notes": "渲染 <label :for=\"inputId\">；未传 id 时拼成 `wui-area-${label}`。"
+        },
+        {
+          "name": "hint",
+          "type": "String",
+          "default": "undefined",
+          "notes": "无 error 时渲染 <p class=\"wui-text-field__hint\">。"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "default": "undefined",
+          "notes": "根节点加 wui-text-field--error；<p class=\"wui-text-field__error\"> 无 role=\"alert\"。"
+        },
+        {
+          "name": "rows",
+          "type": "Number",
+          "default": "4",
+          "notes": "原生 rows 属性。"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "default": "undefined",
+          "notes": "未传时回退为 `wui-area-${label}`，两者皆无则为 undefined。"
+        },
+        {
+          "name": "required",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "仅输出 :aria-required=\"required || undefined\"；不输出原生 required 属性。"
+        },
+        {
+          "name": "$attrs（value / defaultValue / disabled / placeholder / name / class / onInput / onChange）",
+          "type": "原生 textarea 属性与监听器",
+          "default": "未提供",
+          "notes": "全部透传到 <textarea>；modelValue 不是声明 prop，会退化为 modelvalue 属性。"
+        }
+      ],
+      "events": [
+        {
+          "name": "input（原生，经 $attrs）",
+          "signature": "(event: InputEvent) => void",
+          "notes": "在父级监听 @input 并在回调中同步读取 event.target.value；配合 :value 可实现受控同步。组件自身不 emit 任何事件。"
+        },
+        {
+          "name": "change（原生，经 $attrs）",
+          "signature": "(event: Event) => void",
+          "notes": "原生 change 事件透传；组件无自定义 change 签名。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "不渲染默认插槽。"
+        }
+      ],
+      "stateContract": [
+        "无内部响应式状态（无 focused、无 innerValue、无 motion）。",
+        "受控/非受控完全由 $attrs 中的 value 或原生输入行为决定；父级拒绝更新 value 且组件重渲染时，Vue 会将 DOM value 恢复为绑定的 value。",
+        "aria-invalid 仅在 error 非空时为 true；aria-required 仅在 required 为真时输出。"
+      ],
+      "composition": [
+        "需要 v-model 效果时，调用方需显式写 :value=\"text\" @input=\"text = $event.target.value\"。",
+        "需要表单必填校验时无法依赖 required prop 输出原生 required。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "容器 gap、padding、最小尺寸与 textarea 10× 最小高度"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "容器与输入框字体"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "usage": "label 与 textarea 字号"
+        },
+        {
+          "name": "--winery-text-body-lg-line-height",
+          "usage": "label 与 textarea 行高"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "label 字重"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "label 与输入文字颜色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "error / hint 字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": "error / hint 行高"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "textarea 背景"
+        },
+        {
+          "name": "--winery-border-strong",
+          "usage": "textarea 默认边框"
+        },
+        {
+          "name": "--winery-radius-input",
+          "usage": "textarea 圆角"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "placeholder 颜色"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "聚焦边框与 focus-visible 轮廓"
+        },
+        {
+          "name": "--winery-danger",
+          "usage": "错误边框与 error 文本"
+        },
+        {
+          "name": "--winery-success",
+          "usage": "CSS 预留 success 修饰类（组件未输出）"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "CSS 预留小尺寸修饰类（组件未输出）"
+        }
+      ],
+      "customization": [
+        "显式传 id 保证 aria 关联唯一；通过 $attrs 追加 class 会自动与基础类合并。",
+        "需要值同步时使用 :value + @input，而非 v-model。"
+      ],
+      "prohibited": [
+        "不要在 <WuiTextarea v-model=\"...\"> 上依赖 v-model 双向绑定；当前不会生效。",
+        "不要省略 id 和 label 却依赖错误提示的 aria-describedby 关联。",
+        "不要把 required prop 当成原生 required 表单校验。",
+        "不要假设 Vue 版有 React 版的 label 上移与下划线 motion 动画。"
+      ],
+      "adaptation": [
+        "与 React 版差异：无 motion/react、无 children；class 经 Vue $attrs 合并而非覆盖。",
+        "showcase/src/vue/LegacyExamples.vue:57 仅演示了非受控展示。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/textarea.vue:1-27",
+            "components/css/text-field.css:1-100",
+            "components/css/text-field-extra.css:1-22"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1a-forms.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
+          "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：attrs 透传与 modelValue 不接线验证、原生 input 同步、错误态与 disabled 透传）。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未执行 AI 生成代码。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、读屏、移动端尺寸或 Flutter 验收。"
+        },
+        "gaps": [
+          "未实现 v-model / modelValue 支持，保持源码原样并已在契约中警示。"
+        ]
+      }
+    },
+    {
+      "id": "component.checkbox",
+      "kind": "component",
+      "name": "Checkbox",
+      "title": "Checkbox",
+      "description": "Vue 3 复选框 SFC（默认导出）：隐藏原生 input + CSS 方框与 ::after 对勾；仅声明 label/id/required，checked、defaultChecked、disabled 与 change 全部经 $attrs 走原生语义。",
+      "sourceFiles": [
+        "components/vue/checkbox.vue",
+        "components/css/checkbox.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要原生布尔复选框，使用 :checked + @change（受控）或 defaultChecked（非受控）。",
+        "需要表单原生 name/value/required 提交能力。"
+      ],
+      "avoidWhen": [
+        "需要 v-model / modelValue 时不要使用：组件未声明 modelValue，也不 emit update:modelValue。",
+        "需要父级拒绝勾选时自动回滚视觉状态时不要直接依赖 :checked=\"false\"：Vue 只在 checked VNode prop 变化时才 patch el.checked。",
+        "需要 indeterminate 或 size prop 时不要使用：当前未实现。"
+      ],
+      "requiredContext": [
+        "defineOptions({ inheritAttrs: false })，v-bind=\"$attrs\" 绑定在内部 <input type=\"checkbox\"> 上。",
+        "required prop 被显式绑定为 :aria-required=\"required\"（Boolean 默认 false，因此未传时也会输出 aria-required=\"false\"）；原生 required 需经 $attrs 传入。",
+        "Vue 3 runtime-core 的 patchProps 对 checked 仅在 next !== prev 时调用 patchDOMProp；若父级保持 :checked=\"false\" 不变，用户点击后 el.checked 会停留在 true。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiCheckbox from '../components/vue/checkbox.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/checkbox.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC script setup 与 $attrs 透传"
+        },
+        {
+          "path": "components/css/checkbox.css",
+          "moduleSpecifier": "../css/checkbox.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1a-forms.test.jsx",
+          "exportName": "Vue Checkbox toggles uncontrolled defaultChecked and reports native change Event",
+          "minimal": true,
+          "scenario": "<WuiCheckbox label=\"订阅周刊\" :default-checked=\"true\" @change=\"onChange\" />"
+        },
+        {
+          "path": "showcase/src/vue/LegacyExamples.vue",
+          "exportName": "LegacyExamples WuiCheckbox (line 59)",
+          "minimal": false,
+          "scenario": "<WuiCheckbox defaultChecked label=\"订阅周刊\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "String",
+          "default": "undefined",
+          "notes": "非空时渲染 <span class=\"wui-checkbox__label\">。"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "default": "undefined",
+          "notes": "内部 input 的 id。"
+        },
+        {
+          "name": "required",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "绑定为 input 的 aria-required（输出 \"true\" 或 \"false\"），不等同于原生 required。"
+        },
+        {
+          "name": "$attrs（checked / defaultChecked / disabled / name / value / onChange）",
+          "type": "原生 checkbox 属性与监听器",
+          "default": "未提供",
+          "notes": "全部透传到 <input type=\"checkbox\">；组件不声明 checked、defaultChecked、disabled 或 modelValue。"
+        }
+      ],
+      "events": [
+        {
+          "name": "change（原生，经 $attrs）",
+          "signature": "(event: Event) => void",
+          "notes": "在事件回调内同步读取 event.target.checked；组件无自定义 emit。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "仅支持 label String prop，不渲染插槽。"
+        }
+      ],
+      "stateContract": [
+        "组件无内部状态：完全依赖原生 input 与 $attrs。",
+        "非受控：defaultChecked 设置初始 checked，用户点击切换并触发原生 change。",
+        "受控注意：:checked=\"false\" 时若父级不更新该 prop，Vue 不会因 VNode checked 未变而重置 el.checked，DOM 会保持用户点击后的勾选外观。",
+        "对勾仅由 checkbox.css 的 :checked + .wui-checkbox__box::after 绘制，无 motion.svg。"
+      ],
+      "composition": [
+        "外层 <label class=\"wui-checkbox\"> 包裹 input、装饰方框与 label 文本。",
+        "禁用经 $attrs 传 disabled 到原生 input；根 label 不会自动加 wui-checkbox--disabled。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "间距与 2× 方框尺寸"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "根 label 字体"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "方框边框、选中填充与焦点轮廓"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": "方框圆角"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "背景过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "背景过渡缓动"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "usage": "::after 对勾颜色"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": "未接线的 indeterminate 修饰类背景"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "label 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "label 字重"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": "label 字距"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "label 颜色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "未接线的大尺寸修饰类字号"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "未接线的小尺寸修饰类字号"
+        }
+      ],
+      "customization": [
+        "通过 $attrs 传原生 name、value、disabled、required、aria-label。",
+        "需要拒绝勾选并保持视觉同步时，调用方需自行在 change 中恢复 event.target.checked 或变更 key。"
+      ],
+      "prohibited": [
+        "不要在 <WuiCheckbox v-model=\"...\"> 上期望双向绑定生效；未实现。",
+        "不要假设 :checked=\"false\" 被拒绝更新时 Vue 会像 React 一样自动回滚 el.checked。",
+        "不要把 required prop 当成原生 required 属性。"
+      ],
+      "adaptation": [
+        "Vue 版比 React 版更薄：无 motion.svg、无 internalChecked；required 是显式 prop（映射 aria-required）。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/checkbox.vue:1-15",
+            "components/css/checkbox.css:1-78"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1a-forms.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
+          "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 aria-required、非受控切换与原生 Event、受控 checked 不回滚 characterization 与禁用不触发）。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未执行 AI 生成代码。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收。"
+        },
+        "gaps": [
+          "受控 checked 被拒绝时 DOM 视觉不回滚的行为已在测试中固定，未改源码。"
+        ]
+      }
+    },
+    {
+      "id": "component.radio",
+      "kind": "component",
+      "name": "Radio",
+      "title": "Radio / RadioGroup",
+      "description": "Vue 3 单选框与单选组（两个独立 SFC 默认导出）：RadioGroup 通过 provide('wui-radio-group-name', props.name) 下发组名，Radio 通过 inject 获取；选中状态遵循原生同名 radio 语义。",
+      "sourceFiles": [
+        "components/vue/radio.vue",
+        "components/vue/radio-group.vue",
+        "components/css/radio.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 中用 <WuiRadioGroup name=\"...\"> 包裹多个 <WuiRadio value=\"...\" label=\"...\" /> 实现互斥单选。",
+        "需要 vertical 垂直排列或原生 name/value/checked/defaultChecked/disabled 语义。"
+      ],
+      "avoidWhen": [
+        "需要 RadioGroup 提供 v-model 或组级 change 事件时不要使用：Group 仅提供 name。",
+        "需要动态修改 RadioGroup 的 name 并自动同步到子 Radio 时不要依赖 provide：当前 provide 的是非响应式快照。",
+        "需要组级 disabled 一键禁用所有子项时不要使用：未实现。"
+      ],
+      "requiredContext": [
+        "需分别导入：import WuiRadio from '../components/vue/radio.vue'; import WuiRadioGroup from '../components/vue/radio-group.vue';",
+        "radio-group.vue 在 setup 中执行 provide('wui-radio-group-name', props.name)，不是响应式 ref；后续修改 group 的 name prop 不会更新子项。",
+        "radio.vue 中 :name=\"props.name ?? groupName\"，Radio 自身的 name prop 优先于注入值。",
+        "checked、defaultChecked、onChange 等未在 props 中声明，经 v-bind=\"$attrs\" 落到内部 <input type=\"radio\">。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiRadio from '../components/vue/radio.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/radio.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import WuiRadioGroup from '../components/vue/radio-group.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/radio-group.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC、provide / inject"
+        },
+        {
+          "path": "components/css/radio.css",
+          "moduleSpecifier": "../css/radio.css",
+          "relativeTo": "components/vue",
+          "role": "radio.vue 与 radio-group.vue 均自动引入"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1a-forms.test.jsx",
+          "exportName": "Vue Radio updates uncontrolled group selection and emits native change Event",
+          "minimal": true,
+          "scenario": "<WuiRadioGroup name=\"plan\"><WuiRadio value=\"a\" label=\"A\" /><WuiRadio value=\"b\" label=\"B\" /></WuiRadioGroup>"
+        },
+        {
+          "path": "showcase/src/vue/LegacyExamples.vue",
+          "exportName": "LegacyExamples WuiRadioGroup (lines 68-71)",
+          "minimal": false,
+          "scenario": "showcase 中的三个单选项示例"
+        }
+      ],
+      "props": [
+        {
+          "name": "Radio.label",
+          "type": "String",
+          "default": "undefined",
+          "notes": "渲染 <span class=\"wui-radio__label\">。"
+        },
+        {
+          "name": "Radio.value",
+          "type": "[String, Number]",
+          "default": "undefined",
+          "notes": "原生 radio value。"
+        },
+        {
+          "name": "Radio.name",
+          "type": "String",
+          "default": "undefined",
+          "notes": "优先于 RadioGroup 注入的 name。"
+        },
+        {
+          "name": "Radio.disabled",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "原生 disabled；边框与 label 变 muted。"
+        },
+        {
+          "name": "Radio.$attrs（checked / defaultChecked / id / onChange）",
+          "type": "原生 radio 属性与监听器",
+          "default": "未提供",
+          "notes": "透传到内部 <input type=\"radio\">。"
+        },
+        {
+          "name": "RadioGroup.name",
+          "type": "String",
+          "default": "undefined",
+          "notes": "setup 时以 provide('wui-radio-group-name', props.name) 下发，非响应式。"
+        },
+        {
+          "name": "RadioGroup.vertical",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "根节点加 wui-radio-group--vertical。"
+        },
+        {
+          "name": "RadioGroup.$attrs",
+          "type": "原生 div 属性与监听器",
+          "default": "未提供",
+          "notes": "透传到 div.wui-radio-group[role=radiogroup]。"
+        }
+      ],
+      "events": [
+        {
+          "name": "Radio change（原生，经 $attrs）",
+          "signature": "(event: Event) => void",
+          "notes": "原生 change 事件；在回调内同步读取 event.target.value / event.target.checked。RadioGroup 自身不 emit change。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "RadioGroup.default",
+          "usage": "放置 WuiRadio 子节点；组件原样渲染 <slot />。"
+        }
+      ],
+      "stateContract": [
+        "无内部选中状态；非受控由原生同名 radio 互斥维护。",
+        "RadioGroup 的 role=\"radiogroup\" 提供组语义，但不下发 value、checked 或 disabled。",
+        "受控 :checked 与 Vue Checkbox 同理：若 VNode checked prop 未变化，Vue 不会主动重置被拒绝的 DOM checked。"
+      ],
+      "composition": [
+        "同页不同组必须使用不同 name；同一组需处于同一文档树以启用原生互斥。",
+        "label 依赖外层 <label> 包裹 input 的隐式关联。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "label 间距、2× 圆环与组间距"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "字体"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "圆环边框、选中填充与焦点轮廓"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "背景过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "背景过渡缓动"
+        },
+        {
+          "name": "--winery-accent-contrast",
+          "usage": "选中内圆点颜色"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "禁用圆环与 label 颜色"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "label 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "label 字重"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": "label 字距"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "label 颜色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "未接线的大尺寸修饰类字号"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "未接线的小尺寸修饰类字号"
+        }
+      ],
+      "customization": [
+        "用 Radio.name 覆盖组名，用 RadioGroup.vertical 控制方向。",
+        "不要传未实现的 value / modelValue / disabled 到 RadioGroup 并期望组级接管。"
+      ],
+      "prohibited": [
+        "不要从 radio.vue 导入 RadioGroup；Vue 中 RadioGroup 位于独立的 radio-group.vue。",
+        "不要动态切换 RadioGroup.name 并期望子 Radio 的 name 响应式更新。",
+        "不要在 RadioGroup 上传 disabled 并期望所有子 Radio 被禁用。"
+      ],
+      "adaptation": [
+        "React 端 Radio 与 RadioGroup 同文件且 Context 响应式；Vue 端拆成两个 SFC 且 provide 为快照。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/radio.vue:1-30",
+            "components/vue/radio-group.vue:1-21",
+            "components/css/radio.css:1-97"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1a-forms.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
+          "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：provide/inject 组名与 vertical、原生互斥与 Event、禁用不触发 change）。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未执行 AI 生成代码。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、读屏、方向键导航或 Flutter 验收。"
+        },
+        "gaps": [
+          "provide 非响应式与组级 disabled 缺失未改源码。"
+        ]
+      }
+    },
+    {
+      "id": "component.select",
+      "kind": "component",
+      "name": "Select",
+      "title": "Select",
+      "description": "Vue 3 自定义下拉框 SFC（默认导出）：button + ul[role=listbox]（非原生 select），受控用 value，非受控用 defaultValue，change 事件回传原始选项 value。",
+      "sourceFiles": [
+        "components/vue/select.vue",
+        "components/css/select.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 中对少量静态选项进行单项选择，并接受自定义 listbox 弹层。",
+        "需要 @change 直接拿到选中的 value（而非 DOM Event）。"
+      ],
+      "avoidWhen": [
+        "同页需要渲染多个 Select 且依赖唯一 listbox id / aria-controls 时不要使用：selectIdCounter 定义在 <script setup> 内，每个实例都会生成 wui-select-1。",
+        "页面存在其他输入框且用户会在 Select 外部点击时不要忽视焦点问题：document mousedown 监听在 mounted 时即常驻，即使菜单关闭，点击组件外部也会把焦点抢到 Select 触发器上。",
+        "需要 disabled、原生 <select>、多选或搜索过滤时不要使用。"
+      ],
+      "requiredContext": [
+        "组件自动引入 ../css/select.css；无 motion 依赖，菜单用 v-if 同步挂载/卸载。",
+        "props 为 options / value / defaultValue / placeholder / label；defineEmits(['change'])。",
+        "placeholder 未提供时默认为 undefined（显示空白），不像 React 端默认 '请选择'。",
+        "label 是 <span class=\"wui-select__label\">，不与触发器 button 关联；$attrs 落在根 div 上。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiSelect from '../components/vue/select.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/select.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC、computed/watch/nextTick 与生命周期监听"
+        },
+        {
+          "path": "components/css/select.css",
+          "moduleSpecifier": "../css/select.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1a-forms.test.jsx",
+          "exportName": "Vue Select emits raw value on change for uncontrolled and keeps controlled value prop unchanged",
+          "minimal": true,
+          "scenario": "<WuiSelect :options=\"options\" value=\"design\" @change=\"onChange\" />"
+        },
+        {
+          "path": "showcase/src/vue/LegacyExamples.vue",
+          "exportName": "LegacyExamples WuiSelect (line 87)",
+          "minimal": false,
+          "scenario": "showcase 中的 Vue Select 引用"
+        }
+      ],
+      "props": [
+        {
+          "name": "options",
+          "type": "Array<{ value: string | number, label: any }>",
+          "default": "() => []",
+          "notes": "渲染 li[role=option]，key 为 String(o.value)。"
+        },
+        {
+          "name": "value",
+          "type": "[String, Number]",
+          "default": "undefined",
+          "notes": "!== undefined 时受控；selected = value !== undefined ? value : inner。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "[String, Number]",
+          "default": "undefined",
+          "notes": "非受控 inner 初始值。"
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "undefined",
+          "notes": "无默认值；未匹配选项时渲染空文本（React 端默认为 '请选择'）。"
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "undefined",
+          "notes": "渲染 <span class=\"wui-select__label\">，非 <label>。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 div 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 在根 div.wui-select 上；传 disabled 不会禁用触发器 button。"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "signature": "(value: string | number) => void",
+          "notes": "pick(o) 时 emit('change', o.value)，参数为原始选项值；不 emit update:modelValue，因此不支持 v-model。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "选项只能经 options 数组渲染。"
+        }
+      ],
+      "stateContract": [
+        "内部状态：open、inner、activeIndex；selected 优先取 props.value。",
+        "pick(o) 执行 inner.value = o.value、emit('change', o.value)、open = false 并聚焦触发器；受控显示仍由 props.value 决定。",
+        "watch(open)：打开时 nextTick 聚焦 listbox 并设 activeIndex 为已选项索引（无则 0）；关闭时重置为 -1。",
+        "缺陷 1：let selectIdCounter = 0 位于 <script setup> 内，每个实例独立计数，导致同页多个 Select 的 listbox id 全部为 wui-select-1-listbox。",
+        "缺陷 2：onMounted 无条件注册 document mousedown，onBeforeUnmount 才移除；即使 open=false，点击组件外部也会执行 triggerRef.value?.focus() 抢走焦点。"
+      ],
+      "composition": [
+        "不渲染原生 <select> 或 hidden input，表单提交需调用方处理。",
+        "键盘交互与 React 版一致：触发器 ArrowDown/Enter/Space 展开；listbox 支持 ↑↓/Home/End/Enter/Space/Escape/Tab。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "容器 gap、32× 最小宽度、选项 padding 与 caret"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "容器字体"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": "label 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": "label 字重"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": "label 字距"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "label 与选项默认颜色"
+        },
+        {
+          "name": "--winery-border-strong",
+          "usage": "触发器底边与菜单边框"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "触发器与选项字号"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "触发器文字、选中项、caret 与焦点轮廓"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "边框与背景过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "过渡缓动"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": "placeholder 颜色"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "菜单背景"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": "选项 hover 背景"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "未接线的小尺寸修饰类字号"
+        }
+      ],
+      "customization": [
+        "显式传 placeholder 以避免空白占位。",
+        "不要传 disabled / multiple / size；对应 CSS 修饰类未接线。"
+      ],
+      "prohibited": [
+        "不要在同页多个 Vue Select 共存时依赖 aria-controls / aria-activedescendant 指向唯一 listbox（id 会重复）。",
+        "不要在含其他可聚焦控件的表单中忽视 Vue Select 常驻 document mousedown 导致的焦点抢夺。",
+        "不要传 disabled 并期望阻止交互；也不要把 @change 参数当作 Event。",
+        "不要使用 v-model；组件只 emit change。"
+      ],
+      "adaptation": [
+        "与 React 版差异：无 motion 退出动画、placeholder 默认 undefined、id 计数器在实例内、document mousedown 常驻。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/select.vue:1-144",
+            "components/css/select.css:1-102"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1a-forms.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
+          "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认空白 placeholder、受控 value 与原始 change 载荷、多实例重复 id 与 disabled 缺失）。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未执行 AI 生成代码。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收；焦点抢夺问题已在 jsdom 源码路径确认但未做浏览器实测。"
+        },
+        "gaps": [
+          "重复 id、常驻 mousedown 焦点抢夺与 disabled 缺失均未改源码，已在契约中明确标注。"
+        ]
+      }
+    },
+    {
+      "id": "component.input-number",
+      "kind": "component",
+      "name": "InputNumber",
+      "title": "InputNumber",
+      "description": "Vue 3 数字步进输入 SFC（默认导出）：input[role=spinbutton] + 减/增按钮；update:modelValue 在每次合法值变化时触发，change 在步进或失焦/回车提交且数值变化时触发（Element Plus 两层语义）。",
+      "sourceFiles": [
+        "components/vue/input-number.vue",
+        "components/css/input-number.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要在 Vue 中使用 v-model（modelValue）录入数值，并通过 @change 仅在提交（步进/失焦/回车）时响应。",
+        "需要 min/max、step、precision、readOnly 或 ↑/↓ 键盘步进。"
+      ],
+      "avoidWhen": [
+        "需要原生 input[type=number] 时不要使用（内部固定 type=\"text\" inputmode=\"numeric\"）。",
+        "需要在受控手动键入非法值或父级拒绝更新时自动回滚显示文本时不要假设支持：内部 text ref 会保留键入文本，直到 modelValue 实际变化。"
+      ],
+      "requiredContext": [
+        "默认导出 SFC；className 落在根 div.wui-input-number，其余 $attrs（aria-label、name、data-* 等）落在内部 <input>。",
+        "update:modelValue 回传 number | null（清空为 null，非法输入不触发）；change 回传 number | null（仅在步进提交或原生 change[失焦/回车] 且与 committedValue 不同时触发）。",
+        "若用户键入 'abc' 后失焦触发原生 change，handleCommit 的 toNumber('abc') 为 null，会 emit change(null)。",
+        "先按 precision 做 toFixed 舍入，再夹取到 [min, max]。"
+      ],
+      "imports": [
+        {
+          "syntax": "import WuiInputNumber from '../components/vue/input-number.vue';",
+          "relativeTo": "tests",
+          "path": "components/vue/input-number.vue",
+          "exportName": "default",
+          "kind": "default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "vue",
+          "declaredVersion": "3.5.47",
+          "role": "SFC、computed/ref/watch"
+        },
+        {
+          "path": "components/css/input-number.css",
+          "moduleSpecifier": "../css/input-number.css",
+          "relativeTo": "components/vue",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e1a-forms.test.jsx",
+          "exportName": "Vue InputNumber separates update:modelValue on input from change on commit, and keeps controlled modelValue",
+          "minimal": true,
+          "scenario": "<WuiInputNumber v-model=\"num\" :min=\"0\" :max=\"10\" @change=\"onCommit\" />"
+        }
+      ],
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "[Number, String]",
+          "default": "undefined",
+          "notes": "!== undefined 时受控；变化时 watch 经 syncText 更新内部 text。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "[Number, String]",
+          "default": "undefined",
+          "notes": "非受控初始文本 String(defaultValue ?? '')。"
+        },
+        {
+          "name": "min",
+          "type": "Number",
+          "default": "-Infinity",
+          "notes": "有限值时输出 aria-valuemin 并参与夹取与减按钮禁用。"
+        },
+        {
+          "name": "max",
+          "type": "Number",
+          "default": "Infinity",
+          "notes": "有限值时输出 aria-valuemax 并参与夹取与增按钮禁用。"
+        },
+        {
+          "name": "step",
+          "type": "Number",
+          "default": "1",
+          "notes": "步进增量；base 为 null 时增取有限 min 否则 step，减取有限 min 否则 0。"
+        },
+        {
+          "name": "precision",
+          "type": "Number",
+          "default": "undefined",
+          "notes": "步进提交时先 toFixed(precision) 再夹取。"
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "禁用输入框与两个步进按钮，根节点加 wui-input-number--disabled。"
+        },
+        {
+          "name": "readOnly",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "只读输入框，禁用步进按钮与 ↑/↓ 步进。"
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "内部 input placeholder。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 div.wui-input-number。"
+        },
+        {
+          "name": "$attrs",
+          "type": "原生 input 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 在 <input> 最前；外部 @keydown 与内部 handleKeyDown 合并共存。"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "signature": "(value: number | null) => void",
+          "notes": "每次合法输入、清空（null）或步进时触发；非法文本输入不触发。支持 v-model。"
+        },
+        {
+          "name": "change",
+          "signature": "(value: number | null) => void",
+          "notes": "步进提交时（若与 committedValue 不同）或输入框原生 change（失焦/回车）且数值与 committedValue 不同时触发；输入过程中不触发。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "（无插槽）",
+          "notes": "不接收 children 或插槽。"
+        }
+      ],
+      "stateContract": [
+        "内部维护 text、prevValue 与 committedValue（初始取受控 modelValue 或非受控初始 text 的数值）。",
+        "watch(modelValue)：仅当新值与 prevValue 不同时 syncText；若同步后 toNumber(text) 仍不等于 toNumber(value)，同步更新 committedValue。",
+        "受控步进（commit）不修改 text，只 emit 事件，因此父级拒绝更新 modelValue 时显示保持原值。",
+        "受控手动键入会无条件 text.value = raw；若父级不更新 modelValue，watcher 不触发，输入框继续显示键入文本。",
+        "步进按钮 tabIndex=\"-1\"，带 aria-label=\"减少\" / \"增加\"。"
+      ],
+      "composition": [
+        "input 设 role=\"spinbutton\" 与 aria-valuemin / aria-valuemax / aria-valuenow。",
+        "可与 Element Plus 风格的两层监听配合：v-model 实时更新，@change 做提交校验。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-border",
+          "usage": "外框与按钮分隔线"
+        },
+        {
+          "name": "--winery-radius-input",
+          "usage": "容器圆角"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "容器背景"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "输入框 padding 与按钮尺寸"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": "输入框字体"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "输入框字号"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "输入文字颜色"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "输入框与按钮 focus-visible 轮廓"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": "步进按钮背景"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "步进按钮文字颜色"
+        },
+        {
+          "name": "--winery-motion-feedback-duration",
+          "usage": "按钮背景过渡时长"
+        },
+        {
+          "name": "--winery-motion-feedback-easing",
+          "usage": "过渡缓动"
+        }
+      ],
+      "customization": [
+        "通过 min/max/step/precision 配置数值规则；className 定制根容器。",
+        "按钮 font-size: 16px / font-weight: 600 为 CSS 硬编码，无 --wui-input-number-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要把 @change 当成每次按键都触发；输入过程只发 update:modelValue。",
+        "不要把 update:modelValue 或 change 的参数当作 DOM Event；均为 number | null。",
+        "不要在受控键入后父级不更新 modelValue 时期望显示文本自动回滚。",
+        "不要传 type=\"number\" 期望覆盖内部 type=\"text\"。"
+      ],
+      "adaptation": [
+        "与 React 版差异：Vue 多一层 change 提交事件（React 只有 onChange）；Vue 为默认导出，React 为命名导出。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/vue/input-number.vue:1-155",
+            "components/css/input-number.css:1-45"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e1a-forms.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
+          "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 ARIA、update:modelValue/change 分层与受控键入保留 text、禁用不触发回调）。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未执行 AI 生成代码。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器、读屏 spinbutton 播报、移动端 numeric 键盘或 Flutter 验收。"
+        },
+        "gaps": [
+          "非法文本失焦 emit change(null) 与受控键入保留 text 的行为保持源码原样。"
+        ]
+      }
+    }
+  ],
+  "reviewedSourceHashes": {
+    "components/vue/input.vue": "12d9fe1202f3160c0f3c50ab37c038236a5481ba6de82a1c83d6569c2b7e3285",
+    "components/css/input.css": "32e72ba5e3782a1d579123b0ea410e959c406a1ac6e66aaa734d2f274e4c83e6",
+    "components/vue/textarea.vue": "04e7c26b4ee4f3aca623e5071f0cdbc07c9bf8c08535ef18e50cc6e681dc6692",
+    "components/css/text-field.css": "d3c89340e8b78b6f9f4b64a204a9d92036238aa0889f24d3d32304f453cf2d58",
+    "components/css/text-field-extra.css": "243b854059bdbfee6f99cee318cb91863156072a7d6f8556651556acad764d63",
+    "components/vue/checkbox.vue": "304bfb28566fb7e7ce7ae14b5686fc15cc4fba34e5eaf06442962c7d9f856a34",
+    "components/css/checkbox.css": "0ae1fc4ae06f75c55b372cf85dc0ca59555c495da9aba10fee42290c3c2d7cf8",
+    "components/vue/radio.vue": "bb2dc029b927bd4cd17e88cb0b96abc7c50299376595c0506d01bfca0f4ab70f",
+    "components/vue/radio-group.vue": "6e17b8b8594af97c2fff7b7e02ba1d6ef618f8be18829c7f56d092faa7c89079",
+    "components/css/radio.css": "7bd814f39a4899208ae622088c8f621e9c129d5455a0398897d7369499c73cfa",
+    "components/vue/select.vue": "d181aabc2baf9f72e797057d8c4efb41f4936f458d65a2a8b3005d50925a6e32",
+    "components/css/select.css": "1f112a283dc31ddd052c42e02f7649bbb396c3d392f233c8e8d49dc9b2051ee7",
+    "components/vue/input-number.vue": "b15464c6e5149dd572f06f46bd6479024b691638726b71d70524e7777d3df926",
+    "components/css/input-number.css": "fb2f217e87612a01b2a49c098134aad6dce92eaf2766b9246d346c8557c8177c",
+    "tokens/dist/wineryui.css": "af6e7939548d6536b961f0b10e5acd0e42987e882ed4b7857e73e56b21f14744"
+  }
+}

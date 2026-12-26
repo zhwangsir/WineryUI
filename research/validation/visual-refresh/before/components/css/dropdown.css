@@ -1,0 +1,19 @@
+
+/* Additional dropdown.css polish */
+.wui-dropdown--large {
+  min-width: 300px;
+}
+
+.wui-dropdown--small {
+  min-width: 150px;
+}
+
+.wui-dropdown--searchable .wui-dropdown__search {
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.wui-dropdown--grouped .wui-dropdown__group {
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  border-bottom: 1px solid var(--winery-border);
+}

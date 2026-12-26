@@ -1,0 +1,106 @@
+{
+  "releasedAt": "2026-12-11T09:36:04+08:00",
+  "trigger": "同一定时任务09:07轮",
+  "status": "bounded-clear-focus-verified-browser-blocked",
+  "occupation": "RELEASED",
+  "engineering": {
+    "status": "dom-regression-verified-browser-blocked",
+    "runtimeFiles": [
+      "showcase/src/Docs.jsx"
+    ],
+    "testFiles": [
+      "tests/core-docs.test.jsx"
+    ],
+    "newTestsAdded": 0,
+    "red": {
+      "log": "research/validation/visual-refresh/round-20261211-0907-focus-red.log",
+      "failed": 1,
+      "skipped": 10,
+      "observedFocus": "body",
+      "sourceUnchanged": true
+    },
+    "green": {
+      "log": "research/validation/visual-refresh/round-20261211-0907-focus-green.log",
+      "files": 1,
+      "tests": 11,
+      "exitCode": 0
+    },
+    "sourceSha": "5c1469be5f1421acc856c4962ca3dadbb7611576c1571d6aa2896a21f663ecb9",
+    "fullRegression": {
+      "command": "npm test -- --no-cache /Volumes/NAS/WineryUI/tests",
+      "files": 20,
+      "tests": 190,
+      "exitCode": 0,
+      "durationSeconds": 117.07,
+      "wallDurationSeconds": 130.02,
+      "log": "research/validation/visual-refresh/round-20261211-0907-full-tests.log",
+      "scope": "09:07实际重跑；同一190项，增强既有搜索恢复用例的焦点断言，不新增用例数量；非浏览器证明"
+    },
+    "codeBuild": {
+      "command": "npm run build",
+      "modules": 651,
+      "htmlEntries": 13,
+      "additionalStaticPublicHtml": 1,
+      "exitCode": 0,
+      "durationSeconds": 53.5,
+      "wallDurationSeconds": 64.4,
+      "log": "research/validation/visual-refresh/round-20261211-0907-production-build.log",
+      "note": "09:07实际运行源构建；后续仅验收元数据复建，另列日志。"
+    },
+    "reference": {
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+      "section": "Persistence of focus",
+      "readBy": "Main定向读取Persistence of focus相关段落，非整页完整实读",
+      "finding": "活动元素移出DOM前后需管理焦点，不能让界面内焦点丢失到body"
+    },
+    "scope": "聚焦清空按钮再click，删除按钮时通过既有输入ref还焦。不是原生Enter/Space、真实浏览器或读屏证明；未新增Escape或修改TextField接口。"
+  },
+  "metadataPublication": {
+    "stage": "metadata-build",
+    "startedAt": "2026-12-11T09:34:45+08:00",
+    "completedAt": "2026-12-11T09:35:50+08:00",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 64.99
+  },
+  "checkAi": {
+    "stage": "check-ai",
+    "startedAt": "2026-12-11T09:35:50+08:00",
+    "completedAt": "2026-12-11T09:35:54+08:00",
+    "command": [
+      "npm",
+      "run",
+      "check:ai"
+    ],
+    "exitCode": 0,
+    "wallSeconds": 4.71
+  },
+  "http": {
+    "indexRevision": "d983d18863562cac949412137879f65c22cd93423351c6bca2129ff0ba3d0fdc",
+    "checks": 241,
+    "canonicalSources": 194,
+    "directAssets": 41,
+    "scope": "三页HTML与直接资产、AI index/React契约/verification及全部规范源码镜像字节与类型；不包含本轮未重跑的兼容alias/404专项，不是页面执行。"
+  },
+  "browserRecord": "research/validation/visual-refresh/round-20261211-0907-main-browser-blocker.json",
+  "mainBaseline": "research/validation/visual-refresh/round-20261211-0907-main-baseline.json",
+  "mcp": "独立停步骤2，未重试；不是页面绑定根因",
+  "runtimeSourceChanges": [
+    "showcase/src/Docs.jsx"
+  ],
+  "testChanges": [
+    "tests/core-docs.test.jsx"
+  ],
+  "dependenciesChanged": false,
+  "visualValidated": false,
+  "remaining": [
+    "新页面像素/尺寸/主题/reduce与真实浏览器焦点",
+    "原生Enter/Space、读屏与移动触控",
+    "其他目录Escape和全站导航未扩大审查"
+  ],
+  "fingerprints": "research/validation/visual-refresh/round-20261211-0907-fingerprints.json"
+}

@@ -1,0 +1,41 @@
+{
+  "decidedAt": "2026-12-11T13:10:55+08:00",
+  "status": "no-new-safe-candidate-selected",
+  "engineeringCandidate": null,
+  "basis": [
+    {
+      "locator": ".maintenance/active-work.json:remaining; PROGRESS.md上轮未验边界",
+      "observation": "已知未验项为新版真实页面、尺寸/主题/reduce与原生环境；404亦受本轮排除，不因DOM或旧HTTP升级。",
+      "claimScope": "已有待验清单，不是完整仓库无缺陷证明"
+    },
+    {
+      "locator": "research/validation/visual-refresh/round-20261211-1307-main-browser-blocker.json",
+      "observation": "本轮唯一观察无页面/输出/进度返回，无新增可见行为反例或恢复依据",
+      "claimScope": "仅本轮实际失败阶段"
+    },
+    {
+      "locator": "research/validation/visual-refresh/round-20261211-1307-baseline.json",
+      "observation": "当前来源与前轮指纹相符，未发现新增工程输入",
+      "claimScope": "完整性核对，不是新行为验收"
+    }
+  ],
+  "excluded": [
+    "Vue主题存储异常",
+    "Vue TextField关联",
+    "首页Tabs",
+    "hash",
+    "复制",
+    "Escape",
+    "404",
+    "inert",
+    "Glass",
+    "MCP旁路"
+  ],
+  "decision": "没有选出有新增证据价值的安全后备，不再机械重复已排除范围或增加测试制造进度；提前只读阻塞收口。",
+  "newSourceAuditPerformed": false,
+  "noDefectClaim": false,
+  "sourceWritesAllowed": false,
+  "testsAllowed": false,
+  "buildsAllowed": false,
+  "next": "保留现场缺口；等待新的受支持观察条件或明确可达反例，再登记唯一范围。"
+}

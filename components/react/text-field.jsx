@@ -1,81 +1,46 @@
-import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useId, useState } from "react";
 import "../css/text-field.css";
 
 /**
  * WineryUI · TextField — editorial「Hairline Field」配方。
- * label 12px 大写石墨色；输入框无框，仅底部 1px 发丝线，聚焦加深（200ms）。
- * 支持 hint / error 两种说明态。
- * 无障碍：aria-describedby 关联 hint/error、aria-invalid、aria-required。
- * Motion 微交互：focus 时边框渐变 + label 上移，status 档 160ms。
+ * 每实例稳定 ID；显式 id 优先。error 优先于 hint，描述随当前状态更新。
+ * 原生 input attrs/ref 透传；外部描述 ID 与组件描述合并，焦点事件不覆盖内部状态。
+ * React / Vue 共用 DOM 与 CSS 焦点/动效配方，不叠加框架专属变换。
  */
-export function TextField({ label, hint, error, id, required, ...rest }) {
-  const reduced = useReducedMotion();
+export function TextField({
+  label, hint, error, id, required = false, disabled = false, className = "",
+  onFocus, onBlur, "aria-describedby": externalDescription, "aria-invalid": ariaInvalid, ...rest
+}) {
+  const generatedId = useId();
   const [focused, setFocused] = useState(false);
-  const inputId = id ?? (label ? "wui-field-" + label : undefined);
-  const describedBy = inputId ? (error ? inputId + "-error" : hint ? inputId + "-hint" : undefined) : undefined;
-  const status = { duration: 0.16, ease: [0.16, 1, 0.3, 1] };
-  const noAnim = { duration: 0 };
+  const inputId = id ?? "wui-field-" + generatedId;
+  const messageId = error ? inputId + "-error" : hint ? inputId + "-hint" : undefined;
+  const describedBy = [...new Set([externalDescription, messageId].filter(Boolean).join(" ").split(/\s+/).filter(Boolean))].join(" ") || undefined;
 
   return (
-    <div className={"wui-text-field" + (error ? " wui-text-field--error" : "")}>
-      {label ? (
-        <motion.label
-          className="wui-text-field__label"
-          htmlFor={inputId}
-          animate={focused ? { y: -2, scale: 0.95 } : { y: 0, scale: 1 }}
-          transition={reduced ? noAnim : status}
-          style={{ display: "inline-block", transformOrigin: "left bottom" }}
-        >
-          {label}
-        </motion.label>
+    <div className={[
+      "wui-text-field", error && "wui-text-field--error",
+      focused && !disabled && "wui-text-field--focused", disabled && "wui-text-field--disabled",
+    ].filter(Boolean).join(" ")}>
+      {label ? <label className="wui-text-field__label" htmlFor={inputId}>{label}</label> : null}
+      <input
+        {...rest}
+        id={inputId}
+        className={["wui-text-field__input", className].filter(Boolean).join(" ")}
+        required={required}
+        disabled={disabled}
+        aria-invalid={error ? true : ariaInvalid}
+        aria-describedby={describedBy}
+        aria-required={required || undefined}
+        aria-disabled={disabled || undefined}
+        onFocus={(event) => { setFocused(true); onFocus?.(event); }}
+        onBlur={(event) => { setFocused(false); onBlur?.(event); }}
+      />
+      {error ? (
+        <p id={messageId} className="wui-text-field__error">{error}</p>
+      ) : hint ? (
+        <p id={messageId} className="wui-text-field__hint">{hint}</p>
       ) : null}
-      <div style={{ position: "relative" }}>
-        <input
-          id={inputId}
-          className="wui-text-field__input"
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
-          aria-required={required || undefined}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          {...rest}
-        />
-        <motion.div
-          aria-hidden="true"
-          style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 1, transformOrigin: "left", background: "currentColor" }}
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={focused ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
-          transition={reduced ? noAnim : status}
-        />
-      </div>
-      <AnimatePresence mode="wait">
-        {error ? (
-          <motion.p
-            key="error"
-            id={inputId + "-error"}
-            className="wui-text-field__error"
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={reduced ? noAnim : status}
-          >
-            {error}
-          </motion.p>
-        ) : hint ? (
-          <motion.p
-            key="hint"
-            id={inputId + "-hint"}
-            className="wui-text-field__hint"
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={reduced ? noAnim : status}
-          >
-            {hint}
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
     </div>
   );
 }

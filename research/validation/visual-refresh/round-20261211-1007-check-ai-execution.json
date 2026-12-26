@@ -1,0 +1,12 @@
+{
+  "stage": "check-ai",
+  "startedAt": "2026-12-11T10:25:28+08:00",
+  "completedAt": "2026-12-11T10:25:33+08:00",
+  "command": [
+    "npm",
+    "run",
+    "check:ai"
+  ],
+  "exitCode": 0,
+  "wallSeconds": 5.12
+}

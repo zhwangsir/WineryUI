@@ -1,0 +1,43 @@
+.core-docs .wui-main { box-sizing: border-box; padding: clamp(24px, 3vw, 44px); max-width: 1320px; }
+.core-docs .showcase__header { margin: 0 0 24px; padding: 0 0 24px; border-bottom: 1px solid var(--winery-border); }
+.core-docs__title { font-family: var(--winery-font-body); font-size: clamp(28px, 3vw, 36px); line-height: 1.2; font-weight: 650; letter-spacing: -0.025em; margin: 12px 0; }
+.core-docs__intro, .core-docs__lead { max-width: 70ch; color: var(--winery-text-secondary); line-height: 1.7; }
+.core-docs__quick-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 20px; }
+.core-docs__quick-nav a, .core-docs__search-results a, .core-docs__vue-link { color: var(--winery-accent); text-underline-offset: 4px; line-height: 1.6; }
+.core-docs__quick-nav a { box-sizing: border-box; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; padding: 8px 12px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-control); background: var(--winery-surface); }
+.core-docs__quick-nav a[aria-current] { border-color: var(--winery-accent); }
+.core-docs__search-results { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; }
+.core-docs__search-results p { flex-basis: 100%; margin: 0; }
+.core-docs .showcase__section { margin: 0 0 40px; padding: 0; }
+.core-docs .docs__title { font-family: var(--winery-font-body); font-weight: 650; font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; margin: 12px 0; }
+.core-docs .docs__subtitle { font-family: var(--winery-font-body); font-size: calc(var(--winery-text-body-lg-size) * 1.25); font-weight: 600; line-height: 1.4; margin: 28px 0 16px; }
+.core-docs__contract { margin: 20px 0 16px; padding: 16px 20px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface-alt); line-height: 1.6; font-size: 14px; }
+.core-docs__contract p { margin: 8px 0 0; color: var(--winery-text-secondary); }
+.core-docs__source-note { line-height: 1.6; color: var(--winery-text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.core-docs__vue-link { display: inline-block; margin: 8px 0 20px; }
+.core-example { border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card); background: var(--winery-surface); margin-bottom: 20px; min-width: 0; box-shadow: var(--winery-shadow-card); }
+.core-example h3 { font-family: var(--winery-font-body); font-size: 16px; font-weight: 600; margin: 0; padding: 16px 20px; border-bottom: 1px solid var(--winery-border); }
+.core-example__preview { padding: 24px 20px; min-width: 0; }
+.core-example__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid var(--winery-border); padding: 10px 20px; background: var(--winery-surface-alt); border-radius: 0 0 var(--winery-radius-card) var(--winery-radius-card); }
+.core-example__toolbar .wui-btn { padding: 8px 12px; min-height: 44px; font-size: 14px; letter-spacing: 0; }
+.core-example__copy-status { font-size: 13px; color: var(--winery-text-secondary); margin: 0 20px; line-height: 1.6; }
+.core-example__copy-status:not(:empty) { padding: 10px 0; }
+.core-example__code { box-sizing: border-box; max-width: 100%; margin: 0; padding: 20px; border-top: 1px solid var(--winery-border); font-family: var(--winery-font-mono, ui-monospace, SFMono-Regular, Consolas, monospace); font-size: 14px; line-height: 1.7; white-space: pre; overflow: auto; max-height: min(60vh, 36rem); tab-size: 2; color: var(--winery-text); background: var(--winery-surface-alt); }
+.core-example textarea { box-sizing: border-box; max-width: 100%; font-family: var(--winery-font-mono, ui-monospace, monospace); font-size: 14px; }
+.core-demo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.core-demo-stack > .wui-text-field, .core-demo-stack > .wui-tabs { width: 100%; max-width: 480px; }
+.core-demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.core-demo-stack output { font-size: 14px; color: var(--winery-text-secondary); line-height: 1.6; }
+.core-docs .docs__table { width: 100%; table-layout: fixed; margin-bottom: 24px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-control); }
+.core-docs .docs__table th, .core-docs .docs__table td { overflow-wrap: anywhere; white-space: normal; vertical-align: top; line-height: 1.6; font-size: 14px; padding: 12px; }
+.core-docs .docs__table th { background: var(--winery-surface-alt); }
+.core-docs .docs__table th:nth-child(4), .core-docs .docs__table td:nth-child(4) { width: 35%; }
+.core-docs .docs__usage { white-space: pre-wrap; overflow-wrap: anywhere; }
+.core-docs__adoption { border-top: 1px solid var(--winery-border); padding-top: 24px !important; }
+.core-docs a:focus-visible, .core-example__code:focus-visible { outline: 2px solid var(--winery-focus); outline-offset: 4px; }
+@media (max-width: 768px) {
+ .core-docs .wui-main { padding: 24px 16px; }
+ .core-docs__quick-nav { gap: 8px; }
+ .core-example h3, .core-example__preview, .core-example__toolbar, .core-example__code { padding-left: 16px; padding-right: 16px; }
+ .core-docs .docs__table th, .core-docs .docs__table td { padding: 10px 6px; font-size: 13px; }
+}

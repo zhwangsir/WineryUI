@@ -1,5 +1,17 @@
+/* WineryUI · Calendar — 月视图日历：月份切换、今天、选中与禁用日期。 */
+.wui-calendar {
+  --wui-calendar-cell-size: calc(var(--winery-layout-base-unit) * 4.5);
+  --wui-calendar-day-border: calc(var(--winery-layout-base-unit) * 0.125) solid transparent;
+  display: inline-block;
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+}
 
-/* Additional calendar.css polish */
 .wui-calendar--large {
   font-size: var(--winery-text-body-size);
 }
@@ -15,4 +27,131 @@
 .wui-calendar--disabled .wui-calendar__day {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.wui-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-calendar__title {
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+}
+
+.wui-calendar__nav {
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text-secondary);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.25) calc(var(--winery-layout-base-unit) * 0.75);
+  cursor: pointer;
+}
+
+.wui-calendar__nav:hover {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+
+.wui-calendar__nav:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.125);
+}
+
+.wui-calendar__grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.wui-calendar__weekdays,
+.wui-calendar__row {
+  display: grid;
+  grid-template-columns: repeat(7, var(--wui-calendar-cell-size));
+}
+
+.wui-calendar__weekday {
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-caption-size);
+  text-align: center;
+  padding: calc(var(--winery-layout-base-unit) * 0.5) 0;
+}
+
+.wui-calendar__cell {
+  width: var(--wui-calendar-cell-size);
+  height: var(--wui-calendar-cell-size);
+}
+
+.wui-calendar__day {
+  width: 100%;
+  height: 100%;
+  border: var(--wui-calendar-day-border);
+  border-radius: var(--winery-radius-control);
+  background: transparent;
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  cursor: pointer;
+}
+
+.wui-calendar__day:hover {
+  background: var(--winery-surface-alt);
+}
+
+.wui-calendar__day:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * -0.25);
+}
+
+.wui-calendar__day--other-month {
+  color: var(--winery-text-muted);
+  opacity: 0.6;
+}
+
+.wui-calendar__day--today {
+  border-color: var(--winery-accent);
+  color: var(--winery-accent);
+}
+
+.wui-calendar__day--selected {
+  background: var(--winery-accent);
+  color: var(--winery-accent-contrast);
+  border-color: var(--winery-accent);
+}
+
+.wui-calendar__day--disabled {
+  color: var(--winery-text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.wui-calendar__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-calendar__today {
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text-secondary);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.25) calc(var(--winery-layout-base-unit) * 0.75);
+  cursor: pointer;
+}
+
+.wui-calendar__today:hover {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+
+.wui-calendar__today:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.125);
 }

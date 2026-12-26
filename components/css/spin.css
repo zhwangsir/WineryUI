@@ -1,0 +1,50 @@
+/* WineryUI · Spin — 加载旋转器：独立或覆盖内容。对标 antd Spin。 */
+.wui-spin {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-spin__container {
+  position: relative;
+}
+
+.wui-spin__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--winery-surface);
+  opacity: 0.85;
+  z-index: 10;
+}
+
+.wui-spin__dot {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--winery-border);
+  border-top-color: var(--winery-accent);
+  border-radius: 50%;
+  animation: wui-spin-rotate 0.8s linear infinite;
+}
+
+@keyframes wui-spin-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.wui-spin--small .wui-spin__dot { width: 14px; height: 14px; }
+.wui-spin--large .wui-spin__dot { width: 32px; height: 32px; }
+
+.wui-spin__tip {
+  color: var(--winery-text-secondary);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-spin__dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,135 @@
+/* WineryUI · DonutChart — 环形占比图，SVG 自研，仅使用现有令牌。 */
+.wui-donut-chart {
+  --wui-donut-chart-center-value: var(--winery-text);
+  --wui-donut-chart-center-label: var(--winery-text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+}
+
+.wui-donut-chart__plot {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.wui-donut-chart__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wui-donut-chart__segment {
+  stroke: var(--winery-surface);
+  stroke-width: 1;
+  transition: opacity var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-donut-chart__segment:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+.wui-donut-chart__segment--dim {
+  opacity: 0.55;
+}
+
+.wui-donut-chart__center-value {
+  fill: var(--wui-donut-chart-center-value);
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+}
+
+.wui-donut-chart__center-label {
+  fill: var(--wui-donut-chart-center-label);
+  font-family: var(--winery-text-caption-family);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-donut-chart__tooltip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-nested);
+  box-shadow: var(--winery-shadow-overlay);
+  color: var(--winery-text);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  white-space: nowrap;
+}
+
+.wui-donut-chart__tooltip--left.wui-donut-chart__tooltip--above {
+  transform: translate(0, -100%);
+}
+
+.wui-donut-chart__tooltip--right.wui-donut-chart__tooltip--above {
+  transform: translate(-100%, -100%);
+}
+
+.wui-donut-chart__tooltip--left.wui-donut-chart__tooltip--below {
+  transform: translate(0, 0);
+}
+
+.wui-donut-chart__tooltip--right.wui-donut-chart__tooltip--below {
+  transform: translate(-100%, 0);
+}
+
+.wui-donut-chart__tooltip-label {
+  color: var(--winery-text-secondary);
+  margin-inline-end: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.wui-donut-chart__tooltip-value {
+  font-weight: var(--winery-text-label-weight);
+}
+
+.wui-donut-chart__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.75);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+}
+
+.wui-donut-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.75);
+}
+
+.wui-donut-chart__swatch {
+  display: inline-block;
+  width: calc(var(--winery-layout-base-unit) * 1);
+  height: calc(var(--winery-layout-base-unit) * 1);
+  border-radius: var(--winery-radius-nested);
+  flex: 0 0 auto;
+}
+
+.wui-donut-chart__legend-label {
+  color: var(--winery-text-secondary);
+}
+
+.wui-donut-chart__legend-value {
+  margin-inline-start: auto;
+  font-weight: var(--winery-text-label-weight);
+}
+
+.wui-donut-chart__empty {
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  text-align: center;
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  border: 1px dashed var(--winery-border);
+  border-radius: var(--winery-radius-card);
+}

@@ -1,0 +1,107 @@
+/* WineryUI · ChatMessage — 角色气泡：头像、署名、时间、内容、状态与操作区。令牌驱动，React/Vue 共用。 */
+.wui-chat-message {
+  --wui-chat-message-gap: calc(var(--winery-layout-base-unit) * 1.5);
+  --wui-chat-message-padding: calc(var(--winery-layout-base-unit) * 1.5);
+  --wui-chat-message-avatar-size: calc(var(--winery-layout-base-unit) * 4);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wui-chat-message-gap);
+  font-family: var(--winery-font-body);
+  color: var(--winery-text);
+}
+
+.wui-chat-message--user { flex-direction: row-reverse; }
+
+.wui-chat-message__avatar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wui-chat-message-avatar-size);
+  height: var(--wui-chat-message-avatar-size);
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface-alt);
+  color: var(--winery-text-secondary);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+}
+
+.wui-chat-message__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wui-chat-message__header {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-chat-message__name {
+  font-size: var(--winery-text-caption-size);
+  font-weight: var(--winery-text-label-weight);
+  color: var(--winery-text);
+}
+
+.wui-chat-message__timestamp {
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+}
+
+.wui-chat-message__content {
+  padding: var(--wui-chat-message-padding);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  overflow-wrap: anywhere;
+}
+
+.wui-chat-message--user .wui-chat-message__content {
+  background: var(--winery-accent);
+  border-color: var(--winery-accent);
+  color: var(--winery-accent-contrast);
+}
+
+.wui-chat-message--system .wui-chat-message__content {
+  background: transparent;
+  border-style: dashed;
+  color: var(--winery-text-secondary);
+}
+
+.wui-chat-message--tool .wui-chat-message__content {
+  background: var(--winery-surface);
+  font-family: var(--winery-text-body-family);
+}
+
+.wui-chat-message--plain .wui-chat-message__content {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.wui-chat-message__status {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+}
+
+.wui-chat-message__status--sending { color: var(--winery-text-secondary); }
+.wui-chat-message__status--sent { color: var(--winery-success); }
+.wui-chat-message__status--error { color: var(--winery-danger); }
+
+.wui-chat-message__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}

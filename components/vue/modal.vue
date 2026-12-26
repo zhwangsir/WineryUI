@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onBeforeUnmount, nextTick } from "vue";
+import { ref, watch, onBeforeUnmount, nextTick, useId } from "vue";
 import "../css/modal.css";
 
 defineOptions({ inheritAttrs: false });
@@ -9,55 +9,87 @@ const props = defineProps({
   title: String,
   footer: { type: [String, Object, Array], default: undefined },
 });
-
 const emit = defineEmits(["dismiss"]);
-
 const dialogRef = ref(null);
-let previouslyFocused = null;
-let modalIdCounter = 0;
-const titleId = `wui-modal-title-${++modalIdCounter}`;
+const titleId = `wui-modal-title-${useId()}`;
+let stopFocus = null;
 
-function trapFocus(e) {
-  if (e.key === "Tab" && dialogRef.value) {
-    const focusables = dialogRef.value.querySelectorAll(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    );
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
+function isAvailable(element, dialog) {
+  if (element.matches(":disabled") || element.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+  for (let node = element; node; node = node.parentElement) {
+    const style = node.ownerDocument.defaultView.getComputedStyle(node);
+    if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return false;
+    if (node === dialog) break;
   }
+  return true;
 }
 
-function onKeydown(e) {
-  if (e.key === "Escape") {
-    emit("dismiss");
-    return;
-  }
-  trapFocus(e);
+function tabbableElements(dialog) {
+  return Array.from(dialog.querySelectorAll('button, a[href], area[href], input, select, textarea, summary, [tabindex], [contenteditable="true"], audio[controls], video[controls]'))
+    .filter((element) => element.tabIndex >= 0 && isAvailable(element, dialog))
+    .sort((a, b) => (a.tabIndex || Infinity) - (b.tabIndex || Infinity));
 }
 
-watch(() => props.open, (open) => {
-  if (open) {
-    previouslyFocused = document.activeElement;
-    nextTick(() => dialogRef.value?.focus());
-    document.addEventListener("keydown", onKeydown);
-  } else {
-    document.removeEventListener("keydown", onKeydown);
-    if (previouslyFocused && typeof previouslyFocused.focus === "function") {
-      previouslyFocused.focus();
-    }
-  }
-});
+watch(() => props.open, (open, _previous, onCleanup) => {
+  if (!open) return;
+  const previouslyFocused = typeof document === "undefined" ? null : document.activeElement;
+  let cancelled = false;
+  onCleanup(() => {
+    cancelled = true;
+    stopFocus?.();
+    stopFocus = null;
+  });
+  nextTick(() => {
+    const dialog = dialogRef.value;
+    if (cancelled || !props.open || !dialog?.isConnected) return;
+    const doc = dialog.ownerDocument;
+    const isTopDialog = () => {
+      const dialogs = doc.querySelectorAll('[data-wui-modal-open="true"]');
+      return dialogs[dialogs.length - 1] === dialog;
+    };
+    const focusFirst = () => (tabbableElements(dialog)[0] || dialog).focus();
+    if (isTopDialog() && !dialog.contains(doc.activeElement)) focusFirst();
+
+    const onKeydown = (event) => {
+      if (event.defaultPrevented || !isTopDialog()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        emit("dismiss");
+      } else if (event.key === "Tab") {
+        const items = tabbableElements(dialog);
+        const first = items[0];
+        const last = items[items.length - 1];
+        const current = doc.activeElement;
+        if (!items.length) {
+          event.preventDefault();
+          dialog.focus();
+        } else if (!items.includes(current) || (event.shiftKey ? current === first : current === last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
+    };
+    const onFocusIn = (event) => {
+      if (isTopDialog() && !dialog.contains(event.target)) focusFirst();
+    };
+    doc.addEventListener("keydown", onKeydown);
+    doc.addEventListener("focusin", onFocusIn);
+    stopFocus = () => {
+      doc.removeEventListener("keydown", onKeydown);
+      doc.removeEventListener("focusin", onFocusIn);
+      if ((dialog.contains(doc.activeElement) || doc.activeElement === doc.body) &&
+          previouslyFocused?.isConnected && !dialog.contains(previouslyFocused) &&
+          typeof previouslyFocused.focus === "function" && isAvailable(previouslyFocused)) {
+        previouslyFocused.focus();
+      }
+    };
+  });
+}, { immediate: true, flush: "post" });
 
 onBeforeUnmount(() => {
-  document.removeEventListener("keydown", onKeydown);
+  stopFocus?.();
+  stopFocus = null;
 });
 </script>
 
@@ -66,9 +98,11 @@ onBeforeUnmount(() => {
     <div
       ref="dialogRef"
       class="wui-modal__dialog"
+      data-wui-modal-open="true"
       role="dialog"
       aria-modal="true"
-      :aria-labelledby="titleId"
+      :aria-labelledby="title ? titleId : undefined"
+      :aria-label="title ? undefined : '对话框'"
       tabindex="-1"
       @click.stop
     >

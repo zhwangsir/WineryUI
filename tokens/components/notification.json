@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "component": "Notification",
+    "source": "components/css/notification.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-accent",
+    "--winery-border",
+    "--winery-danger",
+    "--winery-focus",
+    "--winery-layout-base-unit",
+    "--winery-radius-card",
+    "--winery-radius-control",
+    "--winery-shadow-overlay",
+    "--winery-success",
+    "--winery-surface",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-body-lg-size",
+    "--winery-text-body-size",
+    "--winery-text-body-weight",
+    "--winery-text-label-size",
+    "--winery-text-muted",
+    "--winery-text-secondary",
+    "--winery-warning"
+  ]
+}

@@ -1,0 +1,400 @@
+/* Product Studio home only. No global tokens, shared component recipes or new motion.
+   Keep the workbench/hero/main free of transform, contain and filter: Modal is fixed. */
+.showcase-home {
+  display: block;
+  min-height: 100vh;
+  background: var(--winery-bg);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body, system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.showcase-home .wui-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1384px;
+  margin: 0 auto;
+  padding: 44px clamp(24px, 3.4vw, 48px) 28px;
+  font-family: inherit;
+}
+.showcase-home .wui-section-label {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--winery-accent);
+}
+.showcase-home code { font-size: 14px; }
+.showcase-home .home-product-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 3.4vw, 48px);
+  margin: 0 0 44px;
+}
+.showcase-home .home-intro {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.showcase-home .showcase__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--winery-text-secondary);
+}
+.showcase-home .home-product-badge {
+  padding: 4px 10px;
+  color: var(--winery-accent);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control, 8px);
+  font-weight: 650;
+}
+.showcase-home .showcase__display {
+  max-width: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(44px, 3.65vw, 52px);
+  line-height: 1.2;
+  font-weight: 650;
+  font-style: normal;
+  letter-spacing: -0.035em;
+  color: var(--winery-text);
+  overflow-wrap: anywhere;
+}
+.showcase-home .showcase__display > span { display: block; }
+.showcase-home .showcase__lede {
+  max-width: 32em;
+  margin: 22px 0 0;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--winery-text-secondary);
+}
+.showcase-home .showcase__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0;
+}
+.showcase-home .showcase__nav a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 10px 17px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control, 8px);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+.showcase-home .showcase__nav .home-intro__primary {
+  color: var(--winery-accent-contrast);
+  background: var(--winery-accent);
+  border-color: var(--winery-accent);
+}
+.showcase-home .showcase__nav .home-intro__secondary {
+  color: var(--winery-text);
+  background: var(--winery-surface);
+}
+.showcase-home .showcase__nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.showcase-home .home-product-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 30px 0 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--winery-border);
+}
+.showcase-home .home-product-facts dt { font-size: 14px; font-weight: 600; }
+.showcase-home .home-product-facts dd {
+  margin: 3px 0 0;
+  color: var(--winery-text-secondary);
+  font-size: 13px;
+}
+.showcase-home .home-intro__ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--winery-accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.showcase-home .home-intro__ai:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* A real five-component workbench, not a picture of a fictitious dashboard. */
+.showcase-home .home-workbench {
+  min-width: 0;
+  margin: 0;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card, 12px);
+  box-shadow: var(--winery-shadow-card, none);
+}
+.showcase-home .home-workbench__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--winery-border);
+}
+.showcase-home .home-workbench__bar > div { display: flex; align-items: center; gap: 10px; }
+.showcase-home .home-workbench__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--winery-accent);
+  color: var(--winery-accent-contrast);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.showcase-home .home-workbench__bar h2 { margin: 0; font-family: inherit; font-size: 15px; font-weight: 650; }
+.showcase-home .home-workbench__live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--winery-text-secondary); }
+.showcase-home .home-workbench__live > span { width: 6px; height: 6px; border-radius: 50%; background: var(--winery-accent); }
+.showcase-home .home-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+.showcase-home .home-preview {
+  min-width: 0;
+  padding: 14px;
+  background: var(--winery-bg);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control, 8px);
+}
+.showcase-home .home-preview--wide { grid-column: 1 / -1; }
+.showcase-home .home-preview h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.showcase-home .home-preview__description {
+  margin: 5px 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--winery-text-secondary);
+}
+.showcase-home .home-preview__controls { display: flex; flex-wrap: wrap; gap: 7px; }
+.showcase-home .home-preview .wui-btn { min-height: 44px; padding-inline: 12px; }
+.showcase-home .home-preview .wui-text-field__input { min-height: 44px; }
+.showcase-home .home-preview__status {
+  min-height: 2.9em;
+  margin: 9px 0 0;
+  color: var(--winery-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.showcase-home .home-density-preview {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.showcase-home .home-density-preview--compact { padding: 4px 10px; }
+.showcase-home .home-preview--wide h3 { margin-bottom: 10px; }
+.showcase-home .home-preview .wui-tabs__tab { min-height: 44px; }
+.showcase-home .home-preview .wui-tabs__panel { font-size: 14px; line-height: 1.65; }
+.showcase-home .home-workbench__foot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 20px 15px;
+  color: var(--winery-text-secondary);
+  font-size: 12px;
+}
+
+/* Separate the short getting-started path from the exhaustive manifest catalog. */
+.showcase-home .home-core-guides,
+.showcase-home .home-use-paths,
+.showcase-home .home-catalog { margin: 38px 0 0; }
+.showcase-home .home-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+.showcase-home .home-section-title {
+  margin: 5px 0 0;
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.showcase-home .home-section-heading > p { margin: 0; font-size: 14px; color: var(--winery-text-secondary); }
+.showcase-home .home-core-guides__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.showcase-home .home-core-guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card, 12px);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  text-decoration: none;
+}
+.showcase-home .home-core-guide__index { margin-bottom: 6px; color: var(--winery-accent); font-size: 12px; font-weight: 600; }
+.showcase-home .home-core-guide strong { font-size: 16px; font-weight: 650; }
+.showcase-home .home-core-guide > span:not(.home-core-guide__index):not(.home-core-guide__arrow) { color: var(--winery-text-secondary); font-size: 13px; line-height: 1.5; }
+.showcase-home .home-core-guide__arrow { position: absolute; top: 18px; right: 18px; color: var(--winery-text-secondary); }
+.showcase-home .home-core-guide:hover { border-color: var(--winery-accent); }
+.showcase-home .home-use-paths__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.showcase-home .home-use-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card, 12px);
+  background: var(--winery-surface);
+}
+.showcase-home .home-use-card__tag {
+  padding: 3px 8px;
+  background: var(--winery-bg);
+  border: 1px solid var(--winery-border);
+  border-radius: 6px;
+  color: var(--winery-accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+.showcase-home .home-use-card h3 { margin: 14px 0 8px; font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.5; }
+.showcase-home .home-use-card p { flex: 1; margin: 0 0 12px; color: var(--winery-text-secondary); font-size: 14px; line-height: 1.7; }
+.showcase-home .home-use-card a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--winery-accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+.showcase-home .home-use-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.showcase-home .home-catalog__surface { padding: 22px; border: 1px solid var(--winery-border); border-radius: var(--winery-radius-card, 12px); background: var(--winery-surface); }
+.showcase-home .showcase__search { max-width: none; margin: 0; padding: 0; border: 0; background: none; }
+.showcase-home .showcase__search-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.showcase-home .showcase__search-controls { display: flex; align-items: stretch; gap: 10px; }
+.showcase-home .showcase__search-input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--winery-border-strong);
+  border-radius: var(--winery-radius-input, 8px);
+  background: var(--winery-bg);
+  color: var(--winery-text);
+  font-family: inherit;
+  font-size: 16px;
+}
+.showcase-home .showcase__search-status { margin: 12px 0 16px; color: var(--winery-text-secondary); font-size: 13px; }
+.showcase-home .showcase__bento-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.showcase-home .showcase__bento-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control, 8px);
+  background: var(--winery-bg);
+  color: var(--winery-text);
+  text-decoration: none;
+}
+.showcase-home .showcase__bento-item:hover,
+.showcase-home .showcase__bento-item:focus-visible { border-color: var(--winery-accent); }
+.showcase-home .showcase__bento-name { font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.showcase-home .showcase__bento-cat { padding: 2px 6px; border: 1px solid var(--winery-border); border-radius: 5px; color: var(--winery-text-secondary); font-size: 11px; letter-spacing: 0; }
+.showcase-home .showcase__bento-desc { grid-column: 1 / -1; margin: 0; color: var(--winery-text-secondary); font-size: 13px; line-height: 1.6; }
+.showcase-home .showcase__search-empty { padding: 32px 16px; }
+.showcase-home .showcase__back-to-top { width: 44px; height: 44px; border-radius: var(--winery-radius-control, 8px); background: var(--winery-surface); color: var(--winery-text); box-shadow: var(--winery-shadow-card, none); }
+.showcase-home .showcase__footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 38px; padding: 22px 0 0; border-top: 1px solid var(--winery-border); }
+.showcase-home .showcase__footer > div { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.showcase-home .showcase__footer strong { font-size: 14px; font-weight: 650; }
+.showcase-home .showcase__footer-text { font-size: 12px; color: var(--winery-text-secondary); }
+.showcase-home .showcase__footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.showcase-home .showcase__footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--winery-text-secondary); font-size: 13px; text-decoration: none; }
+.showcase-home .showcase__footer a:hover { color: var(--winery-accent); text-decoration: underline; }
+.showcase-home :is(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--winery-focus, var(--winery-accent)); outline-offset: 3px; }
+
+@media (max-width: 1120px) {
+  .showcase-home .home-product-hero { gap: 28px; }
+  .showcase-home .home-preview-grid { padding: 12px; gap: 10px; }
+  .showcase-home .home-preview { padding: 12px; }
+  .showcase-home .home-core-guides__grid { gap: 10px; }
+  .showcase-home .home-core-guide { padding: 15px; }
+  .showcase-home .home-core-guide__arrow { top: 15px; right: 15px; }
+}
+@media (max-width: 1000px) {
+  .showcase-home .home-product-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .showcase-home .home-intro { max-width: 740px; }
+  .showcase-home .home-product-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .showcase-home .home-workbench { width: 100%; }
+  .showcase-home .home-preview-grid { padding: 18px; gap: 14px; }
+  .showcase-home .home-preview { padding: 16px; }
+  .showcase-home .home-core-guides__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .showcase-home .showcase__bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .showcase-home .home-use-card { padding: 18px; }
+}
+@media (max-width: 700px) {
+  .showcase-home .wui-main { padding: 26px 20px 22px; }
+  .showcase-home .home-product-hero { margin-bottom: 30px; }
+  .showcase-home .showcase__display { font-size: 36px; line-height: 1.25; }
+  .showcase-home .showcase__lede { margin-top: 17px; font-size: 15px; }
+  .showcase-home .home-product-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; padding-top: 18px; }
+  .showcase-home .home-core-guides,
+  .showcase-home .home-use-paths,
+  .showcase-home .home-catalog { margin-top: 30px; }
+  .showcase-home .home-section-title { font-size: 21px; }
+  .showcase-home .home-core-guides__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .showcase-home .home-core-guide:last-child { grid-column: 1 / -1; }
+  .showcase-home .home-use-paths__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .showcase-home .home-use-card { padding: 20px; }
+  .showcase-home .home-catalog__surface { padding: 16px; }
+}
+@media (max-width: 520px) {
+  .showcase-home .wui-main { padding-inline: 16px; }
+  .showcase-home .showcase__display { font-size: 34px; }
+  .showcase-home .showcase__nav { gap: 8px; }
+  .showcase-home .showcase__nav a { padding-inline: 13px; font-size: 14px; }
+  .showcase-home .home-workbench__bar { padding: 14px; }
+  .showcase-home .home-preview-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 10px; }
+  .showcase-home .home-preview { padding: 14px; }
+  .showcase-home .home-workbench__foot { padding-inline: 14px; }
+  .showcase-home .showcase__bento-grid { grid-template-columns: minmax(0, 1fr); }
+  .showcase-home .showcase__search-controls { flex-wrap: wrap; }
+  .showcase-home .showcase__search-input { flex-basis: 100%; }
+  .showcase-home .showcase__search-controls > .wui-btn { min-height: 44px; }
+  .showcase-home .showcase__footer > div { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .showcase-home .showcase__back-to-top { right: 16px; bottom: 16px; }
+}

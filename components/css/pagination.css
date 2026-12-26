@@ -1,17 +1,122 @@
-
-/* Additional pagination.css polish */
-.wui-pagination--large {
+/* WineryUI · Pagination — 页码导航：上一页/页码/省略号/下一页 + 每页条数。令牌驱动，生态无关。 */
+.wui-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+  font-family: var(--winery-font-body);
   font-size: var(--winery-text-body-size);
+  color: var(--winery-text-secondary);
 }
 
-.wui-pagination--small {
-  font-size: var(--winery-text-caption-size);
+.wui-pagination--centered { justify-content: center; }
+
+.wui-pagination__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.wui-pagination--centered {
+.wui-pagination__prev,
+.wui-pagination__next,
+.wui-pagination__item {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  min-width: calc(var(--winery-layout-base-unit) * 8);
+  min-height: calc(var(--winery-layout-base-unit) * 8);
+  padding: 0 calc(var(--winery-layout-base-unit) * 1.5);
+  background: transparent;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  cursor: pointer;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+    border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+    color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
-.wui-pagination--simple {
-  gap: calc(var(--winery-layout-base-unit) * 0.5);
+.wui-pagination__prev:hover:not(:disabled),
+.wui-pagination__next:hover:not(:disabled),
+.wui-pagination__item:hover:not(:disabled) {
+  border-color: var(--winery-border-strong);
+  color: var(--winery-text);
+}
+
+.wui-pagination__prev:disabled,
+.wui-pagination__next:disabled,
+.wui-pagination__item:disabled {
+  color: var(--winery-text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.wui-pagination__prev:focus-visible,
+.wui-pagination__next:focus-visible,
+.wui-pagination__item:focus-visible,
+.wui-pagination__size-select:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+.wui-pagination__current {
+  background: var(--winery-accent);
+  border-color: var(--winery-accent);
+  color: var(--winery-accent-contrast);
+  font-weight: var(--winery-text-label-weight);
+}
+
+.wui-pagination__ellipsis-item {
+  display: flex;
+}
+
+.wui-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--winery-layout-base-unit) * 6);
+  min-height: calc(var(--winery-layout-base-unit) * 8);
+  color: var(--winery-text-muted);
+}
+
+.wui-pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--winery-layout-base-unit);
+}
+
+.wui-pagination__size-label { color: var(--winery-text-muted); }
+
+.wui-pagination__size-select {
+  box-sizing: border-box;
+  min-height: calc(var(--winery-layout-base-unit) * 8);
+  padding: 0 calc(var(--winery-layout-base-unit) * 1.5);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  cursor: pointer;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text-secondary);
+}
+
+.wui-pagination__size-select:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.wui-pagination__total { color: var(--winery-text-muted); }
+
+.wui-pagination--large { font-size: var(--winery-text-body-lg-size); }
+.wui-pagination--small { font-size: var(--winery-text-caption-size); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-pagination__prev,
+  .wui-pagination__next,
+  .wui-pagination__item { transition: none; }
 }

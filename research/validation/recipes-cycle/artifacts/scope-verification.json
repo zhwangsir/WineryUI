@@ -1,0 +1,27 @@
+{
+  "protected_unchanged": {
+    "components/css/section-label.css": true,
+    "tokens/base.json": true,
+    "tokens/themes/editorial.json": true,
+    "tokens/themes/dark-console.json": true,
+    "tokens/dist/wineryui.css": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "vitest.config.js": true
+  },
+  "final_hashes": {
+    "components/css/button.css": "bae73d8af6345e36394a0f8cbbb3b5a0eefc087acc9d9498693142954eb75539",
+    "components/css/text-field.css": "09ae5f857f90686dda5a685042612492b90d6ab070bda0b48e7588ab6725de88",
+    "components/css/switch.css": "32adb5c46f806115e866f190786f601cd93f933d306917ecee1dab96422de97c",
+    "components/css/modal.css": "1df76a70d37e0e972acda7374f8038fcdcd9b13e4db99be1bdcc6e01516dd371",
+    "components/css/tabs.css": "2227e657cc5b452ae0ab3a0b2378496e826e971679e70bc70589640e07841da9",
+    "components/css/section-label.css": "d573b6150ee59ba8a664804db8539fd6b6d7dd85dc6f0643c27be5be898a5f81",
+    "tokens/base.json": "c41758d109f4e05f666b65c26b5326444f0cc7fe74731b585efc16229f385e32",
+    "tokens/themes/editorial.json": "62db8e5aec9eb3437b1bce52cfb4dab02731ee2a7956456bfb16b7009746ccb3",
+    "tokens/themes/dark-console.json": "0aa1335baead8457c695d1fe783297200b7ac02270b449db2f5c2a5345bf2a25",
+    "tokens/dist/wineryui.css": "fdea4513a275bdac2ef49406d939d1573767b8feff0e2535f598149b3384b06e",
+    "package.json": "9a7bd4c43cd802192adb96620d1575785f71898f103fce7d3dc8148839ed74df",
+    "package-lock.json": "d8ba02e801da0b1c9545e914ba5d0ad500a4403f14ba7e7ab9402321bca9019a",
+    "vitest.config.js": "7997a7e7eb89737d80dfe80267fc5ae7d6a53748426d6acb53e6553df8aa908a"
+  }
+}

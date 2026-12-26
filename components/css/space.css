@@ -1,0 +1,50 @@
+/* WineryUI · Space — 间距容器：flex + gap。对标 antd Space / Element Plus el-space。 */
+.wui-space {
+  --wui-space-gap: calc(var(--winery-layout-base-unit) * 1);
+  display: flex;
+  gap: var(--wui-space-gap);
+}
+
+.wui-space--horizontal {
+  flex-direction: row;
+}
+
+.wui-space--vertical {
+  flex-direction: column;
+}
+
+.wui-space--align-start {
+  align-items: flex-start;
+}
+
+.wui-space--align-end {
+  align-items: flex-end;
+}
+
+.wui-space--align-center {
+  align-items: center;
+}
+
+.wui-space--align-baseline {
+  align-items: baseline;
+}
+
+.wui-space--wrap {
+  flex-wrap: wrap;
+}
+
+.wui-space--sm {
+  --wui-space-gap: calc(var(--winery-layout-base-unit) * 1);
+}
+
+.wui-space--md {
+  --wui-space-gap: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-space--lg {
+  --wui-space-gap: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.wui-space__split {
+  color: var(--winery-text-muted);
+}

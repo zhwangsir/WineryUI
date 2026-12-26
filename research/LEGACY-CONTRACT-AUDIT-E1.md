@@ -1,0 +1,46 @@
+# 老组件契约复核记录 · E1 批（12 个组件）
+
+> 2026-12-19 · 范围：input、textarea、checkbox、radio、select、input-number、slider、rate、tooltip、popover、dropdown、alert。
+> 方法：逐文件读取 React / Vue / CSS 真实源码，独立 bundle（`batch-e1a-*` / `batch-e1b-*`）记录契约，新增 66 项 React + Vue 行为测试固化现状。
+> 纪律：本轮只复核契约与补测试，**未修改任何组件源码或样式**。下列问题均已在对应契约的 `avoidWhen` / `stateContract` / `prohibited` 中标注。
+
+## 1. 状态变化
+
+- 选型索引 `contract-reviewed`：25 → **37**；`legacy-awaiting-contract`：59 → **47**。
+- 新增契约：`docs/ai/contracts/batch-e1a-react.json`、`batch-e1a-vue.json`、`batch-e1b-react.json`、`batch-e1b-vue.json`（共 24 条平台 entry）。
+- 新增测试：`tests/batch-e1a-forms.test.jsx`（36 项）、`tests/batch-e1b-controls.test.jsx`（30 项）。
+
+## 2. 发现的真实源码问题（按建议优先级）
+
+### P0：功能缺失或明显行为错误
+
+1. **Select（React + Vue）未实现 `disabled`**：`disabled` 只落在根 `<div>` 上，触发器与选项仍可点击并触发回调；也无 `option.disabled`。
+2. **Vue Select 多实例重复 id + 常驻外部点击抢焦点**：`selectIdCounter` 写在 `<script setup>` 内导致所有实例生成 `wui-select-1-listbox`；`document` 的 `mousedown` 监听在挂载后常驻，菜单关闭时点击外部也会 `triggerRef.focus()` 抢夺焦点。
+3. **React Input 覆盖外部 `onKeyDown`**：`onKeyDown={handleKeyDown}` 写在 `{...rest}` 之后，调用方传入的 `onKeyDown` 被静默丢弃。
+4. **React Checkbox 外部 `onChange` 覆盖内部状态**：`onChange` 在 `{...rest}` 之前展开，传入 `onChange` 会覆盖内部 `motion.svg` 对勾更新；CSS 的 `--disabled` / `--large` / `--small` / `--indeterminate` 未接线。
+5. **React Tooltip 覆盖调用方 4 个事件且无 ARIA 关联**：`onMouseEnter/onMouseLeave/onFocus/onBlur` 被内联处理器覆盖；触发器无 `aria-describedby`，不支持 Esc 关闭与 `placement`。
+
+### P1：双端语义不一致 / 边界缺陷
+
+6. **Alert 无内置关闭且不透传根属性**：双端均无 `closable` / `onClose`（CSS 中 `.wui-alert--dismissible` / `__close` 为死样式）；React 不解构 `...rest`，Vue 根节点漏写 `v-bind="$attrs"`，外部 `id`/`class`/`style` 均丢失。`showcase/src/Docs.jsx` 误用 `variant="error"`（源码与 CSS 仅支持 `danger`）。
+7. **React Textarea 多处表单/无障碍缺陷**：无 `id` 且无 `label` 时生成字面量 `id="undefined-error"` / `"undefined-hint"` 且与 `aria-describedby` 断连；`required` 只写 `aria-required` 不写原生 `required`；错误提示无 `role="alert"`；`className` 与 `onFocus/onBlur` 会被 `...rest` 覆盖。Vue Textarea 不支持 `v-model`（`modelValue` 退化为普通属性），需用 `:value` + `@input`。
+8. **Rate `change` 去重不一致**：Vue 仅在值变化时发 `change`，React 重复点击同一星也会触发 `onChange`。
+9. **Tooltip 生命周期双端不同**：React 条件挂载 + `AnimatePresence` 160ms 退场；Vue 的 `[role="tooltip"]` 常驻 DOM，仅靠 CSS `:hover` / `:focus-within` 切 `opacity`。
+
+### P2：受控细节与结构语义
+
+10. **InputNumber 受控键入文本滞留（双端）**：受控手动键入时先写内部 `text`，若父级不更新 `value`/`modelValue`，输入框继续显示键入文本直到 prop 实际变化；Vue 键入非法文本失焦会 `emit("change", null)`。
+11. **Vue RadioGroup `provide` 非响应式**：`provide("wui-radio-group-name", props.name)` 为快照，后续改 `name` 不更新；无组级 `disabled`。
+12. **Popover 嵌套按钮角色与焦点**：触发器为 `span[role="button"]`，内嵌原生 `<button>` 形成嵌套按钮角色；浮层固定 `role="tooltip"`，无焦点陷阱或打开后焦点转移。
+13. **Dropdown 细节**：Vue `toggle()` 未检查 `disabled`（真实浏览器由原生 `<button disabled>` 拦截，程序化 `dispatchEvent` 可绕过）；React 动画参数硬编码在 JSX，未读 `--winery-motion-navigation-*`。
+
+## 3. 导出方式备忘（AI 生成时易错）
+
+- **仅命名导出（无 default）**：React `Radio` / `RadioGroup`、`InputNumber`、`Slider`、`Rate`、`Popover`。
+- **命名 + 默认导出**：React `Input`、`Textarea`、`Checkbox`、`Select`、`Tooltip`、`Dropdown`、`Alert`。
+- **同文件多组件**：React `radio.jsx` 同时导出 `Radio` 与 `RadioGroup`；Vue 拆为 `radio.vue` 与 `radio-group.vue`。
+- **Textarea 样式**：复用 `text-field.css` + `text-field-extra.css`，无独立 `textarea.css`。
+
+## 4. 验证边界
+
+本轮验证为 jsdom 行为测试 + 静态契约/指纹/审计校验；未做真实浏览器视觉、触屏（Slider 仅监听 mouse 事件）、屏幕阅读器或 `prefers-reduced-motion` 系统级实测。

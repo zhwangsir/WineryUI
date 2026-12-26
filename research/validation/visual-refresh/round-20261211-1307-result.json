@@ -1,0 +1,43 @@
+{
+  "round": "2026-12-11 13:07",
+  "recordedAt": "2026-12-11T13:15:16.241588+08:00",
+  "status": "BLOCKED_NO_NEW_SCOPE",
+  "leaseStatus": "RELEASED",
+  "conclusion": "唯一观察无页面返回；无新安全后备，未新开源码审查、公开研究或工程项。完整性一致不构成行为通过或全库无缺陷。",
+  "scopeDecision": "research/validation/visual-refresh/round-20261211-1307-scope-decision.json",
+  "browser": {
+    "reportedAt": "2026-12-11T13:09:57+08:00",
+    "attempts": 1,
+    "status": "binding-timeout-before-output-page-progress",
+    "cause": "unknown",
+    "returned": true,
+    "navigationOrReload": false,
+    "recoveryAttempted": false,
+    "newPagesOrScreenshots": 0
+  },
+  "newSourceAuditPerformed": false,
+  "newPublicResearchPerformed": false,
+  "testsRun": false,
+  "buildsRun": false,
+  "localHttpChecksRun": false,
+  "newRegressionResults": null,
+  "newBuildResults": null,
+  "newHttpResults": null,
+  "noDefectClaim": false,
+  "retainedEngineeringEvidence": {
+    "round": "11:07",
+    "indexRevision": "13850186a34ec361ed796a70abbf6e6c9b03a9ce2d8de4bed3d2a37d2ad76e00",
+    "record": "research/validation/visual-refresh/round-20261211-1107-result.json",
+    "newExecutionThisRound": false
+  },
+  "blockedItems": [
+    "新版视觉/尺寸/主题/reduce",
+    "原生交互/导航、type=search默认行为、真实IME、真实存储策略、触屏/读屏",
+    "浏览器绑定根因未知；MCP独立未完，本轮未操作"
+  ],
+  "next": "获得新的受支持现场条件或明确可达反例后再登记唯一范围，不凭定时触发或RELEASED开工程。",
+  "integrityGate": "research/validation/visual-refresh/round-20261211-1307-pre-release-gate.json",
+  "gateBeforeRelease": true,
+  "trigger": "定时任务“WineryUI进展巡检与持续优化”",
+  "package": "round-20261211-1307-blocked-closeout.zip"
+}

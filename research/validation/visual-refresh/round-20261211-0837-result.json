@@ -1,0 +1,35 @@
+{
+  "releasedAt": "2026-12-11T08:44:43+08:00",
+  "trigger": "同一定时任务08:37轮；未新增团队或调度",
+  "status": "blocked-readonly-no-safe-change-confirmed",
+  "occupation": "RELEASED",
+  "beforeDeadline": "2026-12-11T09:07:00+08:00",
+  "newEngineeringChanges": [],
+  "testsRun": false,
+  "buildsRun": false,
+  "dependenciesInstalled": false,
+  "publicMetadataRebuilt": false,
+  "browserSummary": {
+    "attempts": 1,
+    "observations": 0,
+    "screenshots": [],
+    "resyncAttempted": false,
+    "newRecoveryEvidence": false,
+    "mcpInstallationTest": false,
+    "mcpInstallationRetried": false
+  },
+  "browserRecord": "research/validation/visual-refresh/round-20261211-0837-main-browser-blocker.json",
+  "readOnlyReview": "research/validation/visual-refresh/round-20261211-0837-readonly-review.json",
+  "fingerprints": "research/validation/visual-refresh/round-20261211-0837-fingerprints.json",
+  "nonMutableSourcesMatched": 284,
+  "sourceDrift": [],
+  "priorCountsHistoricalOnly": {
+    "round": "07:37",
+    "tests": 190,
+    "buildModules": 651,
+    "httpChecks": 491
+  },
+  "publicIndexRevision": "c99e15443fd10a12c6140447b2bde4dfbcbaa675b90703dc8b25e835d0897263",
+  "next": "等待新的可观察条件或可复现问题，再登记对应占用；不重复同类恢复或为数量制造改动。",
+  "sourceAndVisualBoundary": "只读审查不是运行或视觉验收；保留公开metadata/dist历史构建快照，仅新增本轮接力记录。"
+}

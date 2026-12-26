@@ -1,0 +1,183 @@
+/* 多生态 — 全令牌驱动。 */
+.ecosystem-header { margin-bottom: calc(var(--winery-layout-section-gap) / 2); }
+.ecosystem-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-lg-size);
+  font-weight: var(--winery-text-heading-lg-weight);
+  line-height: var(--winery-text-heading-lg-line-height);
+  margin: var(--winery-layout-element-gap) 0;
+}
+.ecosystem-nav {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+}
+.ecosystem-nav a { color: var(--winery-text); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing); }
+.ecosystem-nav a:hover { border-bottom-color: var(--winery-text); }
+.ecosystem-section { margin-bottom: var(--winery-layout-section-gap); }
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-element-gap) * 2);
+}
+.ecosystem-col {
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  padding: calc(var(--winery-layout-card-padding));
+  display: grid;
+  gap: var(--winery-layout-base-unit);
+}
+.ecosystem-col__title { font-family: var(--winery-font-mono, monospace); font-size: var(--winery-text-subheading-size); font-weight: var(--winery-text-subheading-weight); }
+.ecosystem-code {
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-label-size);
+  line-height: 1.6;
+  color: var(--winery-text-secondary);
+  background: transparent;
+  border: 1px dashed var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  padding: calc(var(--winery-layout-base-unit) * 1.5);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.ecosystem-code--wide { margin-top: calc(var(--winery-layout-element-gap) * 2); }
+.ecosystem-live-section { margin-top: calc(var(--winery-layout-section-gap) / 2); }
+.ecosystem-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-element-gap) * 2);
+  padding: calc(var(--winery-layout-card-padding));
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-nav a { transition: none; }
+}
+
+.ecosystem-search {
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+}
+.ecosystem-search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.ecosystem-search-input:focus {
+  outline: none;
+  border-color: var(--winery-accent);
+}
+.ecosystem-search-input::placeholder {
+  color: var(--winery-text-muted);
+}
+
+.ecosystem-copy-all {
+  margin-top: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: var(--winery-text-body-size);
+  cursor: pointer;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.ecosystem-copy-all:hover {
+  border-color: var(--winery-accent);
+}
+
+.ecosystem-copy {
+  align-self: start;
+  font-family: var(--winery-font-mono, monospace);
+  font-size: var(--winery-text-label-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.5) var(--winery-layout-base-unit);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface-alt);
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  transition: all var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.ecosystem-copy:hover {
+  border-color: var(--winery-text);
+  color: var(--winery-text);
+}
+
+/* Responsive design for ecosystem page */
+@media (max-width: 768px) {
+  .ecosystem__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ecosystem__card {
+    padding: 16px;
+  }
+  
+  .ecosystem__title {
+    font-size: 16px;
+  }
+  
+  .ecosystem__description {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecosystem__title {
+    font-size: 14px;
+  }
+  
+  .ecosystem__description {
+    font-size: 12px;
+  }
+}
+
+/* Additional ecosystem page polish */
+.ecosystem__framework-card {
+  border: 1px solid var(--winery-border);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.ecosystem__framework-card:hover {
+  border-color: var(--winery-accent);
+}
+
+.ecosystem__framework-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: var(--winery-layout-element-gap);
+}
+
+.ecosystem__framework-description {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.ecosystem__framework-features {
+  margin-top: var(--winery-layout-element-gap);
+}
+
+.ecosystem__framework-feature {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 0.5);
+}
+
+.ecosystem__framework-feature-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--winery-accent);
+}

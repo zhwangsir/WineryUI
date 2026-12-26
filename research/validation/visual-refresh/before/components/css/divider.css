@@ -1,0 +1,29 @@
+/* WineryUI · Divider — editorial 配方。令牌驱动。生态无关。 */
+.wui-divider {
+  border: 0;
+  border-top: 1px solid var(--winery-border);
+  margin: 0;
+}
+
+.wui-divider--spaced {
+  margin-top: var(--winery-layout-section-gap);
+  margin-bottom: var(--winery-layout-section-gap);
+}
+
+/* Additional divider.css polish */
+.wui-divider--thick {
+  height: 2px;
+}
+
+.wui-divider--dashed {
+  border-style: dashed;
+}
+
+.wui-divider--dotted {
+  border-style: dotted;
+}
+
+.wui-divider--vertical {
+  width: 1px;
+  height: 100%;
+}

@@ -1,0 +1,114 @@
+/* WineryUI · Image — 图片：加载占位 / 错误回退 / 点击预览（缩放、旋转、关闭）。对标 antd Image / Element Plus el-image。 */
+.wui-image {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.wui-image__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.wui-image__img--previewable {
+  cursor: zoom-in;
+}
+
+.wui-image__img:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+.wui-image__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--winery-surface-alt);
+  animation: wui-image-pulse 1.6s ease-in-out infinite;
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+}
+
+@keyframes wui-image-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.wui-image__placeholder--error {
+  animation: none;
+  opacity: 1;
+}
+
+/* Preview overlay */
+.wui-image__preview {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(28, 28, 28, 0.45);
+}
+
+.wui-image__preview-content {
+  max-width: 90vw;
+  max-height: 90vh;
+  transition: transform var(--winery-motion-media-duration) var(--winery-motion-media-easing);
+}
+
+.wui-image__preview-content img {
+  max-width: 100%;
+  max-height: 90vh;
+  display: block;
+}
+
+.wui-image__preview-toolbar {
+  position: absolute;
+  bottom: calc(var(--winery-layout-base-unit) * 4);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+}
+
+.wui-image__preview-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--winery-layout-base-unit) * 4);
+  height: calc(var(--winery-layout-base-unit) * 4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--winery-text);
+  border-radius: var(--winery-radius-control);
+  font-size: var(--winery-text-body-lg-size);
+  line-height: 1;
+}
+
+.wui-image__preview-btn:hover {
+  background: var(--winery-surface-alt);
+}
+
+.wui-image__preview-btn:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-image__placeholder {
+    animation: none;
+  }
+  .wui-image__preview-content {
+    transition: none;
+  }
+}

@@ -1,0 +1,21 @@
+
+/* Additional toast.css polish */
+.wui-toast--large {
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-toast--small {
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-toast--top-right {
+  top: calc(var(--winery-layout-base-unit) * 2);
+  right: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-toast--bottom-left {
+  bottom: calc(var(--winery-layout-base-unit) * 2);
+  left: calc(var(--winery-layout-base-unit) * 2);
+}

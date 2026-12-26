@@ -1,0 +1,144 @@
+/* WineryUI · ToolCallCard — Agent 工具调用卡：状态头 + 可折叠的参数与结果。令牌驱动，生态无关。 */
+.wui-tool-call-card {
+  --wui-tool-call-card-gap: calc(var(--winery-layout-base-unit) * 1);
+  --wui-tool-call-card-pad: calc(var(--winery-layout-base-unit) * 1.5);
+  --wui-tool-call-card-radius: var(--winery-radius-card);
+  --wui-tool-call-card-mono-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--wui-tool-call-card-radius);
+  font-family: var(--winery-font-body);
+  color: var(--winery-text-secondary);
+}
+
+.wui-tool-call-card__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--wui-tool-call-card-gap);
+  width: 100%;
+  padding: var(--wui-tool-call-card-pad);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+}
+
+.wui-tool-call-card__toggle:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.25);
+}
+
+.wui-tool-call-card__name {
+  min-width: 0;
+  font-family: var(--wui-tool-call-card-mono-family), var(--winery-font-body);
+  font-weight: var(--winery-text-label-weight);
+  overflow-wrap: anywhere;
+}
+
+.wui-tool-call-card__status {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  letter-spacing: var(--winery-text-caption-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
+.wui-tool-call-card__dot {
+  width: calc(var(--winery-layout-base-unit) * 1);
+  height: calc(var(--winery-layout-base-unit) * 1);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-text-muted);
+}
+
+.wui-tool-call-card--running .wui-tool-call-card__dot { background: var(--winery-accent); }
+.wui-tool-call-card--success .wui-tool-call-card__dot { background: var(--winery-success); }
+.wui-tool-call-card--error .wui-tool-call-card__dot { background: var(--winery-danger); }
+
+.wui-tool-call-card--running .wui-tool-call-card__status { color: var(--winery-accent); }
+.wui-tool-call-card--success .wui-tool-call-card__status { color: var(--winery-success); }
+.wui-tool-call-card--error .wui-tool-call-card__status { color: var(--winery-danger); }
+
+.wui-tool-call-card__caret {
+  flex-shrink: 0;
+  width: calc(var(--winery-layout-base-unit) * 0.75);
+  height: calc(var(--winery-layout-base-unit) * 0.75);
+  border-right: calc(var(--winery-layout-base-unit) * 0.125) solid currentColor;
+  border-bottom: calc(var(--winery-layout-base-unit) * 0.125) solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-tool-call-card--expanded .wui-tool-call-card__caret {
+  transform: rotate(45deg);
+}
+
+.wui-tool-call-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wui-tool-call-card-gap);
+  padding: var(--wui-tool-call-card-pad);
+  border-top: 1px solid var(--winery-border);
+}
+
+.wui-tool-call-card__section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  min-width: 0;
+}
+
+.wui-tool-call-card__section-label {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  letter-spacing: var(--winery-text-caption-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
+.wui-tool-call-card__code {
+  margin: 0;
+  padding: var(--wui-tool-call-card-pad);
+  background: var(--winery-surface-alt);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  font-family: var(--wui-tool-call-card-mono-family), var(--winery-font-body);
+  font-size: var(--winery-text-caption-size);
+  line-height: var(--winery-text-caption-line-height);
+  color: var(--winery-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.wui-tool-call-card__error {
+  margin: 0;
+  padding: var(--wui-tool-call-card-pad);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-danger);
+  border-radius: var(--winery-radius-control);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-danger);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-tool-call-card__caret {
+    transition: none;
+  }
+}

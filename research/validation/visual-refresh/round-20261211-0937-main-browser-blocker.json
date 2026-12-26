@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-11T09:46:12+08:00",
+  "reportedBy": "Main",
+  "reportTimeAnchor": "2026-12-11T09:43:52+08:00",
+  "attempts": 1,
+  "error": "BrowserUse sending window binding timed out",
+  "pageObserved": false,
+  "codeOutputReturned": false,
+  "actionProgressReturned": false,
+  "navigationIssued": false,
+  "reloadIssued": false,
+  "resyncAttempted": false,
+  "screenshots": [],
+  "newRecoveryEvidence": false,
+  "browserReturned": true,
+  "allBrowserActionsStopped": true,
+  "rootCause": "unknown; not attributed to page, permission or MCP",
+  "isMcpTest": false,
+  "mcpRetried": false,
+  "reference": {
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/",
+    "reading": "Main本轮完整实读",
+    "boundary": "目录内展开时Esc关闭并还焦控制按钮；保留nav/a，无menu/menubar和可选箭头/Home/End；不以示例认定本站违反WCAG1.4.13，不证明读屏/触控。"
+  }
+}

@@ -1,0 +1,328 @@
+/* WineryUI Playground — 增强版样式 */
+/* 主题扩展：minimal-mono / warm-amber / cool-blue */
+
+[data-winery-theme="minimal-mono"] {
+  --winery-bg: #ffffff;
+  --winery-surface: #f5f5f5;
+  --winery-surface-alt: #e8e8e8;
+  --winery-border: rgba(0,0,0,0.12);
+  --winery-border-strong: rgba(0,0,0,0.40);
+  --winery-text: #111111;
+  --winery-text-secondary: #555555;
+  --winery-text-muted: rgba(0,0,0,0.45);
+  --winery-accent: #111111;
+  --winery-accent-contrast: #ffffff;
+  --winery-focus: #111111;
+  --winery-danger: #cc0000;
+  --winery-success: #2d7a2d;
+  --winery-warning: #b8860b;
+}
+
+[data-winery-theme="warm-amber"] {
+  --winery-bg: #fdf8f0;
+  --winery-surface: #faf3e6;
+  --winery-surface-alt: #f5ead6;
+  --winery-border: rgba(180,120,40,0.20);
+  --winery-border-strong: rgba(180,120,40,0.50);
+  --winery-text: #3d2b1f;
+  --winery-text-secondary: #6b4c30;
+  --winery-text-muted: rgba(61,43,31,0.50);
+  --winery-accent: #c87533;
+  --winery-accent-contrast: #fdf8f0;
+  --winery-focus: #c87533;
+  --winery-danger: #c0392b;
+  --winery-success: #7a9a5a;
+  --winery-warning: #d4a017;
+}
+
+[data-winery-theme="cool-blue"] {
+  --winery-bg: #f0f4f8;
+  --winery-surface: #e8eef4;
+  --winery-surface-alt: #dce4ec;
+  --winery-border: rgba(40,80,140,0.15);
+  --winery-border-strong: rgba(40,80,140,0.45);
+  --winery-text: #1a2a3a;
+  --winery-text-secondary: #3d5a7a;
+  --winery-text-muted: rgba(26,42,58,0.50);
+  --winery-accent: #2c5f8a;
+  --winery-accent-contrast: #f0f4f8;
+  --winery-focus: #2c5f8a;
+  --winery-danger: #c0392b;
+  --winery-success: #4a8c6f;
+  --winery-warning: #c8961e;
+}
+
+/* 增强版布局 */
+.playground-enhanced {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.playground__title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-lg-size);
+  font-weight: var(--winery-text-heading-lg-weight);
+  margin-bottom: var(--winery-layout-element-gap);
+}
+
+.playground__hint {
+  color: var(--winery-text-muted);
+  margin-bottom: calc(var(--winery-layout-section-gap) * 0.5);
+}
+
+/* 工具栏 */
+.playground__toolbar {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  margin-bottom: calc(var(--winery-layout-section-gap) * 0.5);
+  flex-wrap: wrap;
+}
+
+.playground__toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--winery-layout-element-gap);
+}
+
+.playground__toolbar-label {
+  font-family: var(--winery-font-mono);
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.playground__viewport-group {
+  display: flex;
+  gap: 2px;
+}
+
+.playground__viewport-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.playground__viewport-btn--active {
+  background: var(--winery-accent);
+  color: var(--winery-accent-contrast);
+  border-color: var(--winery-accent);
+}
+
+/* 三栏网格 */
+.playground__grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  min-height: 400px;
+}
+
+/* 组件面板 */
+.playground__palette {
+  border: 1px solid var(--winery-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.playground__palette-header {
+  padding: var(--winery-layout-card-padding);
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.playground__search {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-bg);
+  color: var(--winery-text);
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.playground__palette-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--winery-layout-element-gap);
+}
+
+.playground__palette-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--winery-text);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  margin-bottom: 2px;
+}
+
+.playground__palette-item:hover {
+  background: var(--winery-surface);
+  border-color: var(--winery-border);
+}
+
+.playground__palette-item--active {
+  background: var(--winery-surface);
+  border-color: var(--winery-accent);
+}
+
+.playground__palette-item-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.playground__palette-item-category {
+  font-size: 11px;
+  color: var(--winery-text-muted);
+}
+
+/* 代码编辑器 */
+.playground__editor {
+  border: 1px solid var(--winery-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.playground__editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--winery-layout-element-gap) var(--winery-layout-card-padding);
+  background: var(--winery-surface);
+  border-bottom: 1px solid var(--winery-border);
+  font-family: var(--winery-font-mono);
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.playground__editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.playground__textarea {
+  flex: 1;
+  width: 100%;
+  padding: var(--winery-layout-card-padding);
+  border: none;
+  background: var(--winery-bg);
+  color: var(--winery-text);
+  font-family: var(--winery-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.playground__textarea:focus {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: -2px;
+}
+
+/* 实时预览 */
+.playground__preview {
+  border: 1px solid var(--winery-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.playground__preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--winery-layout-element-gap) var(--winery-layout-card-padding);
+  background: var(--winery-surface);
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.playground__preview-label {
+  font-family: var(--winery-font-mono);
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+}
+
+.playground__preview-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--winery-layout-card-padding) * 2);
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  transition: max-width var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+
+.playground__error {
+  color: var(--winery-danger);
+  font-family: var(--winery-font-mono);
+  font-size: 12px;
+  padding: var(--winery-layout-card-padding);
+  border: 1px solid var(--winery-danger);
+  width: 100%;
+  word-break: break-all;
+}
+
+/* 复制按钮 */
+.playground__copy-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-bg);
+  color: var(--winery-text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.playground__copy-btn:hover {
+  background: var(--winery-surface);
+  border-color: var(--winery-border-strong);
+}
+
+/* 选择器 */
+.playground__select {
+  padding: 4px 10px;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-bg);
+  color: var(--winery-text);
+  font-size: 13px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .playground__grid {
+    grid-template-columns: 1fr;
+  }
+  .playground__palette {
+    max-height: 200px;
+  }
+  .playground__toolbar {
+    flex-direction: column;
+    gap: var(--winery-layout-element-gap);
+  }
+}
+
+@media (max-width: 480px) {
+  .playground-enhanced {
+    padding: var(--winery-layout-card-padding);
+  }
+  .playground__title {
+    font-size: var(--winery-text-heading-size);
+  }
+}

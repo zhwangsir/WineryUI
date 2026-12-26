@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WineryUI source-grounded AI contract bundle",
+  "type": "object",
+  "required": ["schemaVersion", "platform", "entries", "reviewedSourceHashes"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "platform": {"enum": ["react", "vue", "effects", "other-platforms"]},
+    "reviewedSourceHashes": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name", "sourceFiles", "useWhen", "avoidWhen", "requiredContext", "imports", "dependencies", "examples", "props", "events", "stateContract", "composition", "tokens", "customization", "prohibited", "adaptation", "verification"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"enum": ["component", "effect", "recipe"]},
+          "name": {"type": "string"},
+          "sourceFiles": {"type": "array", "items": {"type": "string"}},
+          "useWhen": {"type": "array"},
+          "avoidWhen": {"type": "array"},
+          "requiredContext": {"type": "array"},
+          "imports": {"type": "array", "description": "Actual source paths, import syntax and relativeTo directory; never invent an npm package."},
+          "dependencies": {"type": "array"},
+          "examples": {"type": "array", "description": "Real compiled source path and exportName or SFC; identify the minimum example."},
+          "props": {"type": "array", "description": "Objects with name, type, default and notes. Include native forwarding boundaries."},
+          "events": {"type": "array", "description": "Objects with name, signature and notes."},
+          "slots": {"type": "array"},
+          "stateContract": {"type": "array"},
+          "composition": {"type": "array"},
+          "tokens": {"type": "array"},
+          "customization": {"type": "array"},
+          "prohibited": {"type": "array"},
+          "adaptation": {"type": "array"},
+          "verification": {"type": "object", "description": "Separate source review, handwritten examples/tests, AI-generated execution and device/environment evidence. State not-run explicitly."},
+          "effectContract": {"type": "object", "description": "For effects: trigger, target, lifecycle cleanup, dynamic parameters, reducedMotion, performance, compatibility and fallback."}
+        }
+      }
+    }
+  }
+}

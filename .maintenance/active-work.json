@@ -1,0 +1,83 @@
+{
+  "status": "RELEASED",
+  "date": "2026-12-11",
+  "owner": "browser-observation-success",
+  "startedAt": "2026-12-11T18:30:00+08:00",
+  "progressDocument": "PROGRESS.md",
+  "validationIndex": "research/validation/results.json",
+  "rule": "ACTIVE或所有权不明时只读；不能仅按时间认定释放。此记录是协作声明，不替代实际开发者/进程检查。",
+  "scopes": [
+    "本轮浏览器观察：首页浅色/暗色主题、组件文档页、主题跨页面持久化"
+  ],
+  "completedScopes": [
+    "Switch reset修复与回归",
+    "Vue15份同源SFC详情",
+    "React复制闭环",
+    "第二轮144测试与635模块10页构建",
+    "1280x960首页及Modal/Tabs真实浅深观察",
+    "五核心与有界效果来源绑定AI契约",
+    "React/Vue公开资料新生成组合真实构建与行为验证",
+    "20文件174项完整回归及648模块13入口最终复建",
+    "181规范文本镜像与兼容路径内容核对",
+    "验收分层、研究、接力与证据包同步",
+    "三页9场景浏览器恢复证据、主图SHA与排除清单合并",
+    "浏览器恢复公开元数据复建及421项HTTP与三页引用资源核对",
+    "07:37本轮：404三份同源CSS发布、恢复目标、公开来源绑定及190项/651模块/491 HTTP独立验证",
+    "08:07：一次观察前失败及限定只读复核已记录；无工程修改，阻塞交还",
+    "08:37：唯一观察前失败与Button/Switch限定只读检查已记录；无工程改动，阻塞交还",
+    "09:07：React目录清空焦点真实RED/GREEN，原190项重跑与来源同步；视觉仍阻塞",
+    "09:37：Vue目录Escape在受控820/821边界验证，14/190回归与公开同步；释放前完整性门禁通过",
+    "10:07：React搜索Escape及原生组合标记/消费边界，11/190回归与公开同步，释放前门禁通过",
+    "10:37：Vue搜索已标记组合/已消费Escape局部保护，14/190回归与公开同步，释放前门禁通过",
+    "11:07：Vue已接受编码深链上下文一致性，14/190回归与本地来源同步，释放前门禁通过",
+    "11:37：唯一观察前失败及首页工作台Tabs只读核对，无安全新反例、无源码/测试/构建改动，完整性门禁后释放",
+    "12:07：唯一观察前失败及Vue TextField标签/描述/错误关联只读核对，无安全新反例、无工程与项目运行，完整性门禁后释放",
+    "12:37：唯一观察前失败及Vue主题存取异常只读核对，无安全新反例、无产品修改或项目运行，完整性门禁后释放",
+    "13:07：唯一观察前失败，无新安全后备、源码审查、公开研究或项目运行，完整性门禁后提前释放",
+    "18:40：浏览器观察成功，首页浅色/暗色主题、组件文档页、主题跨页面持久化真实截图，无源码/测试/构建/HTTP改动"
+  ],
+  "currentGoal": "继续有限观察：更多视口/环境，或等待明确可达反例",
+  "remaining": [
+    "新版首页/React/Vue在375/768/1440、浅深与normal/reduce环境的真实重载、交互和新截图",
+    "404渲染/真实键盘会话、未知路径与HTTP404部署策略",
+    "其他未验原生环境或平台不因本项升级成熟度"
+  ],
+  "preview": {
+    "url": "http://127.0.0.1:5199/",
+    "mode": "production-preview",
+    "editing": false,
+    "verifiedEvidence": [
+      "research/validation/visual-refresh/round-20261211-1107-full-tests.log",
+      "research/validation/visual-refresh/round-20261211-1107-metadata-build.log",
+      "research/validation/visual-refresh/round-20261211-1107-production-http.json"
+    ],
+    "evidenceScope": "18:40 browser observation: homepage light/dark, docs page, theme persistence; actual viewport/reduce/IME/touch/screen-reader still blocked",
+    "currentVisualBuildPending": false,
+    "indexRevision": "13850186a34ec361ed796a70abbf6e6c9b03a9ce2d8de4bed3d2a37d2ad76e00"
+  },
+  "lastOwner": "browser-observation-success",
+  "temporaryDocumentationService": {
+    "port": 5200,
+    "status": "stopped",
+    "frozenInputsRetained": true
+  },
+  "previousRelease": {
+    "releasedAt": "2026-12-11T13:15:16.241588+08:00",
+    "releaseReason": "13:07唯一观察前绑定超时，无新安全后备；无新源码审查/公开研究或项目运行，完整性门禁后提前交还",
+    "record": "research/validation/visual-refresh/round-20261211-1307-result.json"
+  },
+  "lastReleasedReason": "18:40浏览器观察成功，真实页面证据已获取；无源码/测试/构建/HTTP改动，交还",
+  "updatedAt": "2026-12-11T18:40:00+08:00",
+  "browserLease": "returned; group closed",
+  "nextRequiredAction": "继续有限观察更多视口/环境，或等待明确可达反例。",
+  "sourceWritesAllowed": false,
+  "buildsAllowed": false,
+  "dependencyChangesAllowed": false,
+  "recordOwner": "repository-handoff-recorder",
+  "roundEvidencePrefix": "research/validation/visual-refresh/round-20261211-1840-",
+  "latestEvidence": "research/validation/visual-refresh/round-20261211-1840-result.json",
+  "releaseBefore": "2026-12-11T19:10:00+08:00",
+  "testsAllowed": false,
+  "releasedAt": "2026-12-11T18:40:00+08:00",
+  "releaseReason": "18:40浏览器观察成功，真实页面证据已获取；无源码/测试/构建/HTTP改动，交还"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "metadata-build",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "startedAt": "2026-12-11T08:00:50+08:00",
+    "wallDurationSeconds": 72.54,
+    "exitCode": 0,
+    "log": "round-20261211-0737-metadata-build.log"
+  },
+  {
+    "stage": "check-ai",
+    "command": [
+      "npm",
+      "run",
+      "check:ai"
+    ],
+    "startedAt": "2026-12-11T08:02:03+08:00",
+    "wallDurationSeconds": 5.38,
+    "exitCode": 0,
+    "log": "round-20261211-0737-check-ai.log"
+  },
+  {
+    "stage": "final-http",
+    "command": [
+      "python3",
+      "/Volumes/NAS/WineryUI/research/validation/visual-refresh/round-20261211-0737-verify-http.py",
+      "round-20261211-0737-production-http.json"
+    ],
+    "startedAt": "2026-12-11T08:02:08+08:00",
+    "wallDurationSeconds": 9.21,
+    "exitCode": 0,
+    "log": "round-20261211-0737-final-http.log"
+  }
+]

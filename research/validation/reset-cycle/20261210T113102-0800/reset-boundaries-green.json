@@ -1,0 +1,34 @@
+{
+  "phase": "reset-boundaries-green",
+  "cwd": "/Volumes/NAS/WineryUI",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "tests/core-controls.test.jsx",
+    "--no-cache",
+    "--configLoader",
+    "runner",
+    "--maxWorkers",
+    "2",
+    "--reporter",
+    "verbose",
+    "-t",
+    "Switch form reset cycle"
+  ],
+  "started_at": "2026-12-10T11:37:40.213371-08:00",
+  "source_sha256_before": {
+    "components/react/switch.jsx": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+    "components/vue/switch.vue": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+    "tests/core-controls.test.jsx": "dbdc3dd816c1d58906a667d55ad20bb73a5bcc9ec58fb6fec65e67d483e629b3"
+  },
+  "finished_at": "2026-12-10T11:38:26.342004-08:00",
+  "elapsed_seconds": 46.066572749987245,
+  "exit_code": 1,
+  "source_sha256_after": {
+    "components/react/switch.jsx": "836f063fdc6385c9881de2b455277d51bb0bbfe9efc663a0aca885816123dc87",
+    "components/vue/switch.vue": "9361ae4f17d2e0a1d9b6f7476aac462a50f13908f7fab32a5340f3d29a343234",
+    "tests/core-controls.test.jsx": "dbdc3dd816c1d58906a667d55ad20bb73a5bcc9ec58fb6fec65e67d483e629b3"
+  },
+  "log": "/Volumes/NAS/WineryUI/research/validation/reset-cycle/20261210T113102-0800/reset-boundaries-green.log"
+}

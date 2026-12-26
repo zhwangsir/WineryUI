@@ -1,0 +1,17 @@
+
+/* Additional pagination.css polish */
+.wui-pagination--large {
+  font-size: var(--winery-text-body-size);
+}
+
+.wui-pagination--small {
+  font-size: var(--winery-text-caption-size);
+}
+
+.wui-pagination--centered {
+  justify-content: center;
+}
+
+.wui-pagination--simple {
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+}

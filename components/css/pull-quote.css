@@ -43,7 +43,7 @@
 }
 
 .wui-pull-quote--bordered {
-  border-left: 3px solid var(--winery-primary);
+  border-left: 3px solid var(--winery-accent);
 }
 
 .wui-pull-quote--centered {

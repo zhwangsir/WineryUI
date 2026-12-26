@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "component": "Card",
+    "source": "components/css/card.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {},
+  "semanticTokens": [
+    "--winery-border",
+    "--winery-font-body",
+    "--winery-font-display",
+    "--winery-layout-base-unit",
+    "--winery-motion-surface-duration",
+    "--winery-motion-surface-easing",
+    "--winery-radius-card",
+    "--winery-shadow-card",
+    "--winery-shadow-overlay",
+    "--winery-surface",
+    "--winery-text",
+    "--winery-text-body-size",
+    "--winery-text-body-weight",
+    "--winery-text-label-size",
+    "--winery-text-muted",
+    "--winery-text-subheading-line-height",
+    "--winery-text-subheading-size",
+    "--winery-text-subheading-weight"
+  ]
+}

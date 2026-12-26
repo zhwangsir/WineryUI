@@ -1,0 +1,118 @@
+/* WineryUI · TimePicker — 三列时间面板。不用原生 input[type=time]，各浏览器差异大。 */
+.wui-time-picker {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.wui-time-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  width: 100%;
+  min-height: calc(var(--winery-layout-base-unit) * 5.5);
+  padding: calc(var(--winery-layout-base-unit) * 1) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-input);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wui-time-picker__trigger:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.25);
+}
+
+.wui-time-picker__trigger--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wui-time-picker__value {
+  color: var(--winery-text);
+}
+
+.wui-time-picker__placeholder {
+  color: var(--winery-text-muted);
+}
+
+.wui-time-picker__clear {
+  border: 0;
+  background: none;
+  color: var(--winery-text-muted);
+  cursor: pointer;
+  font-size: var(--winery-text-body-size);
+  padding: calc(var(--winery-layout-base-unit) * 0.5);
+  border-radius: var(--winery-radius-control);
+}
+
+.wui-time-picker__clear:hover {
+  color: var(--winery-text);
+}
+
+.wui-time-picker__clear:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.125);
+}
+
+.wui-time-picker__panel {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + var(--winery-layout-base-unit) * 0.5);
+  left: 0;
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 1);
+  padding: calc(var(--winery-layout-base-unit) * 1);
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  box-shadow: var(--winery-shadow-overlay);
+}
+
+.wui-time-picker__column {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 0.25);
+  max-height: calc(var(--winery-layout-base-unit) * 30);
+  overflow-y: auto;
+  min-width: calc(var(--winery-layout-base-unit) * 6);
+}
+
+.wui-time-picker__option {
+  padding: calc(var(--winery-layout-base-unit) * 0.5) calc(var(--winery-layout-base-unit) * 1);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  text-align: center;
+  cursor: pointer;
+}
+
+.wui-time-picker__option:hover {
+  background: var(--winery-surface-alt);
+}
+
+.wui-time-picker__option:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: calc(var(--winery-layout-base-unit) * 0.125);
+}
+
+.wui-time-picker__option[aria-selected="true"],
+.wui-time-picker__option--active {
+  border-color: var(--winery-accent);
+  color: var(--winery-accent);
+  background: var(--winery-surface-alt);
+}
+
+.wui-time-picker__option:disabled {
+  color: var(--winery-text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}

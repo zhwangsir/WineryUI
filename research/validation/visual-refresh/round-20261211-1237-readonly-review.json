@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-11T12:41:23+08:00",
+  "scope": "Vue文档主题存储失败时初始化及切换降级",
+  "status": "no-safe-new-counterexample-in-inspected-scope",
+  "files": {
+    "showcase/vue.html": "7e64e49b68124fc8ef77a2c978f9501a2bc6bb29d6c3b1db5a727789c40c92d9",
+    "showcase/src/main-vue.js": "eaf82e1804f6f41242d18d3b371f6da8115787cacf03bb50ddcf66b20d45846f",
+    "showcase/src/vue/App.vue": "68e78e6d58e05d4da0cc4203fe8dc6adbf29cc105129c4ce9556fee26e1d39a0",
+    "components/vue/button.vue": "6dd5f8bc4662f6007bdfee77281d77c464f033eb1a0a54877cc062f4a7cf3efe",
+    "tests/showcase-vue.test.js": "7a0aa054c5fa741fe8c0de9dedca10764658bf711ee5436485cd9104de10cb48",
+    "tests/vue-docs.test.js": "70440db489ff5c225b54ff6c63b22cd1bc88b2b1ffe0ba8613e240c619f4fec2"
+  },
+  "claimLedger": [
+    {
+      "stage": "真实HTML入口",
+      "locator": "showcase/vue.html:2,12-13",
+      "observed": "根主题默认为editorial；vue-root挂载点与main-vue.js模块入口实际存在",
+      "status": "confirmed",
+      "claimScope": "源码入口，不是新页面加载证据"
+    },
+    {
+      "stage": "存储读取及挂载",
+      "locator": "showcase/src/main-vue.js:1-12",
+      "observed": "localStorage属性访问/getItem在try中，仅持久值dark-console改变根属性；catch后独立执行createApp(App).mount",
+      "status": "confirmed",
+      "claimScope": "初始化读取异常路径仅源码核对，未执行新故障注入"
+    },
+    {
+      "stage": "当前会话状态与持久化",
+      "locator": "showcase/src/vue/App.vue:12-17,96-98",
+      "observed": "theme由根属性派生；按钮更新同一ref并派生aria-pressed。watch先更新根主题属性，后try保存；保存异常捕获，不回滚会话状态",
+      "status": "confirmed",
+      "claimScope": "静态状态/异常接线，不保证真实策略下持久化或像素"
+    },
+    {
+      "stage": "实际按钮callee",
+      "locator": "components/vue/button.vue:5-14,18-26",
+      "observed": "未禁用时原生button click发出同一click事件；默认type=button，触发父级主题赋值",
+      "status": "confirmed",
+      "claimScope": "实际callee，不等于原生键盘/触屏验收"
+    },
+    {
+      "stage": "已有定向覆盖",
+      "locator": "tests/showcase-vue.test.js:19-50",
+      "observed": "用createApp直接挂载App，已有正常继承/切换持久化与mock setItem抛错时根属性/aria-pressed更新断言",
+      "status": "confirmed",
+      "claimScope": "本轮只读未跑；该用例未导入main-vue入口，不能称其覆盖冷启动getItem异常"
+    },
+    {
+      "stage": "文档壳回归",
+      "locator": "tests/vue-docs.test.js:168-177",
+      "observed": "既有单主题组、暗→浅、根属性、持久化值及按钮状态断言",
+      "status": "confirmed",
+      "claimScope": "只读原断言，非本轮新通过"
+    }
+  ],
+  "conclusion": "限定读取/写入异常都有表达清楚的捕获与会话降级路径；未形成可安全推进的新反例，不因尚未现场验证或缺任意新断言增加修改。",
+  "runtimeChanges": [],
+  "testChanges": [],
+  "publicAiDataChanged": false,
+  "testsRun": false,
+  "buildsRun": false,
+  "localHttpChecksRun": false,
+  "browserRecoveryAttempted": false,
+  "unverified": [
+    "冷启动读取异常的本轮运行效果",
+    "真实浏览器存储/隐私策略及跨页面持久化",
+    "主题像素、对比度、真实尺寸、reduce、触屏/读屏",
+    "浏览器绑定根因；MCP仍独立未完"
+  ],
+  "next": "保留当前工程版本，只读阻塞收口；等待新的受支持现场条件或明确可达反例。"
+}

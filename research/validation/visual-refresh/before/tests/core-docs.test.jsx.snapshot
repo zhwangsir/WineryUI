@@ -1,0 +1,108 @@
+import { render, screen, fireEvent, within, cleanup, waitFor } from '@testing-library/react';
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
+import Docs from '../showcase/src/Docs.jsx';
+import { exampleSource, CORE_COMPONENTS } from '../showcase/src/CoreExamples.jsx';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+// Snippet syntax is validated by the final Vite build, outside the jsdom realm.
+
+// Distinct traces: real action+copy; pending/reject/retry without duplicate writes;
+// component navigation+matching Vue link; all copied snippets are readable,
+// executable JSX from the exact preview body with only its used imports.
+const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+beforeEach(() => {
+  window.history.replaceState(null, '', '#doc-button');
+  localStorage.clear();
+  vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() })));
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  if (clipboardDescriptor) Object.defineProperty(navigator, 'clipboard', clipboardDescriptor);
+  else delete navigator.clipboard;
+  window.history.replaceState(null, '', '/');
+});
+function go(name) {
+  window.history.replaceState(null, '', `#doc-${name}`);
+  fireEvent(window, new HashChangeEvent('hashchange'));
+}
+describe('core component manual integration', () => {
+  it('renders a real button demo and copies its actual source rather than fabricated HTML', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    render(<Docs />);
+    expect(screen.getByRole('heading', { name: 'Button', level: 2 })).toBeInTheDocument();
+    const example = screen.getByRole('region', { name: '真实操作反馈' });
+    fireEvent.click(within(example).getByRole('button', { name: '记录一次操作' }));
+    expect(example).toHaveTextContent('已记录 1 次操作');
+    fireEvent.click(within(example).getByRole('button', { name: '复制真实操作反馈代码' }));
+    await waitFor(() => expect(example).toHaveTextContent('已复制当前示例源代码'));
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(exampleSource('button-action'));
+    expect(example.querySelector('pre code').textContent).toBe(exampleSource('button-action'));
+    expect(screen.queryByText('复制 HTML')).not.toBeInTheDocument();
+    expect(screen.queryByText('npm install wineryui-react')).not.toBeInTheDocument();
+  });
+  it('shows pending copy, rejects duplicate input and recovers after rejection for a successful retry', async () => {
+    let reject;
+    const pending = new Promise((_, rejectCopy) => { reject = rejectCopy; });
+    const writeText = vi.fn().mockReturnValueOnce(pending).mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    render(<Docs />);
+    const example = screen.getByRole('region', { name: '真实操作反馈' });
+    const button = within(example).getByRole('button', { name: '复制真实操作反馈代码' });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(example).toHaveTextContent('正在复制');
+    fireEvent.click(within(example).getByRole('button', { name: '收起代码' }));
+    expect(example.querySelector('pre')).toBeNull();
+    reject(new Error('clipboard denied'));
+    await waitFor(() => expect(button).toBeEnabled());
+    expect(example).toHaveTextContent('未能复制，请从下方代码中手动选择。');
+    expect(example.querySelector('pre')).toHaveAttribute('tabindex', '0');
+    expect(example).not.toHaveTextContent('已复制当前示例源代码');
+    fireEvent.click(button);
+    await waitFor(() => expect(example).toHaveTextContent('已复制当前示例源代码'));
+    expect(writeText).toHaveBeenCalledTimes(2);
+    expect(button).toBeEnabled();
+    expect(button).toHaveAttribute('aria-busy', 'false');
+  });
+  it('follows component anchors and links to matching Vue examples while exercising real states', async () => {
+    render(<Docs />);
+    for (const name of Object.keys(CORE_COMPONENTS)) {
+      go(name);
+      expect(screen.getByRole('link', { name: '打开 Vue 对照页 →' })).toHaveAttribute('href', `/vue.html#doc-${name}`);
+    }
+    go('text-field');
+    expect(screen.queryByRole('heading', { name: 'Button', level: 2 })).not.toBeInTheDocument();
+    const example = screen.getByRole('region', { name: '从提示到错误' });
+    fireEvent.click(within(example).getByRole('button', { name: '检查署名' }));
+    expect(within(example).getByRole('textbox', { name: /署名/ })).toHaveAttribute('aria-invalid', 'true');
+    await waitFor(() => expect(example).toHaveTextContent('署名不能为空'));
+    fireEvent.change(within(example).getByRole('textbox', { name: /署名/ }), { target: { value: 'Winery' } });
+    expect(example).toHaveTextContent('署名检查通过');
+    go('switch');
+    const control = screen.getByRole('switch', { name: '接收编辑周报' });
+    expect(control).not.toBeChecked();
+    fireEvent.click(control);
+    expect(control).toBeChecked();
+    expect(screen.getByRole('region', { name: '受控设置' })).toHaveTextContent('周报：已开启');
+  });
+  it('copies all fifteen readable executable snippets from their real source, without unrelated imports', async () => {
+    const source = readFileSync(resolve(process.cwd(), 'showcase/src/core-examples.jsx'), 'utf8');
+    const examples = Object.values(CORE_COMPONENTS).flatMap(spec => spec.examples);
+    expect(examples).toHaveLength(15);
+    for (const [key] of examples) {
+      const body = source.split(`// @demo ${key}\n`)[1].split('// @end')[0].trim();
+      const code = exampleSource(key);
+      expect(code, key).toContain(body);
+      for (const name of ['Button', 'TextField', 'Switch', 'Modal', 'Tabs']) {
+        expect(code.includes(`import ${name} from`), `${key}: ${name}`).toBe(new RegExp(`<${name}\\b`).test(body));
+      }
+      expect(code.includes('import { useState }'), key).toBe(body.includes('useState('));
+      expect(Math.max(...code.split('\n').map(line => line.length)), key).toBeLessThanOrEqual(140);
+    }
+  });
+});

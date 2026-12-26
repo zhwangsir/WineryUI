@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>WineryUI Changelog</title>
+    <link>https://wineryui.com/changelog.html</link>
+    <description>WineryUI 组件变更日志</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Modal 0.1.1</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Modal-0.1.1-2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>新增焦点陷阱：Tab 循环、Escape 关闭、焦点返回触发元素（Base UI）</description>
+    </item>
+    <item>
+      <title>Alert 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Alert-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：default / success / warning / error 四变体</description>
+    </item>
+    <item>
+      <title>Badge / PullQuote / HairlineCard / Divider / SectionLabel / Icon / Link 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Badge / PullQuote / HairlineCard / Divider / SectionLabel / Icon / Link-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本</description>
+    </item>
+    <item>
+      <title>Button 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Button-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：solid / outline 两变体，disabled 态，focus-visible 2px outline</description>
+    </item>
+    <item>
+      <title>Checkbox / Switch / Radio 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Checkbox / Switch / Radio-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：defaultChecked / disabled</description>
+    </item>
+    <item>
+      <title>Empty 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Empty-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：description + 可选 children</description>
+    </item>
+    <item>
+      <title>Message 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Message-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：success / error / warning 三类型，autoClose 支持</description>
+    </item>
+    <item>
+      <title>Modal 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Modal-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：受控 open + onDismiss，遮罩点击关闭</description>
+    </item>
+    <item>
+      <title>Progress 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Progress-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：value / label / showValue</description>
+    </item>
+    <item>
+      <title>Select 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Select-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：label / placeholder / options，支持禁用选项</description>
+    </item>
+    <item>
+      <title>Skeleton 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Skeleton-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：title / text / circle 三变体</description>
+    </item>
+    <item>
+      <title>Tabs 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Tabs-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：受控 defaultValue，支持无面板模式</description>
+    </item>
+    <item>
+      <title>TextField / Textarea 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-TextField / Textarea-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：label / placeholder / hint / error</description>
+    </item>
+    <item>
+      <title>Tooltip 0.1.0</title>
+      <link>https://wineryui.com/changelog.html</link>
+      <guid isPermaLink="false">wineryui-Tooltip-0.1.0-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初始版本：hover 浮现，发丝描边浮层</description>
+    </item>
+  </channel>
+</rss>

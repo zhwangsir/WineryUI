@@ -1,0 +1,722 @@
+/* WineryUI Showcase 页面样式 — 同样令牌驱动，无字面设计值。 */
+body {
+  margin: 0;
+  background: var(--winery-bg);
+  color: var(--winery-text);
+}
+/* Theme tokens apply atomically. Feedback transitions belong to each component. */
+
+.showcase {
+  max-width: var(--winery-layout-page-max-width);
+  margin: 0 auto;
+  padding: calc(var(--winery-layout-section-gap) * 0.75) calc(var(--winery-layout-base-unit) * 3);
+  font-family: var(--winery-font-body);
+}
+
+.showcase__eyebrow {
+  font-family: var(--winery-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--winery-text-secondary);
+  margin: 0 0 calc(var(--winery-layout-base-unit) * 2);
+}
+.showcase__display {
+  font-family: var(--winery-font-display);
+  font-size: clamp(56px, 9vw, 144px);
+  font-weight: var(--winery-text-heading-lg-weight);
+  line-height: 0.95;
+  letter-spacing: var(--winery-text-heading-lg-tracking);
+  margin: 0 0 calc(var(--winery-layout-base-unit) * 2);
+}
+.showcase__display-em {
+  font-style: italic;
+  font-weight: normal;
+  color: var(--winery-text-secondary);
+}
+
+.showcase__lede {
+  font-size: var(--winery-text-body-lg-size);
+  line-height: var(--winery-text-body-lg-line-height);
+  color: var(--winery-text-secondary);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.showcase__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+.showcase__nav a {
+  color: var(--winery-text);
+  text-decoration: none;
+  font-size: var(--winery-text-label-size);
+  font-weight: var(--winery-text-label-weight);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.showcase__nav a:hover { border-bottom-color: var(--winery-text); }
+
+.showcase__catalog-title {
+  margin: 0;
+  font-size: inherit;
+}
+.showcase__search {
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+.showcase__search-label {
+  display: block;
+  margin-bottom: var(--winery-layout-base-unit);
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  color: var(--winery-text-secondary);
+}
+.showcase__search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 1.5);
+}
+.showcase__search-input {
+  box-sizing: border-box;
+  flex: 1 1 240px;
+  min-width: 0;
+  width: 100%;
+  max-width: 400px;
+  min-height: 44px;
+  padding: calc(var(--winery-layout-base-unit) * 0.75) calc(var(--winery-layout-base-unit) * 1.5);
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-control);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.showcase__search-input:focus-visible {
+  outline: 2px solid var(--winery-focus, var(--winery-accent));
+  outline-offset: 3px;
+  border-color: var(--winery-accent);
+}
+.showcase__search-input::placeholder {
+  color: var(--winery-text-muted);
+}
+.showcase__search-status {
+  min-height: 1.5em;
+  margin: calc(var(--winery-layout-base-unit) * 1.5) 0 0;
+  font-size: var(--winery-text-body-size);
+  line-height: 1.5;
+  color: var(--winery-text-secondary);
+}
+.showcase__search-empty {
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+  padding: calc(var(--winery-layout-base-unit) * 3);
+  border-top: 1px solid var(--winery-border);
+  border-bottom: 1px solid var(--winery-border);
+  overflow-wrap: anywhere;
+}
+
+.showcase__back-to-top {
+  position: fixed;
+  bottom: calc(var(--winery-layout-base-unit) * 4);
+  right: calc(var(--winery-layout-base-unit) * 4);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+  z-index: 1000;
+}
+.showcase__back-to-top--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.showcase__back-to-top:hover {
+  border-color: var(--winery-accent);
+  color: var(--winery-accent);
+}
+
+.showcase__component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+.showcase__component-card {
+  display: grid;
+  gap: var(--winery-layout-base-unit);
+  padding: calc(var(--winery-layout-card-padding));
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  text-decoration: none;
+  color: var(--winery-text);
+  transition: border-color var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+.showcase__component-card:hover { border-color: var(--winery-border-strong); }
+.showcase__component-name {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+}
+.showcase__component-cat {
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
+.showcase__section { margin-top: calc(var(--winery-layout-section-gap) * 0.7); }
+
+.showcase__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  align-items: center;
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 4);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.showcase__hint {
+  color: var(--winery-text-muted);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.showcase__card-text {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+  margin: 0;
+}
+
+.showcase__quote {
+  font-family: var(--winery-font-display);
+  font-style: italic;
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  line-height: var(--winery-text-heading-line-height);
+  margin: calc(var(--winery-layout-base-unit) * 4) 0;
+  padding: calc(var(--winery-layout-base-unit) * 4) 0 calc(var(--winery-layout-base-unit) * 4) calc(var(--winery-layout-base-unit) * 3);
+  border-left: 2px solid var(--winery-text);
+}
+
+.showcase__footer {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: var(--winery-layout-section-gap);
+  padding-top: calc(var(--winery-layout-base-unit) * 2);
+  border-top: 1px solid var(--winery-border);
+}
+
+.showcase__footer-text {
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+
+.showcase__breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--winery-layout-base-unit) * 0.5);
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-muted);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.showcase__breadcrumbs a {
+  color: var(--winery-text-secondary);
+  text-decoration: none;
+  transition: color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.showcase__breadcrumbs a:hover {
+  color: var(--winery-text);
+}
+
+.showcase__breadcrumbs-sep {
+  color: var(--winery-text-muted);
+}
+
+.showcase__form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--winery-layout-base-unit) * 3);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+  max-width: 420px;
+}
+
+/* 主题切换器（showcase 专用）—— 同样令牌驱动。 */
+.showcase__header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(var(--winery-layout-base-unit, 8px) * 2);
+}
+
+.showcase__theme-switch {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit, 8px) * 1);
+}
+
+.showcase__theme-btn {
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-label-size, 12px);
+  font-weight: var(--winery-text-label-weight, 500);
+  letter-spacing: var(--winery-text-label-tracking, 0.2em);
+  text-transform: uppercase;
+  padding: calc(var(--winery-layout-base-unit, 8px) * 1) calc(var(--winery-layout-base-unit, 8px) * 2);
+  border: 1px solid var(--winery-border-strong);
+  border-radius: var(--winery-radius-control, 0);
+  background: transparent;
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--winery-motion-feedback-duration, 160ms) var(--winery-motion-feedback-easing, ease-out),
+    color var(--winery-motion-feedback-duration, 160ms) var(--winery-motion-feedback-easing, ease-out),
+    border-color var(--winery-motion-feedback-duration, 160ms) var(--winery-motion-feedback-easing, ease-out);
+}
+
+.showcase__theme-btn:hover {
+  color: var(--winery-text);
+  border-color: var(--winery-text);
+}
+
+.showcase__theme-btn--active {
+  background: var(--winery-text);
+  color: var(--winery-bg);
+  border-color: var(--winery-text);
+}
+
+.showcase__theme-btn:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__theme-btn { transition: none; }
+}
+
+/* Hero content stays in normal flow; Glass owns its decorative canvas layer. */
+.showcase__hero-glass {
+  position: relative;
+  padding: calc(var(--winery-layout-section-gap) * 0.5) 0;
+}
+
+.glass-webgl2--hero {
+  position: relative;
+  border-radius: 0;
+  min-height: 0;
+  display: block;
+}
+.glass-webgl2--hero .glass-webgl2-canvas,
+.glass-webgl2--hero .glass-fallback {
+  border-radius: 0;
+}
+.glass-content--hero {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+/* Bento Grid — named feature cards retain their size when results are filtered. */
+.showcase__bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+.showcase__bento-item {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: var(--winery-layout-base-unit);
+  padding: calc(var(--winery-layout-card-padding));
+  border: 1px solid var(--winery-border);
+  border-radius: var(--winery-radius-card);
+  text-decoration: none;
+  color: var(--winery-text);
+  overflow-wrap: anywhere;
+  /* Motion alone owns transforms; CSS only handles the hairline feedback. */
+  transition: border-color var(--winery-motion-surface-duration) var(--winery-motion-surface-easing);
+}
+.showcase__bento-item:hover,
+.showcase__bento-item:focus-visible {
+  border-color: var(--winery-border-strong);
+}
+.showcase__bento-item--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.showcase__bento-item--wide {
+  grid-column: span 2;
+}
+.showcase__bento-item--tall {
+  grid-row: span 2;
+}
+.showcase__bento-name {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+}
+.showcase__bento-cat {
+  font-size: var(--winery-text-label-size);
+  letter-spacing: var(--winery-text-label-tracking);
+  text-transform: uppercase;
+  color: var(--winery-text-muted);
+}
+.showcase__bento-desc {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+.showcase-home :is(.showcase__bento-item, .showcase__theme-icon, .showcase__nav a, .showcase__breadcrumbs a, .showcase__back-to-top):focus-visible {
+  outline: 2px solid var(--winery-focus, var(--winery-accent));
+  outline-offset: 3px;
+}
+.showcase-home .showcase__footer {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1100px) {
+  .showcase__bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .showcase__bento-grid { grid-template-columns: minmax(0, 1fr); }
+  .showcase__bento-item { grid-column: auto; grid-row: auto; }
+  .showcase__search-controls > .wui-btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-home,
+  .showcase-home *,
+  .showcase-home *::before,
+  .showcase-home *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 响应式断点 */
+@media (max-width: 768px) {
+  .showcase-main {
+    padding: 16px;
+  }
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .showcase-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-main {
+    padding: 12px;
+  }
+  .showcase-title {
+    font-size: 24px;
+  }
+}
+
+/* Responsive design for main page */
+@media (max-width: 768px) {
+  .showcase__component-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  
+  .showcase__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .showcase__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .showcase__display {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase__display {
+    font-size: 24px;
+  }
+  
+  .showcase__lede {
+    font-size: 14px;
+  }
+}
+
+/* Visual polish for main page */
+.showcase__hero {
+  padding: calc(var(--winery-layout-section-gap) * 1.5) 0;
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.showcase__stats {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit) * 4);
+  margin-top: calc(var(--winery-layout-base-unit) * 3);
+}
+
+.showcase__stat {
+  text-align: center;
+}
+
+.showcase__stat-value {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-lg-size);
+  font-weight: var(--winery-text-heading-lg-weight);
+  color: var(--winery-accent);
+}
+
+.showcase__stat-label {
+  font-size: var(--winery-text-label-size);
+  color: var(--winery-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--winery-text-label-tracking);
+}
+
+.showcase__footer {
+  margin-top: calc(var(--winery-layout-section-gap) * 2);
+  padding-top: calc(var(--winery-layout-base-unit) * 3);
+  border-top: 1px solid var(--winery-border);
+  font-size: var(--winery-text-caption-size);
+  color: var(--winery-text-muted);
+  text-align: center;
+}
+
+.showcase__footer a {
+  color: var(--winery-text);
+  text-decoration: none;
+  margin: 0 calc(var(--winery-layout-base-unit) * 1);
+}
+
+.showcase__footer a:hover {
+  color: var(--winery-accent);
+}
+
+/* Additional showcase page polish */
+.showcase__component-card {
+  border: 1px solid var(--winery-border);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.showcase__component-card:hover {
+  border-color: var(--winery-accent);
+}
+
+.showcase__component-title {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-heading-size);
+  font-weight: var(--winery-text-heading-weight);
+  margin-bottom: var(--winery-layout-element-gap);
+}
+
+.showcase__component-description {
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+}
+
+.showcase__component-link {
+  display: inline-block;
+  margin-top: var(--winery-layout-element-gap);
+  color: var(--winery-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.showcase__component-link:hover {
+  border-bottom-color: var(--winery-accent);
+}
+
+/* Theme icon toggle */
+.showcase__theme-switch {
+  display: flex;
+  gap: calc(var(--winery-layout-base-unit));
+}
+.showcase__theme-icon {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--winery-border);
+  background: var(--winery-surface);
+  color: var(--winery-text-muted);
+  cursor: pointer;
+  border-radius: var(--winery-radius-control);
+  transition: border-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing), color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+.showcase__theme-icon:hover {
+  border-color: var(--winery-border-strong);
+  color: var(--winery-text);
+}
+.showcase__theme-icon--active {
+  border-color: var(--winery-text);
+  color: var(--winery-text);
+}
+
+/* Homepage workbench: compact introduction, live specimens, then the manual. */
+.showcase-home .wui-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  padding: clamp(24px, 3.5vw, 56px);
+  font-family: var(--winery-font-body);
+  line-height: 1.6;
+}
+.showcase-home .home-intro {
+  padding-bottom: calc(var(--winery-layout-base-unit) * 3);
+  border-bottom: 1px solid var(--winery-border);
+}
+.showcase-home .showcase__display {
+  max-width: 20ch;
+  font-size: clamp(32px, 3.8vw, 54px);
+  line-height: 1.18;
+  font-style: normal;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.showcase-home .showcase__display > span { display: block; }
+.showcase-home .showcase__lede {
+  max-width: 54ch;
+  font-size: var(--winery-text-body-size);
+  line-height: 1.7;
+}
+.showcase-home .showcase__nav {
+  column-gap: calc(var(--winery-layout-base-unit) * 3);
+  row-gap: var(--winery-layout-base-unit);
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+}
+.showcase-home .showcase__nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--winery-layout-base-unit);
+  min-height: 44px;
+  letter-spacing: 0.04em;
+}
+.showcase-home .home-intro__primary { border-bottom-color: var(--winery-text); }
+.showcase-home .showcase__section { margin-top: calc(var(--winery-layout-base-unit) * 5); }
+.home-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--winery-layout-base-unit);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 3);
+}
+.home-section-title {
+  font-family: var(--winery-font-display);
+  font-weight: var(--winery-text-subheading-weight);
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.35;
+  margin: var(--winery-layout-base-unit) 0 0;
+}
+.home-section-heading > p {
+  margin: 0;
+  font-size: var(--winery-text-body-size);
+  color: var(--winery-text-secondary);
+}
+.home-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--winery-layout-base-unit) * 3);
+}
+.home-preview {
+  min-width: 0;
+  padding-top: calc(var(--winery-layout-base-unit) * 2);
+  border-top: 1px solid var(--winery-border);
+}
+.home-preview--wide { grid-column: 1 / -1; }
+.home-preview h3 {
+  font-family: var(--winery-font-display);
+  font-size: var(--winery-text-subheading-size);
+  font-weight: var(--winery-text-subheading-weight);
+  margin: 0;
+}
+.home-preview__description {
+  margin: var(--winery-layout-base-unit) 0 calc(var(--winery-layout-base-unit) * 2);
+  color: var(--winery-text-secondary);
+  font-size: var(--winery-text-body-size);
+}
+.home-preview__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--winery-layout-base-unit);
+}
+.home-preview__status {
+  min-height: 3.2em;
+  margin: calc(var(--winery-layout-base-unit) * 1.5) 0 0;
+  font-size: var(--winery-text-label-size);
+  line-height: 1.6;
+  color: var(--winery-text-secondary);
+}
+.home-density-preview {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--winery-layout-base-unit);
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+  padding: calc(var(--winery-layout-base-unit) * 2);
+  background: var(--winery-surface-alt);
+  font-size: var(--winery-text-label-size);
+}
+.home-density-preview--compact { padding: var(--winery-layout-base-unit); }
+.showcase-home .showcase__bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.showcase-home .showcase__bento-item {
+  padding: calc(var(--winery-layout-base-unit) * 2) 0;
+  border: 0;
+  border-top: 1px solid var(--winery-border);
+  border-radius: 0;
+}
+.showcase-home .showcase__bento-item:hover,
+.showcase-home .showcase__bento-item:focus-visible { border-top-color: var(--winery-text); }
+.showcase-home .showcase__back-to-top {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--winery-radius-control);
+}
+.showcase-home .showcase__footer { margin-top: calc(var(--winery-layout-base-unit) * 5); }
+@media (max-width: 900px) {
+  .home-preview-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  .showcase-home .wui-main { padding: 24px; }
+}
+@media (max-width: 600px) {
+  .showcase-home .showcase__bento-grid { grid-template-columns: minmax(0, 1fr); }
+  .showcase-home .showcase__display { font-size: clamp(32px, 8vw, 40px); }
+}
+@media (max-width: 480px) {
+  .showcase-home .wui-main { padding: 20px; }
+  .showcase-home .showcase__back-to-top { right: 20px; bottom: 20px; }
+}

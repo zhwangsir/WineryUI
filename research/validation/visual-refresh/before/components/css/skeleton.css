@@ -1,0 +1,55 @@
+/* WineryUI · Skeleton — 版面占位：surface-alt 块 + 透明度脉动（零渐变，编辑纪律）。令牌驱动，生态无关。 */
+.wui-skeleton {
+  display: inline-block;
+  background: var(--winery-surface-alt);
+  animation: wui-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.wui-skeleton--text {
+  height: calc(var(--winery-layout-base-unit) * 3.5);
+  width: 100%;
+}
+
+.wui-skeleton--title {
+  height: calc(var(--winery-layout-base-unit) * 7);
+  width: 60%;
+}
+
+.wui-skeleton--circle {
+  width: calc(var(--winery-layout-base-unit) * 10);
+  height: calc(var(--winery-layout-base-unit) * 10);
+  border-radius: 50%;
+}
+
+@keyframes wui-skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-skeleton { animation: none; }
+}
+
+/* Additional skeleton.css polish */
+.wui-skeleton--large {
+  height: calc(var(--winery-layout-base-unit) * 4);
+}
+
+.wui-skeleton--small {
+  height: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-skeleton--circle {
+  border-radius: 50%;
+}
+
+.wui-skeleton--text {
+  background: linear-gradient(90deg, var(--winery-surface) 25%, var(--winery-surface-hover) 50%, var(--winery-surface) 75%);
+  background-size: 200% 100%;
+  animation: wui-skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes wui-skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "conversation",
+    "type": "registry:ui",
+    "title": "Conversation",
+    "description": "会话滚动容器：内容变化自动跟随底部，用户上滚后出现回到底部按钮，并提供空态与加载态。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/conversation.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/conversation.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/conversation.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "chat-message",
+    "type": "registry:ui",
+    "title": "ChatMessage",
+    "description": "角色气泡：user/assistant/system/tool 四种角色，含头像、署名、时间、发送状态与操作区。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/chat-message.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/chat-message.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/chat-message.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "composer",
+    "type": "registry:ui",
+    "title": "Composer",
+    "description": "提示词输入区：高度随内容自适应，Enter 发送、Shift+Enter 换行，加载时切换为停止按钮。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/composer.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/composer.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/composer.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "streaming-text",
+    "type": "registry:ui",
+    "title": "StreamingText",
+    "description": "流式文本渲染：自实现最小 Markdown 子集（标题、列表、粗斜体、行内代码、围栏代码块、链接），流式末尾显示光标。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/streaming-text.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/streaming-text.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/streaming-text.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "code-block",
+    "type": "registry:ui",
+    "title": "CodeBlock",
+    "description": "代码块：语言标签、可选行号、复制与下载动作，支持换行模式与最大高度限制。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/code-block.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/code-block.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/code-block.vue",
+        "type": "registry:ui"
+      }
+    ]
+  },
+  {
+    "name": "message-actions",
+    "type": "registry:ui",
+    "title": "MessageActions",
+    "description": "消息操作条：copy/regenerate/edit/dislike/branch 预设动作，支持单条禁用与 sm/md 尺寸。",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/react/message-actions.jsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/css/message-actions.css",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/vue/message-actions.vue",
+        "type": "registry:ui"
+      }
+    ]
+  }
+]

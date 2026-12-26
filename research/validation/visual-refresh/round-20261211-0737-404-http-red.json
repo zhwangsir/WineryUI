@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-11T07:46:23+08:00",
+  "page": {
+    "url": "/404.html",
+    "status": 200,
+    "contentType": "text/html;charset=utf-8",
+    "sha256": "2af5e2d6eb44c486139ba2df750433b5d628fb52707ada62a24ab61b16604fed",
+    "bytes": 1462,
+    "looksLikeHtml": true
+  },
+  "sourceMatchesDistAndHttp": true,
+  "stylesheetResources": [
+    {
+      "url": "/src/showcase.css",
+      "status": 200,
+      "contentType": "text/html",
+      "sha256": "0b201eec5e427ba9dc15c1f145e1c04f03b2fa0a3a4f9387f3a588e8473b341f",
+      "bytes": 2293,
+      "looksLikeHtml": true
+    },
+    {
+      "url": "/src/sidebar.css",
+      "status": 200,
+      "contentType": "text/html",
+      "sha256": "0b201eec5e427ba9dc15c1f145e1c04f03b2fa0a3a4f9387f3a588e8473b341f",
+      "bytes": 2293,
+      "looksLikeHtml": true
+    }
+  ],
+  "defectConfirmed": true,
+  "note": "源和产物均指向开发/src样式；HTTP结果单独证明资源类型/内容错误。未观察浏览器。"
+}

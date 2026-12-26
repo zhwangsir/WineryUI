@@ -30,7 +30,7 @@
 }
 
 .wui-section-label--primary {
-  color: var(--winery-primary);
+  color: var(--winery-accent);
 }
 
 .wui-section-label--secondary {

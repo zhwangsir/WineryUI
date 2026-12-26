@@ -1,0 +1,134 @@
+{
+  "updatedAt": "2026-12-11T07:30:21+08:00",
+  "status": "implemented-code-verified-browser-blocked",
+  "scope": [
+    "产品型首页",
+    "React五核心详情及22项目录",
+    "Vue五核心15个真实SFC及同源API表",
+    "共享tokens、控件配方、移动导航"
+  ],
+  "tests": {
+    "command": "npm test -- --no-cache",
+    "files": 20,
+    "tests": 188,
+    "exitCode": 0,
+    "durationSeconds": 111.95,
+    "log": "research/validation/visual-refresh/integration-full-tests.log",
+    "scope": "原库行为、两个文档与首页的新DOM结构/交互、静态配方、公开资料生成与镜像；不是像素或原生inert验证"
+  },
+  "build": {
+    "command": "npm run build",
+    "modules": 651,
+    "htmlEntries": 13,
+    "additionalStaticPublicHtml": 1,
+    "exitCode": 0,
+    "log": "research/validation/visual-refresh/integration-production-build.log",
+    "note": "本轮运行源码构建已完成；随后的验收元数据同步单独重建记录，不冒称浏览器运行。",
+    "metadataPublication": {
+      "log": "visual-refresh/final-metadata-build.log",
+      "modules": 651,
+      "htmlEntries": 13,
+      "exitCode": 0,
+      "durationSeconds": 56.04
+    }
+  },
+  "preview": {
+    "mode": "retained-local-production-preview",
+    "url": "http://127.0.0.1:5199/",
+    "restarted": false,
+    "httpChecksPassed": 484,
+    "libraryChecksPassed": 443,
+    "entryAssetChecksPassed": 41,
+    "canonicalTextSources": 192,
+    "compatibilitySources": 192,
+    "compatibilityWithoutMime": 65,
+    "evidence": "visual-refresh/production-http.json",
+    "indexRevision": "f6097dd04aa808edf2cce75717669aaeec2ad35a768f4a6fb5266de509f740ea",
+    "note": "字节/类型检查，不是页面执行或视觉证据；无远端发布"
+  },
+  "sourceClosure": {
+    "record": "source-closure.json",
+    "files": 111,
+    "edges": 196,
+    "missing": []
+  },
+  "references": [
+    {
+      "url": "https://arco.design/",
+      "applied": "产品分区与真实组件工作台"
+    },
+    {
+      "url": "https://ui.shadcn.com/docs/components/base/button",
+      "applied": "目录、预览、真实源码连续结构"
+    },
+    {
+      "url": "https://element-plus.org/en-US/component/button.html",
+      "applied": "状态示例与源码工具条"
+    },
+    {
+      "url": "https://ant.design/docs/spec/font",
+      "applied": "无衬线与少量排印层次"
+    },
+    {
+      "url": "https://ant.design/docs/spec/colors",
+      "applied": "操作/功能/中性色的语义复核"
+    }
+  ],
+  "browser": {
+    "recordedAt": "2026-12-11T07:23:20+08:00",
+    "status": "blocked-before-page-observation",
+    "scope": "Product Studio首页、React五核心文档、Vue五核心文档",
+    "attempts": [
+      {
+        "result": "binding timed out before observation"
+      },
+      {
+        "result": "resync binding timed out before observation"
+      },
+      {
+        "action": "Observe after successful 651-module production build",
+        "result": "window binding timed out before page observation",
+        "pageObserved": false,
+        "navigationIssued": false
+      }
+    ],
+    "screenshots": [],
+    "viewportMatrix": [],
+    "requestedAxes": {
+      "pages": [
+        "index.html",
+        "docs.html",
+        "vue.html"
+      ],
+      "widths": [
+        375,
+        768,
+        1440
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "reducedMotion": [
+        false,
+        true
+      ]
+    },
+    "note": "未取得新版页面观察；根因未确认，不归因于权限或页面缺陷。旧图仅before；静态对比度、DOM测试、编译和HTTP均不能替代视觉/原生行为验收。",
+    "userInterventionRequested": false
+  },
+  "nativeInert": "未实施；JSDOM属性不能证明原生隔离",
+  "fingerprints": "final-fingerprints.json",
+  "handoff": {
+    "status": "released-awaiting-bounded-browser-validation",
+    "runtimeWritingStopped": true,
+    "browserRetryStopped": true,
+    "schedule": "07/37 unchanged",
+    "next": "验证方确认占用后，重载当前5199进行有界现场补验"
+  },
+  "notes": [
+    "旧分区源码SHA与测试只代表当时版本；本报告绑定最终运行源。",
+    "静态对比度、DOM测试、编译、HTTP与真实视觉验收分开。",
+    "最终元数据重建未修改运行源码，当前新主题未获任何浏览器截图。"
+  ]
+}

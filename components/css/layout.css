@@ -1,0 +1,48 @@
+/* WineryUI · Layout — 布局：Header / Footer / Sider / Content。对标 antd Layout / Element Plus el-container。 */
+.wui-layout {
+  display: flex;
+  flex-direction: column;
+  background: var(--winery-bg);
+}
+
+.wui-layout--has-sider {
+  flex-direction: row;
+}
+
+.wui-layout__header {
+  display: flex;
+  align-items: center;
+  height: calc(var(--winery-layout-base-unit) * 8);
+  padding: 0 calc(var(--winery-layout-base-unit) * 3);
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+  border-bottom: 1px solid var(--winery-border);
+}
+
+.wui-layout__footer {
+  padding: calc(var(--winery-layout-base-unit) * 3) calc(var(--winery-layout-base-unit) * 5);
+  color: var(--winery-text-secondary);
+  text-align: center;
+  border-top: 1px solid var(--winery-border);
+}
+
+.wui-layout__sider {
+  flex-shrink: 0;
+  background: var(--winery-surface-alt);
+  border-right: 1px solid var(--winery-border);
+  transition: width var(--winery-motion-navigation-duration) var(--winery-motion-navigation-easing),
+              flex-basis var(--winery-motion-navigation-duration) var(--winery-motion-navigation-easing);
+  overflow: hidden;
+}
+
+.wui-layout__content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-layout__sider {
+    transition: none;
+  }
+}

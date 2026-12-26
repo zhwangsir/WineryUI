@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-11T13:15:16.203970+08:00",
+  "status": "passed",
+  "scope": "仅完整性与所有权，不是行为通过",
+  "actualSourceChanges": [
+    ".maintenance/active-work.json",
+    "PROGRESS.md"
+  ],
+  "allowedRecordChanges": [
+    ".maintenance/active-work.json",
+    "PROGRESS.md"
+  ],
+  "unchangedNonMutableSourceCount": 284,
+  "historicalFrozenCount": 205,
+  "currentFrozenInputCount": 5,
+  "historicalFrozenShaMatches": true,
+  "currentFrozenShaMatches": true,
+  "worktreeEntries": 94,
+  "rawStatusSha256": "9f123b2f89363ff7edd2cab16fccdcddf7eb3852951b91eb39f1944a44a07d78",
+  "diffCheckExit": 0,
+  "processes": [
+    {
+      "pid": 91333,
+      "executable": "npm run preview",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91355,
+      "executable": "node",
+      "cwd": "/Volumes/NAS/WineryUI"
+    },
+    {
+      "pid": 91356,
+      "executable": "/Volumes/NAS/WineryUI/node_modules/@esbuild/darwin-arm64/bin/esbuild",
+      "cwd": "/Volumes/NAS/WineryUI"
+    }
+  ],
+  "listener5199": "COMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    91355 winery   16u  IPv4 0x2647c6ec69900c45      0t0  TCP 127.0.0.1:5199 (LISTEN)\n",
+  "historicalPublicationsStillArray": true,
+  "releaseWriteStarted": false,
+  "checkerBoundary": "此前工作目录等于原仓的过严断言在写入前失败；已确认无收口产物或遗留收口进程，按明确原仓绝对路径重新核验。ps/lsof无效UTF-8字节转义保留。这些均不是产品RED或产品修改。"
+}

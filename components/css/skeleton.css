@@ -44,7 +44,7 @@
 }
 
 .wui-skeleton--text {
-  background: linear-gradient(90deg, var(--winery-surface) 25%, var(--winery-surface-hover) 50%, var(--winery-surface) 75%);
+  background: linear-gradient(90deg, var(--winery-surface) 25%, var(--winery-surface-alt) 50%, var(--winery-surface) 75%);
   background-size: 200% 100%;
   animation: wui-skeleton-loading 1.5s ease-in-out infinite;
 }

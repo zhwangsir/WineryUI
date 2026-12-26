@@ -1,0 +1,40 @@
+[
+  {
+    "stage": "full-tests",
+    "command": [
+      "npm",
+      "test",
+      "--",
+      "--no-cache",
+      "/Volumes/NAS/WineryUI/tests"
+    ],
+    "startedAt": "2026-12-11T07:55:03+08:00",
+    "durationSeconds": 125.34,
+    "exitCode": 0,
+    "log": "round-20261211-0737-full-tests.log"
+  },
+  {
+    "stage": "production-build",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "startedAt": "2026-12-11T07:57:09+08:00",
+    "durationSeconds": 61.66,
+    "exitCode": 0,
+    "log": "round-20261211-0737-production-build.log"
+  },
+  {
+    "stage": "http-before-metadata",
+    "command": [
+      "python3",
+      "/Volumes/NAS/WineryUI/research/validation/visual-refresh/round-20261211-0737-verify-http.py",
+      "round-20261211-0737-http-before-metadata.json"
+    ],
+    "startedAt": "2026-12-11T07:58:10+08:00",
+    "durationSeconds": 10.47,
+    "exitCode": 0,
+    "log": "round-20261211-0737-http-before-metadata.log"
+  }
+]

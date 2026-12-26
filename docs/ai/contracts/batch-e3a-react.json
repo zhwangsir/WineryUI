@@ -1,0 +1,2139 @@
+{
+  "$schema": "../contract-schema.json",
+  "schemaVersion": 1,
+  "platform": "react",
+  "reviewedAt": "2026-12-21T00:55:00+08:00",
+  "reviewedRevision": "E3a 批源码复核；身份以 reviewedSourceHashes 为准",
+  "entries": [
+    {
+      "id": "component.link",
+      "kind": "component",
+      "name": "TextLink",
+      "title": "TextLink",
+      "description": "React 下划线文字链接：12px 大写标签排版，仅含 accent 强调色开关；默认导出与命名导出并存，...rest 透传到根 a。",
+      "sourceFiles": [
+        "components/react/link.jsx",
+        "components/css/link.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "正文内跳转、辅助导航或文档引用需要低视觉重量的文字链接。",
+        "需要把 href、target、rel、id、data-* 或原生 onClick 透传到根 <a>。",
+        "需要以 accent 切换强调色（--winery-accent）。"
+      ],
+      "avoidWhen": [
+        "需要 small/large/underline/disabled 等修饰形态时不要依赖 props：link.css 预留类未接线。",
+        "需要保留基础类的同时追加 className 时不要直接传 className：...rest 在 className 之后展开，传入 className 会整体替换 wui-link。",
+        "提交表单或主操作应使用 Button；链接用于导航语义而非动作按钮。"
+      ],
+      "requiredContext": [
+        "命名导出与默认导出均可：import { TextLink } from '../components/react/link.jsx' 或 import TextLink。",
+        "应用入口加载 tokens/dist/wineryui.css；组件自动引入 ../css/link.css。",
+        "仅解构 { accent = false, 'aria-label': ariaLabel, children, ...rest }；未声明的 size/disabled 等属性会随 ...rest 落到 <a> 上但无对应样式。",
+        "根节点为 <a>，CSS 含 text-transform: uppercase；下划线由 ::after transform 展开，focus-visible 使用 2px 实线轮廓。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { TextLink } from '../components/react/link.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/link.jsx",
+          "exportName": "TextLink",
+          "kind": "named"
+        },
+        {
+          "syntax": "import TextLink from '../components/react/link.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/link.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件与 JSX"
+        },
+        {
+          "path": "components/css/link.css",
+          "moduleSpecifier": "../css/link.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React TextLink exports default === named, forwards attrs, and accent toggles class",
+          "minimal": true,
+          "scenario": "最小可用：<TextLink href=\"/docs\">Docs</TextLink>；以及 accent 与 rest 覆盖 className 的边界"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "Vue TextLink renders slot with ariaLabel, accent class, and merged attrs",
+          "minimal": false,
+          "scenario": "同批 Vue 对应实现对比：attrs 合并而非覆盖基础类"
+        }
+      ],
+      "props": [
+        {
+          "name": "accent",
+          "type": "boolean",
+          "default": "false",
+          "notes": "为 true 时追加 wui-link--accent，文字改用 --winery-accent。"
+        },
+        {
+          "name": "\"aria-label\"（解构为 ariaLabel）",
+          "type": "string",
+          "default": "undefined",
+          "notes": "显式传到根 <a> 的 aria-label；图标链接必须提供。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "链接文本；CSS text-transform: uppercase 会将英文大写。"
+        },
+        {
+          "name": "...rest",
+          "type": "原生 a 属性与事件",
+          "default": "—",
+          "notes": "展开在 className 与 aria-label 之后：href/target/rel/id/data-*/onClick 等透传；若含 className 会覆盖基础类 wui-link。"
+        }
+      ],
+      "events": [
+        {
+          "name": "原生 click 等（经 ...rest）",
+          "signature": "(event: React.MouseEvent<HTMLAnchorElement>) => void",
+          "notes": "组件不声明回调；传入的 onClick 等原生事件随 rest 透传到根 <a>。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "notes": "通过 children 传入链接文本或内联节点。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态；accent 仅决定是否追加 wui-link--accent。",
+        "无 JS 动画；下划线由 ::after 的 transform: scaleX(0) 到 1 驱动，transition 读取 --winery-motion-underline-duration / --winery-motion-underline-easing。",
+        "prefers-reduced-motion: reduce 时 .wui-link::after 取消 transition；hover 与 focus-visible 都会展开下划线。"
+      ],
+      "composition": [
+        "可嵌入段落、列表项或页脚导航；与 Button 区分导航语义与动作语义。",
+        "link.css 预留 .wui-link--large / --small / --underline / --disabled，但组件未接线，不能通过 props 启用。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-font-body",
+          "usage": ".wui-link 字体族"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": ".wui-link 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": ".wui-link 字重"
+        },
+        {
+          "name": "--winery-text-label-line-height",
+          "usage": ".wui-link 行高"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": ".wui-link 字距"
+        },
+        {
+          "name": "--winery-text",
+          "usage": ".wui-link 默认文字色与 focus-visible 轮廓色"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": ".wui-link--accent 文字色"
+        },
+        {
+          "name": "--winery-motion-underline-duration",
+          "usage": ".wui-link::after 下划线过渡时长"
+        },
+        {
+          "name": "--winery-motion-underline-easing",
+          "usage": ".wui-link::after 下划线缓动"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "link.css 预留的 .wui-link--large 字号（组件未接线）"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "link.css 预留的 .wui-link--small 字号（组件未接线）"
+        }
+      ],
+      "customization": [
+        "仅支持 accent 布尔切换；其它属性通过 ...rest 直接落到根 <a>。",
+        "link.css 中的 --large / --small / --underline / --disabled 未在组件中接线；--disabled 内 opacity: 0.5 为硬编码。",
+        "组件未定义 --wui-link-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要传 className 并期望保留 wui-link 基础类：...rest 展开在 className 之后，会整体覆盖基础类。",
+        "不要传 size/disabled 期望切换尺寸或禁用样式；当前仅识别 accent 与 aria-label。",
+        "不要在无 href 的交互控件上套用 TextLink 充当按钮；无 href 时 <a> 不可键盘聚焦。"
+      ],
+      "adaptation": [
+        "仅 React Web；无第三方 CSS 框架依赖，仅共享 CSS 与 tokens。",
+        "Vue 对应 components/vue/link.vue：无 rest 覆盖问题，class 等 attrs 自动合并到根 <a>，prop 名为 ariaLabel。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/link.jsx:1-18",
+            "components/css/link.css:1-62"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；TextLink 覆盖默认/命名导出一致、accent 类名、aria-label 与 rest 透传、className 覆盖基础类边界。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "link.css 预留 large/small/underline/disabled 修饰类未接线，保持源码原样。",
+          "未验证真实浏览器中下划线动画、focus-visible 轮廓与读屏朗读。"
+        ]
+      }
+    },
+    {
+      "id": "component.section-label",
+      "kind": "component",
+      "name": "SectionLabel",
+      "title": "SectionLabel",
+      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；仅接收 children，不接收任何额外属性。",
+      "sourceFiles": [
+        "components/react/section-label.jsx",
+        "components/css/section-label.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要标记章节、栏目分组标题，且只需传入文本 children。",
+        "需要低视觉重量的栏目标签，避免堆叠全大写眉题时谨慎使用。"
+      ],
+      "avoidWhen": [
+        "需要传 className、id、data-*、style 或事件时不要使用：组件未解构 ...rest，所有额外属性会被静默丢弃。",
+        "表单字段标签改用表单 Label；页签文字改用 Tabs。",
+        "需要尺寸或颜色变体时不要依赖 props：CSS 预留的 --large/--small/--primary/--secondary 均未接线。"
+      ],
+      "requiredContext": [
+        "默认导出与命名导出均可：import SectionLabel 或 import { SectionLabel }。",
+        "应用入口加载 tokens/dist/wineryui.css；组件自动引入 ../css/section-label.css。",
+        "仅解构 { children }，根节点固定 <span className=\"wui-section-label\">，不接收任何 rest 属性。",
+        "源码注释描述为「石墨色」标签，但 CSS 实际文字色为 --winery-text-secondary。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { SectionLabel } from '../components/react/section-label.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/section-label.jsx",
+          "exportName": "SectionLabel",
+          "kind": "named"
+        },
+        {
+          "syntax": "import SectionLabel from '../components/react/section-label.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/section-label.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件与 JSX"
+        },
+        {
+          "path": "components/css/section-label.css",
+          "moduleSpecifier": "../css/section-label.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React SectionLabel drops undeclared props and renders only base span",
+          "minimal": true,
+          "scenario": "最小可用：<SectionLabel>Section</SectionLabel>；并验证 className/data-testid 被丢弃"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "Vue SectionLabel renders slot and merges fallthrough attrs onto span",
+          "minimal": false,
+          "scenario": "同批 Vue 对应实现：attrs 合并到 span"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "标签文本或内联节点；CSS 将英文转为大写。"
+        },
+        {
+          "name": "（无 ...rest）",
+          "type": "—",
+          "default": "—",
+          "notes": "未解构的 className、style、id、data-*、onClick 等全部丢弃，不落到根节点。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "不声明事件回调，也不透传原生事件；需要交互时由外层元素承担。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "notes": "通过 children 传入短文本。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态、无事件、无动画。",
+        "根节点是 inline-flex span，::before 伪元素绘制 1px 横线（宽度 calc(var(--winery-layout-base-unit) * 3)）。",
+        "label 的 font-size/letter-spacing/text-transform 由 CSS 固定，不受 props 控制。"
+      ],
+      "composition": [
+        "常置于列表、卡片或文章分区上方作为分组标题。",
+        "CSS 预留 .wui-section-label--large / --small / --primary / --secondary 未接线；--secondary 与默认文字色相同。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-font-body",
+          "usage": ".wui-section-label 字体族"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": ".wui-section-label 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": ".wui-section-label 字重"
+        },
+        {
+          "name": "--winery-text-label-line-height",
+          "usage": ".wui-section-label 行高"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": ".wui-section-label 字距"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": ".wui-section-label 文字颜色（预留 --secondary 也使用）"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "gap 与 ::before 横线宽度基数"
+        },
+        {
+          "name": "--winery-text",
+          "usage": ".wui-section-label::before 横线颜色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "section-label.css 预留的 --large 字号（组件未接线）"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "section-label.css 预留的 --small 字号（组件未接线）"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": "section-label.css 预留的 --primary 文字色（组件未接线）"
+        }
+      ],
+      "customization": [
+        "无法通过组件 props 定制样式；如需额外类名或布局，请在父级包裹元素上处理。",
+        "CSS 中的 --large / --small / --primary / --secondary 均未在组件中接线。",
+        "组件未定义 --wui-section-label-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要给 <SectionLabel> 传 className、style、id、data-* 或 onClick 并期望生效；组件未展开 ...rest，这些属性会被静默丢弃。",
+        "不要传 size/color 变体期望生效；当前没有对应 props。",
+        "不要把表单字段标签或页签文字替换成 SectionLabel。"
+      ],
+      "adaptation": [
+        "仅 React Web；依赖 tokens 与共享 CSS。",
+        "Vue 对应 components/vue/section-label.vue：继承 attrs 透传到根 span 并合并 class/style。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/section-label.jsx:1-12",
+            "components/css/section-label.css:1-39"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；SectionLabel 覆盖默认/命名导出一致、根 span 结构、额外属性丢弃与 Vue attrs 透传。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "section-label.css 预留 large/small/primary/secondary 类未接线，保持源码原样。",
+          "未验证真实浏览器排版与读屏语义。"
+        ]
+      }
+    },
+    {
+      "id": "component.hairline-card",
+      "kind": "component",
+      "name": "HairlineCard",
+      "title": "HairlineCard",
+      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
+      "sourceFiles": [
+        "components/react/hairline-card.jsx",
+        "components/css/hairline-card.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要图文条目、文章列表卡片，展示封面图、标题、正文摘要与上下文字段（meta）。",
+        "需要 hover 微交互（上浮 2px + 顶边线加深 + 图片缓慢放大）并尊重 prefers-reduced-motion。"
+      ],
+      "avoidWhen": [
+        "需要承载表单或高密度数据时改用 Card 或业务组件；本组件仅为轻量图文条目。",
+        "需要保留 wui-hairline-card 基础类同时追加自定义 className 时不要使用：...rest 在 className 之后展开，会整体替换基础类。",
+        "需要 size/elevated/bordered 等变体时不要依赖 props：hairline-card.css 预留类未接线。"
+      ],
+      "requiredContext": [
+        "默认导出与命名导出均可；组件自动引入 ../css/hairline-card.css，宿主必须加载 tokens/dist/wineryui.css。",
+        "依赖 motion 15.0.2 的 motion/react：motion.article 与 useReducedMotion；无 AnimatePresence 退场逻辑。",
+        "解构 { image, imageAlt = \"\", title, meta, children, ...rest }；...rest 展开在 className、whileHover、transition 之后，可覆盖这些属性。",
+        "标题渲染为 <h3>，meta 渲染为带 text-transform: uppercase 的 <p>。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { HairlineCard } from '../components/react/hairline-card.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/hairline-card.jsx",
+          "exportName": "HairlineCard",
+          "kind": "named"
+        },
+        {
+          "syntax": "import HairlineCard from '../components/react/hairline-card.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/hairline-card.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件与 JSX"
+        },
+        {
+          "name": "motion",
+          "declaredVersion": "15.0.2",
+          "role": "motion/react 的 motion.article 与 useReducedMotion"
+        },
+        {
+          "path": "components/css/hairline-card.css",
+          "moduleSpecifier": "../css/hairline-card.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React HairlineCard renders media/title/meta and non-declared className overrides base class",
+          "minimal": true,
+          "scenario": "<HairlineCard image=\"/cover.jpg\" imageAlt=\"封面\" title=\"标题\" meta=\"2026-12-21\">正文</HairlineCard>"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React HairlineCard omits optional sections and defaults imageAlt to empty string",
+          "minimal": false,
+          "scenario": "仅 children 时省略媒体/标题/meta；imageAlt 默认空字符串"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "Vue HairlineCard renders article structure with slot, attrs merge, and no motion style",
+          "minimal": false,
+          "scenario": "同批 Vue 对应实现：无 motion，attrs 合并 class"
+        }
+      ],
+      "props": [
+        {
+          "name": "image",
+          "type": "string",
+          "default": "undefined",
+          "notes": "为 truthy 时渲染 .wui-hairline-card__media 与 loading=\"lazy\" 的 img。"
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "default": "\"\"",
+          "notes": "img 的 alt；image 为空时不渲染媒体区。"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "undefined",
+          "notes": "truthy 时渲染 <h3 className=\"wui-hairline-card__title\">；源码未做类型检查，可传 ReactNode。"
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "default": "undefined",
+          "notes": "truthy 时渲染 <p className=\"wui-hairline-card__meta\">；源码未做类型检查，可传 ReactNode。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "渲染在标题与 meta 之间的正文容器 div 内。"
+        },
+        {
+          "name": "...rest",
+          "type": "motion.article 属性与原生事件",
+          "default": "—",
+          "notes": "展开在 className/whileHover/transition 之后：data-*/onClick 透传；可覆盖 className、whileHover、transition。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "无自定义事件；onClick 等原生事件经 ...rest 透传到根 motion.article。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children（React children）",
+          "notes": "正文摘要或任意节点，位于标题之后、meta 之前。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态；reduced = useReducedMotion() 决定 whileHover：false 时为 { y: -2 }，true 时为 undefined。",
+        "transition 写死 { duration: 0.24, ease: [0.16, 1, 0.3, 1] }（navigation 档风格），不读取 CSS motion token。",
+        "CSS 悬停：顶边线 --winery-border-strong；媒体 img transform: scale(1.02) 使用 --winery-motion-media-duration/easing；prefers-reduced-motion 时禁用过渡与放大。",
+        "退场动画需父级 AnimatePresence，组件自身无退出逻辑。"
+      ],
+      "composition": [
+        "通常放在网格或列表中使用；可配合 image 作为文章封面。",
+        "hairline-card.css 预留 .wui-hairline-card--large / --small / --elevated / --bordered 未接线。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-border",
+          "usage": ".wui-hairline-card 顶部 1px 发丝线默认色"
+        },
+        {
+          "name": "--winery-layout-card-padding",
+          "usage": ".wui-hairline-card 顶部内边距"
+        },
+        {
+          "name": "--winery-radius-card",
+          "usage": ".wui-hairline-card 圆角"
+        },
+        {
+          "name": "--winery-shadow-none",
+          "usage": ".wui-hairline-card 默认无阴影"
+        },
+        {
+          "name": "--winery-motion-underline-duration",
+          "usage": "顶部边线颜色过渡时长"
+        },
+        {
+          "name": "--winery-motion-underline-easing",
+          "usage": "顶部边线颜色过渡缓动"
+        },
+        {
+          "name": "--winery-border-strong",
+          "usage": "hover 时顶部边线颜色"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "媒体下边距、标题/meta 间距、预留变体内边距基数"
+        },
+        {
+          "name": "--winery-radius-image",
+          "usage": "媒体 img 圆角"
+        },
+        {
+          "name": "--winery-motion-media-duration",
+          "usage": "媒体 img 放大过渡时长"
+        },
+        {
+          "name": "--winery-motion-media-easing",
+          "usage": "媒体 img 放大缓动"
+        },
+        {
+          "name": "--winery-text-subheading-family",
+          "usage": ".wui-hairline-card__title 字体族"
+        },
+        {
+          "name": "--winery-text-subheading-size",
+          "usage": ".wui-hairline-card__title 字号"
+        },
+        {
+          "name": "--winery-text-subheading-weight",
+          "usage": ".wui-hairline-card__title 字重"
+        },
+        {
+          "name": "--winery-text-subheading-line-height",
+          "usage": ".wui-hairline-card__title 行高"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "标题与正文默认文字色"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": ".wui-hairline-card__meta 字体族"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": ".wui-hairline-card__meta 字号"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": ".wui-hairline-card__meta 字重"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": ".wui-hairline-card__meta 字距"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": ".wui-hairline-card__meta 文字色"
+        }
+      ],
+      "customization": [
+        "可通过 ...rest 传 onClick、data-* 等；若传 className 会替换基础类，需要自行包含 wui-hairline-card。",
+        "若需自定义 hover 行为，可通过 ...rest 覆盖 whileHover/transition（展开顺序在后者生效）。",
+        "hairline-card.css 预留的 large/small/elevated/bordered 未接线；其中 --elevated 使用硬编码 rgba(0, 0, 0, 0.1) 阴影。",
+        "组件未定义 --wui-hairline-card-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要传 className 并期望保留 wui-hairline-card：rest 覆盖 className，会丢失基础样式。",
+        "不要传 size=\"large\" 或 elevated 期望切换样式；当前没有对应 props，CSS 预留类未接线。",
+        "不要在需要承载表单、表格或高密度数据时使用本组件；改用 Card 或专用组件。",
+        "不要假设 Vue 版有悬停上浮动画；上浮由 React 端 motion.article 实现。"
+      ],
+      "adaptation": [
+        "仅 React Web；依赖 motion 15.0.2 的 motion/react，无 motion-v 依赖。",
+        "Vue 对应 components/vue/hairline-card.vue：无 JS 悬停上浮，仅 CSS 悬停；attrs 合并到根 article（class 不覆盖基础类）。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/hairline-card.jsx:1-33",
+            "components/css/hairline-card.css:1-73"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；HairlineCard 覆盖默认/命名导出、媒体/标题/meta/children 结构、可选区省略、imageAlt 默认值与 rest 覆盖 className 边界。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "hairline-card.css 预留 large/small/elevated/bordered 类未接线；--elevated 硬编码 rgba 阴影。",
+          "未验证真实浏览器中的 motion 悬停动画、reduced-motion 行为与图片加载。"
+        ]
+      }
+    },
+    {
+      "id": "component.pull-quote",
+      "kind": "component",
+      "name": "PullQuote",
+      "title": "PullQuote",
+      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处。",
+      "sourceFiles": [
+        "components/react/pull-quote.jsx",
+        "components/css/pull-quote.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "文章或编辑式排版中需要强调一段引文，并可选显示出处（cite）。",
+        "需要语义化 <blockquote> 结构与装饰性引号（aria-hidden）。"
+      ],
+      "avoidWhen": [
+        "普通正文段落不要使用 PullQuote；它使用标题字级、斜体与引文边线。",
+        "需要传 className、style、data-* 等额外属性时不要使用：组件未解构 ...rest，会被静默丢弃。",
+        "需要 large/small/bordered/centered 变体时不要依赖 props：pull-quote.css 预留类未接线。"
+      ],
+      "requiredContext": [
+        "默认导出与命名导出均可；自动引入 ../css/pull-quote.css，宿主加载 tokens/dist/wineryui.css。",
+        "仅解构 { cite, children }；cite 为 truthy 时渲染 footer.wui-pull-quote__cite，前缀 em dash 与空格（— cite）。",
+        "装饰引号 span.wui-pull-quote__mark 固定 aria-hidden=\"true\"，内容为左双引号 “。",
+        "body 固定渲染为 <p className=\"wui-pull-quote__body\">，children 不应嵌套块级元素。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { PullQuote } from '../components/react/pull-quote.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/pull-quote.jsx",
+          "exportName": "PullQuote",
+          "kind": "named"
+        },
+        {
+          "syntax": "import PullQuote from '../components/react/pull-quote.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/pull-quote.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件与 JSX"
+        },
+        {
+          "path": "components/css/pull-quote.css",
+          "moduleSpecifier": "../css/pull-quote.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React PullQuote renders mark, body and cite footer while ignoring extra props",
+          "minimal": true,
+          "scenario": "<PullQuote cite=\"作者\">引用正文</PullQuote>；无 cite 时不渲染 footer，额外 props 被丢弃"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "Vue PullQuote renders slot, optional cite, and merged attrs",
+          "minimal": false,
+          "scenario": "同批 Vue 对应实现"
+        }
+      ],
+      "props": [
+        {
+          "name": "cite",
+          "type": "string",
+          "default": "undefined",
+          "notes": "truthy 时渲染 footer.wui-pull-quote__cite，文本为 \"— \" + cite。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "渲染在 <p className=\"wui-pull-quote__body\"> 内。"
+        },
+        {
+          "name": "（无 ...rest）",
+          "type": "—",
+          "default": "—",
+          "notes": "未解构的 className、style、data-*、onClick 等全部丢弃。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "无事件回调，也不透传原生事件。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "notes": "通过 children 传入引文文本或内联节点。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态、无事件、无 JS 动画。",
+        "CSS 固定：左侧 2px 实线 border-left（--winery-text）、display 字体族、斜体 body 使用 heading 字级、mark 使用 --winery-accent 与 heading 字号 ×1.5。",
+        "cite 文字为 uppercase 标签排版（font-body / label-size / label-tracking / text-secondary）。"
+      ],
+      "composition": [
+        "适合放在文章、文档或编辑式内容中引用关键句。",
+        "pull-quote.css 预留 .wui-pull-quote--large / --small / --bordered / --centered 未接线；--bordered 使用 3px accent 边线。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "外边距、内边距、mark 与 cite 间距基数"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "左侧竖线颜色与 body 文字色"
+        },
+        {
+          "name": "--winery-font-display",
+          "usage": ".wui-pull-quote 展示字体族"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": ".wui-pull-quote__mark 引号颜色（预留 --bordered 边线色）"
+        },
+        {
+          "name": "--winery-text-heading-size",
+          "usage": "mark 字号基数（×1.5）与 body 字号"
+        },
+        {
+          "name": "--winery-text-heading-weight",
+          "usage": ".wui-pull-quote__body 字重"
+        },
+        {
+          "name": "--winery-text-heading-line-height",
+          "usage": ".wui-pull-quote__body 行高"
+        },
+        {
+          "name": "--winery-font-body",
+          "usage": ".wui-pull-quote__cite 字体族"
+        },
+        {
+          "name": "--winery-text-label-size",
+          "usage": ".wui-pull-quote__cite 字号"
+        },
+        {
+          "name": "--winery-text-label-tracking",
+          "usage": ".wui-pull-quote__cite 字距"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": ".wui-pull-quote__cite 文字色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": "pull-quote.css 预留的 --large 字号（组件未接线）"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "pull-quote.css 预留的 --small 字号（组件未接线）"
+        }
+      ],
+      "customization": [
+        "仅支持 cite 文案；额外类名/样式需在父级包裹元素处理。",
+        "CSS 预留 large/small/bordered/centered 均未接线。",
+        "组件未定义 --wui-pull-quote-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要传 className、style、id、data-* 或事件并期望生效；组件未展开 ...rest，这些属性会被静默丢弃。",
+        "不要传 size=\"large\" 或 bordered 期望切换样式；当前无对应 props。",
+        "不要在 children 中放块级元素（如 <div>、多段 <p>）；body 已是单个 <p>。"
+      ],
+      "adaptation": [
+        "仅 React Web；共享 CSS 与 tokens。",
+        "Vue 对应 components/vue/pull-quote.vue：attrs 自动透传合并到 blockquote。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/pull-quote.jsx:1-20",
+            "components/css/pull-quote.css:1-52"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；PullQuote 覆盖默认/命名导出、装饰引号 aria-hidden、body/cite 结构、无 cite 分支与额外属性丢弃。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "pull-quote.css 预留 large/small/bordered/centered 类未接线，保持源码原样。",
+          "未验证真实浏览器字体回退、排版与读屏朗读（mark 已 aria-hidden）。"
+        ]
+      }
+    },
+    {
+      "id": "component.descriptions",
+      "kind": "component",
+      "name": "Descriptions",
+      "title": "Descriptions",
+      "description": "React 描述列表：标签 + 内容对，支持 items 数组或 Descriptions.Item 子元素两种用法，bordered / vertical / size / 响应式 column；命名导出 DescriptionsItem 并挂载为 Descriptions.Item。",
+      "sourceFiles": [
+        "components/react/descriptions.jsx",
+        "components/css/descriptions.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "只读展示键值详情字段（如订单/用户详情面板）。",
+        "需要 bordered 网格、vertical 上下结构、small/middle/large 密度或随视口断点变化的列数。",
+        "需要在表头上方显示 title 与 extra 操作区，或通过 items 数组/Descriptions.Item 声明条目。"
+      ],
+      "avoidWhen": [
+        "需要可编辑字段时不要使用；请改用 Form 控件。",
+        "需要点击排序/筛选/多列数据表时使用 Table；Descriptions 仅用于键值描述且 table-layout: fixed。",
+        "需要给 DescriptionsItem 传 data-* 等额外属性时不要依赖：DescriptionsItem 未收集 ...rest，仅识别 label/span/children/className。"
+      ],
+      "requiredContext": [
+        "默认与命名导出 Descriptions，命名导出 DescriptionsItem；Descriptions.Item === DescriptionsItem。",
+        "自动引入 ../css/descriptions.css；宿主加载 tokens/dist/wineryui.css。column 支持数字或 { xs, sm, md, lg, xl, xxl } 对象。",
+        "桌面断点常量：sm=576、md=768、lg=992、xl=1200、xxl=1600；缺 matchMedia 时退回 column.xs ?? 3；结果至少为 1。",
+        "items 用法中 span 会按当前列数封顶并贪心换行；children 用法中仅 isValidElement 子节点参与排版，span 取自 child.props.span。",
+        "根节点 <div {...rest} className={cls}>：className 被解构后拼接，data-*/id/style/onClick 等 rest 透传；className prop 合并基础类。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { Descriptions, DescriptionsItem } from '../components/react/descriptions.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/descriptions.jsx",
+          "exportName": "Descriptions",
+          "kind": "named"
+        },
+        {
+          "syntax": "import Descriptions from '../components/react/descriptions.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/descriptions.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import { DescriptionsItem } from '../components/react/descriptions.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/descriptions.jsx",
+          "exportName": "DescriptionsItem",
+          "kind": "named-subcomponent"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件、Context、Children、Fragment 与 useEffect 响应式列数"
+        },
+        {
+          "path": "components/css/descriptions.css",
+          "moduleSpecifier": "../css/descriptions.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Descriptions exports item, renders items in horizontal table with header and row packing",
+          "minimal": true,
+          "scenario": "最小可用：<Descriptions items={[{ label: '名称', children: 'Winery' }]} />"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Descriptions applies bordered/vertical/size classes and caps spans with responsive columns",
+          "minimal": false,
+          "scenario": "vertical + bordered + size small + column={{ xs: 1, md: 2 }}，span 封顶与断点列数"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Descriptions children mode packs DescriptionsItem rows and applies className",
+          "minimal": false,
+          "scenario": "<Descriptions column={2}><DescriptionsItem label=\"A\">1</DescriptionsItem>...</Descriptions>"
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "truthy 时在 .wui-descriptions__header 内渲染 .wui-descriptions__title。"
+        },
+        {
+          "name": "extra",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "truthy 时在 header 右侧渲染 .wui-descriptions__extra；与 title 任一存在即渲染 header。"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "false",
+          "notes": "追加 wui-descriptions--bordered，表格外框、单元格与标签底色由 CSS 处理。"
+        },
+        {
+          "name": "column",
+          "type": "number | { xs?: number, sm?: number, md?: number, lg?: number, xl?: number, xxl?: number }",
+          "default": "3",
+          "notes": "每行最大列跨度；数字经 Math.max(1, column)；对象按 matchMedia 断点由小到大覆盖，缺 matchMedia 退回 xs ?? 3。"
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\"",
+          "notes": "非 default 时追加 wui-descriptions--<size>；CSS 定义 small / middle / large。"
+        },
+        {
+          "name": "layout",
+          "type": "string",
+          "default": "\"horizontal\"",
+          "notes": "仅 layout === \"vertical\" 触发 vertical 渲染与 wui-descriptions--vertical；其它值按水平布局处理。"
+        },
+        {
+          "name": "items",
+          "type": "Array<{ label: ReactNode, children: ReactNode, span?: number }>",
+          "default": "undefined",
+          "notes": "truthy 时优先于 children；每项按 span（默认 1，封顶为当前列数）贪心装入行。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "无 items 时使用；仅 isValidElement 子节点参与排版，通常为 DescriptionsItem；非元素子节点被忽略。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "undefined",
+          "notes": "追加到根节点类列表末尾。"
+        },
+        {
+          "name": "...rest",
+          "type": "原生 div 属性与事件",
+          "default": "—",
+          "notes": "展开在根 div 上且位于 className 之前：id/data-*/style/onClick 透传；className 已在解构中提取，不参与 rest。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "不声明业务事件；onClick 等原生事件经 ...rest 透传到根 div。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "notes": "React 无命名插槽；通过 children 传入 DescriptionsItem 子元素（span 从 props.span 读取）。"
+        },
+        {
+          "name": "DescriptionsItem.children",
+          "notes": "单个条目的内容节点。"
+        }
+      ],
+      "stateContract": [
+        "本组件自身无业务状态；useResponsiveColumn 内部维护 cols state。",
+        "useResponsiveColumn：初始值与 effect 均调用 resolveColumn；column 为数字时仅 setCols(max(1,column)) 且不订阅 matchMedia；为对象时订阅 sm..xxl 五个 (min-width: Npx) 查询的 change（addEventListener 优先，退回 addListener），清理时对应移除。",
+        "注意：effect 依赖 [column]，调用方每次渲染传新对象字面量时会重复订阅/解订阅。",
+        "packRows / packChildren 逐项累计 used + span > column 时换行；items 的 span 封顶为 column；children 的 span 由子元素自身封顶。",
+        "header 仅在 title 或 extra truthy 时渲染；title 与 extra 各自条件渲染对应 div。",
+        "vertical 模式：items 每个条目渲染单 td.wui-descriptions__cell（colSpan=封顶 span），内含 label/content div；horizontal 模式（及 children 中 DescriptionsItem）渲染 th[scope=row] + td。"
+      ],
+      "composition": [
+        "常放在 Card 或详情页中展示只读字段；与 List 区分（List 面向集合条目）。",
+        "children 用法必须使用 DescriptionsItem（或提供 th/td 的元素）置于 tbody tr 内；items 用法无需 DescriptionsItem。",
+        "DescriptionsItem 在 Descriptions 外使用会读取默认 Context { layout: 'horizontal', cols: 3 }。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-font-body",
+          "usage": ".wui-descriptions 字体族"
+        },
+        {
+          "name": "--winery-text",
+          "usage": ".wui-descriptions 与标题文字色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": ".wui-descriptions 正文字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": ".wui-descriptions 正文行高"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "表头/单元格间距与内边距基数"
+        },
+        {
+          "name": "--winery-text-subheading-size",
+          "usage": ".wui-descriptions__title 字号"
+        },
+        {
+          "name": "--winery-text-subheading-weight",
+          "usage": ".wui-descriptions__title 字重"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "标签与 extra 文字色"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "bordered 表格外框与单元格 1px 边线"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": "bordered 标签单元格背景色"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": "small 尺寸单元格字号"
+        }
+      ],
+      "customization": [
+        "通过 bordered / size / layout / column 与 className 调整外观；根节点支持原生 attrs。",
+        "CSS 未定义 default 尺寸类；仅 small / middle / large 有对应选择器。",
+        "组件与 CSS 均未定义 --wui-descriptions-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要给 DescriptionsItem 传 data-testid、id、onClick 等额外属性并期望落到 DOM：组件未解构 ...rest，仅 className 会被使用。",
+        "不要在 horizontal 模式下期望 DescriptionsItem 的 span 影响布局：span 仅在行打包与 vertical 的 colSpan 中生效，horizontal 不设置 td colSpan。",
+        "不要把 items 的 span 设为超过当前列数并期望跨行：span 会被封顶为当前列数。",
+        "不要传 layout=grid 或未定义的 size 期望额外类；layout 仅识别 vertical。"
+      ],
+      "adaptation": [
+        "仅 React Web；Context + useEffect 订阅 matchMedia。",
+        "Vue 对应 components/vue/descriptions.vue（另含独立 SFC descriptions-item.vue，由调用方注册/引入）；Vue 根节点 inheritAttrs:false 后 v-bind $attrs，且 header 中 extra 容器总是渲染。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/descriptions.jsx:1-184",
+            "components/css/descriptions.css:1-85"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；React Descriptions 覆盖默认/命名导出、Descriptions.Item 静态、items 水平表格与表头、行打包、bordered/vertical/size 类、响应式列数与 span 封顶、children 模式与 className 作用范围。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "未验证真实浏览器中 table-layout: fixed 下的列宽分配与断点切换。",
+          "未验证读屏对 th scope=row 与 vertical td 结构的朗读。"
+        ]
+      }
+    },
+    {
+      "id": "component.image",
+      "kind": "component",
+      "name": "Image",
+      "title": "Image",
+      "description": "React 图片组件：加载占位、错误回退 fallback、加载完成后可点击或键盘打开预览对话框（缩放/旋转/重置/关闭、焦点圈定与归还）；默认导出与命名导出并存。",
+      "sourceFiles": [
+        "components/react/image.jsx",
+        "components/css/image.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "需要图片加载占位/错误回退，以及点击或键盘（Enter/Space）打开放大预览。",
+        "需要把 data-*/aria-* 等原生 img 属性透传到 <img>，并通过 onLoad/onError/onClick 感知状态。",
+        "需要受控宽度/高度、object-fit 与懒加载 loading。"
+      ],
+      "avoidWhen": [
+        "仅作装饰性大图背景时不要使用（selection-index 标注不适用）；请用 CSS 背景。",
+        "需要自定义预览对话框文案/挂载到 Portal/锁定页面滚动时不要使用：当前对话框硬编码 aria-label 且内联渲染、无滚动锁。",
+        "需要给 img 传自定义 className 时不要依赖：className 落在包裹 div，img 的 class 固定；自定义 onKeyDown 也会被内部处理器覆盖。"
+      ],
+      "requiredContext": [
+        "默认导出与命名导出均可；自动引入 ../css/image.css；宿主加载 tokens/dist/wineryui.css。",
+        "解构 src/alt/width/height/fit/loading/preview/placeholder/fallback/onLoad/onError/onClick/className/style 与 ...rest；...rest 展开在 <img> 上但会被随后显式属性覆盖（style、className、role、tabIndex、aria-haspopup、onKeyDown 等）。",
+        "预览仅在 preview 为 truthy 且 status === \"loaded\" 时可用（previewable）；img 此时才获得 role=\"button\"、tabIndex=0、aria-haspopup=\"dialog\" 与 wui-image__img--previewable。",
+        "对话框为 wrapper div 的条件同级节点，role=\"dialog\" aria-modal=\"true\" aria-label=\"图片预览\"；打开时把焦点移到关闭按钮并监听 document keydown：Escape 关闭并归还焦点，Tab 在对话框内循环。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { Image } from '../components/react/image.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/image.jsx",
+          "exportName": "Image",
+          "kind": "named"
+        },
+        {
+          "syntax": "import Image from '../components/react/image.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/image.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件、hooks（useState/useEffect/useRef/useCallback）与 Fragment"
+        },
+        {
+          "path": "components/css/image.css",
+          "moduleSpecifier": "../css/image.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Image starts in loading placeholder, promotes to previewable button after load, and forwards rest to img",
+          "minimal": true,
+          "scenario": "最小可用：<Image src=\"/a.png\" alt=\"示例\" />，load 后变为可预览按钮"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Image falls back to fallback src then shows error placeholder with custom or default text",
+          "minimal": false,
+          "scenario": "fallback 一次替换，二次错误进入 error 占位"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Image opens dialog preview, handles zoom/rotate/reset, stops content click, and restores focus on Escape/overlay",
+          "minimal": false,
+          "scenario": "预览对话框交互、缩放旋转重置、点击遮罩关闭与焦点归还"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Image supports keyboard Enter/Space preview and drops user onKeyDown; preview=false disables role and dialog",
+          "minimal": false,
+          "scenario": "键盘预览、onKeyDown 被覆盖的边界、preview=false"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Image resets status to loading when src changes",
+          "minimal": false,
+          "scenario": "src 变化后回到 loading 并移除 previewable 语义"
+        }
+      ],
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "default": "undefined",
+          "notes": "图片地址；未做必填校验。切换时 effect 重置状态。"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "default": "\"\"",
+          "notes": "img alt；同时作为可预览 img 的可访问名称来源。"
+        },
+        {
+          "name": "width",
+          "type": "number | string",
+          "default": "undefined",
+          "notes": "写入 img 与占位 div 的行内 width（进入 imgStyle/placeholderStyle）；React 会为数字自动加 px。"
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "default": "undefined",
+          "notes": "写入 img 与占位 div 的行内 height。"
+        },
+        {
+          "name": "fit",
+          "type": "string",
+          "default": "\"fill\"",
+          "notes": "img 的 objectFit 值；可被 style.objectFit 覆盖。"
+        },
+        {
+          "name": "loading",
+          "type": "string",
+          "default": "\"lazy\"",
+          "notes": "原生 img loading 属性。"
+        },
+        {
+          "name": "preview",
+          "type": "boolean",
+          "default": "true",
+          "notes": "为 truthy 且加载完成时允许点击/键盘打开预览；false 时不设置 role/tabIndex/aria-haspopup。"
+        },
+        {
+          "name": "placeholder",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "加载中占位内容；错误状态下显示 placeholder 或默认文本 加载失败。"
+        },
+        {
+          "name": "fallback",
+          "type": "string",
+          "default": "undefined",
+          "notes": "首次 onError 时替换 img src，status 保持 loading；fallback 也失败后才进入 error 状态。"
+        },
+        {
+          "name": "onLoad",
+          "type": "function",
+          "default": "undefined",
+          "notes": "handleLoad 在 setStatus(loaded) 后调用 onLoad?.(e)。"
+        },
+        {
+          "name": "onError",
+          "type": "function",
+          "default": "undefined",
+          "notes": "handleError 在 fallback 逻辑之后调用 onError?.(e)，每次 error 都调用。"
+        },
+        {
+          "name": "onClick",
+          "type": "function",
+          "default": "undefined",
+          "notes": "img 点击时先调用 onClick?.(e)，若 previewable 再打开预览。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "undefined",
+          "notes": "追加到外层 .wui-image 包裹 div，而非 img；img 类为 wui-image__img（可预览时加 --previewable）。"
+        },
+        {
+          "name": "style",
+          "type": "object",
+          "default": "undefined",
+          "notes": "合并到 img 行内样式且排在 width/height/objectFit 之后，可覆盖它们；不作用于占位 div。"
+        },
+        {
+          "name": "...rest",
+          "type": "原生 img 属性",
+          "default": "—",
+          "notes": "展开在 <img> 起始处：data-*/aria-label 等透传；className/style/role/tabIndex/aria-haspopup/src/alt/loading 与 onLoad/onError/onClick/onKeyDown 会被随后显式属性覆盖（用户 onKeyDown 被丢弃）。"
+        }
+      ],
+      "events": [
+        {
+          "name": "onLoad",
+          "signature": "(event: React.SyntheticEvent<HTMLImageElement>) => void",
+          "notes": "图片加载成功，内部 status 变为 loaded 后触发。"
+        },
+        {
+          "name": "onError",
+          "signature": "(event: React.SyntheticEvent<HTMLImageElement>) => void",
+          "notes": "每次加载错误均触发；首次可切换到 fallback，第二次进入 error。"
+        },
+        {
+          "name": "onClick",
+          "signature": "(event: React.MouseEvent<HTMLImageElement>) => void",
+          "notes": "img 点击回调；previewable 时紧接着打开预览。预览遮罩点击只关闭，不触发此回调。"
+        },
+        {
+          "name": "内部键盘处理",
+          "signature": "(event: React.KeyboardEvent) => void",
+          "notes": "可预览时 Enter/Space preventDefault 并打开预览；覆盖外部传入的 onKeyDown。对话框打开期间的 Escape/Tab 由 document keydown 监听处理。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "placeholder（ReactNode prop）",
+          "notes": "React 端无命名插槽，通过 placeholder 属性传入加载中节点；错误态回退文本为 placeholder 或默认文本 加载失败。"
+        }
+      ],
+      "stateContract": [
+        "status 取值 loading / loaded / error，初始 loading；useFallback 控制 src 使用 fallback。",
+        "handleError：fallback truthy 且未使用过时 setUseFallback(true)（status 仍为 loading）；否则 setStatus(error)；两种分支都调用 onError。",
+        "src effect：setStatus(loading)、setUseFallback(false)；若 imgRef.current.complete && naturalWidth > 0 则立即 setStatus(loaded) 作为缓存补偿。",
+        "previewable = Boolean(preview) && status === loaded；img 的 role=button、tabIndex=0、aria-haspopup=dialog 仅在 previewable 时设置。",
+        "openPreview 仅在 previewable 时执行：triggerRef = document.activeElement ?? imgRef.current，previewOpen=true，scale=1，rotation=0。",
+        "closePreview：previewOpen=false，若 triggerRef 存在且 document.contains(target) 则 focus 它，否则 imgRef.current?.focus?.()。",
+        "previewOpen effect：添加 document keydown（Escape 关闭；Tab 在对话框 FOCUSABLE 列表首尾循环，列表为空直接返回），把焦点移到 closeBtnRef；cleanup 移除监听。",
+        "zoomIn：scale * 1.2 上限 5；zoomOut：scale / 1.2 下限 0.2；rotate：rotation + 90；reset：scale=1、rotation=0。",
+        "对话框内容 transform 为 scale(scale) rotate(rotation deg)；点击内容区与工具栏 stopPropagation，点击遮罩关闭。"
+      ],
+      "composition": [
+        "可放在 Card、List 或文章正文中；预览对话框为 fixed 覆盖层（z-index 50），不使用 Portal。",
+        "CSS 占位动画 wui-image-pulse 1.6s 无限循环，prefers-reduced-motion 时禁用动画与预览 transform 过渡。",
+        "预览工具栏按钮为原生 button，aria-label 依次为 缩小 / 放大 / 旋转 / 重置 / 关闭；对话框 aria-label 固定「图片预览」。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-surface-alt",
+          "usage": ".wui-image__placeholder 背景色与预览按钮 hover 背景"
+        },
+        {
+          "name": "--winery-text-muted",
+          "usage": ".wui-image__placeholder 文字色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": ".wui-image__placeholder 字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": ".wui-image__placeholder 行高"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "img 与预览按钮 :focus-visible 轮廓色"
+        },
+        {
+          "name": "--winery-motion-media-duration",
+          "usage": ".wui-image__preview-content transform 过渡时长"
+        },
+        {
+          "name": "--winery-motion-media-easing",
+          "usage": ".wui-image__preview-content transform 过渡缓动"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "工具栏定位/间距/按钮尺寸与内边距基数"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": ".wui-image__preview-toolbar 背景色"
+        },
+        {
+          "name": "--winery-border",
+          "usage": ".wui-image__preview-toolbar 1px 描边"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": "工具栏与按钮圆角"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "预览按钮图标文字色"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "usage": ".wui-image__preview-btn 字号"
+        }
+      ],
+      "customization": [
+        "可通过 className 定制外层容器、style 定制 img 行内样式；img 自身类名固定。",
+        "placeholder 支持任意 ReactNode；错误态文案由 placeholder 或默认文本 加载失败 决定。",
+        "预览对话框样式与文案（含 aria-label）未参数化；CSS 中 .wui-image__preview 背景 rgba(28, 28, 28, 0.45) 与 z-index 50 为硬编码。",
+        "组件未定义 --wui-image-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要传 className 并期望作用在 <img> 上：className 追加到外层 .wui-image 包裹 div。",
+        "不要传自定义 onKeyDown 并期望与内置 Enter/Space 预览共存：...rest 在显式 onKeyDown 之前展开，用户处理器被覆盖。",
+        "不要依赖外部 role/tabIndex/aria-haspopup/style 覆盖：这些显式属性写在 ...rest 之后。",
+        "不要在 status 不是 loaded 时期待打开预览（包括 loading 占位与 error 状态）；previewable 依赖 loaded。",
+        "不要将本组件用于装饰性大图背景；也不要在没有 Portal/滚动锁/可配置标题的要求下直接当作成熟模态对话框。"
+      ],
+      "adaptation": [
+        "仅 React Web；无第三方图片库依赖，预览为内联 fixed 覆盖层。",
+        "Vue 对应 components/vue/image.vue：声明 emits [load,error,click]、数值宽高转 px、#placeholder/#error 插槽、$attrs 绑到 img 而 className 留在包裹 div。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/image.jsx:1-212",
+            "components/css/image.css:1-115"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；React Image 覆盖 loading 到 loaded 语义提升、rest 透传、fallback 两次错误、预览缩放/旋转/重置、内容点击阻止冒泡、Escape 与遮罩关闭、焦点归还、键盘 Enter/Space、preview=false 与 src 切换重置。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "预览对话框背景 rgba 与 z-index 为硬编码，未使用设计令牌；无 Portal 与滚动锁。",
+          "用户传入的 onKeyDown 被 rest 展开顺序覆盖（已按源码记录，未修改源码）。",
+          "未验证真实浏览器中的图片缓存 complete/naturalWidth 判定、预览动画帧率、焦点可见性与读屏。"
+        ]
+      }
+    },
+    {
+      "id": "component.list",
+      "kind": "component",
+      "name": "List",
+      "title": "List",
+      "description": "React 列表：dataSource+renderItem 或 children 两种用法，支持 ListItem 的 Meta/extra/actions、加载骨架、空态、bordered/split/size/grid/itemLayout；命名导出 ListItem 并挂载 List.Item 与 ListItem.Meta。",
+      "sourceFiles": [
+        "components/react/list.jsx",
+        "components/css/list.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "展示条目列表或简单集合，支持标题头/页脚、空态与加载骨架。",
+        "需要 ListItem 组合 meta（avatar/title/description）、extra 与 actions 操作区。",
+        "需要 bordered / split / small / large / vertical / grid 网格布局或透传原生 div 属性。"
+      ],
+      "avoidWhen": [
+        "多列结构化数据需要排序/筛选/表头时使用 Table，不要用 List。",
+        "dataSource 为非空对象数组且未提供 renderItem 时不要期望回退渲染：defaultRenderItem 对普通对象返回 null，ul 为空且不显示空态。",
+        "renderItem 返回值会被直接放进 <ul>；不要返回裸文本或 div 充当列表项，应返回 <li>（如 List.Item）。"
+      ],
+      "requiredContext": [
+        "命名导出 List、ListItem；默认导出 List；List.Item === ListItem；ListItem.Meta 为静态组件（非模块顶层命名导出）。",
+        "自动引入 ../css/list.css；宿主加载 tokens/dist/wineryui.css。",
+        "dataSource 非空数组优先于 children；loading 优先于两者；均无时渲染 .wui-list__empty（role=status，默认 暂无数据）。",
+        "解构 className 与 ...rest：根 div 上 {...rest} 在 className 之前展开，className 合并基础类；data-*/id/style/onClick 透传。",
+        "grid 仅支持数值 column（默认 3）与 gutter（数字转 px、字符串原样、缺省 16px）。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { List, ListItem } from '../components/react/list.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/list.jsx",
+          "exportName": "List",
+          "kind": "named"
+        },
+        {
+          "syntax": "import List from '../components/react/list.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/list.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import { ListItem } from '../components/react/list.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/list.jsx",
+          "exportName": "ListItem",
+          "kind": "named-subcomponent"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件、Fragment 与 isValidElement"
+        },
+        {
+          "path": "components/css/list.css",
+          "moduleSpecifier": "../css/list.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React List exports ListItem/Meta, renders header/footer/empty defaults and split class",
+          "minimal": true,
+          "scenario": "最小可用：<List /> 显示默认空态；带 header/footer"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React List renders dataSource with renderItem, default-renders primitives, and loading skeletons take precedence",
+          "minimal": false,
+          "scenario": "dataSource + renderItem + rowKey，primitive 默认渲染、对象跳过、loading 优先"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React List applies bordered/size/vertical/grid classes, children mode, grid styles, and rest attrs",
+          "minimal": false,
+          "scenario": "children 模式、grid 样式、各修饰类与 rest attrs"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React ListItem renders meta object/element, extra, actions, and forwards rest/className to li",
+          "minimal": false,
+          "scenario": "ListItem 的 meta/extra/actions 与 rest 透传"
+        }
+      ],
+      "props": [
+        {
+          "name": "dataSource",
+          "type": "Array",
+          "default": "undefined",
+          "notes": "非空数组优先渲染 ul.wui-list__items；每项经 renderItem(item,index) 或 defaultRenderItem。"
+        },
+        {
+          "name": "renderItem",
+          "type": "function",
+          "default": "undefined",
+          "notes": "(item, index) => ReactNode；返回值直接置于 ul 内（未加 li 包裹），应返回 li/ListItem。未提供时仅渲染 React 元素或字符串/数字，普通对象返回 null。"
+        },
+        {
+          "name": "rowKey",
+          "type": "string | function",
+          "default": "undefined",
+          "notes": "函数 (item,index)=>key；字符串时取 item[rowKey] ?? index；否则 index。仅用作内部 Fragment key，不写到 DOM。"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "false",
+          "notes": "追加 wui-list--bordered（外框、圆角、左右内边距）。"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "notes": "为 true 时优先渲染 3 个骨架项的 .wui-list__loading（role=status aria-live=polite），忽略 dataSource/children/empty。"
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\"",
+          "notes": "非 default 时追加 wui-list--<size>；CSS 定义 small / large。"
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "truthy 时渲染 .wui-list__header。"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "truthy 时渲染 .wui-list__footer。"
+        },
+        {
+          "name": "split",
+          "type": "boolean",
+          "default": "true",
+          "notes": "为 true 时追加 wui-list--split（条目底部分隔线，最后一项无）。"
+        },
+        {
+          "name": "grid",
+          "type": "{ column?: number, gutter?: number | string }",
+          "default": "undefined",
+          "notes": "truthy 时追加 wui-list--grid，并为 ul 设置 gridTemplateColumns: repeat(column??3, minmax(0,1fr)) 与 gap（数字转 px，字符串原样，缺省 16px）。"
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "default": "\"暂无数据\"",
+          "notes": "无 dataSource 内容且无 children 时渲染在 .wui-list__empty 内。"
+        },
+        {
+          "name": "itemLayout",
+          "type": "string",
+          "default": "\"horizontal\"",
+          "notes": "仅 vertical 追加 wui-list--vertical（条目纵向排列）。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "undefined",
+          "notes": "追加到根 div 类列表末尾。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "无 dataSource 内容时渲染在 ul.wui-list__items 内，通常为 List.Item。"
+        },
+        {
+          "name": "...rest",
+          "type": "原生 div 属性与事件",
+          "default": "—",
+          "notes": "展开在根 div 上（位于 className 之前）：id/data-*/style/onClick 透传。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "不声明业务事件；原生事件经根 div ...rest 透传，ListItem 的 onClick 等经 li 上的 ...rest 透传。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "notes": "React 无命名插槽；children 作为 ul 子项使用；header/footer/empty 为 ReactNode props。"
+        },
+        {
+          "name": "ListItem.children",
+          "notes": "条目正文，渲染在 .wui-list__item-content。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态；所有渲染由 props 决定。",
+        "renderContent 优先级：loading 渲染 3 个骨架；dataSource 为非空数组渲染 ul + rowKey Fragments + renderItem/defaultRenderItem；children truthy 渲染 ul + children；否则 empty div（role=status，无 aria-live）。",
+        "defaultRenderItem：isValidElement(item) 返回 item；string/number 返回原值；其它返回 null。",
+        "resolveRowKey：函数调用 rowKey(item,index)；字符串取 item[rowKey] ?? index；否则 index。",
+        "类名拼接：wui-list + bordered 加 --bordered + split 加 --split + size!==default 加 --<size> + grid 加 --grid + itemLayout===vertical 加 --vertical + className。",
+        "ListItem：renderMeta(meta) 若 meta 是有效元素直接返回；否则按 { avatar, title, description } 渲染 .wui-list__item-meta；actions 非空数组渲染 ul.wui-list__item-action > li.wui-list__item-action-item；extra truthy 渲染 .wui-list__item-extra。ListItem.Meta 独立渲染相同 meta 结构（仅解构 avatar/title/description）。"
+      ],
+      "composition": [
+        "常用于卡片内条目集合、搜索结果或消息列表；复杂表格改用 Table。",
+        "items 网格配合 List.Item 使用；List.Item 直接置于 ul 内，无需额外包裹。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-font-body",
+          "usage": ".wui-list 字体族"
+        },
+        {
+          "name": "--winery-text",
+          "usage": ".wui-list 与 meta 标题文字色"
+        },
+        {
+          "name": "--winery-text-body-size",
+          "usage": ".wui-list 字号"
+        },
+        {
+          "name": "--winery-text-body-line-height",
+          "usage": ".wui-list 行高"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "条目间距、内边距、骨架高度与列表头尾间距基数"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "split 分隔线与 bordered 外框"
+        },
+        {
+          "name": "--winery-radius-card",
+          "usage": "bordered 圆角"
+        },
+        {
+          "name": "--winery-text-label-weight",
+          "usage": ".wui-list__item-meta-title 字重"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "meta 描述、空态、操作项文字色"
+        },
+        {
+          "name": "--winery-text-caption-size",
+          "usage": ".wui-list__item-meta-description 字号"
+        },
+        {
+          "name": "--winery-accent",
+          "usage": ".wui-list__item-action-item:hover 文字色"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": ".wui-list__skeleton 背景色"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": ".wui-list__skeleton 圆角"
+        }
+      ],
+      "customization": [
+        "通过修饰 props、className 与 rest 原生属性定制；ListItem 通过 actions/extra/meta/children/className 定制。",
+        "ListItem 未定义 --wui-list-item-* 局部变量；CSS 骨架动画 wui-list-pulse 在 reduced-motion 下禁用。",
+        "ListItem.Meta 仅识别 avatar/title/description，不接收 className 或 rest。"
+      ],
+      "prohibited": [
+        "不要把非空对象数组交给 dataSource 却不传 renderItem 并期望显示条目：普通对象会被 defaultRenderItem 返回 null，ul 为空且不显示空态。",
+        "不要期望 renderItem 自动包一层 li 或自动使用 rowKey：它直接渲染在 ul 中，DOM 上需要返回 li/ListItem。",
+        "不要传 grid={{ column: \"2\" }} 期望字符串列数：仅 typeof number 生效，否则回退 3。",
+        "不要依赖 ListItem.Meta 作为模块顶层命名导出：它仅挂载在 ListItem.Meta。",
+        "不要在多列可排序/筛选数据场景使用 List；改用 Table。"
+      ],
+      "adaptation": [
+        "仅 React Web；支持 renderItem/rowKey 与 ReactNode meta。",
+        "Vue 对应 components/vue/list.vue 与独立 SFC list-item.vue：无 renderItem/rowKey，dataSource 依赖 #item 插槽，meta 为对象或 #meta 插槽，无 List.Item 静态挂载。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/list.jsx:1-151",
+            "components/css/list.css:1-154"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；React List 覆盖默认/命名导出、List.Item 与 ListItem.Meta 静态、header/footer/empty、dataSource+renderItem+rowKey、primitive 默认渲染与对象跳过、loading 优先、children/grid 样式、各修饰类、ListItem meta/extra/actions 与 rest。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "未验证真实浏览器中 grid 多列布局与响应式换行。",
+          "未验证读屏对空态/加载状态播报时机。"
+        ]
+      }
+    },
+    {
+      "id": "component.layout",
+      "kind": "component",
+      "name": "Layout",
+      "title": "Layout",
+      "description": "React 页面布局骨架：Layout / Header / Footer / Content / Sider 映射 section/header/footer/main/aside，自动检测直接子级 LayoutSider 切换横向 flex 方向；命名导出子组件并挂载为 Layout.Header 等静态属性。",
+      "sourceFiles": [
+        "components/react/layout.jsx",
+        "components/css/layout.css",
+        "tokens/dist/wineryui.css"
+      ],
+      "useWhen": [
+        "搭建页面骨架与多栏结构（Header/Content/Footer，或带 Sider 的侧边栏布局）。",
+        "需要由父级控制 Sider 的 width / collapsedWidth / collapsed 宽度，并透传 className/style/原生属性。",
+        "需要在直接子级包含 LayoutSider 时自动添加 wui-layout--has-sider（flex-direction: row）。"
+      ],
+      "avoidWhen": [
+        "不要在 Layout 中承载业务状态；它仅提供结构容器与样式。",
+        "不要把 LayoutSider 包在 div、Fragment 或自定义组件中并期望自动识别 has-sider：仅检测直接子元素的 displayName === LayoutSider。",
+        "不要期望内置折叠触发按钮：collapsed 纯受控，需父级自行更新。"
+      ],
+      "requiredContext": [
+        "默认导出 Layout；命名导出 Layout、LayoutHeader、LayoutFooter、LayoutContent、LayoutSider；Layout.Header/Footer/Content/Sider 为静态别名；LayoutSider.displayName = LayoutSider（has-sider 检测依赖它）。",
+        "自动引入 ../css/layout.css；宿主加载 tokens/dist/wineryui.css。",
+        "所有子组件均解构 { children, className, style, ...rest }；LayoutSider 额外解构 width/collapsedWidth/collapsed。",
+        "Layout 根节点为 <section>，Header 为 <header>，Footer 为 <footer>，Content 为 <main>，Sider 为 <aside class=wui-layout__sider>。",
+        "hasSider 使用 Children.toArray(children).some(child => child?.type?.displayName === LayoutSider)；Fragment 包装不会命中。"
+      ],
+      "imports": [
+        {
+          "syntax": "import { Layout, LayoutHeader, LayoutFooter, LayoutContent, LayoutSider } from '../components/react/layout.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/layout.jsx",
+          "exportName": "Layout",
+          "kind": "named"
+        },
+        {
+          "syntax": "import Layout from '../components/react/layout.jsx';",
+          "relativeTo": "tests",
+          "path": "components/react/layout.jsx",
+          "exportName": "default",
+          "kind": "alternative-default"
+        },
+        {
+          "syntax": "import 'tokens/dist/wineryui.css';",
+          "relativeTo": "应用入口",
+          "path": "tokens/dist/wineryui.css",
+          "kind": "application-entry-side-effect"
+        }
+      ],
+      "dependencies": [
+        {
+          "name": "react",
+          "declaredVersion": "19.3.1",
+          "role": "函数组件、Children.toArray 与直接子级 displayName 检测"
+        },
+        {
+          "path": "components/css/layout.css",
+          "moduleSpecifier": "../css/layout.css",
+          "relativeTo": "components/react",
+          "role": "组件自动加载的共享样式"
+        },
+        {
+          "path": "tokens/dist/wineryui.css",
+          "role": "宿主必须加载的 --winery-* 变量定义"
+        }
+      ],
+      "examples": [
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Layout exports statics, renders semantic elements, and Sider width/collapsed/style",
+          "minimal": true,
+          "scenario": "最小可用：<Layout><LayoutHeader/><LayoutContent/><LayoutFooter/></Layout>"
+        },
+        {
+          "path": "tests/batch-e3a-navigation.test.jsx",
+          "exportName": "React Layout detects direct LayoutSider children for has-sider and ignores wrapped or fragment children",
+          "minimal": false,
+          "scenario": "直接 LayoutSider 触发 wui-layout--has-sider；div/Fragment 包裹不触发"
+        }
+      ],
+      "props": [
+        {
+          "name": "Layout.children",
+          "type": "ReactNode",
+          "default": "undefined",
+          "notes": "直接子级中的 LayoutSider 会被检测以设置 wui-layout--has-sider。"
+        },
+        {
+          "name": "Layout.className",
+          "type": "string",
+          "default": "undefined",
+          "notes": "追加到 wui-layout 之后。"
+        },
+        {
+          "name": "Layout.style",
+          "type": "object",
+          "default": "undefined",
+          "notes": "透传到根 section（解构后显式应用）。"
+        },
+        {
+          "name": "Layout...rest",
+          "type": "原生 section 属性与事件",
+          "default": "—",
+          "notes": "展开在根 section 上，className/style 随后显式覆盖。"
+        },
+        {
+          "name": "LayoutHeader / LayoutFooter / LayoutContent",
+          "type": "—",
+          "default": "—",
+          "notes": "各自接收 children、className、style 与 ...rest，根元素分别为 header/footer/main；className 追加在基础类之后。"
+        },
+        {
+          "name": "LayoutSider.width",
+          "type": "number | string",
+          "default": "200",
+          "notes": "非 collapsed 时的行内 width；React 对数字输出 px。"
+        },
+        {
+          "name": "LayoutSider.collapsedWidth",
+          "type": "number | string",
+          "default": "80",
+          "notes": "collapsed 为 true 时的行内 width；React 对数字输出 px。"
+        },
+        {
+          "name": "LayoutSider.collapsed",
+          "type": "boolean",
+          "default": "false",
+          "notes": "受控折叠态，仅用于选择 width；不写到 DOM 属性，不触发内部状态或按钮。"
+        },
+        {
+          "name": "LayoutSider.className / style / ...rest",
+          "type": "—",
+          "default": "—",
+          "notes": "className 追加到 wui-layout__sider；style 展开在 width 之后，因此 style.width 会覆盖宽度计算；其余 rest 透传到 aside。"
+        }
+      ],
+      "events": [
+        {
+          "name": "（无组件回调）",
+          "signature": "—",
+          "notes": "不声明折叠/尺寸事件；collapse 状态由父级控制，原生事件经 ...rest 透传。"
+        }
+      ],
+      "slots": [
+        {
+          "name": "Layout.children",
+          "notes": "页面结构子元素；直接子级 LayoutSider 参与 has-sider 检测。"
+        },
+        {
+          "name": "子组件 children",
+          "notes": "Header/Footer/Content/Sider 各自渲染 children。"
+        }
+      ],
+      "stateContract": [
+        "无内部状态；Layout 每次渲染同步计算 hasSider（Children.toArray 扁平化数组但不会展开 Fragment）。",
+        "hasSider 判定严格依赖 child.type.displayName === LayoutSider，仅 LayoutSider 组件自身设置 displayName。",
+        "Sider 行内样式 { width: collapsed ? collapsedWidth : width, ...style }，style 可覆盖 width；数值由 React 自动转 px。",
+        "无内置折叠按钮或动画控制；CSS 对 .wui-layout__sider 的 width/flex-basis 过渡读取 --winery-motion-navigation-duration/easing，reduced-motion 时禁用。"
+      ],
+      "composition": [
+        "典型结构：<Layout><LayoutHeader/><Layout><LayoutSider/><LayoutContent/></Layout><LayoutFooter/></Layout>；嵌套 Layout 内可直接包含 Sider。",
+        "选择器仅按直接子级判断，嵌套布局方向由各 Layout 实例独立决定。",
+        "Sider 本身无触发按钮，常与 Button/Icon 组合由父级切换 collapsed。"
+      ],
+      "tokens": [
+        {
+          "name": "--winery-bg",
+          "usage": ".wui-layout 背景色"
+        },
+        {
+          "name": "--winery-surface-alt",
+          "usage": "Header 与 Sider 背景色"
+        },
+        {
+          "name": "--winery-text",
+          "usage": "Header 文字色"
+        },
+        {
+          "name": "--winery-border",
+          "usage": "Header 底边、Footer 顶边、Sider 右边线 1px 描边"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "usage": "Header 高度与内边距、Footer 内边距基数"
+        },
+        {
+          "name": "--winery-text-secondary",
+          "usage": "Footer 文字色"
+        },
+        {
+          "name": "--winery-motion-navigation-duration",
+          "usage": "Sider width/flex-basis 过渡时长"
+        },
+        {
+          "name": "--winery-motion-navigation-easing",
+          "usage": "Sider width/flex-basis 过渡缓动"
+        }
+      ],
+      "customization": [
+        "通过 className/style/rest 定制各容器；Sider 宽度通过 width/collapsedWidth 控制，style.width 优先级更高。",
+        "切换 collapsed 时可由父级配合 Sider 的 width 过渡获得动画；组件无内置触发控件。",
+        "组件与 CSS 未定义 --wui-layout-* 局部变量。"
+      ],
+      "prohibited": [
+        "不要将 Sider 包在 div、Fragment 或自定义包装组件内并期望自动添加 wui-layout--has-sider；仅直接子级且 displayName === LayoutSider 被识别。",
+        "不要期望 collapsed 会写入 DOM 属性或自动提供切换按钮；它是纯受控宽度开关。",
+        "不要在 Layout 中承载业务状态；不要用 Layout 替代表单/数据展示容器。",
+        "不要给 Header/Footer/Content 传自定义根标签；标签固定为 header/footer/main/section/aside。"
+      ],
+      "adaptation": [
+        "仅 React Web；无第三方布局库依赖。",
+        "Vue 对应 components/vue/layout.vue / layout-header.vue / layout-footer.vue / layout-content.vue / layout-sider.vue：无静态 Layout.Header 挂载，需分别导入；has-sider 通过 slot vnode 的 type.name === LayoutSider 判断；Sider 数值宽度转 px。"
+      ],
+      "verification": {
+        "sourceReview": {
+          "status": "reviewed",
+          "locators": [
+            "components/react/layout.jsx:1-61",
+            "components/css/layout.css:1-49"
+          ],
+          "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
+        },
+        "handwrittenExamples": {
+          "status": "run-passing",
+          "testFiles": [
+            "tests/batch-e3a-navigation.test.jsx"
+          ],
+          "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
+          "scope": "E3a 批 35 条用例（React + Vue）；React Layout 覆盖默认/命名导出与静态别名、displayName、语义标签、Sider 默认/折叠/自定义宽度与 style 覆盖、has-sider 直接子级检测及包裹/Fragment 不识别边界。"
+        },
+        "aiGeneratedExecution": {
+          "status": "not-run",
+          "scope": "未据此契约生成新页面、编译生成代码或执行 AI 复现。"
+        },
+        "deviceEnvironment": {
+          "status": "not-run",
+          "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
+        },
+        "gaps": [
+          "has-sider 仅识别直接子级 LayoutSider（Fragment/包装组件不识别），保持源码行为记录。",
+          "未验证真实浏览器中 flex 布局、Sider 宽度过渡与 reduced-motion 行为。"
+        ]
+      }
+    }
+  ],
+  "reviewedSourceHashes": {
+    "components/react/link.jsx": "f9d150a48f7507f893550028e0c6617c36c4f6cd61c7b4d19e29f7e6259ca3a9",
+    "components/css/link.css": "eda0aa557e62dfc3f09d8711871edeaac0aee676db0b1c7a4077dbc82d460475",
+    "components/react/section-label.jsx": "2271083ca9ff215654f22c385e0a176546d47f7afa69c247314d6fe464ba33cb",
+    "components/css/section-label.css": "c89d9108f1cc6a4d225cad6ad7868bee533f68c32444b3ac98d21fbb32c7d660",
+    "components/react/hairline-card.jsx": "466d4c05f88dd5b87e549f200107f481f7101d12a5bae6afb174ad3fc1eb2720",
+    "components/css/hairline-card.css": "773c917cfe5eaf5192f7a9916287a74793d26091e1904f5967e494aea036933a",
+    "components/react/pull-quote.jsx": "bdc4ed0d85b7ce8db43acf6c012a5999ce299477dd1fdcdb524c0c361a6d99d9",
+    "components/css/pull-quote.css": "7d1f188c195e5b62b510c415cc1df5d0b8035156384c0a977f967dadde7a0425",
+    "components/react/descriptions.jsx": "cb36091e011d009a3ebff7484e816bb7ce1939df17ac1859402792a54e61d455",
+    "components/css/descriptions.css": "47403ddc476514ae5dcecb37ecfa1eec9010db40fbd9ecbe0479f3a230996bce",
+    "components/react/image.jsx": "1cd8b99e1b3fb8103137017a3641f724afb7a81e8ca10666de6655863c0acbe0",
+    "components/css/image.css": "119b91d4523f2fe968751e6423a765d810231ce5f701f54bb16708e59f3cf2fd",
+    "components/react/list.jsx": "715cbbc3c3767ea43368c6e7df79ede002dc92b3f7f59186670fe54d59c348e9",
+    "components/css/list.css": "b478b4171193a609e4292fe8234810b4dc2ac58c81857d68fcdb854480305f72",
+    "components/react/layout.jsx": "4d97b7b18975d4d81ac30f2997fb995c8e7c626caed0974bc2a2ae05c03c85af",
+    "components/css/layout.css": "70994665ab4aac4b60e865a026b4f044ba5ea207aa6e92592d6ec2bc97eeb66f",
+    "tokens/dist/wineryui.css": "af6e7939548d6536b961f0b10e5acd0e42987e882ed4b7857e73e56b21f14744"
+  }
+}

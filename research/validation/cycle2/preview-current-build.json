@@ -1,0 +1,325 @@
+{
+  "verifiedAt": "2026-12-10T19:57:03.061718+00:00",
+  "scope": "HTTP及构建字节一致；不是GUI验收",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "matchesBuild": true,
+      "sha256": "54fa68dfac83c483540193bf159d8ee3a5e0dc113f832ac7487f7cae41075458",
+      "resources": [
+        {
+          "path": "/assets/index-B-MMbsKB.js",
+          "sha256": "c926bfaa521876e33507fb0f9829206a37a4895132f53eee3fb0a62916ab5ab2",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/section-label-DxBRcwAt.js",
+          "sha256": "dd678160c2514fe9a5baf5f1ff864da53c7878a7e21618465a341e649ab4b285",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/theme-init-DGGzDoLg.js",
+          "sha256": "ebba94ca13d7ef330552eaa8304a175189bd89f75067af97f0661c9495c6931b",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/text-field-8j42FT92.js",
+          "sha256": "245c0c39623c04303d47d584e3ec9d9cddee91ab1136c8a3385dbdb188cb0677",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/empty-amzlbBTr.js",
+          "sha256": "517df332ddc059821c4570881b979fe1fef384b28cfe9cf1cc798f12909f316b",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/ErrorBoundary-WgU3qAWi.js",
+          "sha256": "69612d59be705d2d066c956c316e533ca8afcab791c9063e6d5a37a49780ecf9",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/section-label-DftFt0yG.css",
+          "sha256": "d8de77565e652952130657db0fd35377aa43bfa4df240d42bbdf69d94f330395",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/text-field-MW-fgR45.css",
+          "sha256": "ee98c19ef1aab51bed845cfdb5ac34a32ff8cd95d55d6234aa2291a0e7fc3343",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/switch-dp-1AkBO.css",
+          "sha256": "605b802c7360dfb224a701b8ccac0056b71e9c2cb91d4c3c2eeb2e88c0db907f",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/empty-CvrjNy2I.css",
+          "sha256": "abd38812f4a9ee9820121ed28c3ab157663cf015f083de53394df9a3d266ebff",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/showcase-pEwSka0N.css",
+          "sha256": "b024dc834eaa866db5ab33f3b332294e5b83e3bdbb30951245592c2fad41d8f1",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/sidebar-B9aq-i8N.css",
+          "sha256": "43ea54879b21d9f53ef7c3f204d99365ba7ade29640e3486d65ae7ad790809d2",
+          "matchesBuild": true
+        }
+      ]
+    },
+    {
+      "route": "/docs.html",
+      "status": 200,
+      "matchesBuild": true,
+      "sha256": "102398be49a4402da1c71ddb0cd15cb8349a649392f08cac8a4461adc5b75a12",
+      "resources": [
+        {
+          "path": "/assets/docs-VXy-notG.js",
+          "sha256": "5fbe9a11fa6a31d20633a8d345c94148ad06f9c94391d12b05de4e96d817290f",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/section-label-DxBRcwAt.js",
+          "sha256": "dd678160c2514fe9a5baf5f1ff864da53c7878a7e21618465a341e649ab4b285",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/theme-init-DGGzDoLg.js",
+          "sha256": "ebba94ca13d7ef330552eaa8304a175189bd89f75067af97f0661c9495c6931b",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/text-field-8j42FT92.js",
+          "sha256": "245c0c39623c04303d47d584e3ec9d9cddee91ab1136c8a3385dbdb188cb0677",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/empty-amzlbBTr.js",
+          "sha256": "517df332ddc059821c4570881b979fe1fef384b28cfe9cf1cc798f12909f316b",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/progress-imxD5W_b.js",
+          "sha256": "574b3dbcffd705920816e1a5afb42c4c852c80e149c6c4ee84b7be8ec4d9d230",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/select-Bt9uCg1e.js",
+          "sha256": "3170052aa0469c82ffa5a1b59fc35d11189bf10fef88c8bd6b21ac5318af5902",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/message-Dd-T8uxU.js",
+          "sha256": "52f5aa793bcce7d70982bd146dc46f56514fbe415288b56994090ed611d7443c",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/icon-ZQ8H-hee.js",
+          "sha256": "8c65f75b5fd2e9e678fc5428f0f26458a054fb142ca5eccb048392fef5f47f54",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/ErrorBoundary-WgU3qAWi.js",
+          "sha256": "69612d59be705d2d066c956c316e533ca8afcab791c9063e6d5a37a49780ecf9",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/section-label-DftFt0yG.css",
+          "sha256": "d8de77565e652952130657db0fd35377aa43bfa4df240d42bbdf69d94f330395",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/text-field-MW-fgR45.css",
+          "sha256": "ee98c19ef1aab51bed845cfdb5ac34a32ff8cd95d55d6234aa2291a0e7fc3343",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/switch-dp-1AkBO.css",
+          "sha256": "605b802c7360dfb224a701b8ccac0056b71e9c2cb91d4c3c2eeb2e88c0db907f",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/empty-CvrjNy2I.css",
+          "sha256": "abd38812f4a9ee9820121ed28c3ab157663cf015f083de53394df9a3d266ebff",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/badge-DXGLLv7b.css",
+          "sha256": "4bc4d8049699755c3fcca3baf5ce28ca813d451f2121aa1b3b1f0c52720d07c3",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/link-DQZERzX3.css",
+          "sha256": "f43ad7aa0ac05f7c69820d73cb3627b5bbbbf26e2e31161ec2ec635ab6d60286",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/hairline-card-Bj-wVaqp.css",
+          "sha256": "b537434ab4b88524cd64d3eade8824f77e092cd85001bf3b022b98941f857ac1",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/progress-CYiS0Ajj.css",
+          "sha256": "b760a41bdfedd203f8bb21fdf9baaff4d3699ec5f395a7beba3c9b640b566491",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/select-Mlmhtiz3.css",
+          "sha256": "3e5e0446deb3ba6b861c4b2abbd58f5fe483b0ca73650a3382b777b499007838",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/text-field-extra-8PnE1UHS.css",
+          "sha256": "405f518d4f5941e4bebf66ea5cc35ae439f85116ce492206201ef513a318a643",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/checkbox-C8r8jhnV.css",
+          "sha256": "4b39e9726f0eb33b8cd1a05ce2b6b0fccbefedd82d5a402e2180432ac002ba46",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/message-CZ7IL5Q5.css",
+          "sha256": "443b010b57831a53fe285c63385a37ebb3b5f11d5157f5dd00d17d2b3109ce08",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/tooltip-Bl4vnP2F.css",
+          "sha256": "07c721e74f56400880429f6874f9a89e018f64220f0da61fb1b34c2c489ba66a",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/icon-sjnmt5qa.css",
+          "sha256": "2db8b4d62e502b511c9e722f812a5f10ef773be5553b65313c2c01bf13f08db1",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/docs-BOCAFkD9.css",
+          "sha256": "adfd571c37c0a0b9cec8c2f75ff0db99e0267231d5938b42a40e9e13ac068610",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/showcase-pEwSka0N.css",
+          "sha256": "b024dc834eaa866db5ab33f3b332294e5b83e3bdbb30951245592c2fad41d8f1",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/sidebar-B9aq-i8N.css",
+          "sha256": "43ea54879b21d9f53ef7c3f204d99365ba7ade29640e3486d65ae7ad790809d2",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/core-docs-BY-pmO9p.css",
+          "sha256": "5e0b19070e18a9bd80d0c54d272e922fffeaefe0905665dc3c4cdc10993ffbc2",
+          "matchesBuild": true
+        }
+      ]
+    },
+    {
+      "route": "/vue.html",
+      "status": 200,
+      "matchesBuild": true,
+      "sha256": "980ebbeed89ba893d998a1024b6e1601a6329b6eeba60a475ca2e851c86c08a3",
+      "resources": [
+        {
+          "path": "/assets/vue-DFBSvaTl.js",
+          "sha256": "a2d95cb75ff40ddecbfe701a71a4dddeb2c86eaff7174e2377087647b182cd71",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "sha256": "d2a32840421496e872ade591618d2fa5c33797605d1aec04301717e5a90757d0",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/vue-DF6VSfei.css",
+          "sha256": "28713da06f04ef2972b3e2bccfc998cd594f80bc1c9a9a89c9cfc618c4cd73b3",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/section-label-DftFt0yG.css",
+          "sha256": "d8de77565e652952130657db0fd35377aa43bfa4df240d42bbdf69d94f330395",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/text-field-MW-fgR45.css",
+          "sha256": "ee98c19ef1aab51bed845cfdb5ac34a32ff8cd95d55d6234aa2291a0e7fc3343",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/badge-DXGLLv7b.css",
+          "sha256": "4bc4d8049699755c3fcca3baf5ce28ca813d451f2121aa1b3b1f0c52720d07c3",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/text-field-extra-8PnE1UHS.css",
+          "sha256": "405f518d4f5941e4bebf66ea5cc35ae439f85116ce492206201ef513a318a643",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/checkbox-C8r8jhnV.css",
+          "sha256": "4b39e9726f0eb33b8cd1a05ce2b6b0fccbefedd82d5a402e2180432ac002ba46",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/switch-dp-1AkBO.css",
+          "sha256": "605b802c7360dfb224a701b8ccac0056b71e9c2cb91d4c3c2eeb2e88c0db907f",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/message-CZ7IL5Q5.css",
+          "sha256": "443b010b57831a53fe285c63385a37ebb3b5f11d5157f5dd00d17d2b3109ce08",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/progress-CYiS0Ajj.css",
+          "sha256": "b760a41bdfedd203f8bb21fdf9baaff4d3699ec5f395a7beba3c9b640b566491",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/select-Mlmhtiz3.css",
+          "sha256": "3e5e0446deb3ba6b861c4b2abbd58f5fe483b0ca73650a3382b777b499007838",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/tooltip-Bl4vnP2F.css",
+          "sha256": "07c721e74f56400880429f6874f9a89e018f64220f0da61fb1b34c2c489ba66a",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/empty-CvrjNy2I.css",
+          "sha256": "abd38812f4a9ee9820121ed28c3ab157663cf015f083de53394df9a3d266ebff",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/core-docs-BY-pmO9p.css",
+          "sha256": "5e0b19070e18a9bd80d0c54d272e922fffeaefe0905665dc3c4cdc10993ffbc2",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/showcase-pEwSka0N.css",
+          "sha256": "b024dc834eaa866db5ab33f3b332294e5b83e3bdbb30951245592c2fad41d8f1",
+          "matchesBuild": true
+        },
+        {
+          "path": "/assets/sidebar-B9aq-i8N.css",
+          "sha256": "43ea54879b21d9f53ef7c3f204d99365ba7ade29640e3486d65ae7ad790809d2",
+          "matchesBuild": true
+        }
+      ]
+    }
+  ]
+}

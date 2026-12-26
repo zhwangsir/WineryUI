@@ -1,19 +1,154 @@
-
-/* Additional dropdown.css polish */
-.wui-dropdown--large {
-  min-width: 300px;
+/* WineryUI · Dropdown — 发丝下拉：触发器 = 底部 1px 线 + caret；菜单 = 发丝描边直角盒。令牌驱动，生态无关。 */
+.wui-dropdown {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--winery-layout-base-unit);
+  min-width: calc(var(--winery-layout-base-unit) * 16);
+  font-family: var(--winery-font-body);
 }
 
-.wui-dropdown--small {
-  min-width: 150px;
+.wui-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--winery-layout-base-unit) * 2);
+  width: 100%;
+  padding: var(--winery-layout-base-unit) 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--winery-border-strong);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text);
+  transition: border-bottom-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 
-.wui-dropdown--searchable .wui-dropdown__search {
-  padding: calc(var(--winery-layout-base-unit) * 0.5);
-  border-bottom: 1px solid var(--winery-border);
+.wui-dropdown__trigger:hover:not(:disabled) { border-bottom-color: var(--winery-text); }
+.wui-dropdown__trigger:disabled { color: var(--winery-text-muted); cursor: not-allowed; opacity: 0.55; }
+
+.wui-dropdown__trigger:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
 }
 
-.wui-dropdown--grouped .wui-dropdown__group {
-  padding: calc(var(--winery-layout-base-unit) * 0.5);
-  border-bottom: 1px solid var(--winery-border);
+.wui-dropdown__value { color: var(--winery-text); }
+.wui-dropdown__placeholder { color: var(--winery-text-muted); }
+
+.wui-dropdown__caret {
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--winery-text);
+}
+
+.wui-dropdown__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: calc(var(--winery-layout-base-unit) * 40);
+  overflow-y: auto;
+  background: var(--winery-surface);
+  border: 1px solid var(--winery-border-strong);
+  box-shadow: var(--winery-shadow-overlay);
+}
+
+.wui-dropdown__option {
+  display: block;
+  width: 100%;
+  padding: calc(var(--winery-layout-base-unit) * 1.5) calc(var(--winery-layout-base-unit) * 2);
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--winery-font-body);
+  font-size: var(--winery-text-body-size);
+  line-height: var(--winery-text-body-line-height);
+  color: var(--winery-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing),
+    color var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
+}
+
+.wui-dropdown__option:hover:not([aria-disabled="true"]) {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+
+.wui-dropdown__option--active {
+  background: var(--winery-surface-alt);
+  color: var(--winery-text);
+}
+
+.wui-dropdown__option--selected {
+  color: var(--winery-text);
+  font-weight: var(--winery-text-label-weight);
+}
+
+.wui-dropdown__option[aria-disabled="true"] {
+  color: var(--winery-text-muted);
+  cursor: not-allowed;
+}
+
+.wui-dropdown--disabled { cursor: not-allowed; }
+
+.wui-dropdown--large { min-width: calc(var(--winery-layout-base-unit) * 40); }
+.wui-dropdown--small { min-width: calc(var(--winery-layout-base-unit) * 14); }
+
+/* 组件输出的位置类名是驼峰（bottomLeft / topRight），历史 CSS 用的是短横线；两种写法都覆盖。 */
+.wui-dropdown--bottomLeft .wui-dropdown__menu,
+.wui-dropdown--bottom-left .wui-dropdown__menu {
+  top: 100%;
+  left: 0;
+}
+
+.wui-dropdown--top-left .wui-dropdown__menu,
+.wui-dropdown--top-right .wui-dropdown__menu,
+.wui-dropdown--topLeft .wui-dropdown__menu,
+.wui-dropdown--topRight .wui-dropdown__menu {
+  top: auto;
+  bottom: 100%;
+}
+
+.wui-dropdown--top-right .wui-dropdown__menu,
+.wui-dropdown--bottom-right .wui-dropdown__menu,
+.wui-dropdown--topRight .wui-dropdown__menu,
+.wui-dropdown--bottomRight .wui-dropdown__menu {
+  left: auto;
+  right: 0;
+}
+
+.wui-dropdown-enter-active,
+.wui-dropdown-leave-active {
+  transition: opacity var(--winery-motion-navigation-duration) var(--winery-motion-navigation-easing),
+    transform var(--winery-motion-navigation-duration) var(--winery-motion-navigation-easing);
+}
+
+.wui-dropdown-enter-from,
+.wui-dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* 终态显式声明：与 -enter-from / -leave-to 成对，保证展开与收起都有确定终态。 */
+.wui-dropdown-enter-to,
+.wui-dropdown-leave-from {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wui-dropdown__trigger,
+  .wui-dropdown__option { transition: none; }
+  .wui-dropdown-enter-active,
+  .wui-dropdown-leave-active { transition: none; }
 }

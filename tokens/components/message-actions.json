@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "component": "MessageActions",
+    "source": "components/css/message-actions.css",
+    "generatedBy": "scripts/build-component-tokens.mjs — 由 CSS 派生，不要手改"
+  },
+  "localTokens": {
+    "--wui-message-actions-gap": "calc(var(--winery-layout-base-unit) * 0.5)"
+  },
+  "semanticTokens": [
+    "--winery-focus",
+    "--winery-font-body",
+    "--winery-layout-base-unit",
+    "--winery-radius-control",
+    "--winery-surface-alt",
+    "--winery-text",
+    "--winery-text-caption-line-height",
+    "--winery-text-caption-size",
+    "--winery-text-secondary"
+  ]
+}
