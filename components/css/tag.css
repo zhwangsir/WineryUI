@@ -8,6 +8,7 @@
   font-size: var(--winery-text-label-size);
   font-weight: var(--winery-text-label-weight);
 }
+.wui-tag--disabled { opacity: 0.5; cursor: not-allowed; }
 .wui-tag--default { background: var(--winery-surface-alt); color: var(--winery-text-secondary); }
 .wui-tag--accent { background: var(--winery-accent); color: var(--winery-accent-contrast); }
 .wui-tag--success { background: var(--winery-success); color: var(--winery-accent-contrast); }
@@ -40,6 +41,7 @@
   transition: opacity var(--winery-motion-feedback-duration) var(--winery-motion-feedback-easing);
 }
 .wui-tag__close:hover { opacity: 1; }
+.wui-tag__close:disabled { cursor: not-allowed; opacity: 0.6; }
 .wui-tag__close:focus-visible {
   outline: 2px solid var(--winery-focus);
   outline-offset: 2px;

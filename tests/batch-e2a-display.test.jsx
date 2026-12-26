@@ -1,6 +1,6 @@
 import { act } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { createApp, h, nextTick } from "vue";
+import { createApp, h, nextTick, ref } from "vue";
 
 import ReactBadge, { Badge as ReactBadgeNamed } from "../components/react/badge.jsx";
 import * as ReactTagModule from "../components/react/tag.jsx";
@@ -95,18 +95,16 @@ describe("Badge (React + Vue)", () => {
     expect(root.textContent).toBe("New Issue");
   });
 
-  it("React Badge applies accent class and drops non-declared props (no ...rest)", () => {
+  it("React Badge applies accent class and forwards className/id/data-* to root span", () => {
     const { container } = render(
-      <ReactBadge accent size="large" className="extra" data-testid="badge">
+      <ReactBadge accent className="extra" id="badge-1" data-testid="badge">
         Archive
       </ReactBadge>
     );
     const root = container.firstElementChild;
-    expect(root).toHaveClass("wui-badge", "wui-badge--accent");
-    expect(root).not.toHaveClass("wui-badge--large");
-    expect(root).not.toHaveClass("extra");
-    expect(root).not.toHaveAttribute("data-testid");
-    expect(screen.queryByTestId("badge")).toBeNull();
+    expect(root).toHaveClass("wui-badge", "wui-badge--accent", "extra");
+    expect(root).toHaveAttribute("id", "badge-1");
+    expect(screen.getByTestId("badge")).toBe(root);
   });
 
   it("Vue Badge renders default slot with status semantics and no motion inline style", async () => {
@@ -245,6 +243,35 @@ describe("Tag (React + Vue)", () => {
     expect(onClose.mock.calls[0][0]).toBeInstanceOf(MouseEvent);
     expect(host.textContent).toContain("Vue 标签");
   });
+
+  it("React Tag disabled 禁用关闭按钮且不触发 onClose，并输出 aria-disabled", () => {
+    const onClose = vi.fn();
+    const { container } = render(
+      <ReactTag closable disabled onClose={onClose}>禁用标签</ReactTag>
+    );
+    const root = container.firstElementChild;
+    const btn = screen.getByRole("button", { name: "关闭标签" });
+    expect(root).toHaveClass("wui-tag--disabled");
+    expect(root).toHaveAttribute("aria-disabled", "true");
+    expect(btn).toBeDisabled();
+    fireEvent.click(btn);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("Vue Tag disabled 禁用关闭按钮且不触发 close，并输出 aria-disabled", async () => {
+    const onClose = vi.fn();
+    const { host } = await mountVue(() =>
+      h(VueTag, { closable: true, disabled: true, onClose }, { default: () => "禁用" })
+    );
+    const root = host.querySelector(".wui-tag");
+    const btn = host.querySelector(".wui-tag__close");
+    expect(root).toHaveClass("wui-tag--disabled");
+    expect(root).toHaveAttribute("aria-disabled", "true");
+    expect(btn).toBeDisabled();
+    await clickVue(btn);
+    expect(onClose).not.toHaveBeenCalled();
+    expect(host.querySelector(".wui-tag")).toBe(root);
+  });
 });
 
 describe("Avatar (React + Vue)", () => {
@@ -283,8 +310,8 @@ describe("Avatar (React + Vue)", () => {
     expect(root.style.color).toBe("rgb(1, 2, 3)");
   });
 
-  it("React Avatar renders decorative img when src is set and has no onError fallback to children", () => {
-    const { container } = render(
+  it("React Avatar renders decorative img when src is set and falls back to children on error, retrying when src changes", () => {
+    const { container, rerender } = render(
       <ReactAvatar src="https://example.invalid/a.png" alt="">
         回退文字
       </ReactAvatar>
@@ -296,11 +323,21 @@ describe("Avatar (React + Vue)", () => {
     expect(container.textContent).not.toContain("回退文字");
 
     fireEvent.error(img);
-    expect(container.querySelector("img.wui-avatar__img")).toBe(img);
-    expect(container.textContent).not.toContain("回退文字");
+    expect(container.querySelector("img.wui-avatar__img")).toBeNull();
+    expect(container.textContent).toContain("回退文字");
+
+    rerender(
+      <ReactAvatar src="https://example.invalid/b.png" alt="新头像">
+        回退文字
+      </ReactAvatar>
+    );
+    const nextImg = container.querySelector("img.wui-avatar__img");
+    expect(nextImg).not.toBeNull();
+    expect(nextImg).toHaveAttribute("src", "https://example.invalid/b.png");
+    expect(nextImg).toHaveAttribute("alt", "新头像");
   });
 
-  it("Vue Avatar renders slot, numeric px style, and img without onError fallback", async () => {
+  it("Vue Avatar 渲染插槽与数值 px 样式，图片加载失败回退插槽并在 src 变化后重试", async () => {
     const slotView = await mountVue(() =>
       h(VueAvatar, { size: 48, shape: "square", class: "va" }, { default: () => "V" })
     );
@@ -327,8 +364,29 @@ describe("Avatar (React + Vue)", () => {
       img.dispatchEvent(new Event("error"));
       await nextTick();
     });
-    expect(imgView.host.querySelector("img.wui-avatar__img")).toBe(img);
-    expect(imgView.host.textContent).not.toContain("回退");
+    expect(imgView.host.querySelector("img.wui-avatar__img")).toBeNull();
+    expect(imgView.host.textContent).toContain("回退");
+
+    const retrySrc = ref("https://example.invalid/v1.png");
+    const retryView = await mountVue(() =>
+      h(VueAvatar, { src: retrySrc.value }, { default: () => "重试回退" })
+    );
+    const retryImg = retryView.host.querySelector("img.wui-avatar__img");
+    expect(retryImg).not.toBeNull();
+    await act(async () => {
+      retryImg.dispatchEvent(new Event("error"));
+      await nextTick();
+    });
+    expect(retryView.host.querySelector("img.wui-avatar__img")).toBeNull();
+    expect(retryView.host.textContent).toContain("重试回退");
+    retrySrc.value = "https://example.invalid/v2.png";
+    await act(async () => {
+      await nextTick();
+    });
+    expect(retryView.host.querySelector("img.wui-avatar__img")).toHaveAttribute(
+      "src",
+      "https://example.invalid/v2.png"
+    );
   });
 });
 
@@ -402,6 +460,22 @@ describe("Card (React + Vue)", () => {
     expect(root.querySelector(".wui-card__body .body-text").textContent).toBe("Vue 正文");
   });
 
+  it("React Card meta prop renders sibling .wui-card__meta after body, matching Vue #meta", () => {
+    const { container } = render(
+      <ReactCard title="卡片" meta={<span data-testid="meta-prop">底部元信息</span>}>
+        正文
+      </ReactCard>
+    );
+    const root = container.firstElementChild;
+    const children = Array.from(root.children);
+    expect(children.map((el) => el.className)).toEqual([
+      "wui-card__header",
+      "wui-card__body",
+      "wui-card__meta",
+    ]);
+    expect(screen.getByTestId("meta-prop").parentElement).toBe(children[2]);
+  });
+
   it("Vue Card renders #meta slot as direct sibling after .wui-card__body", async () => {
     const { host } = await mountVue(() =>
       h(
@@ -435,20 +509,26 @@ describe("Divider (React + Vue)", () => {
     expect(screen.getByRole("separator")).toBe(hr);
   });
 
-  it("React Divider spacing=false removes spaced class; truthy string and extra props behave per source", () => {
+  it("React Divider spacing=false/none 移除 spaced 类，small/large 输出间距类，rest 透传到 hr", () => {
     const { container, rerender } = render(
       <ReactDivider spacing={false} className="extra" data-testid="div" />
     );
     let hr = container.firstElementChild;
-    expect(hr).toHaveClass("wui-divider");
+    expect(hr).toHaveClass("wui-divider", "extra");
     expect(hr).not.toHaveClass("wui-divider--spaced");
-    expect(hr).not.toHaveClass("extra");
-    expect(hr).not.toHaveAttribute("data-testid");
+    expect(hr).toHaveAttribute("data-testid", "div");
+
+    rerender(<ReactDivider spacing="none" />);
+    hr = container.firstElementChild;
+    expect(hr).not.toHaveClass("wui-divider--spaced");
+
+    rerender(<ReactDivider spacing="small" />);
+    hr = container.firstElementChild;
+    expect(hr).toHaveClass("wui-divider--spaced", "wui-divider--spaced-small");
 
     rerender(<ReactDivider spacing="large" />);
     hr = container.firstElementChild;
-    expect(hr).toHaveClass("wui-divider--spaced");
-    expect(hr).not.toHaveClass("wui-divider--large");
+    expect(hr).toHaveClass("wui-divider--spaced", "wui-divider--spaced-large");
   });
 
   it("Vue Divider renders spaced hr by default and merges fallthrough attrs", async () => {
@@ -461,11 +541,18 @@ describe("Divider (React + Vue)", () => {
     expect(hr).toHaveAttribute("data-testid", "vd");
   });
 
-  it("Vue Divider omits spaced class when spacing is false", async () => {
+  it("Vue Divider spacing=false 无 spaced 类；small/large 输出对应间距类", async () => {
     const { host } = await mountVue(() => h(VueDivider, { spacing: false }));
     const hr = host.firstElementChild;
     expect(hr).toHaveClass("wui-divider");
     expect(hr).not.toHaveClass("wui-divider--spaced");
+
+    const small = await mountVue(() => h(VueDivider, { spacing: "small" }));
+    expect(small.host.firstElementChild).toHaveClass("wui-divider--spaced", "wui-divider--spaced-small");
+    const large = await mountVue(() => h(VueDivider, { spacing: "large" }));
+    expect(large.host.firstElementChild).toHaveClass("wui-divider--spaced", "wui-divider--spaced-large");
+    const none = await mountVue(() => h(VueDivider, { spacing: "none" }));
+    expect(none.host.firstElementChild).not.toHaveClass("wui-divider--spaced");
   });
 });
 
@@ -569,11 +656,10 @@ describe("Empty (React + Vue)", () => {
     );
     const root = container.firstElementChild;
     expect(root.tagName).toBe("DIV");
-    expect(root).toHaveClass("wui-empty");
+    expect(root).toHaveClass("wui-empty", "extra");
     expect(root).toHaveAttribute("role", "status");
     expect(root).toHaveAttribute("aria-live", "polite");
-    expect(root).not.toHaveClass("extra");
-    expect(root).not.toHaveAttribute("data-testid");
+    expect(root).toHaveAttribute("data-testid", "empty");
     const icon = root.querySelector(".wui-empty__icon");
     expect(icon).not.toBeNull();
     expect(icon).toHaveAttribute("aria-hidden", "true");

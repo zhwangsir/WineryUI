@@ -162,20 +162,18 @@
 ### 何时选用
 
 - 需要在 Vue 中录入多行文本并使用 WineryUI TextField 边框与 label/hint/error 视觉。
-- 需要通过 :value + @input 或原生表单属性（name、disabled、placeholder、maxlength）控制文本域。
+- 需要通过 v-model 或 :value + @input 以及原生表单属性（name、disabled、placeholder、maxlength）控制文本域。
 
 ### 何时不用
 
-- 需要直接使用 v-model（modelValue + update:modelValue）时不要使用：组件未声明 modelValue prop，v-model 只会渲染出无效的 modelvalue HTML 属性而不绑定值。
 - 需要自动高度、字数统计或聚焦位移动画时不要使用：Vue 版没有 motion 动画。
-- 未显式传 id 且同页有多个相同 label 的 Textarea 时需谨慎：默认 id 由 label 拼接，会重复。
+- 需要在未传 modelValue 时由组件强制回滚被拒绝的输入时需注意：受控值只在父级更新 modelValue 后重渲染恢复。
 
 ### 所需上下文
 
 - 组件自动引入 ../css/text-field.css 与 ../css/text-field-extra.css（无独立 textarea.css）。
-- defineOptions({ inheritAttrs: false })，v-bind="$attrs" 位于 <textarea> 上：value、defaultValue、disabled、placeholder、onInput、onChange、class 均透传到 <textarea>。
-- 传入 class 会追加合并到 wui-text-field__input wui-text-field__textarea 之后（Vue class 合并，不像 React rest 展开那样覆盖）。
-- 未传 id 且未传 label 时，error/hint <p> 的 id 为字面量 "undefined-error" / "undefined-hint"，而 textarea 的 aria-describedby 为 undefined。
+- defineOptions({ inheritAttrs: false })，v-bind="$attrs" 位于 <textarea> 上：class、disabled、placeholder、onInput、onChange 等仍透传到 <textarea>；value 属性与 defaultValue 兼容旧的 :value + @input 用法。
+- 声明 modelValue / defaultValue 与 update:modelValue emit；未传 id 时由 useId() 生成 wui-area-<id>，label 的 for、hint/error 的 id 与 aria-describedby 自动关联，外部 aria-describedby 会合并。
 
 ### 真实导入与路径基准
 
@@ -196,18 +194,19 @@
 
 ### 属性与默认值
 
-- {"name":"label","type":"String","default":"undefined","notes":"渲染 <label :for=\"inputId\">；未传 id 时拼成 `wui-area-${label}`。"}
+- {"name":"label","type":"String","default":"undefined","notes":"渲染 <label :for=\"inputId\">；未传 id 时指向 useId() 生成的 wui-area-<id>。"}
 - {"name":"hint","type":"String","default":"undefined","notes":"无 error 时渲染 <p class=\"wui-text-field__hint\">。"}
-- {"name":"error","type":"String","default":"undefined","notes":"根节点加 wui-text-field--error；<p class=\"wui-text-field__error\"> 无 role=\"alert\"。"}
+- {"name":"error","type":"String","default":"undefined","notes":"根节点加 wui-text-field--error；<p class=\"wui-text-field__error\" role=\"alert\"> 并通过 aria-describedby 关联。"}
 - {"name":"rows","type":"Number","default":"4","notes":"原生 rows 属性。"}
-- {"name":"id","type":"String","default":"undefined","notes":"未传时回退为 `wui-area-${label}`，两者皆无则为 undefined。"}
-- {"name":"required","type":"Boolean","default":"false","notes":"仅输出 :aria-required=\"required || undefined\"；不输出原生 required 属性。"}
-- {"name":"$attrs（value / defaultValue / disabled / placeholder / name / class / onInput / onChange）","type":"原生 textarea 属性与监听器","default":"未提供","notes":"全部透传到 <textarea>；modelValue 不是声明 prop，会退化为 modelvalue 属性。"}
+- {"name":"id","type":"String","default":"undefined","notes":"显式 id；否则由 useId() 生成唯一 wui-area-<id>。"}
+- {"name":"required","type":"Boolean","default":"false","notes":"同时输出原生 :required 与 :aria-required=\"required || undefined\"。"}
+- {"name":"modelValue / defaultValue / $attrs","type":"原生 textarea 属性与监听器","default":"未提供","notes":"modelValue 为受控值并 emit update:modelValue；defaultValue 提供非受控初始值并维护内部值；其余 attrs（class、disabled、placeholder、onInput、onChange 等）透传到 <textarea>，旧 :value 写法继续兼容。"}
 
 ### 事件签名
 
-- {"name":"input（原生，经 $attrs）","signature":"(event: InputEvent) => void","notes":"在父级监听 @input 并在回调中同步读取 event.target.value；配合 :value 可实现受控同步。组件自身不 emit 任何事件。"}
-- {"name":"change（原生，经 $attrs）","signature":"(event: Event) => void","notes":"原生 change 事件透传；组件无自定义 change 签名。"}
+- {"name":"update:modelValue","signature":"(value: string) => void","notes":"input 事件时派发 event.target.value，供 v-model 使用。"}
+- {"name":"input（原生，经 $attrs）","signature":"(event: Event) => void","notes":"父级仍可监听 @input 并读取 event.target.value；组件内部 onInput 与外部监听器都会执行。"}
+- {"name":"change（原生，经 $attrs）","signature":"(event: Event) => void","notes":"原生 change 事件经 $attrs 透传；组件不改写参数。"}
 
 ### 插槽
 
@@ -215,14 +214,15 @@
 
 ### 状态契约
 
-- 无内部响应式状态（无 focused、无 innerValue、无 motion）。
-- 受控/非受控完全由 $attrs 中的 value 或原生输入行为决定；父级拒绝更新 value 且组件重渲染时，Vue 会将 DOM value 恢复为绑定的 value。
-- aria-invalid 仅在 error 非空时为 true；aria-required 仅在 required 为真时输出。
+- 组件持有 innerValue 以支持 defaultValue 非受控用法；无 focused 状态与 motion 动画。
+- 受控（modelValue !== undefined）时 value 绑定 modelValue，输入只 emit update:modelValue；父级拒绝更新且组件重渲染时，Vue 会将 DOM value 恢复为绑定值。
+- 未传 modelValue 但传了 value 属性时兼容旧的 :value + @input 受控用法；两者都未传时由 innerValue 管理输入。
+- aria-invalid 仅在 error 非空时为 true；原生 required 与 aria-required 同时由 required 控制。
 
 ### 组合约束
 
-- 需要 v-model 效果时，调用方需显式写 :value="text" @input="text = $event.target.value"。
-- 需要表单必填校验时无法依赖 required prop 输出原生 required。
+- 可直接使用 <WuiTextarea v-model="text" />，也可继续使用 :value + @input 或 defaultValue 非受控模式。
+- 需要表单必填校验时传 required（原生 required 与 aria-required 同时输出）。
 
 ### 设计令牌
 
@@ -245,19 +245,18 @@
 
 ### 允许定制
 
-- 显式传 id 保证 aria 关联唯一；通过 $attrs 追加 class 会自动与基础类合并。
-- 需要值同步时使用 :value + @input，而非 v-model。
+- 显式传 id 可覆盖 useId() 生成值；通过 $attrs 追加 class 会自动与基础类合并。
+- 未传 id 时 label、hint/error 与 aria-describedby 会自动关联，无需手工拼接。
 
 ### 禁止做法
 
-- 不要在 <WuiTextarea v-model="..."> 上依赖 v-model 双向绑定；当前不会生效。
-- 不要省略 id 和 label 却依赖错误提示的 aria-describedby 关联。
-- 不要把 required prop 当成原生 required 表单校验。
+- 不要忽略 modelValue 的受控语义：只在父级更新 modelValue 后输入值才会被保持为受控值。
+- 不要把 error/hint 渲染在组件外部并期待自动 aria 关联。
 - 不要假设 Vue 版有 React 版的 label 上移与下划线 motion 动画。
 
 ### 跨平台及环境适配
 
-- 与 React 版差异：无 motion/react、无 children；class 经 Vue $attrs 合并而非覆盖。
+- 与 React 版差异：无 motion/react；通过 v-model（update:modelValue）提供原生 Vue 双向绑定，class 经 Vue $attrs 合并。
 - showcase/src/vue/LegacyExamples.vue:57 仅演示了非受控展示。
 
 ### 验证事实与缺口
@@ -267,7 +266,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/textarea.vue:1-27",
+      "components/vue/textarea.vue:1-63",
       "components/css/text-field.css:1-100",
       "components/css/text-field-extra.css:1-22"
     ],
@@ -279,7 +278,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：attrs 透传与 modelValue 不接线验证、原生 input 同步、错误态与 disabled 透传）。"
+    "scope": "E1a 全批 39 条用例全部通过（本组件 3 条 Vue 用例：v-model/useId/required 与 attrs 透传、原生 input 同步、错误态 role=alert 与 disabled 透传）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -289,9 +288,7 @@
     "status": "not-run",
     "notes": "未执行真实浏览器、读屏、移动端尺寸或 Flutter 验收。"
   },
-  "gaps": [
-    "未实现 v-model / modelValue 支持，保持源码原样并已在契约中警示。"
-  ]
+  "gaps": []
 }
 ```
 
@@ -443,15 +440,14 @@
 
 ### 何时不用
 
-- 需要 RadioGroup 提供 v-model 或组级 change 事件时不要使用：Group 仅提供 name。
-- 需要动态修改 RadioGroup 的 name 并自动同步到子 Radio 时不要依赖 provide：当前 provide 的是非响应式快照。
-- 需要组级 disabled 一键禁用所有子项时不要使用：未实现。
+- 需要 RadioGroup 提供 v-model 或组级 change 事件时不要使用：Group 仅提供 name 与 disabled。
+- 需要按钮式单选或卡片式单选时不要使用：CSS 的 --button 修饰类未接线。
 
 ### 所需上下文
 
 - 需分别导入：import WuiRadio from '../components/vue/radio.vue'; import WuiRadioGroup from '../components/vue/radio-group.vue';
-- radio-group.vue 在 setup 中执行 provide('wui-radio-group-name', props.name)，不是响应式 ref；后续修改 group 的 name prop 不会更新子项。
-- radio.vue 中 :name="props.name ?? groupName"，Radio 自身的 name prop 优先于注入值。
+- radio-group.vue 在 setup 中 provide('wui-radio-group-name', computed(() => props.name)) 与 provide('wui-radio-group-disabled', computed(() => props.disabled))，后续修改 name/disabled 会响应式更新到子项。
+- radio.vue 中 :name=resolvedName（自身 name prop 优先于注入值），:disabled 合并自身与组级 disabled，并给外层 label 加 wui-radio--disabled。
 - checked、defaultChecked、onChange 等未在 props 中声明，经 v-bind="$attrs" 落到内部 <input type="radio">。
 
 ### 真实导入与路径基准
@@ -476,11 +472,12 @@
 - {"name":"Radio.label","type":"String","default":"undefined","notes":"渲染 <span class=\"wui-radio__label\">。"}
 - {"name":"Radio.value","type":"[String, Number]","default":"undefined","notes":"原生 radio value。"}
 - {"name":"Radio.name","type":"String","default":"undefined","notes":"优先于 RadioGroup 注入的 name。"}
-- {"name":"Radio.disabled","type":"Boolean","default":"false","notes":"原生 disabled；边框与 label 变 muted。"}
+- {"name":"Radio.disabled","type":"Boolean","default":"false","notes":"原生 disabled；与 RadioGroup 注入的 disabled 合并；外层 label 加 wui-radio--disabled。"}
 - {"name":"Radio.$attrs（checked / defaultChecked / id / onChange）","type":"原生 radio 属性与监听器","default":"未提供","notes":"透传到内部 <input type=\"radio\">。"}
-- {"name":"RadioGroup.name","type":"String","default":"undefined","notes":"setup 时以 provide('wui-radio-group-name', props.name) 下发，非响应式。"}
+- {"name":"RadioGroup.name","type":"String","default":"undefined","notes":"通过 provide 的 computed 响应式下发；后续变更会同步子 Radio。"}
 - {"name":"RadioGroup.vertical","type":"Boolean","default":"false","notes":"根节点加 wui-radio-group--vertical。"}
 - {"name":"RadioGroup.$attrs","type":"原生 div 属性与监听器","default":"未提供","notes":"透传到 div.wui-radio-group[role=radiogroup]。"}
+- {"name":"RadioGroup.disabled","type":"Boolean","default":"false","notes":"通过 provide 下发到所有子 Radio，根节点加 wui-radio-group--disabled 与 aria-disabled=\"true\"。"}
 
 ### 事件签名
 
@@ -493,7 +490,7 @@
 ### 状态契约
 
 - 无内部选中状态；非受控由原生同名 radio 互斥维护。
-- RadioGroup 的 role="radiogroup" 提供组语义，但不下发 value、checked 或 disabled。
+- RadioGroup 的 role="radiogroup" 提供组语义，并通过 provide 下发响应式 name 与 disabled。
 - 受控 :checked 与 Vue Checkbox 同理：若 VNode checked prop 未变化，Vue 不会主动重置被拒绝的 DOM checked。
 
 ### 组合约束
@@ -519,18 +516,18 @@
 
 ### 允许定制
 
-- 用 Radio.name 覆盖组名，用 RadioGroup.vertical 控制方向。
-- 不要传未实现的 value / modelValue / disabled 到 RadioGroup 并期望组级接管。
+- 用 Radio.name 覆盖组名，用 RadioGroup.vertical 控制方向，用 RadioGroup.disabled 统一禁用整组。
+- 组级 aria-label 等属性通过 RadioGroup 的 $attrs 传到 role="radiogroup" 容器。
 
 ### 禁止做法
 
 - 不要从 radio.vue 导入 RadioGroup；Vue 中 RadioGroup 位于独立的 radio-group.vue。
-- 不要动态切换 RadioGroup.name 并期望子 Radio 的 name 响应式更新。
-- 不要在 RadioGroup 上传 disabled 并期望所有子 Radio 被禁用。
+- 不要在 RadioGroup 上传 value / modelValue 并期望自动管理选中值；当前只响应 name 与 disabled。
+- 不要在依赖组级 disabled 时只在子项上做判断；直接使用 RadioGroup.disabled 即可统一下发。
 
 ### 跨平台及环境适配
 
-- React 端 Radio 与 RadioGroup 同文件且 Context 响应式；Vue 端拆成两个 SFC 且 provide 为快照。
+- React 端 Radio 与 RadioGroup 同文件且 Context 响应式；Vue 端拆成两个 SFC，provide 使用 computed 响应式下发。
 
 ### 验证事实与缺口
 
@@ -539,8 +536,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/radio.vue:1-30",
-      "components/vue/radio-group.vue:1-21",
+      "components/vue/radio.vue:1-38",
+      "components/vue/radio-group.vue:1-32",
       "components/css/radio.css:1-97"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -551,7 +548,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：provide/inject 组名与 vertical、原生互斥与 Event、禁用不触发 change）。"
+    "scope": "E1a 全批 39 条用例全部通过（本组件 3 条 Vue 用例：响应式 provide name/disabled 与 vertical、原生互斥与 Event、禁用不触发 change）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -561,9 +558,7 @@
     "status": "not-run",
     "notes": "未执行真实浏览器、读屏、方向键导航或 Flutter 验收。"
   },
-  "gaps": [
-    "provide 非响应式与组级 disabled 缺失未改源码。"
-  ]
+  "gaps": []
 }
 ```
 

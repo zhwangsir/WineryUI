@@ -28,13 +28,13 @@ WineryUI 是个人 UI 组件库与前端风格库：tokens · components · show
 
 | 批次 | 范围 | 测试 |
 |---|---|---|
-| E1 | 12 个高频表单与浮层组件 | 68 项（batch-e1a 38 + e1b 30） |
-| E2 | 14 个基础展示与反馈组件 | 68 项 |
+| E1 | 12 个高频表单与浮层组件 | 69 项（batch-e1a 39 + e1b 30） |
+| E2 | 14 个基础展示与反馈组件 | 72 项（batch-e2a 36 + e2b 36） |
 | E3 | 16 个导航与数据展示组件 | 74 项 |
 | E4 | 17 个复杂交互组件 | 96 项 |
 
 - 新增契约包 `batch-e1a/e1b/e2a/e2b/e3a/e3b/e4a/e4b-{react,vue}.json`，选型索引 `legacy-awaiting-contract` 清零。
-- 源码问题记录在 `research/LEGACY-CONTRACT-AUDIT-E1..E4.md`；2026-12-26 已修复第一批 P0（Input onKeyDown、Checkbox onChange/disabled/size/indeterminate、React/Vue Select disabled 与 Vue id/焦点、React Tooltip 事件/ARIA/Escape/placement、React/Vue Progress 边界/ARIA/透传），其余问题仍按审计记录追踪。
+- 源码问题记录在 `research/LEGACY-CONTRACT-AUDIT-E1..E4.md`；2026-12-26 已修复第一批 P0（Input onKeyDown、Checkbox onChange/disabled/size/indeterminate、React/Vue Select disabled 与 Vue id/焦点、React Tooltip 事件/ARIA/Escape/placement、React/Vue Progress 边界/ARIA/透传）与第二批 E1/E2 高优先级缺陷（Alert/Textarea/Rate/Radio/RadioGroup/Dropdown；Avatar/Tag/Card/Divider/Badge/Empty/Skeleton/Spin/Message/Toast/Notification/Progress），其余 E1/E2 P2 与 E3/E4 问题仍按审计记录追踪。
 
 ### 图表层（新增，4 组件三端）
 
@@ -63,11 +63,11 @@ WineryUI 是个人 UI 组件库与前端风格库：tokens · components · show
 
 ### 验证结果
 
-- 全量测试：1134/1134 通过（48 个文件，vitest 1096.23s，2026-12-26，第一阶段 P0 修复与元数据同步后）
-- 分步验收（2026-12-21 基线，2026-12-24 修复后复跑，2026-12-26 P0 修复后全量复跑）：全量测试 + 静态门禁（AI 索引 / 选型索引 / DESIGN.md / 规则审计 / 组件令牌 / 令牌门禁 / evals）+ 生产构建与产物校验全部通过；因 NAS SMB 慢与单次命令时限，未在单次 `npm run check` 会话内完成。本轮证据记录在 `research/validation/p0-contract-fixes-20261226.json`
-- 原子构建：Vite 663 modules / 46.46s，13 入口页 / 271 本地资源引用，产物校验通过；`showcase/dist` 已替换（2026-12-26，旧 `.dist-prev` 已清理）
-- evals：198 条契约 0 error / 0 warning；离线规则审计 12 条 0 未通过；令牌门禁通过（185 处历史登记不变）
-- 浏览器复验：动效页第 05 节七条全部工作，0 控制台错误；Tone UI 密度/圆角/玻璃在默认/compact/spacious 实测计算样式正确、0 控制台错误（2026-12-16）；图表层 4 项视觉回归问题（窄屏轴文字过小、LineChart 右端提示框越界、BarChart 横向提示框压柱端、DonutChart 提示框遮中心/越界）已修复，并经 1280/390/320 真实 Chromium 复验通过（2026-12-24、2026-12-26），0 控制台错误、0 失败请求，详见 `research/CHART-LAYER-20261221.md` 第 7 节。2026-12-26 P0 控件修复（Select / Input / Checkbox / Tooltip / Progress）本轮仅做 jsdom 行为测试、静态门禁与构建验证，未做真实浏览器/读屏/触屏复验
+- 全量测试：1139/1139 通过（48 个文件，vitest 1120.88s，2026-12-26，第二阶段 E1/E2 修复与元数据同步后）
+- 分步验收（2026-12-21 基线，2026-12-24 修复后复跑，2026-12-26 第一阶段 P0 与第二阶段 E1/E2 修复后全量复跑）：全量测试 + 静态门禁（AI 索引 / 选型索引 / DESIGN.md / 规则审计 / 组件令牌 / 令牌门禁 / evals）+ 生产构建与产物校验全部通过；因 NAS SMB 慢与单次命令时限，未在单次 `npm run check` 会话内完成。本轮证据记录在 `research/validation/p0-contract-fixes-20261226.json` 与 `research/validation/phase2-contract-fixes-20261226.json`
+- 原子构建：Vite 663 modules / 51.47s，13 入口页 / 271 本地资源引用，产物校验通过；`showcase/dist` 已替换（2026-12-26 第二阶段，旧 `.dist-prev` 已清理）
+- evals：198 条契约 0 error / 0 warning；离线规则审计 12 条 0 未通过；令牌门禁通过（185 处历史登记不变）；组件令牌元数据 alert/divider/skeleton 已随 CSS 重建
+- 浏览器复验：动效页第 05 节七条全部工作，0 控制台错误；Tone UI 密度/圆角/玻璃在默认/compact/spacious 实测计算样式正确、0 控制台错误（2026-12-16）；图表层 4 项视觉回归问题（窄屏轴文字过小、LineChart 右端提示框越界、BarChart 横向提示框压柱端、DonutChart 提示框遮中心/越界）已修复，并经 1280/390/320 真实 Chromium 复验通过（2026-12-24、2026-12-26），0 控制台错误、0 失败请求，详见 `research/CHART-LAYER-20261221.md` 第 7 节。2026-12-26 P0 控件修复（Select / Input / Checkbox / Tooltip / Progress）与第二阶段 E1/E2 修复本轮仅做 jsdom 行为测试、静态门禁与构建验证，未做真实浏览器/读屏/触屏复验
 
 ## 三、文件清单
 
@@ -101,7 +101,7 @@ selection-seeds.json   88 条 override + 8 个分类兜底
 verification.json      验证状态
 \`\`\`
 
-### tests/（48 个文件，1134 项）
+### tests/（48 个文件，1139 项）
 \`\`\`
 validate-tokens.test.js      15 项（门禁行为）
 a2ui.test.js                 30 项

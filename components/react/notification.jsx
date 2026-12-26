@@ -30,11 +30,14 @@ export function Notification({
 
   if (!visible) return null;
 
+  const isError = type === "error" || type === "danger";
+
   return (
     <div
       {...rest}
       className={["wui-notification", "wui-notification--" + type, className].filter(Boolean).join(" ")}
-      role="alert"
+      role={isError ? "alert" : "status"}
+      aria-live={isError ? "assertive" : "polite"}
     >
       <div className="wui-notification__content">
         {title ? <div className="wui-notification__title">{title}</div> : null}

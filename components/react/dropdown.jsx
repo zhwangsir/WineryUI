@@ -132,9 +132,10 @@ export function Dropdown({
   };
 
   const toggle = useCallback(() => {
+    if (disabled) return;
     if (open) close(true);
     else if (enabledIndexes.length) openWith(enabledIndexes[0]);
-  }, [close, enabledIndexes, open, openWith]);
+  }, [close, disabled, enabledIndexes, open, openWith]);
 
   const position = PLACEMENTS.includes(placement) ? placement : "bottomLeft";
   const rootClass = [

@@ -2,7 +2,7 @@
   "$schema": "../contract-schema.json",
   "schemaVersion": 1,
   "platform": "react",
-  "reviewedAt": "2026-12-26T18:55:00+08:00",
+  "reviewedAt": "2026-12-26T22:00:00+08:00",
   "reviewedRevision": "E2b 批源码复核；2026-12-26 修复 React Progress 边界夹取、ARIA 默认名称与 rest 透传，指纹随源码更新",
   "entries": [
     {
@@ -10,7 +10,7 @@
       "kind": "component",
       "name": "Skeleton",
       "title": "Skeleton",
-      "description": "版面占位块：text / title / circle 变体 + 脉动/扫光动画，支持 width/height 内联覆盖，固定输出 role=status 与 aria-busy=true。",
+      "description": "版面占位块：text / title / circle 变体 + 透明度脉动动画，支持 width/height 内联覆盖与 className/style/rest 透传，固定输出 role=status 与 aria-busy=true。",
       "sourceFiles": [
         "components/react/skeleton.jsx",
         "components/css/skeleton.css",
@@ -18,16 +18,16 @@
       ],
       "useWhen": [
         "数据加载期间需要按最终版面轮廓展示文本行、标题或头像占位。",
-        "需要通过 width / height 快速覆盖占位块尺寸，且接受组件固定的「加载中」无障碍名称。"
+        "需要通过 width / height 快速覆盖占位块尺寸，并透传 className / id / style / data-*，且接受组件固定的「加载中」无障碍名称。"
       ],
       "avoidWhen": [
-        "需要向根节点透传 className、id、data-*、style 合并或 onClick 时不要直接用 React Skeleton（未解构 ...rest，额外 props 被静默丢弃）。",
         "需要自定义骨架内部结构（多行组合、头像+段落插槽）或自定义可访问名称时，应在外层组合多个 Skeleton 或自行封装容器。"
       ],
       "requiredContext": [
         "应用入口加载一次 tokens/dist/wineryui.css；组件自身引入 ../css/skeleton.css。",
         "同时提供命名导出 Skeleton 与默认导出 Skeleton。",
-        "根节点固定 aria-label=\"加载中\"，调用方无法通过 props 覆盖。"
+        "解构 { variant, width, height, className = \"\", style, ...rest }：className 与内置类合并，style 与 width/height 合并（外部 style 覆盖同名字段），其余 rest（id/data-*/onClick 等）展开到根 span。",
+        "根节点固定 role=\"status\"、aria-busy=\"true\" 与 aria-label=\"加载中\"，且写在 ...rest 之后，调用方无法通过 rest 覆盖。"
       ],
       "imports": [
         {
@@ -80,6 +80,12 @@
           "exportName": "Skeleton 变体演示（showcase/src/Docs.jsx:211-213）",
           "minimal": false,
           "scenario": "showcase 中分别演示 title / text / circle 三种变体"
+        },
+        {
+          "path": "tests/batch-e2b-feedback.test.jsx",
+          "exportName": "React Skeleton 透传 className / id / data-* 并合并 width/height 与 style",
+          "minimal": false,
+          "scenario": "<Skeleton width={120} style={{ width: 80, opacity: 0.5 }} className=\"x\" id=\"s\" />"
         }
       ],
       "props": [
@@ -102,17 +108,17 @@
           "notes": "写入内联 style.height；数字由 React 自动补 px，字符串原样使用。"
         },
         {
-          "name": "className / id / style / ...rest",
-          "type": "未接收",
+          "name": "className / style / ...rest",
+          "type": "string / CSSProperties / 原生 span 属性与事件",
           "default": "未提供",
-          "notes": "函数签名仅解构 { variant, width, height }，没有 ...rest；传入 className、id、data-*、onClick 或 style 对象均不会落到 DOM。"
+          "notes": "className 与内置类合并；style 与 width/height 合并（width/height 先写、外部 style 后写）；id/data-*/onClick 等其余属性展开到根 span（位于固定 role/aria-* 之前）。"
         }
       ],
       "events": [
         {
-          "name": "（无事件）",
+          "name": "（无自定义事件）",
           "signature": "—",
-          "notes": "纯展示组件，无回调，也不转发原生 DOM 事件。"
+          "notes": "纯展示组件，无自定义回调；onClick 等原生 DOM 事件可经 ...rest 透传到根 span。"
         }
       ],
       "slots": [
@@ -124,7 +130,7 @@
       "stateContract": [
         "无内部状态；输出固定为 <span class=\"wui-skeleton wui-skeleton--<variant>\" role=\"status\" aria-busy=\"true\" aria-label=\"加载中\">。",
         "加载完成后的移除由父级条件渲染控制，组件自身不感知数据状态。",
-        "CSS 动画：基础类使用 1.6s opacity 脉动（wui-skeleton-pulse）；但 .wui-skeleton--text 在文件后部覆盖了 background 为 linear-gradient 并将 animation 改为 1.5s 的 background-position 扫光（wui-skeleton-loading）。",
+        "CSS 动画：基础类使用 1.6s opacity 脉动（wui-skeleton-pulse）；skeleton.css 已移除渐变扫光覆盖块，与文件头「零渐变」注释一致。",
         "@media (prefers-reduced-motion: reduce) 下 .wui-skeleton { animation: none; }。"
       ],
       "composition": [
@@ -137,34 +143,29 @@
           "usage": "基础底色及 text 变体渐变中段色"
         },
         {
-          "name": "--winery-surface",
-          "usage": "text 变体 linear-gradient 两端色"
-        },
-        {
           "name": "--winery-layout-base-unit",
           "usage": "text 高度（×3.5）、title 高度（×7）、circle 宽高（×10）、large 高度（×4）、small 高度（×2）"
         }
       ],
       "customization": [
-        "仅支持 variant、width、height 三项输入；无 --wui-* 局部变量。",
-        "需要额外类名或测试定位属性时，必须在外层包一层容器。"
+        "支持 variant、width、height、className、style 与 ...rest（id/data-* 等）；无 --wui-* 局部变量。",
+        "需要额外容器布局时可在外层包裹；根 span 的宽高与样式可直接通过 props/style 扩展。"
       ],
       "prohibited": [
-        "不要传 className、id、data-*、style 或 onClick 期待透传到根 span，React Skeleton 未接收 ...rest。",
-        "不要传 children 期待自定义骨架形状，组件会忽略子节点。",
-        "不要依赖 aria-label prop 修改读屏文案，源码写死了 aria-label=\"加载中\"。",
-        "不要假设所有变体都是「零渐变透明度脉动」：skeleton.css 后部将 --text 覆盖为 linear-gradient + background-position 动画（与文件头注释不一致）。"
+        "不要传 children 期待自定义骨架形状，组件忽略子节点。",
+        "不要依赖 aria-label prop 或 ...rest 修改读屏文案，源码写死了 aria-label=\"加载中\" 且写在 rest 之后。",
+        "不要通过 ...rest 传 role 或 aria-busy 期待覆盖内置值。"
       ],
       "adaptation": [
         "仅限 React Web 路径；无 Flutter 实现。",
-        "Vue 对应 components/vue/skeleton.vue 设置 inheritAttrs: false 并 v-bind=\"$attrs\"，因此 id/class/data-* 可透传；且 Vue 3 对 :style=\"{ width: 48 }\" 的数字不会自动补 px（被 CSSOM 丢弃），数字尺寸须写成带单位字符串。"
+        "Vue 对应 components/vue/skeleton.vue 设置 inheritAttrs: false 并 v-bind=\"$attrs\"，同样对数字 width/height 自动补 px，并支持 class/id/data-* 透传。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/skeleton.jsx:1-18",
-            "components/css/skeleton.css:1-55"
+            "components/react/skeleton.jsx:1-20",
+            "components/css/skeleton.css:1-40"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -174,7 +175,7 @@
             "tests/batch-e2b-feedback.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-          "scope": "本批 Skeleton 共 5 条用例通过（React 3 + Vue 2）：双导出与默认 ARIA、变体与数字/字符串宽高、React 不透传 rest、Vue ARIA 与无单位数字被丢弃现状、Vue $attrs 透传。"
+          "scope": "E2b 全批 36 条用例；Skeleton 共 5 条（React 3 + Vue 2）：双导出与默认 ARIA、变体与数字（自动补 px）/字符串宽高、React className/rest 透传与 style 合并、Vue 数字自动补 px 与 $attrs 透传。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -185,7 +186,7 @@
           "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；行为仅在 jsdom 中验证。"
         },
         "gaps": [
-          "未在真实浏览器验证渐变扫光与 reduced-motion 媒体查询的实际渲染。",
+          "未在真实浏览器验证脉动动画与 reduced-motion 媒体查询的实际渲染。",
           "未验证屏幕阅读器对多个并列 role=status 占位块的播报噪声。"
         ]
       }
@@ -207,7 +208,7 @@
       ],
       "avoidWhen": [
         "需要全屏模态加载并锁定焦点/滚动时不要直接用 Spin（遮罩仅 absolute 覆盖容器，无焦点管理或滚动锁定）。",
-        "React 端 children 为 0 或空字符串等 falsy 值时不会进入包裹模式；需要包裹数值 0 时应先包一层元素。"
+        "需要独立模式时不要传 children={0} 或空字符串：React 端只有 children 为 undefined / null / false 才视为无包裹内容，0 与空字符串仍会进入包裹模式。"
       ],
       "requiredContext": [
         "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/spin.css。",
@@ -259,6 +260,12 @@
           "exportName": "React Spin 包裹模式渲染 overlay 与容器 aria-busy，并把 rest 透传到 .wui-spin",
           "minimal": true,
           "scenario": "最小可用：<Spin tip=\"加载中…\"><List /></Spin> 或独立 <Spin size=\"large\" />"
+        },
+        {
+          "path": "tests/batch-e2b-feedback.test.jsx",
+          "exportName": "React Spin children 为 0 或空串时仍进入包裹模式",
+          "minimal": false,
+          "scenario": "<Spin>0</Spin> 与 <Spin>{''}</Spin> 仍渲染 .wui-spin__container 与遮罩"
         }
       ],
       "props": [
@@ -290,7 +297,7 @@
           "name": "children",
           "type": "ReactNode",
           "default": "undefined",
-          "notes": "truthy 时启用包裹模式：外层 .wui-spin__container 渲染 children + .wui-spin__overlay。注意 0 / \"\" 为 falsy，不会触发包裹模式。"
+          "notes": "非 undefined/null/false 时启用包裹模式（0 与空字符串也会进入）：外层 .wui-spin__container 渲染 children + .wui-spin__overlay。"
         },
         {
           "name": "wrapperClassName",
@@ -375,20 +382,20 @@
         "源码问题：spin.css 中圆点尺寸（20px / 14px / 32px）与 2px 边框为硬编码像素，未走 --winery-layout-base-unit。"
       ],
       "prohibited": [
-        "不要默认期待 children={0} 或空字符串进入包裹模式，源码使用 if (children) 真值判断。",
+        "不要传 children={0} 或空字符串并期待独立模式；它们仍会进入包裹模式，只有 undefined/null/false 才视为无包裹内容。",
         "不要通过 ...rest 传 role / aria-label / aria-live 期待覆盖默认值，内联属性写在 {...rest} 之后会将其覆盖。",
         "不要把 Spin 遮罩当作模态对话框使用，它没有焦点陷阱、Esc 关闭或滚动锁定。",
         "不要在 Vue 端套用 React 的 children 判断或 motion-v，Vue 端使用 $slots.default 与纯 CSS 动画。"
       ],
       "adaptation": [
         "仅限 React Web 路径；无 Flutter 实现。",
-        "Vue 对应 components/vue/spin.vue 使用默认插槽判断包裹模式（不受 falsy 文本影响），额外提供 #tip 插槽与 VNode tip；仅传 #tip 插槽而不传 tip prop 时，aria-label 仍为「加载中」。"
+        "Vue 对应 components/vue/spin.vue 使用默认插槽判断包裹模式（$slots.default 不受 falsy 文本影响），额外提供 #tip 插槽与 VNode tip；仅传 #tip 插槽而不传 tip prop 时，aria-label 仍为「加载中」。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/spin.jsx:1-64",
+            "components/react/spin.jsx:1-66",
             "components/css/spin.css:1-50"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -399,7 +406,7 @@
             "tests/batch-e2b-feedback.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-          "scope": "本批 Spin 共 5 条用例通过（React 3 + Vue 2）：独立/包裹渲染、尺寸与 tip 的 aria-label 变化、delay 假定时器与重置清理、rest 透传边界、Vue #tip 插槽与 $attrs。"
+          "scope": "本批 Spin 共 6 条用例（React 4 + Vue 2）：独立/包裹渲染、尺寸与 tip 的 aria-label 变化、delay 假定时器与重置清理、rest 透传边界、children 为 0 或空串仍进入包裹模式、Vue #tip 插槽与 $attrs。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -613,7 +620,7 @@
       ],
       "customization": [
         "支持 value / max / label / showValue / aria-label / className 与 rest（id、style、data-* 等）；无 --wui-* 局部变量。",
-        "CSS 末尾的 .wui-progress--large / --small / --striped / --animated 均无对应 React prop；且 --striped / --animated 选择的是未使用的 .wui-progress__bar（实际类名为 __fill），属于失效规则。"
+        "CSS 末尾的 .wui-progress--large / --small / --striped / --animated 均无对应 React prop；--striped / --animated 已修正为作用于真实的 .wui-progress__fill 类名，需要时可经 className 手动启用（组件不提供 prop）。"
       ],
       "prohibited": [
         "不要依赖 rest 覆盖 role、aria-valuenow、aria-valuemin 或 aria-valuemax；这些属性在 rest 之后由组件写入。",
@@ -640,7 +647,7 @@
             "tests/batch-e2b-feedback.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-          "scope": "本批 35 条用例全部通过；Progress 5 条（React 3 + Vue 2）：React 双导出与 ARIA/label/showValue、越界与零 max 夹取、className/id/data-* 透传；Vue ARIA/宽度/$attrs 与边界夹取。"
+          "scope": "本批 36 条用例全部通过；Progress 5 条（React 3 + Vue 2）：React 双导出与 ARIA/label/showValue、越界与零 max 夹取、className/id/data-* 透传；Vue ARIA/宽度/$attrs 与边界夹取。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -899,7 +906,7 @@
       "kind": "component",
       "name": "Message",
       "title": "Message",
-      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后回调 onDone / emit done，由父级负责卸载。",
+      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后通过 ref 调用最新 onDone / emit done，由父级负责卸载；根节点支持 className/style/rest 透传。",
       "sourceFiles": [
         "components/react/message.jsx",
         "components/css/message.css",
@@ -911,13 +918,13 @@
       ],
       "avoidWhen": [
         "需要命令式 API（如 message.success('...')）、全局队列管理或多条消息自动错层排列时不要使用：当前无命令式导出，多条同时挂载会重叠在同一 fixed 位置。",
-        "需要 error 类型语义色时注意：message.css 只定义了 --success / --warning / --danger，没有 --error。",
-        "React 端需要透传 id / className / onClick 时不要使用（未解构 ...rest）。"
+        "需要手动关闭按钮或标题+描述结构时改用 Notification。"
       ],
       "requiredContext": [
         "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/message.css。",
         "同时提供命名导出 Message 与默认导出 Message，无命令式单例或 Provider。",
-        "根节点为 position: fixed; top: 4×base-unit; left: 50%; z-index: 60。"
+        "根节点为 position: fixed; top: 4×base-unit; left: 50%; z-index: 60。",
+        "解构 { type, autoClose, onDone, className = \"\", style, children, ...rest }：className 合并、style 绑定到根 div，rest（id/data-*/onClick 等）展开在 role/aria-live 之前。"
       ],
       "imports": [
         {
@@ -977,7 +984,7 @@
           "name": "type",
           "type": "'success' | 'warning' | 'danger' | string | undefined",
           "default": "undefined",
-          "notes": "truthy 时追加 wui-message--<type>；不传时左侧色条为 --winery-text。注意 CSS 无 --error 规则，showcase/src/Docs.jsx:227 的 type=\"error\" 不会显示危险色。"
+          "notes": "truthy 时追加 wui-message--<type>；不传时左侧色条为 --winery-text。message.css 同时定义 --danger 与 --error（都映射 --winery-danger），showcase/src/Docs.jsx 使用 canonical danger。"
         },
         {
           "name": "autoClose",
@@ -989,7 +996,7 @@
           "name": "onDone",
           "type": "(() => void) | undefined",
           "default": "undefined",
-          "notes": "到期调用，无参数（非 Event）。注意 useEffect 依赖数组仅为 [autoClose]，未包含 onDone。"
+          "notes": "到期调用，无参数（非 Event）；组件通过 onDoneRef 读取最新回调，onDone 引用变化不会重置计时也不会调用旧闭包。"
         },
         {
           "name": "children",
@@ -998,10 +1005,10 @@
           "notes": "渲染在 .wui-message 内。"
         },
         {
-          "name": "className / id / style / ...rest",
-          "type": "未接收",
+          "name": "className / style / ...rest",
+          "type": "string / CSSProperties / 原生 div 属性与 React DOM 事件",
           "default": "未提供",
-          "notes": "函数仅解构 { type, autoClose, onDone, children }，不透传任何额外属性。"
+          "notes": "className 与内置类合并，style 落到根内联样式，其余 rest（id/data-*/onClick 等）展开到根 div（位于固定 role/aria-live 之前）。"
         }
       ],
       "events": [
@@ -1019,7 +1026,7 @@
       ],
       "stateContract": [
         "组件内部无 visible 状态，挂载即显示，卸载即消失。",
-        "useEffect 仅依赖 [autoClose]：若父级在计时期间仅更换 onDone 引用而未改 autoClose，到期执行的仍是旧闭包中的 onDone。",
+        "useEffect 仅依赖 [autoClose]：父级重渲染更换 onDone 引用不会重置计时；计时到点通过 onDoneRef.current 调用最新回调。",
         "autoClose 为负数时 !autoClose 为 false，会进入 setTimeout 并近似立即触发。",
         "CSS 入场动画 wui-message-in 使用 --winery-motion-surface-duration / easing（opacity + translateY -8px）；prefers-reduced-motion: reduce 下 animation: none。"
       ],
@@ -1078,14 +1085,14 @@
         }
       ],
       "customization": [
-        "仅支持 type / autoClose / onDone / children；无 --wui-* 局部变量。",
+        "支持 type / autoClose / onDone / className / style / children / ...rest；无 --wui-* 局部变量。",
         "CSS 末尾的 --large / --small / --centered / --inline 可通过 type 字符串拼出类名，但并非正式 size/布局 API。"
       ],
       "prohibited": [
         "不要调用 Message.success() / messageApi.open() 等命令式 API，源码没有命令式导出或全局容器。",
         "不要在 onDone 中只更新提示文案而不卸载组件，组件自身不会关闭。",
-        "不要使用 type=\"error\" 期待红色危险条，message.css 只支持 danger（与 Toast/Notification 的 error 命名不一致）。",
-        "不要在计时期间依赖更新后的 onDone 闭包一定被执行（React 端 effect 未监听 onDone），也不要传 className/id 期待透传。"
+        "不要通过 ...rest 传 role 或 aria-live 期待覆盖内置值：固定属性写在 rest 之后。",
+        "不要在父级频繁更换 onDone 时担心计时重置：回调经 ref 读取最新值且 effect 仅依赖 autoClose。"
       ],
       "adaptation": [
         "仅限 React Web 路径；无 Flutter 实现。",
@@ -1095,8 +1102,8 @@
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/message.jsx:1-22",
-            "components/css/message.css:1-53"
+            "components/react/message.jsx:1-28",
+            "components/css/message.css:1-54"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -1106,7 +1113,7 @@
             "tests/batch-e2b-feedback.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-          "scope": "本批 Message 共 5 条用例通过（React 3 + Vue 2）：双导出与 ARIA/error 类名现状、3000ms 回调不自行卸载、autoClose=0 与旧 onDone 闭包及卸载清理、Vue $attrs 透传、Vue done 事件与重新计时。"
+          "scope": "本批 Message 共 5 条用例通过（React 3 + Vue 2）：双导出与 ARIA/type 类名、3000ms 回调不自行卸载、autoClose=0 与 onDone 引用变化调用最新回调且不重置计时、卸载清理、className/style/rest 透传、Vue $attrs 透传、Vue done 事件与重新计时。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1198,7 +1205,7 @@
           "name": "type",
           "type": "'success' | 'error' | 'warning' | 'info' | string | undefined",
           "default": "undefined",
-          "notes": "追加 wui-toast--<type>（左侧 2px 语义色条）。仅 type === \"error\" 时根节点 role=\"alert\"、aria-live=\"assertive\"；其余均为 role=\"status\"、aria-live=\"polite\"。"
+          "notes": "追加 wui-toast--<type>（左侧 2px 语义色条）。type === \"error\" 或 \"danger\" 时根节点 role=\"alert\"、aria-live=\"assertive\"，CSS 也为二者定义危险色；其余均为 role=\"status\"、aria-live=\"polite\"。"
         },
         {
           "name": "duration",
@@ -1269,7 +1276,7 @@
         "CSS 仅做 opacity 淡入（--winery-motion-surface-duration）；prefers-reduced-motion: reduce 下 animation: none。"
       ],
       "composition": [
-        "与 Message 相比：Toast 支持 error 类型（role=alert）、6 向定位、尺寸与 rest 透传，且回调引用变化不重置计时。",
+        "与 Message 相比：Toast 支持 error 与 danger 类型（均 role=alert）、6 向定位、尺寸与 rest 透传，且回调引用变化不重置计时。",
         "多个 Toast 并列挂载在同一 position 会相互重叠，需调用方管理队列或偏移。"
       ],
       "tokens": [
@@ -1349,7 +1356,7 @@
       "prohibited": [
         "不要调用 Toast.success() 或期待全局命令式单例，源码仅导出声明式组件。",
         "不要在 onClose 里不更新父级状态而期待 Toast 自动消失，组件没有内部 visible 状态。",
-        "不要通过 ...rest 传 role=\"alert\" 期待覆盖非 error 类型的 status 角色，内联 role 写在 {...rest} 之后。",
+        "不要通过 ...rest 传 role=\"alert\" 期待覆盖非 error/danger 类型的 status 角色，内联 role 写在 {...rest} 之后；error 与 danger 都会自动切到 alert。",
         "不要在同一位置同时挂载多个 Toast 而期待自动错层，CSS 没有堆叠偏移逻辑。"
       ],
       "adaptation": [
@@ -1361,7 +1368,7 @@
           "status": "reviewed",
           "locators": [
             "components/react/toast.jsx:1-54",
-            "components/css/toast.css:1-51"
+            "components/css/toast.css:1-52"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -1371,7 +1378,7 @@
             "tests/batch-e2b-feedback.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-          "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：双导出与 error 的 alert 语义、6 向定位与尺寸/rest 透传、onCloseRef 不重置计时与 duration 重置、duration=0 与卸载清理、Vue 类名/ARIA/$attrs 与 close 事件。"
+          "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：双导出与 error/danger 的 alert 语义、6 向定位与尺寸/rest 透传、onCloseRef 不重置计时与 duration 重置、duration=0 与卸载清理、Vue 类名/ARIA/$attrs 与 close 事件。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1392,7 +1399,7 @@
       "kind": "component",
       "name": "Notification",
       "title": "Notification",
-      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭，close 回调保证只触发一次。",
+      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭；error/danger 输出 role=alert，其余类型输出 role=status，close 回调保证只触发一次。",
       "sourceFiles": [
         "components/react/notification.jsx",
         "components/css/notification.css",
@@ -1409,7 +1416,7 @@
       "requiredContext": [
         "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/notification.css。",
         "仅命名导出 Notification（无默认导出）。",
-        "根节点固定 position: fixed; top/right: 3×base-unit; z-index: 1000，且始终 role=\"alert\"。"
+        "根节点固定 position: fixed; top/right: 3×base-unit; z-index: 1000；type 为 error 或 danger 时输出 role=\"alert\" + aria-live=\"assertive\"，其余输出 role=\"status\" + aria-live=\"polite\"。"
       ],
       "imports": [
         {
@@ -1446,7 +1453,7 @@
       "examples": [
         {
           "path": "tests/batch-e2b-feedback.test.jsx",
-          "exportName": "React Notification 仅命名导出（无 default），默认 info + role=alert，渲染标题/描述/children 与关闭按钮",
+          "exportName": "React Notification 仅命名导出（无 default），info 输出 status，error/danger 输出 alert，渲染标题/描述/children 与关闭按钮",
           "minimal": true,
           "scenario": "最小可用：import { Notification } from '../components/react/notification.jsx'; <Notification title=\"构建完成\" description=\"耗时 12s\" />"
         }
@@ -1454,9 +1461,9 @@
       "props": [
         {
           "name": "type",
-          "type": "'info' | 'success' | 'warning' | 'error' | string",
+          "type": "'info' | 'success' | 'warning' | 'error' | 'danger' | string",
           "default": "\"info\"",
-          "notes": "拼接 wui-notification--<type>（左侧 3px 语义色条）；不改变 role，所有类型均为 role=\"alert\"。"
+          "notes": "拼接 wui-notification--<type>（CSS 为 --error 与 --danger 都定义危险色条）；error/danger 输出 role=alert 与 aria-live=assertive，其余类型输出 role=status 与 aria-live=polite。"
         },
         {
           "name": "title",
@@ -1498,7 +1505,7 @@
           "name": "...rest",
           "type": "其余原生 div 属性（含 style）与 React DOM 事件",
           "default": "未提供",
-          "notes": "展开到根 div（位于 className 与 role 之前）；style 未被单独解构，可经 rest 传入；role 固定为 alert 不可覆盖。"
+          "notes": "展开到根 div（位于 className 与 role/aria-live 之前）；style 未被单独解构，可经 rest 传入；role 与 aria-live 随 type 输出，不可被 rest 覆盖。"
         }
       ],
       "events": [
@@ -1518,11 +1525,12 @@
         "内部 visible 初始为 true；close() 检查 closedRef.current，未关闭时置 closedRef=true、setVisible(false)、调用 onCloseRef.current?.()。",
         "visible 为 false 时组件返回 null（自行从 React 树中移除 DOM），无需父级额外条件渲染；若需再次打开需通过 key 重新挂载或由父级重新渲染实例。",
         "useEffect 依赖 [close, duration]：duration > 0 时启动 setTimeout(close, duration)，卸载或 duration 变化时清理定时器。",
-        "无进出场动画，关闭时立即移除 DOM。"
+        "无进出场动画，关闭时立即移除 DOM。",
+        "role 与 aria-live 由 isError = type === \"error\" || type === \"danger\" 决定：isError 输出 alert/assertive，否则 status/polite。"
       ],
       "composition": [
-        "内置关闭按钮 min-width / min-height 为 3×base-unit（默认 8px 基准下为 24px），低于 44px 设计触点目标，触屏场景需外层注意。",
-        "所有类型均使用 role=\"alert\"（隐含 aria-live=\"assertive\"），非紧急成功通知也可能打断读屏。",
+        "内置关闭按钮 min-width / min-height 为 5.5×base-unit（默认 8px 基准下为 44px），达到 44px 设计触点目标。",
+        "error/danger 使用 role=\"alert\"（assertive），info/success/warning 使用 role=\"status\"（polite），避免普通通知打断读屏。",
         "多条通知同时挂载会重叠在右上角同一坐标。"
       ],
       "tokens": [
@@ -1611,18 +1619,18 @@
         "不要默认导入 Notification（import Notification from '../components/react/notification.jsx'），该文件没有 default 导出。",
         "不要调用 notification.success() / notification.open() 等命令式 API，当前仅提供声明式组件。",
         "不要在手动关闭后再次调用同一个关闭逻辑并期待重复触发 onClose，closedRef 会忽略后续调用。",
-        "不要把非紧急的普通提示默认设为长时间 role=alert 而不加区分，也不要在窄于 320px 的容器中直接内嵌使用（根节点 fixed 且 min-width: 320px）。"
+        "不要假设 info/success/warning 也使用 role=alert：仅 error/danger 使用 alert；也不要在窄于 320px 的容器中直接内嵌使用（根节点 fixed 且 min-width: 320px）。"
       ],
       "adaptation": [
         "仅限 React Web 路径；无 Flutter 实现。",
-        "Vue 对应 components/vue/notification.vue 为 SFC 默认导出，title / description 仅接受 String，事件为 emit('close')；内部 visible 逻辑与单次触发语义一致。"
+        "Vue 对应 components/vue/notification.vue 同样仅在 error/danger 输出 role=alert，其余为 status；title / description 仅接受 String，事件为 emit('close')；内部 visible 逻辑与单次触发语义一致。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/notification.jsx:1-47",
-            "components/css/notification.css:1-52"
+            "components/react/notification.jsx:1-50",
+            "components/css/notification.css:1-53"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -1632,7 +1640,7 @@
             "tests/batch-e2b-feedback.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-          "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：仅命名导出与默认结构、手动关闭单次回调、4500ms 自动关闭/duration=0/重计时/卸载清理、Vue 结构/$attrs/role=alert、Vue 手动与自动关闭单次触发及卸载清理。"
+          "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：仅命名导出与默认结构、手动关闭单次回调、4500ms 自动关闭/duration=0/重计时/卸载清理、Vue 结构/$attrs/角色切换、Vue 手动与自动关闭单次触发及卸载清理。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1644,26 +1652,26 @@
         },
         "gaps": [
           "未在真实浏览器验证多通知堆叠与 320px 最小宽度在移动端视口的溢出。",
-          "未验证所有类型统一 role=alert 对读屏的打断程度与关闭按钮 24px 触点的真机可用性。"
+          "未验证屏幕阅读器对 error/danger assertive 与其余 polite 的播报差异，以及 44px 关闭按钮触点的真机可用性。"
         ]
       }
     }
   ],
   "reviewedSourceHashes": {
-    "components/react/skeleton.jsx": "2795214acf42cbb993028c35b0a233036d662727d2cdf5e0a6c5bf83827eab13",
-    "components/css/skeleton.css": "a724b087566514a4389fc41ce11a7a812854dafa89e669c700641bd314eb3183",
-    "components/react/spin.jsx": "a865e8a32a26364f37200d4af150d1ab609d573fc57e1db48cef8368a8c33b43",
+    "components/react/skeleton.jsx": "f753032f7d2165b129f9f2d0bb071aafc17c5034d05bcfe97d7cd2c343e508bd",
+    "components/css/skeleton.css": "fb62ecec3fe5891a7f67ed8741ea18390f2cbcb29ed8615f2ab891f1581b0882",
+    "components/react/spin.jsx": "603a8735a50efd2b738fb983f13f97527d4dc6cdf620559c48e8200ac59bd602",
     "components/css/spin.css": "438b39160978ce81c3a1c779cc265c664a0da24b858b00c6cd140f3ca946b0c8",
     "components/react/progress.jsx": "1f49da9b92b82072cf5c9e789f79f3b921543a3785a8159c61ea3ccef6379eec",
-    "components/css/progress.css": "79e4d5aede606711b3db3e155ca1fe2881f2eb332342b6cb01e06ef4d9ebc15b",
+    "components/css/progress.css": "3ebc89393379ba483ad1721d8ee959c04691d167e02bf871615b6e2a964318ea",
     "components/react/result.jsx": "fb6d6c10cc92bfd29b4eaa998cefde2d6d528c07389fb52f04f68ed101c0a69f",
     "components/css/result.css": "b3ee838e4465ee52a3b858f6670ad1dadf7aabb591618459bf4d12cde70739f7",
-    "components/react/message.jsx": "e493de3bf06f72a8855495962f887fc6703361df91969f866108a2b9e7d8c711",
-    "components/css/message.css": "6f0412e9fa89099a098201c4bcad3ec2bcdff4cbe8393278292eca193ad29cd2",
-    "components/react/toast.jsx": "aa06de780c5f5a8fd9add53992c420d906fe7b3cc43c62785ddaf4f1f1ec88a6",
-    "components/css/toast.css": "baddb242ff39d0aeb38805bfa2728b0eafc3d9d61d6247676010195eaf0e5bd2",
-    "components/react/notification.jsx": "d545870b82e164dc5e419eca0ae35d5e611cccc68c12d58cabcdc862e7185576",
-    "components/css/notification.css": "802425da4a2ff5e39309f0ac3134f85448712f7c7cbc21bcd657306190b3f42c",
+    "components/react/message.jsx": "893c020ae490f017a054d24a4470dd619d27788627bb4b302464b899f7694ea8",
+    "components/css/message.css": "8cbce868959ece6a3853b0a372e479e978d89d212b059c1a4a5e187c18bc4eb6",
+    "components/react/toast.jsx": "cf10e93303f871fd27f0450938c9b423d1571a95cf8df00069b15c06b3ab803a",
+    "components/css/toast.css": "29fd22ea20b645d76fa6e88c50741a93899ee032c4ecdf4333bd291fa5a87e69",
+    "components/react/notification.jsx": "aec4e7d59045e34a48d675d5fca3b553a3d08a57ea5a0af06634634bfce9e777",
+    "components/css/notification.css": "6c7c0e63c7653c88e7bd5503c973af75199aea97d99e04d800e057c621e546f7",
     "tokens/dist/wineryui.css": "af6e7939548d6536b961f0b10e5acd0e42987e882ed4b7857e73e56b21f14744"
   }
 }

@@ -1,0 +1,84 @@
+{
+  "phase": "phase2-e1-e2-contract-fixes",
+  "date": "2026-12-26",
+  "status": "code-and-jsdom-verified-browser-unverified",
+  "repository": "/Volumes/NAS/WineryUI",
+  "scope": "修复 E1/E2 剩余高优先级行为缺陷与双端一致性并同步契约、共享指纹、registry/manifest 描述与测试；E3/E4 尚未在本阶段处理。",
+  "changedComponents": {
+    "e1": [
+      "Alert (React/Vue)",
+      "Textarea (React/Vue)",
+      "Rate (React)",
+      "Radio/RadioGroup (React/Vue)",
+      "Dropdown (React/Vue)"
+    ],
+    "e2": [
+      "Avatar (React/Vue)",
+      "Tag (React/Vue)",
+      "Card (React/Vue)",
+      "Divider (React/Vue)",
+      "Badge (React)",
+      "Empty (React)",
+      "Skeleton (React/Vue)",
+      "Spin (React)",
+      "Message (React/Vue)",
+      "Toast (React/Vue)",
+      "Notification (React/Vue)",
+      "Progress (CSS)"
+    ]
+  },
+  "targeted": {
+    "batches": {
+      "files": 4,
+      "tests": 141,
+      "exitCode": 0,
+      "durationSeconds": 151.27
+    },
+    "indexDocs": {
+      "files": 3,
+      "tests": 38,
+      "exitCode": 0,
+      "durationSeconds": 163.53
+    },
+    "manualBatchA": {
+      "files": 1,
+      "tests": 64,
+      "exitCode": 0,
+      "durationSeconds": 27.63
+    },
+    "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
+  },
+  "fullRegression": {
+    "command": "npx vitest run --reporter=dot",
+    "files": 48,
+    "tests": 1139,
+    "exitCode": 0,
+    "durationSeconds": 1120.88,
+    "log": "research/validation/phase2-contract-fixes-20261226-tests.txt"
+  },
+  "gates": {
+    "buildAiIndexCheck": "pass",
+    "buildSelectionIndexCheck": "pass",
+    "buildDesignMdCheck": "pass",
+    "checkDesignMd": "pass",
+    "auditDesignRules": "12 rules, 5 registered hits, 0 failed",
+    "buildComponentTokensCheck": "pass (regenerated alert/divider/skeleton token metadata)",
+    "validateTokens": "pass (185 hits / 185 registered)",
+    "runEvals": "198 contracts, 0 error, 0 warning"
+  },
+  "build": {
+    "command": "npm run build",
+    "modules": 663,
+    "durationSeconds": 51.47,
+    "htmlEntries": 13,
+    "localResourceRefs": 271,
+    "exitCode": 0,
+    "log": "research/validation/phase2-contract-fixes-20261226-build.txt"
+  },
+  "verificationGaps": [
+    "未执行真实浏览器视觉/交互复验",
+    "未执行屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收",
+    "未重新生成或独立盲测 AI 生成代码",
+    "E3/E4 问题与 E1/E2 的 P2 遗留项未在本阶段修复"
+  ]
+}

@@ -204,7 +204,7 @@ const examples = {
     { title: "默认 Alert", demo: <Alert title="Heads Up">发丝边框 + 左 2px 语义色条。</Alert> },
     { title: "Success", demo: <Alert variant="success" title="Success">成功色条取 tokens 的 success 色。</Alert> },
     { title: "Warning", demo: <Alert variant="warning" title="Warning">警告色条取 tokens 的 warning 色。</Alert> },
-    { title: "Error", demo: <Alert variant="error" title="Error">错误色条取 tokens 的 error 色。</Alert> },
+    { title: "Danger", demo: <Alert variant="danger" title="Danger">危险色条取 tokens 的 danger 色。</Alert> },
   ],
   progress: [
     { title: "基础进度条", demo: <Progress value={72} /> },
@@ -228,7 +228,7 @@ const examples = {
   ],
   message: [
     { title: "Success Message", demo: <Message type="success" autoClose={0}>已发布 · progress=72 落 db.json</Message> },
-    { title: "Error Message", demo: <Message type="error" autoClose={0}>发布失败 · 请重试</Message> },
+    { title: "Danger Message", demo: <Message type="danger" autoClose={0}>发布失败 · 请重试</Message> },
     { title: "Warning Message", demo: <Message type="warning" autoClose={0}>磁盘空间不足 · 请清理</Message> },
   ],
   tabs: [

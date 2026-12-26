@@ -39,6 +39,11 @@
   padding: calc(var(--winery-layout-base-unit) * 2) calc(var(--winery-layout-base-unit) * 3);
   border-top: 1px solid var(--winery-border);
 }
+.wui-card__body > .wui-card__meta {
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+  padding: 0;
+  border-top: 0;
+}
 .wui-card__meta-title {
   font-size: var(--winery-text-body-size);
   font-weight: var(--winery-text-body-weight);

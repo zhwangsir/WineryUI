@@ -10,6 +10,16 @@
   margin-bottom: var(--winery-layout-section-gap);
 }
 
+.wui-divider--spaced-small {
+  margin-top: calc(var(--winery-layout-base-unit) * 2);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 2);
+}
+
+.wui-divider--spaced-large {
+  margin-top: calc(var(--winery-layout-base-unit) * 12);
+  margin-bottom: calc(var(--winery-layout-base-unit) * 12);
+}
+
 /* Additional divider.css polish */
 .wui-divider--thick {
   height: 2px;

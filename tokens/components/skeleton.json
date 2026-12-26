@@ -7,7 +7,6 @@
   "localTokens": {},
   "semanticTokens": [
     "--winery-layout-base-unit",
-    "--winery-surface",
     "--winery-surface-alt"
   ]
 }

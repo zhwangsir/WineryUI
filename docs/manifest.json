@@ -340,27 +340,27 @@
       "name": "divider",
       "title": "Divider",
       "category": "布局",
-      "description": "水平分隔线：基于原生 <hr> 的 1px 发丝线，通过 spacing 布尔值控制是否附加上下区块间距。命名与默认导出并存。",
+      "description": "水平分隔线：基于原生 <hr> 的 1px 发丝线，spacing 支持 boolean 或 small / medium / large / none 档位，根属性透传；命名与默认导出并存。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "spacing",
-          "type": "boolean",
+          "type": "boolean | 'none' | 'small' | 'medium' | 'large'",
           "default": "true",
-          "description": "真值时追加 wui-divider--spaced（上下 margin 为 --winery-layout-section-gap）；false 时 margin: 0。不支持 \"large\" 等字符串档位。"
+          "description": "false/\"none\" 无间距；\"small\" 16px；默认 true/\"medium\" 64px（section-gap）；\"large\" 96px；未知真值按 medium 处理。"
         },
         {
-          "name": "（无 ...rest）",
-          "type": "—",
-          "default": "—",
-          "description": "未解构的 className、style、id、data-* 等全部丢弃。"
+          "name": "className / ...rest",
+          "type": "string / 原生 hr 属性",
+          "default": "未提供",
+          "description": "className 与内置类合并，id/style/data-*/onClick 等其余属性展开到根 <hr>。"
         }
       ],
       "events": [
         {
           "name": "（无组件回调）",
           "params": "—",
-          "description": "纯展示 <hr>，未透传事件属性。"
+          "description": "纯展示 <hr>；onClick 等原生事件可经 ...rest 透传到根 hr。"
         }
       ],
       "slots": [
@@ -376,7 +376,11 @@
         },
         {
           "name": "--winery-layout-section-gap",
-          "description": ".wui-divider--spaced 上下外边距"
+          "description": ".wui-divider--spaced 上下外边距（medium 档）"
+        },
+        {
+          "name": "--winery-layout-base-unit",
+          "description": ".wui-divider--spaced-small（2×）与 --spaced-large（12×）上下外边距"
         }
       ],
       "usage": "<Divider />\n<Divider spacing={false} />",
@@ -544,7 +548,7 @@
       "name": "badge",
       "title": "Badge",
       "category": "数据展示",
-      "description": "状态徽标：1px 描边、大写字距标签，可选 accent 强调色；React 端带 motion 入场动画，命名与默认导出并存。",
+      "description": "状态徽标：1px 描边标签，accent 变体使用强调色；根节点透传 className/id/style/data-* 等 rest 属性，React 端带 160ms scale+fade 入场。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -560,17 +564,17 @@
           "description": "渲染在 motion.span 内；CSS text-transform: uppercase 会将英文文本转大写。"
         },
         {
-          "name": "（无 ...rest）",
-          "type": "—",
-          "default": "—",
-          "description": "未解构的 className、style、size、id、onClick、data-* 等全部丢弃，不落到根节点。"
+          "name": "className / ...rest",
+          "type": "string / 原生 span 属性与 React DOM 事件",
+          "default": "未提供",
+          "description": "className 与内置类合并，id/style/data-*/onClick 等展开到根 motion.span（位于固定 role/aria-live 之前）。"
         }
       ],
       "events": [
         {
           "name": "（无组件回调）",
           "params": "—",
-          "description": "组件不声明事件回调，也不透传 onClick 等原生事件；需要交互时应由外层元素承担。"
+          "description": "组件不声明事件回调；onClick 等原生事件经 ...rest 透传到根 motion.span。"
         }
       ],
       "slots": [
@@ -953,14 +957,14 @@
       "name": "textarea",
       "title": "Textarea",
       "category": "数据录入",
-      "description": "多行文本输入：复用 TextField 配方与 motion 聚焦下划线/label 微交互，支持 label/hint/error 与 rows；原生 value/defaultValue/onChange 通过 ...rest 透传。",
+      "description": "多行文本输入：复用 TextField 配方与 motion 聚焦下划线/label 微交互，支持 label/hint/error 与 rows；useId() 生成唯一 id，原生 required 与 aria-required 同时输出，错误提示带 role=\"alert\"；value/defaultValue/onChange 等原生属性经 ...rest 透传。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "label",
           "type": "string",
           "default": "undefined",
-          "description": "渲染 motion.label；未传 id 时用 `wui-area-${label}` 作为 textarea id。"
+          "description": "渲染 motion.label；未传 id 时 htmlFor 指向 useId() 生成的 wui-area-<id>。"
         },
         {
           "name": "hint",
@@ -972,7 +976,7 @@
           "name": "error",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "根节点加 wui-text-field--error，textarea 设 aria-invalid=true；错误 <p> 没有 role=\"alert\"。"
+          "description": "根节点加 wui-text-field--error，textarea 设 aria-invalid=true；错误 <p> 输出 role=\"alert\" 并通过 aria-describedby 关联。"
         },
         {
           "name": "rows",
@@ -984,19 +988,19 @@
           "name": "id",
           "type": "string",
           "default": "undefined",
-          "description": "显式 id；否则回退为 `wui-area-${label}`，两者皆无时为 undefined。"
+          "description": "显式 id；否则由 useId() 生成唯一 wui-area-<id>。"
         },
         {
           "name": "required",
           "type": "boolean",
           "default": "undefined",
-          "description": "仅映射为 aria-required={required || undefined}；required 已被组件解构，不会作为原生 required 属性输出到 <textarea>；当前无法通过 rest 再传原生 required。"
+          "description": "同时输出原生 required 与 aria-required={required || undefined}。"
         },
         {
           "name": "value / defaultValue / onChange / disabled / placeholder / name / className / ...rest",
           "type": "原生 textarea 属性与事件",
           "default": "未提供",
-          "description": "全部展开在 <textarea> 最后；className 会覆盖基础类，onFocus/onBlur 会覆盖内部聚焦状态更新。禁用态仅原生 disabled 生效，根节点不会加 wui-text-field--disabled。"
+          "description": "展开在 <textarea> 上；className 与基础类合并，onFocus/onBlur 与内部聚焦状态组合调用，aria-describedby 与内部 hint/error id 合并。禁用态仅原生 disabled 生效，根节点不会加 wui-text-field--disabled。"
         }
       ],
       "events": [
@@ -1008,7 +1012,7 @@
         {
           "name": "onFocus / onBlur",
           "params": "(event: React.FocusEvent<HTMLTextAreaElement>) => void",
-          "description": "内部先注册了 setFocused(true/false)，但 ...rest 在其后展开：一旦调用方传入 onFocus/onBlur，内部聚焦动画状态将不再更新。"
+          "description": "内部先调用 setFocused(true/false)，再调用调用方传入的 onFocus/onBlur，两者互不覆盖。"
         }
       ],
       "slots": [
@@ -1397,7 +1401,7 @@
       "name": "radio",
       "title": "Radio / RadioGroup",
       "category": "数据录入",
-      "description": "单选框与同文件 RadioGroup：RadioGroup 仅通过 React Context 下发 name，选中与取消完全遵循原生同名 radio 语义。两者均为命名导出，无默认导出。",
+      "description": "单选框与同文件 RadioGroup：RadioGroup 通过 React Context 下发 name 与 disabled，选中与取消遵循原生同名 radio 语义。两者均为命名导出，无默认导出。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -1428,13 +1432,13 @@
           "name": "Radio.disabled",
           "type": "boolean",
           "default": "undefined",
-          "description": "原生 disabled；圆圈边框与 label 文字变为 --winery-text-muted。"
+          "description": "原生 disabled；与 RadioGroup disabled 合并。禁用时外层 label 加 wui-radio--disabled，input 设 disabled。"
         },
         {
           "name": "Radio.name",
           "type": "string",
           "default": "undefined",
-          "description": "优先级高于 RadioGroup Context 的 name（name ?? groupName）。"
+          "description": "优先级高于 RadioGroup Context 的 name（name ?? group.name）。"
         },
         {
           "name": "Radio....rest",
@@ -1446,7 +1450,7 @@
           "name": "RadioGroup.name",
           "type": "string",
           "default": "undefined",
-          "description": "通过 RadioGroupName.Provider 下发；Provider value 随渲染响应式更新。"
+          "description": "通过 Context 下发；Provider value 随渲染响应式更新。"
         },
         {
           "name": "RadioGroup.vertical",
@@ -1458,7 +1462,13 @@
           "name": "RadioGroup.children / ...rest",
           "type": "ReactNode / 原生 div 属性",
           "default": "未提供",
-          "description": "children 渲染在 div.wui-radio-group[role=radiogroup] 内，rest 透传到该 div。"
+          "description": "children 渲染在 div.wui-radio-group[role=radiogroup] 内；rest 透传到该 div，className 与内置类合并。"
+        },
+        {
+          "name": "RadioGroup.disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "下发到所有子 Radio，并在根节点输出 wui-radio-group--disabled 与 aria-disabled=\"true\"。"
         }
       ],
       "events": [
@@ -1692,14 +1702,14 @@
       "name": "alert",
       "title": "Alert",
       "category": "反馈",
-      "description": "内联告警：1px 发丝边框 + 左侧 2px 语义色条，danger 变体输出 role=alert，其余输出 role=status；React 端带 280ms 进出场动画。",
+      "description": "内联告警：1px 发丝边框 + 左侧 2px 语义色条，danger（含 error 归一）输出 role=alert，其余输出 role=status；支持 closable/onClose 与根属性透传，React 端带 280ms 进出场动画。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "variant",
-          "type": "'info' | 'success' | 'warning' | 'danger'",
+          "type": "'info' | 'success' | 'warning' | 'danger' | 'error'",
           "default": "\"info\"",
-          "description": "info 不追加修饰类；success/warning/danger 追加 wui-alert--<variant>；仅 danger 输出 role=alert，其余一律 role=status。"
+          "description": "info 不追加修饰类；success/warning/danger 追加 wui-alert--<variant>；error 归一为 danger；仅 danger 输出 role=alert，其余 role=status。"
         },
         {
           "name": "title",
@@ -1708,23 +1718,41 @@
           "description": "truthy 时渲染 div.wui-alert__title（CSS text-transform: uppercase）。"
         },
         {
+          "name": "closable",
+          "type": "boolean",
+          "default": "false",
+          "description": "为真时追加 wui-alert--dismissible 并在根节点内渲染 button.wui-alert__close（aria-label=\"关闭\"）。"
+        },
+        {
+          "name": "onClose",
+          "type": "(event: React.MouseEvent<HTMLButtonElement>) => void",
+          "default": "undefined",
+          "description": "点击内置关闭按钮时回调原始鼠标事件；组件不自动卸载，由父级决定是否移除。"
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "truthy 时渲染 div.wui-alert__desc；可放入调用方自定义的关闭按钮。"
+          "description": "truthy 时渲染 div.wui-alert__desc；默认不内置关闭按钮时可放入调用方自定义操作。"
+        },
+        {
+          "name": "className / ...rest",
+          "type": "原生 div 属性",
+          "default": "未提供",
+          "description": "className 与内置类合并，id、style、data-*、onClick 等展开到根 motion.div。"
         }
       ],
       "events": [
         {
-          "name": "（无自定义事件）",
-          "params": "—",
-          "description": "没有 onClose / onDismiss；组件不内置关闭按钮，也不管理自身移除。"
+          "name": "onClose",
+          "params": "(event: React.MouseEvent<HTMLButtonElement>) => void",
+          "description": "仅在 closable 且点击 .wui-alert__close 时触发；组件自身不改变可见状态。"
         }
       ],
       "slots": [
         {
           "name": "children（等价插槽）",
-          "description": "正文内容；如需关闭按钮，由调用方在 children 中组合并在父级移除 Alert。"
+          "description": "正文内容；可放入调用方自定义操作按钮，或在 closable 之外自行组合关闭逻辑。"
         }
       ],
       "cssVariables": [
@@ -1795,6 +1823,22 @@
         {
           "name": "--winery-text-muted",
           "description": "CSS .wui-alert__close 颜色（组件未实现该节点）"
+        },
+        {
+          "name": "--winery-surface",
+          "description": "关闭按钮 hover 背景"
+        },
+        {
+          "name": "--winery-radius-control",
+          "description": "关闭按钮圆角"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "description": "关闭按钮 × 字号"
+        },
+        {
+          "name": "--winery-focus",
+          "description": "关闭按钮 focus-visible 轮廓色"
         }
       ],
       "usage": "<Alert title=\"Heads Up\">发丝边框 + 2px 色条。</Alert>\n<Alert variant=\"success\" title=\"Success\">成功色条。</Alert>",
@@ -1924,7 +1968,7 @@
       "name": "skeleton",
       "title": "Skeleton",
       "category": "反馈",
-      "description": "版面占位块：text / title / circle 变体 + 脉动/扫光动画，支持 width/height 内联覆盖，固定输出 role=status 与 aria-busy=true。",
+      "description": "版面占位块：text / title / circle 变体 + 透明度脉动动画，支持 width/height 内联覆盖与 className/style/rest 透传，固定输出 role=status 与 aria-busy=true。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -1946,17 +1990,17 @@
           "description": "写入内联 style.height；数字由 React 自动补 px，字符串原样使用。"
         },
         {
-          "name": "className / id / style / ...rest",
-          "type": "未接收",
+          "name": "className / style / ...rest",
+          "type": "string / CSSProperties / 原生 span 属性与事件",
           "default": "未提供",
-          "description": "函数签名仅解构 { variant, width, height }，没有 ...rest；传入 className、id、data-*、onClick 或 style 对象均不会落到 DOM。"
+          "description": "className 与内置类合并；style 与 width/height 合并（width/height 先写、外部 style 后写）；id/data-*/onClick 等其余属性展开到根 span（位于固定 role/aria-* 之前）。"
         }
       ],
       "events": [
         {
-          "name": "（无事件）",
+          "name": "（无自定义事件）",
           "params": "—",
-          "description": "纯展示组件，无回调，也不转发原生 DOM 事件。"
+          "description": "纯展示组件，无自定义回调；onClick 等原生 DOM 事件可经 ...rest 透传到根 span。"
         }
       ],
       "slots": [
@@ -1969,10 +2013,6 @@
         {
           "name": "--winery-surface-alt",
           "description": "基础底色及 text 变体渐变中段色"
-        },
-        {
-          "name": "--winery-surface",
-          "description": "text 变体 linear-gradient 两端色"
         },
         {
           "name": "--winery-layout-base-unit",
@@ -2262,14 +2302,14 @@
       "name": "message",
       "title": "Message",
       "category": "反馈",
-      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后回调 onDone / emit done，由父级负责卸载。",
+      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后通过 ref 调用最新 onDone / emit done，由父级负责卸载；根节点支持 className/style/rest 透传。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "type",
           "type": "'success' | 'warning' | 'danger' | string | undefined",
           "default": "undefined",
-          "description": "truthy 时追加 wui-message--<type>；不传时左侧色条为 --winery-text。注意 CSS 无 --error 规则，showcase/src/Docs.jsx:227 的 type=\"error\" 不会显示危险色。"
+          "description": "truthy 时追加 wui-message--<type>；不传时左侧色条为 --winery-text。message.css 同时定义 --danger 与 --error（都映射 --winery-danger），showcase/src/Docs.jsx 使用 canonical danger。"
         },
         {
           "name": "autoClose",
@@ -2281,7 +2321,7 @@
           "name": "onDone",
           "type": "(() => void) | undefined",
           "default": "undefined",
-          "description": "到期调用，无参数（非 Event）。注意 useEffect 依赖数组仅为 [autoClose]，未包含 onDone。"
+          "description": "到期调用，无参数（非 Event）；组件通过 onDoneRef 读取最新回调，onDone 引用变化不会重置计时也不会调用旧闭包。"
         },
         {
           "name": "children",
@@ -2290,10 +2330,10 @@
           "description": "渲染在 .wui-message 内。"
         },
         {
-          "name": "className / id / style / ...rest",
-          "type": "未接收",
+          "name": "className / style / ...rest",
+          "type": "string / CSSProperties / 原生 div 属性与 React DOM 事件",
           "default": "未提供",
-          "description": "函数仅解构 { type, autoClose, onDone, children }，不透传任何额外属性。"
+          "description": "className 与内置类合并，style 落到根内联样式，其余 rest（id/data-*/onClick 等）展开到根 div（位于固定 role/aria-live 之前）。"
         }
       ],
       "events": [
@@ -2542,7 +2582,7 @@
       "name": "empty",
       "title": "Empty",
       "category": "反馈",
-      "description": "空状态：固定 CSS 圆环横线图形 + 可选 description 说明 + 可选 children 操作区；命名与默认导出并存，不透传额外属性。",
+      "description": "空状态：固定 CSS 圆环横线图形 + 可选 description 说明 + 可选 children 操作区；命名与默认导出并存，根节点透传 rest 属性。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -2558,10 +2598,10 @@
           "description": "真值时包裹在 <div className=\"wui-empty__action\"> 内，通常放 Button 等操作节点。"
         },
         {
-          "name": "（无 ...rest）",
-          "type": "—",
-          "default": "—",
-          "description": "未解构的 className、style、id、data-*、icon、size 等全部丢弃。"
+          "name": "className / ...rest",
+          "type": "string / 原生 div 属性与 React DOM 事件",
+          "default": "未提供",
+          "description": "className 与内置类合并，id/style/data-*/onClick 等展开到根 div。"
         }
       ],
       "events": [
@@ -4397,7 +4437,7 @@
           "name": "children",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "truthy 时启用包裹模式：外层 .wui-spin__container 渲染 children + .wui-spin__overlay。注意 0 / \"\" 为 falsy，不会触发包裹模式。"
+          "description": "非 undefined/null/false 时启用包裹模式（0 与空字符串也会进入）：外层 .wui-spin__container 渲染 children + .wui-spin__overlay。"
         },
         {
           "name": "wrapperClassName",
@@ -4777,7 +4817,7 @@
           "name": "type",
           "type": "'success' | 'error' | 'warning' | 'info' | string | undefined",
           "default": "undefined",
-          "description": "追加 wui-toast--<type>（左侧 2px 语义色条）。仅 type === \"error\" 时根节点 role=\"alert\"、aria-live=\"assertive\"；其余均为 role=\"status\"、aria-live=\"polite\"。"
+          "description": "追加 wui-toast--<type>（左侧 2px 语义色条）。type === \"error\" 或 \"danger\" 时根节点 role=\"alert\"、aria-live=\"assertive\"，CSS 也为二者定义危险色；其余均为 role=\"status\"、aria-live=\"polite\"。"
         },
         {
           "name": "duration",
@@ -6477,7 +6517,7 @@
           "name": "disabled",
           "type": "boolean",
           "default": "false",
-          "description": "禁用触发按钮并追加 wui-dropdown--disabled，忽略点击与键盘。"
+          "description": "禁用触发按钮并追加 wui-dropdown--disabled；toggle 与键盘处理器均检查 disabled，程序化 click 也不会展开。"
         },
         {
           "name": "placement",
@@ -6958,14 +6998,14 @@
       "name": "avatar",
       "title": "Avatar",
       "category": "数据展示",
-      "description": "头像容器：支持图片或文字/图标子节点、预设三档尺寸或数值像素尺寸、圆形/方形。React 端仅命名导出，无图片加载失败回退逻辑。",
+      "description": "头像容器：支持图片或文字/图标子节点、预设三档尺寸或数值像素尺寸、圆形/方形；React 端仅命名导出，src 加载失败时回退到 children 并在 src 变化后重试。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "src",
           "type": "string",
           "default": "undefined",
-          "description": "真值时渲染 <img src={src} alt={alt} className=\"wui-avatar__img\" />，忽略 children；不监听 onError。"
+          "description": "真值时渲染 <img src={src} alt={alt} className=\"wui-avatar__img\" /> 并忽略 children；img 触发 error 后隐藏图片并回退渲染 children；src 变化后重置失败状态重试。"
         },
         {
           "name": "alt",
@@ -7001,7 +7041,7 @@
           "name": "children",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "无 src 时渲染在根 span 内（首字母或图标）。"
+          "description": "无 src 或图片加载失败时渲染在根 span 内（首字母、图标或占位节点）。"
         },
         {
           "name": "...rest",
@@ -7014,7 +7054,7 @@
         {
           "name": "（无组件回调）",
           "params": "—",
-          "description": "组件不声明 onError / onLoad 等回调，也未在内部 img 上绑定错误回退；原生事件只能经 ...rest 落到根 span。"
+          "description": "组件不声明 onError / onLoad 回调；内部 img 自己监听 error 并切换 failed 状态；外部 onError 只能经 ...rest 落到根 span（不会绑定到内部 img）。"
         }
       ],
       "slots": [
@@ -7204,7 +7244,7 @@
       "name": "card",
       "title": "Card",
       "category": "数据展示",
-      "description": "内容卡片：可选 title/description 头部、body 正文与独立导出的 CardMeta 元信息块；仅命名导出（Card、CardMeta），无默认导出。",
+      "description": "内容卡片：可选 title/description 头部、body 正文、可选 meta prop（body 之后兄弟节点）与独立导出的 CardMeta 元信息块；仅命名导出（Card、CardMeta），无默认导出。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -7253,7 +7293,13 @@
           "name": "CardMeta: title / description / className / children / ...rest",
           "type": "ReactNode / string / 原生 div 属性",
           "default": "title/description 为 undefined，className 为 \"\"，bordered/hoverable 不适用",
-          "description": "CardMeta 渲染 .wui-card__meta，内部可选 .wui-card__meta-title 与 .wui-card__meta-description，随后渲染 children。"
+          "description": "CardMeta 渲染 .wui-card__meta，内部可选 .wui-card__meta-title 与 .wui-card__meta-description，随后渲染 children；可作为独立区块组合，放入 Card children 时位于 body 内部（CSS 去除额外 padding 与 border-top）。"
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "default": "undefined",
+          "description": "非 undefined/null/false 时在 .wui-card__body 之后渲染 <div className=\"wui-card__meta\">{meta}</div>，与 Vue #meta 插槽结构一致。"
         }
       ],
       "events": [
@@ -7570,14 +7616,14 @@
       "name": "notification",
       "title": "Notification",
       "category": "反馈",
-      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭，close 回调保证只触发一次。",
+      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭；error/danger 输出 role=alert，其余类型输出 role=status，close 回调保证只触发一次。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "type",
-          "type": "'info' | 'success' | 'warning' | 'error' | string",
+          "type": "'info' | 'success' | 'warning' | 'error' | 'danger' | string",
           "default": "\"info\"",
-          "description": "拼接 wui-notification--<type>（左侧 3px 语义色条）；不改变 role，所有类型均为 role=\"alert\"。"
+          "description": "拼接 wui-notification--<type>（CSS 为 --error 与 --danger 都定义危险色条）；error/danger 输出 role=alert 与 aria-live=assertive，其余类型输出 role=status 与 aria-live=polite。"
         },
         {
           "name": "title",
@@ -7619,7 +7665,7 @@
           "name": "...rest",
           "type": "其余原生 div 属性（含 style）与 React DOM 事件",
           "default": "未提供",
-          "description": "展开到根 div（位于 className 与 role 之前）；style 未被单独解构，可经 rest 传入；role 固定为 alert 不可覆盖。"
+          "description": "展开到根 div（位于 className 与 role/aria-live 之前）；style 未被单独解构，可经 rest 传入；role 与 aria-live 随 type 输出，不可被 rest 覆盖。"
         }
       ],
       "events": [
@@ -7865,7 +7911,7 @@
           "name": "onChange",
           "type": "(next: number) => void",
           "default": "undefined",
-          "description": "每次提交均调用（即使 next 与当前值相同），参数为 number。"
+          "description": "仅在 next !== 当前值时调用（与 Vue change 去重语义一致），参数为 number。"
         },
         {
           "name": "count",
@@ -7908,7 +7954,7 @@
         {
           "name": "onChange",
           "params": "(next: number) => void",
-          "description": "点击星星或键盘 ArrowRight/ArrowUp（+unit）、ArrowLeft/ArrowDown（-unit）、Home、End 时触发；值夹取到 [0, count]，并把焦点移到对应星。"
+          "description": "点击星星或键盘 ArrowRight/ArrowUp（+unit）、ArrowLeft/ArrowDown（-unit）、Home、End 时触发；值夹取到 [0, count] 并把焦点移到对应星；next 与当前值相同时不回调。"
         }
       ],
       "slots": [
@@ -8245,7 +8291,7 @@
       "name": "tag",
       "title": "Tag",
       "category": "数据展示",
-      "description": "分类/筛选标签：支持颜色变体、三档尺寸与可选关闭按钮；关闭仅触发回调，是否移除由父级决定。React 端仅命名导出。",
+      "description": "标签：颜色/尺寸变体、可关闭与 disabled 禁用态；关闭按钮可聚焦，disabled 时关闭按钮不可点且不触发 onClose；根节点透传 rest。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -8264,7 +8310,7 @@
           "name": "closable",
           "type": "boolean",
           "default": "false",
-          "description": "为 true 时在 children 后渲染 <button type=\"button\" className=\"wui-tag__close\" aria-label=\"关闭标签\">×</button>。"
+          "description": "为真时在 children 后渲染 button.wui-tag__close（aria-label=\"关闭标签\"）；点击回调 onClose(event)，不自动移除标签。"
         },
         {
           "name": "onClose",
@@ -8288,14 +8334,20 @@
           "name": "...rest",
           "type": "原生 span 属性与事件",
           "default": "未提供",
-          "description": "展开在根 <span> 上（位于 className 之前）；onClick 绑定在根 span，disabled 对 span 无效且不会禁用内部关闭按钮。"
+          "description": "展开在根 <span> 上（位于 className 与 aria-disabled 之前）；className 与内置类合并；根点击与关闭按钮点击按 DOM 冒泡顺序触发。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "为真时追加 wui-tag--disabled 与 aria-disabled=\"true\"，关闭按钮设 disabled 且处理函数守卫拦截 onClose。"
         }
       ],
       "events": [
         {
           "name": "onClose",
           "params": "(event: React.MouseEvent<HTMLButtonElement>) => void",
-          "description": "React 合成事件，非原生 Event；同步回调中 event.currentTarget 为关闭按钮，异步读取时 currentTarget 为 null，可改用 event.target 或闭包引用。组件不自动隐藏。"
+          "description": "React 合成事件，非原生 Event；同步回调中 event.currentTarget 为关闭按钮，异步读取时 currentTarget 为 null，可改用 event.target 或闭包引用。disabled 时不会触发，组件不自动隐藏。"
         },
         {
           "name": "onClick 等原生事件（经 ...rest）",

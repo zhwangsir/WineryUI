@@ -96,28 +96,29 @@ describe("Skeleton (React + Vue)", () => {
     expect(container.firstElementChild.style.width).toBe("40%");
   });
 
-  it("React Skeleton 不透传 className / id / data-*（未解构 ...rest）", () => {
+  it("React Skeleton 透传 className / id / data-* 并合并 width/height 与 style", () => {
     const { container } = render(
-      <ReactSkeleton variant="text" className="extra" id="sk-1" data-testid="sk" />
+      <ReactSkeleton variant="text" width={120} className="extra" id="sk-1" data-testid="sk" style={{ opacity: 0.5 }} />
     );
     const root = container.firstElementChild;
-    expect(root).not.toHaveClass("extra");
-    expect(root).not.toHaveAttribute("id");
-    expect(root).not.toHaveAttribute("data-testid");
+    expect(root).toHaveClass("wui-skeleton", "wui-skeleton--text", "extra");
+    expect(root).toHaveAttribute("id", "sk-1");
+    expect(root).toHaveAttribute("data-testid", "sk");
+    expect(root.style.width).toBe("120px");
+    expect(root.style.opacity).toBe("0.5");
   });
 
-  it("Vue Skeleton 输出相同 ARIA 与变体类；数字 width 不会自动补 px（被 CSSOM 丢弃），带单位字符串生效", async () => {
+  it("Vue Skeleton 输出相同 ARIA 与变体类；数字 width/height 自动补 px，带单位字符串原样保留", async () => {
     const { host } = await mountVue(() =>
-      h(VueSkeleton, { variant: "circle", width: 48, height: "48px" })
+      h(VueSkeleton, { variant: "circle", width: 48, height: "3rem" })
     );
     const root = host.querySelector(".wui-skeleton");
     expect(root).toHaveClass("wui-skeleton--circle");
     expect(root).toHaveAttribute("role", "status");
     expect(root).toHaveAttribute("aria-busy", "true");
     expect(root).toHaveAttribute("aria-label", "加载中");
-    // Vue 3 :style="{ width: 48 }" 直接赋给 style.width = 48，无单位被 CSSOM 拒绝
-    expect(root.style.width).toBe("");
-    expect(root.style.height).toBe("48px");
+    expect(root.style.width).toBe("48px");
+    expect(root.style.height).toBe("3rem");
   });
 
   it("Vue Skeleton 通过 v-bind=\"$attrs\" 透传 id / class / data-*", async () => {
@@ -174,6 +175,18 @@ describe("Spin (React + Vue)", () => {
     expect(wrap).not.toHaveAttribute("aria-busy");
     expect(wrap.querySelector(".wui-spin__overlay")).toBeNull();
     expect(screen.getByText("正文内容")).toBeInTheDocument();
+  });
+
+  it("React Spin children 为 0 或空串时仍进入包裹模式", () => {
+    const { container, rerender } = render(<ReactSpin>{0}</ReactSpin>);
+    const wrap = container.firstElementChild;
+    expect(wrap).toHaveClass("wui-spin__container");
+    expect(wrap).toHaveTextContent("0");
+    expect(wrap.querySelector(".wui-spin__overlay .wui-spin")).not.toBeNull();
+
+    rerender(<ReactSpin>{""}</ReactSpin>);
+    expect(container.firstElementChild).toHaveClass("wui-spin__container");
+    expect(container.firstElementChild.querySelector(".wui-spin__overlay .wui-spin")).not.toBeNull();
   });
 
   it("React Spin delay 在假定时器到期后才显示，提前关闭/重新开启会重置计时，卸载清理定时器", () => {
@@ -459,24 +472,23 @@ describe("Result (React + Vue)", () => {
 });
 
 describe("Message (React + Vue)", () => {
-  it("React Message 双导出一致，渲染 role=status，type 拼接修饰类（含无 CSS 规则的 error），不透传 rest", () => {
+  it("React Message 双导出一致，渲染 role=status，type 拼接修饰类并透传 className/id/data-*", () => {
     expect(ReactMessage).toBe(ReactMessageNamed);
     const { container, rerender } = render(
-      <MessageProbe />
+      <ReactMessage autoClose={0} id="msg-1" className="extra" data-testid="msg">已保存</ReactMessage>
     );
-    function MessageProbe() {
-      return <ReactMessage autoClose={0} id="msg-1" className="extra">已保存</ReactMessage>;
-    }
     const root = container.firstElementChild;
-    expect(root).toHaveClass("wui-message");
+    expect(root).toHaveClass("wui-message", "extra");
     expect(root).not.toHaveClass("wui-message--success");
     expect(root).toHaveAttribute("role", "status");
     expect(root).toHaveAttribute("aria-live", "polite");
-    expect(root).not.toHaveAttribute("id");
-    expect(root).not.toHaveClass("extra");
+    expect(root).toHaveAttribute("id", "msg-1");
+    expect(root).toHaveAttribute("data-testid", "msg");
 
     rerender(<ReactMessage type="error" autoClose={0}>失败</ReactMessage>);
     expect(container.firstElementChild).toHaveClass("wui-message--error");
+    rerender(<ReactMessage type="danger" autoClose={0}>失败</ReactMessage>);
+    expect(container.firstElementChild).toHaveClass("wui-message--danger");
   });
 
   it("React Message 默认 3000ms 后调用 onDone 一次，但不会自行从 DOM 移除", () => {
@@ -490,7 +502,7 @@ describe("Message (React + Vue)", () => {
     expect(container.querySelector(".wui-message")).not.toBeNull();
   });
 
-  it("React Message autoClose=0 常显；autoClose 变化重置计时；onDone 变化不重置计时（闭包捕获旧回调）；卸载清理", () => {
+  it("React Message autoClose=0 常显；autoClose 变化重置计时；onDone 变化不重置计时且调用最新回调；卸载清理", () => {
     vi.useFakeTimers();
     const clearSpy = vi.spyOn(globalThis, "clearTimeout");
     const firstDone = vi.fn();
@@ -503,15 +515,15 @@ describe("Message (React + Vue)", () => {
     act(() => { vi.advanceTimersByTime(200); });
     rerender(<ReactMessage autoClose={500} onDone={secondDone}>计时</ReactMessage>);
     act(() => { vi.advanceTimersByTime(300); });
-    // 依赖数组仅 [autoClose]，到点触发的是首次 arm 时的 firstDone
-    expect(firstDone).toHaveBeenCalledTimes(1);
-    expect(secondDone).not.toHaveBeenCalled();
+    // 依赖数组仅 [autoClose]，计时不因回调引用变化重置，但通过 ref 调用最新 onDone
+    expect(firstDone).not.toHaveBeenCalled();
+    expect(secondDone).toHaveBeenCalledTimes(1);
 
     rerender(<ReactMessage autoClose={800} onDone={secondDone}>重新计时</ReactMessage>);
     unmount();
     expect(clearSpy).toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(2000); });
-    expect(secondDone).not.toHaveBeenCalled();
+    expect(secondDone).toHaveBeenCalledTimes(1);
   });
 
   it("Vue Message 渲染 role=status、type 修饰类、默认插槽，并透传 $attrs", async () => {
@@ -660,10 +672,10 @@ describe("Toast (React + Vue)", () => {
 });
 
 describe("Notification (React + Vue)", () => {
-  it("React Notification 仅命名导出（无 default），默认 info + role=alert，渲染标题/描述/children 与关闭按钮", () => {
+  it("React Notification 仅命名导出（无 default），info 输出 status，error/danger 输出 alert，渲染标题/描述/children 与关闭按钮", () => {
     expect(ReactNotificationModule.default).toBeUndefined();
     expect(typeof ReactNotification).toBe("function");
-    const { container } = render(
+    const { container, rerender } = render(
       <ReactNotification title="构建完成" description="耗时 12s" className="extra" id="ntf-1">
         <a href="#log">查看日志</a>
       </ReactNotification>
@@ -671,11 +683,19 @@ describe("Notification (React + Vue)", () => {
     const root = container.firstElementChild;
     expect(root).toHaveClass("wui-notification", "wui-notification--info", "extra");
     expect(root).toHaveAttribute("id", "ntf-1");
-    expect(root).toHaveAttribute("role", "alert");
+    expect(root).toHaveAttribute("role", "status");
+    expect(root).toHaveAttribute("aria-live", "polite");
     expect(container.querySelector(".wui-notification__title")).toHaveTextContent("构建完成");
     expect(container.querySelector(".wui-notification__description")).toHaveTextContent("耗时 12s");
     expect(screen.getByRole("link", { name: "查看日志" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "关闭" })).toHaveClass("wui-notification__close");
+
+    rerender(<ReactNotification key="err" type="error" title="失败" />);
+    expect(container.firstElementChild).toHaveAttribute("role", "alert");
+    expect(container.firstElementChild).toHaveAttribute("aria-live", "assertive");
+    rerender(<ReactNotification key="danger" type="danger" title="危险" />);
+    expect(container.firstElementChild).toHaveClass("wui-notification--danger");
+    expect(container.firstElementChild).toHaveAttribute("role", "alert");
   });
 
   it("React Notification 手动关闭后立即隐藏且 onClose 只触发一次，后续计时到期不重复回调", () => {
@@ -719,7 +739,7 @@ describe("Notification (React + Vue)", () => {
     expect(onZero).toHaveBeenCalledTimes(1);
   });
 
-  it("Vue Notification 渲染类型类、标题/描述/插槽、关闭按钮与 $attrs（任意 type 均为 role=alert）", async () => {
+  it("Vue Notification 渲染类型类、标题/描述/插槽、关闭按钮与 $attrs（info 为 status，error/danger 为 alert）", async () => {
     const { host } = await mountVue(() =>
       h(
         VueNotification,
@@ -729,12 +749,21 @@ describe("Notification (React + Vue)", () => {
     );
     const root = host.querySelector(".wui-notification");
     expect(root).toHaveClass("wui-notification--success", "extra");
-    expect(root).toHaveAttribute("role", "alert");
+    expect(root).toHaveAttribute("role", "status");
+    expect(root).toHaveAttribute("aria-live", "polite");
     expect(root).toHaveAttribute("id", "vue-ntf");
     expect(host.querySelector(".wui-notification__title")).toHaveTextContent("已同步");
     expect(host.querySelector(".wui-notification__description")).toHaveTextContent("全部完成");
     expect(host.querySelector(".ntf-slot")).toHaveTextContent("附加内容");
     expect(host.querySelector(".wui-notification__close")).toHaveAttribute("aria-label", "关闭");
+
+    const danger = await mountVue(() =>
+      h(VueNotification, { type: "danger", title: "危险", duration: 0 })
+    );
+    const dangerRoot = danger.host.querySelector(".wui-notification");
+    expect(dangerRoot).toHaveClass("wui-notification--danger");
+    expect(dangerRoot).toHaveAttribute("role", "alert");
+    expect(dangerRoot).toHaveAttribute("aria-live", "assertive");
   });
 
   it("Vue Notification 手动关闭与自动关闭均只 emit close 一次；duration 变化重新计时；卸载清理定时器", async () => {

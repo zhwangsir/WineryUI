@@ -150,7 +150,7 @@
 
 ### 何时不用
 
-- 需要点击已选星再次清零时不要用：当前实现再次点击同一星仍提交该星分值，不会切换为 0。
+- 需要点击已选星再次清零时不要用：当前实现重复点击同一星不会清零，且值未变化时不会触发 onChange（已去重）。
 - 需要自定义图标（非 ★）或非按钮展示型评分时，当前结构固定渲染 button + ★。
 
 ### 所需上下文
@@ -178,7 +178,7 @@
 
 - {"name":"value","type":"number | undefined","default":"undefined","notes":"受控分值；value !== undefined 时组件不更新内部值。"}
 - {"name":"defaultValue","type":"number","default":"0","notes":"非受控初始分值；0 表示未评分，所有星 aria-checked=false。"}
-- {"name":"onChange","type":"(next: number) => void","default":"undefined","notes":"每次提交均调用（即使 next 与当前值相同），参数为 number。"}
+- {"name":"onChange","type":"(next: number) => void","default":"undefined","notes":"仅在 next !== 当前值时调用（与 Vue change 去重语义一致），参数为 number。"}
 - {"name":"count","type":"number","default":"5","notes":"星星数量，渲染 count 个 button[role=radio]。"}
 - {"name":"allowHalf","type":"boolean","default":"false","notes":"允许 0.5 步进；键盘 Home 在 allowHalf 时为 0.5，否则为 1。"}
 - {"name":"disabled","type":"boolean","default":"false","notes":"所有 button 设 disabled，忽略点击、悬停预览与键盘。"}
@@ -188,7 +188,7 @@
 
 ### 事件签名
 
-- {"name":"onChange","signature":"(next: number) => void","notes":"点击星星或键盘 ArrowRight/ArrowUp（+unit）、ArrowLeft/ArrowDown（-unit）、Home、End 时触发；值夹取到 [0, count]，并把焦点移到对应星。"}
+- {"name":"onChange","signature":"(next: number) => void","notes":"点击星星或键盘 ArrowRight/ArrowUp（+unit）、ArrowLeft/ArrowDown（-unit）、Home、End 时触发；值夹取到 [0, count] 并把焦点移到对应星；next 与当前值相同时不回调。"}
 
 ### 插槽
 
@@ -204,7 +204,7 @@
 ### 组合约束
 
 - 根为 radiogroup，子星为 button[role=radio]（原生 button + radio 角色）；表单提交需外部隐藏字段或父级状态。
-- 与 Vue 端差异：React 的 onChange 每次提交都触发；Vue 的 update:modelValue 每次触发，但 change 仅在 next !== previous 时触发。
+- 与 Vue 端一致：React onChange 与 Vue change 均仅在值变化时触发；Vue 另有每次派发的 update:modelValue。
 
 ### 设计令牌
 
@@ -226,14 +226,14 @@
 ### 禁止做法
 
 - 不要默认导入 Rate；rate.jsx 仅提供命名导出。
-- 不要依赖 onChange 做值变化去重（重复点同一星也会触发），需要去重请在父级比较。
+- 不要依赖 onChange 在重复点击同一星或到达边界时仍触发；值未变化不会回调。
 - 不要期待点击当前星清零或传 clearable prop，源码不支持。
 - 不要在 disabled 时期待悬停半星预览，源码显式跳过。
 
 ### 跨平台及环境适配
 
 - 仅限 React Web 路径。
-- Vue 对应 components/vue/rate.vue 使用 v-model（modelValue / update:modelValue）并额外提供值变化时才派发的 change 事件。
+- Vue 对应 components/vue/rate.vue 使用 v-model（modelValue / update:modelValue）并额外提供值变化时才派发的 change 事件；React onChange 与 Vue change 去重语义一致。
 
 ### 验证事实与缺口
 
@@ -243,7 +243,7 @@
     "status": "reviewed",
     "locators": [
       "components/react/rate.jsx:1-105",
-      "components/css/rate.css:1-43"
+      "components/css/rate.css:1-42"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -253,7 +253,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：整星/半星点击与悬停预览恢复、roving tabindex 与键盘导航、禁用态、Vue 受控与 change 去重语义。"
+    "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：整星/半星点击与悬停预览恢复、重复提交去重、roving tabindex 与键盘导航边界夹取、禁用态、Vue 受控与 change 去重语义。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -594,7 +594,7 @@
 - {"name":"defaultValue","type":"string | number | undefined","default":"undefined","notes":"非受控初始选中值。"}
 - {"name":"onChange","type":"(value: string | number) => void","default":"undefined","notes":"选中可用选项时回调 option.value，随后关闭菜单并聚焦触发器。"}
 - {"name":"placeholder","type":"string","default":"\"请选择\"","notes":"未匹配到当前选中项时显示的占位文本。"}
-- {"name":"disabled","type":"boolean","default":"false","notes":"禁用触发按钮并追加 wui-dropdown--disabled，忽略点击与键盘。"}
+- {"name":"disabled","type":"boolean","default":"false","notes":"禁用触发按钮并追加 wui-dropdown--disabled；toggle 与键盘处理器均检查 disabled，程序化 click 也不会展开。"}
 - {"name":"placement","type":"'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'","default":"\"bottomLeft\"","notes":"不在白名单内时回退为 bottomLeft，输出 wui-dropdown--<placement>。"}
 - {"name":"size","type":"'default' | 'large' | 'small'","default":"\"default\"","notes":"非 default 时追加 wui-dropdown--<size>（CSS 定义 --large / --small 最小宽度）。"}
 - {"name":"label","type":"string","default":"\"下拉选择\"","notes":"同时作为触发按钮与 listbox 的 aria-label。"}
@@ -616,6 +616,7 @@
 - 关闭路径：选中/Escape/再次点击触发器调用 close(true) 恢复触发器焦点；外部 mousedown 与 Tab 调用 close(false) 不抢焦点。
 - 菜单挂载/卸载由 AnimatePresence 管理（200ms opacity + y:-8 过渡），收起瞬间 aria-expanded 已为 false，但菜单节点在退场完成前仍在 DOM 中。
 - 源码注释称 combobox 模式，但实际触发器是 button[aria-haspopup=listbox]，没有 role=combobox。
+- toggle 与 handleTriggerKeyDown 均检查 disabled，禁用时程序化触发 click/keydown 也不会展开菜单。
 
 ### 组合约束
 
@@ -657,7 +658,7 @@
 ### 跨平台及环境适配
 
 - 仅限 React Web 路径。
-- Vue 对应 components/vue/dropdown.vue 使用 modelValue / update:modelValue + change，动画改用 <Transition name="wui-dropdown">，且 toggle() 未显式检查 disabled（依赖原生 button disabled 阻止用户点击）。
+- Vue 对应 components/vue/dropdown.vue 使用 modelValue / update:modelValue + change，动画改用 <Transition name="wui-dropdown">，且 toggle() 与键盘处理都检查 disabled。
 
 ### 验证事实与缺口
 
@@ -667,7 +668,7 @@
     "status": "reviewed",
     "locators": [
       "components/react/dropdown.jsx:1-211",
-      "components/css/dropdown.css:1-155"
+      "components/css/dropdown.css:1-154"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -677,7 +678,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：键盘跳过禁用项与边界夹取、Enter 选中恢复焦点、外部 mousedown 与 Escape、placement 回退与 size/disabled 类名、Vue 双事件与禁用态边界。"
+    "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：键盘跳过禁用项与边界夹取、Enter 选中恢复焦点、外部 mousedown 与 Escape、placement 回退与 size/disabled 类名、Vue 双事件与禁用态守卫。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -708,14 +709,14 @@
 
 ### 何时不用
 
-- 需要组件内置关闭按钮（closable/onClose）、自动消失或全局顶部通知时不要用（可考虑 Message/Notification）。
-- 需要向根节点透传 id、data-*、className 或 style 做自动化定位时不要用，当前 props 不解构也不转发 rest。
+- 需要自动消失或全局顶部通知时不要用（可考虑 Message/Notification）。
+- 需要图标位或复杂表单操作区时不要用；可通过 children 自行组合内容。
 
 ### 所需上下文
 
 - 应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/alert.css。
 - 同时提供命名导出 Alert 与默认导出。
-- 语义错误变体名是 danger 而非 error；如需退出动画，父级需用 AnimatePresence 包裹并按条件渲染。
+- 语义错误变体推荐 danger；variant="error" 会归一为 danger（输出 wui-alert--danger 与 role=alert）。如需退出动画，父级需用 AnimatePresence 包裹并按条件渲染。
 
 ### 真实导入与路径基准
 
@@ -732,33 +733,36 @@
 
 ### 同源最小示例与状态例
 
-- {"path":"tests/batch-e1b-controls.test.jsx","exportName":"React Alert danger 输出 role=alert，其余变体输出 role=status，标题与正文按条件渲染","minimal":true,"scenario":"最小可用：<Alert title=\"提示\">正文</Alert>"}
+- {"path":"tests/batch-e1b-controls.test.jsx","exportName":"React Alert danger 输出 role=alert，其余变体输出 role=status，error 归一为 danger，标题与正文按条件渲染","minimal":true,"scenario":"最小可用：<Alert title=\"提示\">正文</Alert>"}
 
 ### 属性与默认值
 
-- {"name":"variant","type":"'info' | 'success' | 'warning' | 'danger'","default":"\"info\"","notes":"info 不追加修饰类；success/warning/danger 追加 wui-alert--<variant>；仅 danger 输出 role=alert，其余一律 role=status。"}
+- {"name":"variant","type":"'info' | 'success' | 'warning' | 'danger' | 'error'","default":"\"info\"","notes":"info 不追加修饰类；success/warning/danger 追加 wui-alert--<variant>；error 归一为 danger；仅 danger 输出 role=alert，其余 role=status。"}
 - {"name":"title","type":"ReactNode","default":"undefined","notes":"truthy 时渲染 div.wui-alert__title（CSS text-transform: uppercase）。"}
-- {"name":"children","type":"ReactNode","default":"undefined","notes":"truthy 时渲染 div.wui-alert__desc；可放入调用方自定义的关闭按钮。"}
+- {"name":"closable","type":"boolean","default":"false","notes":"为真时追加 wui-alert--dismissible 并在根节点内渲染 button.wui-alert__close（aria-label=\"关闭\"）。"}
+- {"name":"onClose","type":"(event: React.MouseEvent<HTMLButtonElement>) => void","default":"undefined","notes":"点击内置关闭按钮时回调原始鼠标事件；组件不自动卸载，由父级决定是否移除。"}
+- {"name":"children","type":"ReactNode","default":"undefined","notes":"truthy 时渲染 div.wui-alert__desc；默认不内置关闭按钮时可放入调用方自定义操作。"}
+- {"name":"className / ...rest","type":"原生 div 属性","default":"未提供","notes":"className 与内置类合并，id、style、data-*、onClick 等展开到根 motion.div。"}
 
 ### 事件签名
 
-- {"name":"（无自定义事件）","signature":"—","notes":"没有 onClose / onDismiss；组件不内置关闭按钮，也不管理自身移除。"}
+- {"name":"onClose","signature":"(event: React.MouseEvent<HTMLButtonElement>) => void","notes":"仅在 closable 且点击 .wui-alert__close 时触发；组件自身不改变可见状态。"}
 
 ### 插槽
 
-- {"name":"children（等价插槽）","notes":"正文内容；如需关闭按钮，由调用方在 children 中组合并在父级移除 Alert。"}
+- {"name":"children（等价插槽）","notes":"正文内容；可放入调用方自定义操作按钮，或在 closable 之外自行组合关闭逻辑。"}
 
 ### 状态契约
 
-- 无内部状态；完全由 variant / title / children 决定渲染。
+- 无内部可见状态：closable 只渲染关闭按钮并调用 onClose，不自动卸载。
 - 根节点为 motion.div：初始 opacity 0 + y:-12，进场 280ms ease [0.16,1,0.3,1]；exit 需父级 AnimatePresence 才会执行。
 - useReducedMotion 为 true 时仅淡入淡出且 duration=0。
-- 不转发 ...rest：传入 className、id、style、data-*、onClick 均会被静默忽略。
+- 根节点透传 ...rest：className 合并到内置类，id/style/data-* 落到根 motion.div；显式 role 与 aria-live 按归一后的 variant 输出。
 
 ### 组合约束
 
-- 关闭能力由调用方组合：在 children 中放 <button onClick={...}>，由父级 state 控制 Alert 是否渲染。
-- showcase/src/Docs.jsx:203 使用了 variant="error"，会生成无 CSS 规则的 wui-alert--error 且 role=status，属于调用方误用而非受支持变体。
+- 内置关闭：<Alert closable onClose={...} /> 只回调不移除，父级需按条件渲染或 state 控制。
+- showcase/src/Docs.jsx 使用 variant="danger" 展示危险告警；Message/Alert 示例统一使用 danger 作为错误语义。
 
 ### 设计令牌
 
@@ -779,24 +783,27 @@
 - {"name":"--winery-text-secondary","usage":"正文颜色"}
 - {"name":"--winery-text-caption-size","usage":"CSS --small 修饰类字号（组件 JS 不输出该类）"}
 - {"name":"--winery-text-muted","usage":"CSS .wui-alert__close 颜色（组件未实现该节点）"}
+- {"name":"--winery-surface","usage":"关闭按钮 hover 背景"}
+- {"name":"--winery-radius-control","usage":"关闭按钮圆角"}
+- {"name":"--winery-text-body-lg-size","usage":"关闭按钮 × 字号"}
+- {"name":"--winery-focus","usage":"关闭按钮 focus-visible 轮廓色"}
 
 ### 允许定制
 
-- 仅支持 variant、title、children 三项输入；根节点样式定制需在外层容器处理，因为 className/style/rest 不透传。
-- CSS 中预留的 --large / --small / --dismissible / .wui-alert__close 均无对应 React prop 或 DOM 输出。
+- 支持 variant、title、closable、onClose、children、className 与 ...rest；根节点可接 id/style/data-* 做定位与样式覆盖。
+- CSS 中预留的 --large / --small 修饰类仍未接线；-dismissible / __close 已由 closable 与关闭按钮使用。
 - React 动画 280ms 与缓存在 JSX 内硬编码。
 
 ### 禁止做法
 
-- 不要传 variant="error"；CSS 只定义 wui-alert--danger，error 既无危险色条也不会得到 role=alert。
-- 不要传 closable、onClose、onDismiss 或期待内置关闭按钮，当前未实现。
-- 不要依赖 className、id、style、data-* 或 ...rest 透传到根节点，组件未解构转发。
+- 不要期待 closable 自动卸载 Alert；需要移除请在 onClose 中更新父级状态。
 - 不要在没有 AnimatePresence 包裹时期待卸载播放 exit 动画。
+- 不要假设 onClose 会收到自定义 payload；参数是原始 React 鼠标事件。
 
 ### 跨平台及环境适配
 
 - 仅限 React Web 路径。
-- Vue 对应 components/vue/alert.vue 额外提供 description String prop 与默认插槽（插槽优先），无 motion 动画；且根节点未 v-bind="$attrs"，外部 class/id 同样不透传。
+- Vue 对应 components/vue/alert.vue 额外提供 description String prop 与默认插槽（插槽优先），同样支持 closable/close 事件、error 归一为 danger、className 与 $attrs 透传，无 motion 动画。
 
 ### 验证事实与缺口
 
@@ -805,8 +812,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/react/alert.jsx:1-33",
-      "components/css/alert.css:1-61"
+      "components/react/alert.jsx:1-60",
+      "components/css/alert.css:1-80"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -816,7 +823,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：info/success/warning/danger 语义角色、条件渲染标题正文、无内置关闭按钮、error 变体现状、调用方插槽/children 组合关闭、Vue 根节点不透传 $attrs。"
+    "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：info/success/warning/danger/error 语义角色与归一、条件渲染标题正文、closable/onClose 与关闭按钮、rest/$attrs 透传、调用方插槽/children 组合关闭。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

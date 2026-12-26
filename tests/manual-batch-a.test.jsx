@@ -484,7 +484,7 @@ for (const framework of ['React', 'Vue']) {
       const { host } = await mount(framework, [
         { name: 'Notification', props: { title: '标题', duration: 1000, onClose: close } },
       ])
-      expect(within(host).getByRole('alert')).toHaveTextContent('标题')
+      expect(within(host).getByRole('status')).toHaveTextContent('标题')
       await click(within(host).getByRole('button', { name: '关闭' }))
       expect(close).toHaveBeenCalledTimes(1)
       await act(async () => { vi.advanceTimersByTime(2000) })
@@ -496,7 +496,7 @@ for (const framework of ['React', 'Vue']) {
       ])
       await act(async () => { vi.advanceTimersByTime(500) })
       expect(timed).toHaveBeenCalledTimes(1)
-      expect(within(second.host).queryByRole('alert')).toBeNull()
+      expect(within(second.host).queryByRole('status')).toBeNull()
     })
 
     it('steps, clamps and formats the number input and keeps it keyboard operable', async () => {
@@ -847,19 +847,34 @@ describe('F15 · input number keeps a rounded value inside the range', () => {
 })
 
 describe('F16 · notification live region semantics', () => {
-  it('uses an alert role without a conflicting aria-live in both frameworks', async () => {
+  it('uses status for non-error types and alert for error/danger with matching aria-live in both frameworks', async () => {
     const snapshot = {}
     for (const framework of ['React', 'Vue']) {
       const { host } = await mount(framework, [{ name: 'Notification', props: { title: '标题', duration: 0 } }])
-      const notice = within(host).getByRole('alert')
-      // role="alert" 已隐含 assertive，再声明 aria-live="polite" 会自相矛盾。
-      expect(notice).not.toHaveAttribute('aria-live')
+      const notice = within(host).getByRole('status')
+      expect(notice).toHaveAttribute('aria-live', 'polite')
       snapshot[framework] = {
-        role: notice.getAttribute('role'),
-        live: notice.getAttribute('aria-live'),
+        infoRole: notice.getAttribute('role'),
+        infoLive: notice.getAttribute('aria-live'),
+      }
+      for (const type of ['error', 'danger']) {
+        const { host: errorHost } = await mount(framework, [
+          { name: 'Notification', props: { type, title: '错误', duration: 0 } },
+        ])
+        const alert = within(errorHost).getByRole('alert')
+        expect(alert).toHaveAttribute('aria-live', 'assertive')
+        snapshot[framework][type] = {
+          role: alert.getAttribute('role'),
+          live: alert.getAttribute('aria-live'),
+        }
       }
     }
-    expect(snapshot.React).toEqual({ role: 'alert', live: null })
+    expect(snapshot.React).toEqual({
+      infoRole: 'status',
+      infoLive: 'polite',
+      error: { role: 'alert', live: 'assertive' },
+      danger: { role: 'alert', live: 'assertive' },
+    })
     expect(snapshot.Vue).toEqual(snapshot.React)
   })
 })

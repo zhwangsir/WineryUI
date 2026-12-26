@@ -51,12 +51,12 @@
   height: calc(var(--winery-layout-base-unit) * 0.5);
 }
 
-.wui-progress--striped .wui-progress__bar {
+.wui-progress--striped .wui-progress__fill {
   background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent);
   background-size: 1rem 1rem;
 }
 
-.wui-progress--animated .wui-progress__bar {
+.wui-progress--animated .wui-progress__fill {
   animation: wui-progress-stripes 1s linear infinite;
 }
 

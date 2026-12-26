@@ -22,6 +22,7 @@ export function Rate({
   const checkedStar = current > 0 ? activeStar : 0;
 
   const commit = (next) => {
+    if (next === current) return;
     if (!controlled) setInternal(next);
     onChange?.(next);
   };

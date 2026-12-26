@@ -116,7 +116,7 @@
       "tests/batch-e2a-display.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-    "scope": "E2a 全批 33 条用例（React 19 + Vue 14）；Badge 覆盖默认渲染、status 语义、无内联动画样式、accent 类名与 class/attrs 合并。"
+    "scope": "E2a 全批 36 条用例（React 19 + Vue 14）；Badge 覆盖默认渲染、status 语义、无内联动画样式、accent 类名与 class/attrs 合并。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -143,18 +143,18 @@
 
 - 需要带语义底色的分类标签（default / accent / success / warning / danger）与 small/medium/large 尺寸。
 - 需要 closable 关闭按钮，并监听 @close 获取原生 MouseEvent 后由父级移除标签。
+- 需要禁用关闭按钮时传 disabled：根 span 输出 aria-disabled，关闭按钮 disabled 且不派发 close。
 
 ### 何时不用
 
 - 需要 v-model 或点击关闭自动消失时不要使用；组件不持有可见性状态。
-- 需要禁用关闭按钮时不要用 disabled 属性：它会落到根 span，内部 button 仍可点击。
 
 ### 所需上下文
 
 - 默认导出 SFC：import WuiTag from '../components/vue/tag.vue'；自动引入 ../css/tag.css。
 - defineOptions({ inheritAttrs: false }) + 根节点 v-bind="$attrs"，属性与监听器落在根 span 上。
 - 同时传入 className prop 与模板 class 属性时，两者都会合并到根 span。
-- defineEmits(['close']) 使 @close 成为组件事件（原生 MouseEvent），不会重复透传到根 span。
+- defineEmits(['close']) 使 @close 成为组件事件（原生 MouseEvent），不会重复透传到根 span；disabled 时关闭按钮 disabled 且 handleClose 检查 currentTarget.disabled 后直接返回。
 
 ### 真实导入与路径基准
 
@@ -171,18 +171,20 @@
 
 - {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Tag renders variant/size classes, merges className with $attrs.class, and forwards attrs","minimal":true,"scenario":"最小可用：<WuiTag>设计</WuiTag>"}
 - {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Tag closable button emits native MouseEvent via close without auto-removing","minimal":false,"scenario":"<WuiTag closable @close=\"onClose\">可关闭</WuiTag>"}
+- {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Tag disabled 禁用关闭按钮且不触发 close，并输出 aria-disabled","minimal":false,"scenario":"<WuiTag closable disabled @close=\"onClose\">禁用关闭</WuiTag>"}
 
 ### 属性与默认值
 
 - {"name":"color","type":"String","default":"\"default\"","notes":"拼接为 wui-tag--<color>；CSS 支持 default / accent / success / warning / danger。"}
-- {"name":"closable","type":"Boolean","default":"false","notes":"为 true 时渲染 <button type=\"button\" class=\"wui-tag__close\" aria-label=\"关闭标签\">×</button>。"}
+- {"name":"closable","type":"Boolean","default":"false","notes":"为真时渲染 button.wui-tag__close（aria-label=\"关闭标签\"）；点击 emit('close', MouseEvent)，不自动移除标签。"}
 - {"name":"size","type":"String","default":"\"medium\"","notes":"拼接为 wui-tag--<size>；CSS 支持 small / medium / large。"}
 - {"name":"className","type":"String","default":"\"\"","notes":"追加到根 span 的类数组末尾；与模板传入的 class（$attrs.class）合并共存。"}
 - {"name":"$attrs","type":"原生 span 属性与监听器","default":"未提供","notes":"v-bind=\"$attrs\" 位于根 <span> 上（:class 之前）。"}
+- {"name":"disabled","type":"Boolean","default":"false","notes":"为真时追加 wui-tag--disabled 与 aria-disabled=\"true\"，关闭按钮设 disabled 且 close 事件不派发。"}
 
 ### 事件签名
 
-- {"name":"close","signature":"(event: MouseEvent) => void","notes":"点击关闭按钮时 emit('close', $event)，$event 为原生 MouseEvent（非 React 合成事件）；组件不会自动隐藏标签。"}
+- {"name":"close","signature":"(event: MouseEvent) => void","notes":"点击关闭按钮时 emit('close', MouseEvent)（原生事件，不是 React SyntheticEvent）；disabled 时关闭按钮 disabled 且处理函数守卫拦截，不派发 close；组件不自动移除标签。"}
 - {"name":"原生 click 等事件（经 $attrs）","signature":"(event: MouseEvent) => void","notes":"透传到根 span；点击关闭按钮会冒泡触发根 span 的 @click。"}
 
 ### 插槽
@@ -191,14 +193,15 @@
 
 ### 状态契约
 
-- 无内部可见性状态；点击关闭按钮只 emit('close', MouseEvent)。
+- 无内部可见性状态；点击关闭按钮只 emit('close', MouseEvent)；disabled 为受控 prop，组件不自行隐藏或移除标签。
 - 父级必须在 @close 处理函数中更新数据以移除标签。
-- 关闭按钮支持 focus-visible 轮廓与 prefers-reduced-motion 下禁用 opacity 过渡。
+- 关闭按钮支持 focus-visible 轮廓与 prefers-reduced-motion 下禁用 opacity 过渡；disabled 时按钮不可点且透明度/光标提示禁用态。
 
 ### 组合约束
 
 - 与筛选栏、列表组合时由父级维护标签数组并在 @close 中移除对应项。
 - 关闭按钮默认 16×16px（2× base-unit），小于 44px 设计触点目标。
+- 禁用态示例：<WuiTag closable disabled @close="...">禁用关闭</WuiTag> 会渲染禁用关闭按钮且不派发 close。
 
 ### 设计令牌
 
@@ -228,11 +231,11 @@
 
 - 不要假设点击关闭按钮会自动移除标签；必须在 @close 中由父级更新状态。
 - 不要把 @close 回调参数当作 React SyntheticEvent；它是原生 MouseEvent。
-- 不要传 :disabled="true" 期望禁用关闭按钮；该属性只会落到根 span 上。
+- 不要把 disabled 当作根 span 的完整禁用交互：根 span 仍可点击，仅关闭按钮被禁用且不派发 close。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；与 React 版差异：React 为命名导出且 onClose 收 React 合成事件，Vue 为 @close 抛原生 MouseEvent。
+- Vue 3.5 SFC 默认导出；与 React 版差异：React 为命名导出且 onClose 收 React 合成事件，Vue 为 @close 抛原生 MouseEvent；两端均支持 disabled。
 
 ### 验证事实与缺口
 
@@ -241,8 +244,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/tag.vue:1-31",
-      "components/css/tag.css:1-50"
+      "components/vue/tag.vue:1-45",
+      "components/css/tag.css:1-52"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -252,7 +255,7 @@
       "tests/batch-e2a-display.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-    "scope": "E2a 全批 33 条用例；Tag 覆盖变体/尺寸类、className 与 $attrs.class 合并、原生 MouseEvent close 回调及不自动移除。"
+    "scope": "E2a 全批 36 条用例；Vue Tag 覆盖变体/尺寸类、className 与 $attrs.class 合并、关闭事件、不自动移除与 disabled 禁用关闭按钮。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -263,7 +266,7 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "无 disabled 支持，保持源码原样；未验证真实读屏与触屏焦点。"
+    "未验证真实读屏与触屏焦点；CSS 中标签 disabled 态仅有透明度与光标提示。"
   ]
 }
 ```
@@ -282,7 +285,6 @@
 
 ### 何时不用
 
-- 需要图片加载失败自动回退到插槽内容时不要使用；组件未绑定 img error 处理。
 - 需要头像组、在线状态点或内置点击交互时不要使用。
 
 ### 所需上下文
@@ -290,7 +292,7 @@
 - 默认导出 SFC：import WuiAvatar from '../components/vue/avatar.vue'；自动引入 ../css/avatar.css。
 - defineOptions({ inheritAttrs: false })，根节点先 v-bind="$attrs" 再绑定 :class 与 :style="customStyle"。
 - typeof size === 'number' 时 customStyle 生成带 px 单位的 width/height/fontSize（Math.round(size/2.6)），在 style 合并中覆盖 $attrs.style 的同名字段。
-- src 非空时渲染 <img v-if="src">，否则渲染 <slot v-else />；alt 默认为 ""。
+- showImage = Boolean(src) && !failed；src 非空且未失败时渲染 <img @error="failed = true">，否则渲染 <slot />；watch src 变化时重置 failed=false 重试；alt 默认为 ""。
 
 ### 真实导入与路径基准
 
@@ -305,11 +307,11 @@
 
 ### 同源最小示例与状态例
 
-- {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Avatar renders slot, numeric px style, and img without onError fallback","minimal":true,"scenario":"默认插槽 + :size=\"48\" 数值尺寸 + src 图片无回退边界"}
+- {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Avatar 渲染插槽与数值 px 样式，图片加载失败回退插槽并在 src 变化后重试","minimal":true,"scenario":"默认插槽 + :size=\"48\" 数值尺寸 + src 图片 error 后回退插槽、src 变化重试"}
 
 ### 属性与默认值
 
-- {"name":"src","type":"String","default":"\"\"","notes":"非空时渲染 <img :src=\"src\" :alt=\"alt\" class=\"wui-avatar__img\" /> 并隐藏默认插槽；无 onError 回退。"}
+- {"name":"src","type":"String","default":"\"\"","notes":"非空时渲染 <img :src=\"src\" :alt=\"alt\" class=\"wui-avatar__img\" /> 并隐藏默认插槽；error 事件后隐藏图片并回退渲染默认插槽；src 变化后 watch 重置 failed=false 重新尝试加载。"}
 - {"name":"alt","type":"String","default":"\"\"","notes":"内部 img 的 alt；默认空字符串（装饰图），信息性头像应显式传入。"}
 - {"name":"size","type":"[String, Number]","default":"\"medium\"","notes":"字符串拼接 wui-avatar--<size>（small/medium/large）；number 时输出内联 width/height=\"<n>px\"、fontSize=\"<round(n/2.6)>px\"。"}
 - {"name":"shape","type":"String","default":"\"circle\"","notes":"拼接 wui-avatar--<shape>；CSS 支持 circle 与 square。"}
@@ -326,13 +328,13 @@
 
 ### 状态契约
 
-- 无内部响应式加载状态；custom、sizeClass、customStyle 为 computed。
-- 图片加载失败（error 事件）后 DOM 保持 <img> 不变，不会回退到默认插槽。
-- 根节点 overflow: hidden，img object-fit: cover 填满容器。
+- 内部维护 failed ref：img error 后置为 true 并回退渲染默认插槽；src prop 变化时 watch 重置为 false 重新尝试加载。
+- custom、sizeClass、customStyle 为 computed；数值 size 生成带 px 字符串覆盖 style 同名字段。
+- 根节点 overflow: hidden，img object-fit: cover 填满容器；回退期间根 span 的类名、尺寸与样式不变，仅替换内部节点为默认插槽。
 
 ### 组合约束
 
-- 可与 WuiCard、列表项组合；如需失败回退需调用方自行监听错误或在外层捕获后清空 src。
+- 可与 WuiCard、列表项组合；需要失败回退时提供默认插槽内容（文字/图标/首字母），图片正常加载时不渲染插槽。
 
 ### 设计令牌
 
@@ -351,13 +353,13 @@
 
 ### 禁止做法
 
-- 不要假设 src 404 或触发 error 事件后会自动显示默认插槽；当前没有错误回退逻辑。
-- 不要在有 src 时依赖默认插槽同时渲染；v-if/v-else 二者互斥。
+- 不要把占位内容放到 alt 中期待错误回退；回退内容来自默认插槽。
+- 不要在有 src 且图片正常加载时依赖默认插槽同时渲染；v-if/v-else 二者互斥，加载失败后才显示插槽。
 - 不要在数值 size 模式下用 style 覆盖 width/height/fontSize；customStyle 在合并中优先生效。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；与 React 版差异：内联尺寸带 px 字符串，透传走 v-bind="$attrs"。
+- Vue 3.5 SFC 默认导出；与 React 版差异：内联尺寸带 px 字符串，透传走 v-bind="$attrs"；两端都在 img error 后回退并在 src 变化后重试。
 
 ### 验证事实与缺口
 
@@ -366,7 +368,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/avatar.vue:1-31",
+      "components/vue/avatar.vue:1-45",
       "components/css/avatar.css:1-32"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -377,7 +379,7 @@
       "tests/batch-e2a-display.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-    "scope": "E2a 全批 33 条用例；Avatar 覆盖默认插槽、数值尺寸 px 内联样式、square 类、$attrs.class 合并、src 渲染 img、alt 默认空及 error 事件后无回退。"
+    "scope": "E2a 全批 36 条用例；Vue Avatar 覆盖默认插槽、数值尺寸 px 内联样式、square 类、$attrs.class 合并、src 渲染 img、alt 默认空、error 回退默认插槽及 src 变化重试。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -388,7 +390,7 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "缺少加载失败回退机制，已记录未改源码；未在真实浏览器加载图片验证。"
+    "未在真实浏览器加载图片验证破图视觉表现。"
   ]
 }
 ```
@@ -416,7 +418,7 @@
 - 默认导出 SFC：import WuiCard from '../components/vue/card.vue'；自动引入 ../css/card.css。
 - defineOptions({ inheritAttrs: false })，根节点 v-bind="$attrs"。
 - title 或 description 非空字符串时渲染 .wui-card__header；.wui-card__body 始终包裹默认插槽。
-- #meta 插槽渲染为 <div v-if="$slots.meta" class="wui-card__meta">，是 .wui-card__body 的直接后继兄弟节点。
+- #meta 插槽渲染为 <div v-if="$slots.meta" class="wui-card__meta">，是 .wui-card__body 的直接后继兄弟节点；React 的 meta prop 也会渲染 body 之后的兄弟节点。
 
 ### 真实导入与路径基准
 
@@ -454,13 +456,14 @@
 
 ### 状态契约
 
-- 无内部响应式状态。
+- 无内部响应式状态；#meta 是否渲染由 $slots.meta 决定。
+- 结构：.wui-card > (.wui-card__header?) + .wui-card__body + (.wui-card__meta?)；React 的 meta prop 同样渲染在 .wui-card__body 之后的兄弟节点；React 的 CardMeta 组件放入 children 时仍位于 body 内部（CSS 已去除额外 padding/border-top）。
 - hoverable 过渡使用 --winery-motion-surface-duration / --winery-motion-surface-easing；prefers-reduced-motion 下关闭过渡与 hover 位移。
 
 ### 组合约束
 
 - DOM 结构为 .wui-card > (.wui-card__header?) + .wui-card__body + (.wui-card__meta?)。
-- 与 React 差异：React 把 <CardMeta> 写在 children 里会落入 body 内部，而 Vue 的 #meta 在 body 外部，两端结构与间距表现不同。
+- 底部 meta 与 React 对齐：Vue 用 #meta 插槽、React 用 meta prop，两者都位于 body 之后的兄弟节点。
 
 ### 设计令牌
 
@@ -496,7 +499,7 @@
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；与 React 版在导出方式、title/description 类型和 meta 区域 DOM 层级上均不同，迁移时需调整结构。
+- Vue 3.5 SFC 默认导出；与 React 版在导出方式、title/description 类型上不同；底部 meta 结构已对齐（Vue #meta / React meta prop）。
 
 ### 验证事实与缺口
 
@@ -506,7 +509,7 @@
     "status": "reviewed",
     "locators": [
       "components/vue/card.vue:1-32",
-      "components/css/card.css:1-55"
+      "components/css/card.css:1-60"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -516,7 +519,7 @@
       "tests/batch-e2a-display.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-    "scope": "E2a 全批 33 条用例；Card 覆盖默认/带头部渲染、hoverable/bordered 类、$attrs 透传、默认插槽与 #meta 作为 body 后继兄弟节点的真实层级。"
+    "scope": "E2a 全批 36 条用例；Vue Card 覆盖默认/带头部渲染、hoverable/bordered 类、$attrs 透传、默认插槽与 #meta 作为 body 后继兄弟节点，以及 React meta prop 对齐结构。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -527,7 +530,7 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "与 React 版 meta 层级不一致，已记录未改源码；未验证真实浏览器 hover 视觉效果。"
+    "未验证真实浏览器 hover 视觉效果。"
   ]
 }
 ```
@@ -541,18 +544,19 @@
 
 ### 何时选用
 
-- 需要在 Vue 页面区块之间插入 1px 水平分隔线。
-- 需要默认区块间距或 :spacing="false" 无间距模式。
+- 需要在 Vue 页面区块之间插入 1px 水平分隔线并控制上下间距：默认 medium（--winery-layout-section-gap），small=16px，large=96px，false/none 无间距。
+- 需要透传 class/style/id/data-* 到根 hr。
 
 ### 何时不用
 
-- 需要多档间距（如 large）、虚线、点线、加粗或垂直分隔线时不要使用；对应 CSS 类未接线。
+- 需要虚线/点线/加粗或垂直分隔线时不要使用；对应 CSS 类未接线。
 
 ### 所需上下文
 
 - 默认导出 SFC：import WuiDivider from '../components/vue/divider.vue'；自动引入 ../css/divider.css。
-- defineProps({ spacing: { type: Boolean, default: true } })。
-- inheritAttrs 默认 true，class/style/id/data-* 自动合并到根 <hr>。
+- defineProps({ spacing: { type: [Boolean, String], default: true } })。
+- spacing 为 false/"none" 时无间距类，"small" 追加 --spaced --spaced-small，"large" 追加 --spaced --spaced-large，其余真值/"medium" 追加 --spaced。
+- defineOptions({ inheritAttrs: false })，根节点 v-bind="$attrs"；class/style/id/data-* 自动落到根 <hr>。
 
 ### 真实导入与路径基准
 
@@ -568,16 +572,16 @@
 ### 同源最小示例与状态例
 
 - {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Divider renders spaced hr by default and merges fallthrough attrs","minimal":true,"scenario":"最小可用：<WuiDivider />"}
-- {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Divider omits spaced class when spacing is false","minimal":false,"scenario":"<WuiDivider :spacing=\"false\" />"}
+- {"path":"tests/batch-e2a-display.test.jsx","exportName":"Vue Divider spacing=false 无 spaced 类；small/large 输出对应间距类","minimal":false,"scenario":":spacing=\"false\"、spacing=\"small\"、spacing=\"large\" 的间距类断言"}
 
 ### 属性与默认值
 
-- {"name":"spacing","type":"Boolean","default":"true","notes":"为 true 时追加 wui-divider--spaced（上下 --winery-layout-section-gap）；false 时 margin: 0。"}
+- {"name":"spacing","type":"[Boolean, String]","default":"true","notes":"false/\"none\" 无间距；\"small\" 16px；默认 true/\"medium\" 64px；\"large\" 96px；未知真值按 medium 处理。"}
 - {"name":"$attrs（class / style / id / data-*）","type":"原生 hr 属性","default":"未提供","notes":"inheritAttrs 未关闭，自动落到根 <hr>。"}
 
 ### 事件签名
 
-- {"name":"（无组件回调）","signature":"—","notes":"纯展示 <hr>。"}
+- {"name":"（无组件回调）","signature":"—","notes":"纯展示 <hr>；class/id/data-*/onClick 等经 $attrs 透传到根 hr。"}
 
 ### 插槽
 
@@ -585,18 +589,20 @@
 
 ### 状态契约
 
-- 无内部状态；输出 <hr class="wui-divider" :class="{ 'wui-divider--spaced': spacing }">。
+- 无内部状态；按 spacing 计算类名数组，输出 <hr class="wui-divider" :class="spacingClasses">。
 - 隐式 ARIA role="separator"，无显式 role 属性。
+- 与 React 一致支持 string 档位，不再出现 Boolean prop 类型警告。
 
 ### 组合约束
 
 - 可置于 WuiCard、表单或页面区块之间。
-- 与 React 差异：Vue 声明了 Boolean 类型，写 spacing="large" 会在开发环境产生 prop 类型警告（值仍转为 true）；React 版则静默按真值处理。
+- 与 React 一致支持 small/medium/large/none 档位与 attrs 透传；divider.css 的 thick/dashed/dotted/vertical 仍未接线。
 
 ### 设计令牌
 
 - {"name":"--winery-border","usage":".wui-divider 顶部 1px 边线颜色"}
-- {"name":"--winery-layout-section-gap","usage":".wui-divider--spaced 上下外边距"}
+- {"name":"--winery-layout-section-gap","usage":".wui-divider--spaced 上下外边距（medium 档）"}
+- {"name":"--winery-layout-base-unit","usage":".wui-divider--spaced-small（2×）与 --spaced-large（12×）上下外边距"}
 
 ### 允许定制
 
@@ -604,12 +610,12 @@
 
 ### 禁止做法
 
-- 不要写 <WuiDivider spacing="large" />；Vue Boolean prop 会报类型警告，且不存在大间距档位。
-- 不要传 vertical / dashed 等 prop 期望切换方向或线型；当前未实现。
+- 不要传 vertical/dashed 等 prop 期望切换方向或线型；当前未实现。
+- 不要传未知字符串期待额外档位；未知真值按 medium 处理。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；支持根节点 attrs 透传，React 版不透传额外属性。
+- Vue 3.5 SFC 默认导出；支持根节点 attrs 透传；React 版同样支持 spacing 档位与 rest 透传。
 
 ### 验证事实与缺口
 
@@ -618,8 +624,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/divider.vue:1-9",
-      "components/css/divider.css:1-29"
+      "components/vue/divider.vue:1-19",
+      "components/css/divider.css:1-39"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -629,7 +635,7 @@
       "tests/batch-e2a-display.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-    "scope": "E2a 全批 33 条用例；Divider 覆盖默认 spaced 类、attrs/class 合并与 :spacing=\"false\" 去除间距类。"
+    "scope": "E2a 全批 36 条用例；Divider 覆盖默认 spaced 类、attrs/class 合并、spacing=false/none 与 small/large 档位类。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -640,7 +646,7 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "未验证真实浏览器与读屏表现。"
+    "未验证真实浏览器中 large 档位视觉；thick/dashed/dotted/vertical 仍未接线。"
   ]
 }
 ```
@@ -753,7 +759,7 @@
       "tests/batch-e2a-display.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-    "scope": "E2a 全批 33 条用例；Icon 覆盖 svg 属性、attrs 覆盖可访问性、未知名称为空、模块无 ICON_PATHS/ICON_NAMES 导出及与 React 16 条路径完全一致。"
+    "scope": "E2a 全批 36 条用例；Icon 覆盖 svg 属性、attrs 覆盖可访问性、未知名称为空、模块无 ICON_PATHS/ICON_NAMES 导出及与 React 16 条路径完全一致。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -875,7 +881,7 @@
       "tests/batch-e2a-display.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-    "scope": "E2a 全批 33 条用例；Empty 覆盖 status 语义、装饰图标、$attrs 透传、无插槽时不渲染 action 及默认插槽按钮点击。"
+    "scope": "E2a 全批 36 条用例；Empty 覆盖 status 语义、装饰图标、$attrs 透传、无插槽时不渲染 action 及默认插槽按钮点击。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

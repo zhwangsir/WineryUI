@@ -20,7 +20,8 @@
 
 .wui-message--success { border-left-color: var(--winery-success); }
 .wui-message--warning { border-left-color: var(--winery-warning); }
-.wui-message--danger { border-left-color: var(--winery-danger); }
+.wui-message--danger,
+.wui-message--error { border-left-color: var(--winery-danger); }
 
 @keyframes wui-message-in {
   from { opacity: 0; transform: translate(-50%, -8px); }

@@ -2,7 +2,7 @@
   "$schema": "../contract-schema.json",
   "schemaVersion": 1,
   "platform": "vue",
-  "reviewedAt": "2026-12-26T18:55:00+08:00",
+  "reviewedAt": "2026-12-26T22:00:00+08:00",
   "reviewedRevision": "E1b 批源码复核；2026-12-26 同步共享 Tooltip CSS 方位类与测试口径，指纹随共享 CSS 更新",
   "entries": [
     {
@@ -338,7 +338,7 @@
         {
           "name": "update:modelValue",
           "signature": "(next: number) => void",
-          "notes": "每次点击或键盘提交都派发（即使 next 与当前值相同），与 React onChange 触发时机一致。"
+          "notes": "每次点击或键盘提交都派发（即使 next 与当前值相同），供 v-model 同步；与 React onChange 的去重不同，change 才与 React onChange 一样仅在值变化时派发。"
         },
         {
           "name": "change",
@@ -412,14 +412,14 @@
       ],
       "adaptation": [
         "Vue 3 SFC；与 React components/react/rate.jsx 共享 rate.css 与视觉配方。",
-        "事件模型差异已在 events 中明确：update:modelValue ≈ React onChange，change 为去重后的提交事件。"
+        "事件模型：update:modelValue 每次提交都派发，change 与 React onChange 均为去重后的提交事件。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/rate.vue:1-115",
-            "components/css/rate.css:1-43"
+            "components/vue/rate.vue:1-114",
+            "components/css/rate.css:1-42"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -429,7 +429,7 @@
             "tests/batch-e1b-controls.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-          "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：Vue 受控下 update:modelValue 与 change 去重差异、半星键盘步进（Home=0.5、End=count）与焦点移动、禁用态。"
+          "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：Vue 受控下 update:modelValue 每次都派发、change 去重、半星键盘步进（Home=0.5、End=count）与焦点移动、禁用态。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -885,7 +885,7 @@
       ],
       "avoidWhen": [
         "需要多选、搜索、分组或受控菜单开合（v-model:open）时不要用。",
-        "需要对禁用触发器做程序化 click 也绝对拦截的逻辑时不要只依赖 toggle()（其内部未检查 disabled）。"
+        "需要对禁用触发器做程序化 click 也绝对拦截时已由 toggle() 的 disabled 守卫覆盖；不要绕过组件直接修改内部 open 状态。"
       ],
       "requiredContext": [
         "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/dropdown.css。",
@@ -961,7 +961,7 @@
           "name": "disabled",
           "type": "Boolean",
           "default": "false",
-          "notes": "按钮设 disabled 并追加 wui-dropdown--disabled；handleKeydown 检查 props.disabled，但 toggle() 未显式检查。"
+          "notes": "按钮设 disabled 并追加 wui-dropdown--disabled；handleKeydown 与 toggle() 均检查 props.disabled，程序化 click 也不会展开。"
         },
         {
           "name": "placement",
@@ -1016,7 +1016,7 @@
         "open 为内部 ref，不支持外部受控；activeIndex 初始 -1，打开时指向首个或最后一个可用项。",
         "moveActive 在可用项内移动并夹取边界，不循环。",
         "close(restoreFocus)：选中与 Escape 传 true 恢复触发器焦点；外部 mousedown 与 Tab 传 false。",
-        "源码差异/坑：toggle() 未检查 props.disabled。真实浏览器中原生 <button disabled> 会拦截用户点击，但 jsdom/程序化 dispatchEvent 的 click 会触发 Vue @click 打开菜单（React 端由 React 事件系统过滤禁用按钮 click）。",
+        "toggle() 与 handleKeydown 均检查 props.disabled，禁用时程序化 click/keydown 也不会展开菜单。",
         "关闭时 <Transition> 播放离场过渡，aria-expanded 立即变 false，节点待过渡结束后移除。"
       ],
       "composition": [
@@ -1101,7 +1101,7 @@
         "不要用 value / onChange 替代 v-model；change 在 Vue 中是 emit('change', value)，不是原生 change 事件。",
         "不要传 v-model:open / onOpenChange，菜单开合不可外部受控。",
         "不要用 getByRole('combobox') 定位触发器，实际角色是 button。",
-        "不要在禁用态依赖程序化 click 被 toggle() 拦截，也不要在离场过渡完成前断言菜单节点已移出 DOM。"
+        "不要在禁用态期待程序化 click 能展开菜单：toggle() 检查 props.disabled 会直接返回；也不要在离场过渡完成前断言菜单节点已移出 DOM。"
       ],
       "adaptation": [
         "Vue 3 SFC；与 React components/react/dropdown.jsx 共享 dropdown.css（同时兼容驼峰 bottomLeft 与短横线 bottom-left 类名）。",
@@ -1112,7 +1112,7 @@
           "status": "reviewed",
           "locators": [
             "components/vue/dropdown.vue:1-178",
-            "components/css/dropdown.css:1-155"
+            "components/css/dropdown.css:1-154"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -1122,7 +1122,7 @@
             "tests/batch-e1b-controls.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-          "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘跳过禁用项、点击/Enter 选中双事件、禁用态键盘守卫与程序化 click 边界、外部 mousedown 关闭、topRight 类名。"
+          "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘跳过禁用项、点击/Enter 选中双事件、禁用态键盘与程序化 click 守卫、外部 mousedown 关闭、topRight 类名。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1143,7 +1143,7 @@
       "kind": "component",
       "name": "Alert",
       "title": "Alert",
-      "description": "内联告警：发丝边框 + 左侧 2px 语义色条，支持 title、description 或默认插槽；danger 输出 role=alert，其余输出 role=status。",
+      "description": "内联告警：发丝边框 + 左侧 2px 语义色条，支持 title、description 或默认插槽、closable/close 事件与 $attrs 透传；danger（含 error 归一）输出 role=alert，其余输出 role=status。",
       "sourceFiles": [
         "components/vue/alert.vue",
         "components/css/alert.css",
@@ -1151,16 +1151,16 @@
       ],
       "useWhen": [
         "需要在页面内联展示 info / success / warning / danger 提示。",
-        "需要用 description 纯文本或默认插槽富文本展示正文。"
+        "需要用 description 纯文本或默认插槽富文本展示正文，并可选内置关闭按钮。"
       ],
       "avoidWhen": [
-        "需要内置关闭按钮、自动消失或全局通知时不要用（可考虑 Message/Notification）。",
-        "需要外部 class、id、data-* 透传到告警根节点时不要用，当前根节点未绑定 $attrs。"
+        "需要自动消失或全局通知时不要用（可考虑 Message/Notification）。",
+        "需要关闭后自动卸载时不要只依赖 close 事件：组件的 closable 只反射按钮并 emit close，由父级决定是否移除。"
       ],
       "requiredContext": [
         "应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/alert.css。",
-        "defineOptions({ inheritAttrs: false })，但模板根 div 没有 v-bind=\"$attrs\"，因此外部属性（含 class/style/id）不会落到根节点。",
-        "错误变体名为 danger，不是 error。"
+        "defineOptions({ inheritAttrs: false })，根 div v-bind=\"$attrs\"：外部 class/style/id/data-* 会落到根节点并与内置类合并。",
+        "推荐使用 danger 作为错误变体；variant=\"error\" 会归一为 danger（wui-alert--danger + role=alert）。"
       ],
       "imports": [
         {
@@ -1197,7 +1197,7 @@
       "examples": [
         {
           "path": "tests/batch-e1b-controls.test.jsx",
-          "exportName": "Vue Alert 支持 description 属性与默认插槽（插槽优先），无内置关闭按钮",
+          "exportName": "Vue Alert 支持 description、默认插槽与 closable 关闭事件，error 归一为 danger 并透传 $attrs",
           "minimal": true,
           "scenario": "最小可用：<WuiAlert variant=\"warning\" title=\"注意\" description=\"...\" />"
         }
@@ -1207,7 +1207,7 @@
           "name": "variant",
           "type": "String",
           "default": "\"info\"",
-          "notes": "'info' | 'success' | 'warning' | 'danger'；info 不追加修饰类；仅 danger 输出 role=alert，其余一律 role=status。"
+          "notes": "'info' | 'success' | 'warning' | 'danger' | 'error'；error 归一为 danger；info 不追加修饰类；仅 danger 输出 role=alert，其余一律 role=status。"
         },
         {
           "name": "title",
@@ -1222,17 +1222,29 @@
           "notes": "无默认插槽时作为 div.wui-alert__desc 的兜底文本；有默认插槽时被插槽覆盖。"
         },
         {
+          "name": "closable",
+          "type": "Boolean",
+          "default": "false",
+          "notes": "为真时追加 wui-alert--dismissible 并渲染 button.wui-alert__close（aria-label=\"关闭\"）；点击时 emit close。"
+        },
+        {
+          "name": "className",
+          "type": "String",
+          "default": "\"\"",
+          "notes": "追加到根 div 类名数组；与 $attrs.class 合并。"
+        },
+        {
           "name": "$attrs",
-          "type": "未绑定到模板",
-          "default": "被忽略",
-          "notes": "inheritAttrs: false 且根节点未 v-bind=\"$attrs\"，传入的 id/class/style/data-* 均不透传。"
+          "type": "原生 div 属性与监听器",
+          "default": "未提供",
+          "notes": "v-bind=\"$attrs\" 落到根 div.wui-alert，外部 id/class/style/data-* 均透传。"
         }
       ],
       "events": [
         {
-          "name": "（无自定义事件）",
-          "signature": "—",
-          "notes": "无 defineEmits，无内置关闭按钮或 onClose。"
+          "name": "close",
+          "signature": "(event: MouseEvent) => void",
+          "notes": "点击内置关闭按钮时 emit 原生 MouseEvent；组件不自动隐藏或卸载。"
         }
       ],
       "slots": [
@@ -1244,11 +1256,12 @@
       "stateContract": [
         "无内部状态、无 JS 动画（纯 div，不使用 motion）。",
         "title 与 description/$slots.default 分别按 truthy 条件渲染。",
-        "关闭行为需调用方在默认插槽中放按钮并控制父级 v-if。"
+        "closable 只渲染关闭按钮并 emit close，不管理自身移除；由父级 v-if/state 控制。",
+        "根节点绑定 $attrs 并按归一后的 variant 输出 role。"
       ],
       "composition": [
         "与 React 端差异：Vue 多一个 description String prop 与默认插槽兜底；React 只有 title + children。",
-        "与 React 相同点：均不支持 error 变体（无 CSS 规则且 role=status），均无内置关闭按钮，均不透传外部 class/id 到根节点。"
+        "两端一致：均支持 closable/onClose 或 close、error 归一为 danger、根属性透传。"
       ],
       "tokens": [
         {
@@ -1318,28 +1331,43 @@
         {
           "name": "--winery-text-muted",
           "usage": "CSS .wui-alert__close 颜色（组件未实现该节点）"
+        },
+        {
+          "name": "--winery-surface",
+          "usage": "关闭按钮 hover 背景"
+        },
+        {
+          "name": "--winery-radius-control",
+          "usage": "关闭按钮圆角"
+        },
+        {
+          "name": "--winery-text-body-lg-size",
+          "usage": "关闭按钮 × 字号"
+        },
+        {
+          "name": "--winery-focus",
+          "usage": "关闭按钮 focus-visible 轮廓色"
         }
       ],
       "customization": [
-        "通过 variant、title、description 或默认插槽定制；根节点无法通过外部 class/style 定制（未绑定 $attrs）。",
-        "CSS 中的 --large / --small / --dismissible / .wui-alert__close 无对应组件输出。"
+        "通过 variant、title、description、closable、className、默认插槽或 $attrs 定制。",
+        "CSS 中的 --large / --small 修饰类仍未接线；--dismissible / .wui-alert__close 已接线。"
       ],
       "prohibited": [
-        "不要传 variant=\"error\"；应使用 danger，否则无危险色条且角色为 status。",
-        "不要依赖外部传入的 class、id、style 或 data-* 定位根节点，根 div 未 v-bind=\"$attrs\"。",
-        "不要传 closable / onClose 或查找内置 .wui-alert__close 按钮，组件未实现。",
+        "不要期待 closable 自动移除 Alert；请在 close 回调中更新父级状态。",
+        "不要假设 close 事件会收到自定义 payload；参数是原生 MouseEvent。",
         "不要同时传 description 与默认插槽并期待两者拼接显示，插槽会完全覆盖 description。"
       ],
       "adaptation": [
         "Vue 3 SFC，零动画依赖；与 React components/react/alert.jsx 共享 alert.css。",
-        "如需根节点透传或关闭按钮，需在调用方外层包裹元素或等待组件后续修订，本轮不修改源码。"
+        "React 端额外导出 onClose 回调并透传 rest，Vue 端通过 close 事件与 $attrs 达成同等能力。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/alert.vue:1-26",
-            "components/css/alert.css:1-61"
+            "components/vue/alert.vue:1-49",
+            "components/css/alert.css:1-80"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -1349,7 +1377,7 @@
             "tests/batch-e1b-controls.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-          "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：Vue 语义角色、description 与默认插槽优先级、无内置关闭按钮、根节点不透传 $attrs、插槽组合关闭按钮。"
+          "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：Vue 语义角色与 error 归一、description 与默认插槽优先级、closable/close 与 $attrs 透传、默认无关闭按钮与插槽组合关闭。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1371,14 +1399,14 @@
     "components/vue/rate.vue": "239fd09b406a4feacb2760f09b372ed9061da11eb3dcf61e918906c3b46ef619",
     "components/vue/tooltip.vue": "4e53eeca1841194784113000cc17633bc905ce009fe3f37f906f3c3e7a02686d",
     "components/vue/popover.vue": "b25fede5f8821be7b8087030754c60862f9cf1af7d53d6e243df6c46803d04d6",
-    "components/vue/dropdown.vue": "27b7ea213867843b57a5d54fd089878ebc3a9fe0743921747c34a6390c88e3b1",
-    "components/vue/alert.vue": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
+    "components/vue/dropdown.vue": "ef8d4c6b6f8ac846f37dd772a760f29938feb77474434d79fa120b5e78bc9993",
+    "components/vue/alert.vue": "04fa5a83c8e786ec6aff4c1bd1d2f3b56e6377ad7fd17396cb52e205da18a058",
     "components/css/slider.css": "7631a134cd5d41654242e51ff1b142c0b20e9f90d934ca55adf841a78a33362c",
     "components/css/rate.css": "bdaa3ab83dfa512bd6a9cf2922277b152fafef98cd705e8a329bc3f6f57699e6",
     "components/css/tooltip.css": "e522083a719321b8fa68224e85fc00034b77689a48abee586f7cf86a2bea4245",
     "components/css/popover.css": "83952f3888ecb1fa7db61dbcfdf8f4e28170b9b1d41a9a7c6c6e8bbace38e0fd",
     "components/css/dropdown.css": "04aab0240d9859e4ee6a41fc717e415f31ef78a502fe1f896db33a9810e223ef",
-    "components/css/alert.css": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",
+    "components/css/alert.css": "c7cc7ed4c824f861e6a558dda2b71fcd04ba6920d677872c6dc51dc9976b4811",
     "tokens/dist/wineryui.css": "af6e7939548d6536b961f0b10e5acd0e42987e882ed4b7857e73e56b21f14744"
   }
 }

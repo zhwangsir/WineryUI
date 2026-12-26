@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import "../css/avatar.css";
 
 defineOptions({ inheritAttrs: false });
@@ -12,6 +12,14 @@ const props = defineProps({
   className: { type: String, default: "" },
 });
 
+const failed = ref(false);
+watch(
+  () => props.src,
+  () => {
+    failed.value = false;
+  }
+);
+const showImage = computed(() => Boolean(props.src) && !failed.value);
 const custom = computed(() => typeof props.size === "number");
 const sizeClass = computed(() => (custom.value ? "" : "wui-avatar--" + props.size));
 const customStyle = computed(() => (custom.value
@@ -25,7 +33,13 @@ const customStyle = computed(() => (custom.value
     :class="['wui-avatar', sizeClass, 'wui-avatar--' + shape, className]"
     :style="customStyle"
   >
-    <img v-if="src" :src="src" :alt="alt" class="wui-avatar__img" />
+    <img
+      v-if="showImage"
+      :src="src"
+      :alt="alt"
+      class="wui-avatar__img"
+      @error="failed = true"
+    />
     <slot v-else />
   </span>
 </template>

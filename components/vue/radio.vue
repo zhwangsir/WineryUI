@@ -1,5 +1,5 @@
 <script setup>
-import { inject } from "vue";
+import { computed, inject } from "vue";
 import "../css/radio.css";
 
 defineOptions({ inheritAttrs: false });
@@ -12,16 +12,24 @@ const props = defineProps({
 });
 
 const groupName = inject("wui-radio-group-name", undefined);
+const groupDisabled = inject(
+  "wui-radio-group-disabled",
+  computed(() => false)
+);
+const resolvedName = computed(() =>
+  props.name !== undefined ? props.name : groupName ? groupName.value : undefined
+);
+const isDisabled = computed(() => Boolean(props.disabled || (groupDisabled && groupDisabled.value)));
 </script>
 
 <template>
-  <label class="wui-radio">
+  <label class="wui-radio" :class="{ 'wui-radio--disabled': isDisabled }">
     <input
       type="radio"
       class="wui-radio__input"
       :value="props.value"
-      :name="props.name ?? groupName"
-      :disabled="props.disabled"
+      :name="resolvedName"
+      :disabled="isDisabled"
       v-bind="$attrs"
     />
     <span class="wui-radio__circle" aria-hidden="true"></span>

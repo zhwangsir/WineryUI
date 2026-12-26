@@ -220,7 +220,7 @@
       "registryName": "textarea",
       "title": "Textarea",
       "category": "数据录入",
-      "description": "多行文本输入：复用 TextField 配方与 motion 聚焦下划线/label 微交互，支持 label/hint/error 与 rows；原生 value/defaultValue/onChange 通过 ...rest 透传。",
+      "description": "多行文本输入：复用 TextField 配方与 motion 聚焦下划线/label 微交互，支持 label/hint/error 与 rows；useId() 生成唯一 id，原生 required 与 aria-required 同时输出，错误提示带 role=\"alert\"；value/defaultValue/onChange 等原生属性经 ...rest 透传。",
       "occasion": [
         "多行文本录入",
         "长内容编辑"
@@ -238,15 +238,13 @@
         "需要多行文本录入并保留与 TextField 一致的边框、label 与 hint/error 视觉。",
         "需要 rows 控制初始行数、resize: vertical 与聚焦时的 motion 下划线反馈。",
         "需要在 Vue 中录入多行文本并使用 WineryUI TextField 边框与 label/hint/error 视觉。",
-        "需要通过 :value + @input 或原生表单属性（name、disabled、placeholder、maxlength）控制文本域。"
+        "需要通过 v-model 或 :value + @input 以及原生表单属性（name、disabled、placeholder、maxlength）控制文本域。"
       ],
       "avoidWhen": [
         "需要自动高度、字数统计或 maxLength 计数器时当前实现不提供。",
         "不想引入 motion/react 或不需要 label 位移动画时不要默认选用。",
-        "需要可靠的唯一 id 关联且不方便显式传 id 时需谨慎：默认 id 由 label 文本拼接，同页同 label 会重复。",
-        "需要直接使用 v-model（modelValue + update:modelValue）时不要使用：组件未声明 modelValue prop，v-model 只会渲染出无效的 modelvalue HTML 属性而不绑定值。",
         "需要自动高度、字数统计或聚焦位移动画时不要使用：Vue 版没有 motion 动画。",
-        "未显式传 id 且同页有多个相同 label 的 Textarea 时需谨慎：默认 id 由 label 拼接，会重复。"
+        "需要在未传 modelValue 时由组件强制回滚被拒绝的输入时需注意：受控值只在父级更新 modelValue 后重渲染恢复。"
       ],
       "platforms": {
         "react": "source-present",
@@ -336,7 +334,7 @@
       "registryName": "badge",
       "title": "Badge",
       "category": "数据展示",
-      "description": "状态徽标：1px 描边、大写字距标签，可选 accent 强调色；React 端带 motion 入场动画，命名与默认导出并存。",
+      "description": "状态徽标：1px 描边标签，accent 变体使用强调色；根节点透传 className/id/style/data-* 等 rest 属性，React 端带 160ms scale+fade 入场。",
       "occasion": [
         "状态标记",
         "计数"
@@ -360,7 +358,6 @@
       ],
       "avoidWhen": [
         "需要 small/large/outline/dot 等尺寸或形态变体时不要依赖 props：badge.css 虽有对应修饰类，组件并未接线。",
-        "需要透传 className、style、id、onClick 或 aria-label 等额外属性时不要使用：组件未收集 ...rest，未声明属性会被静默丢弃。",
         "需要可关闭标签或彩色填充分类标签时改用 Tag。",
         "需要 small/large/outline/dot 尺寸或形态时不要使用；CSS 预留类未接线。",
         "需要可关闭或彩色填充的分类标签时改用 components/vue/tag.vue。"
@@ -414,7 +411,7 @@
       "registryName": "divider",
       "title": "Divider",
       "category": "布局",
-      "description": "水平分隔线：基于原生 <hr> 的 1px 发丝线，通过 spacing 布尔值控制是否附加上下区块间距。命名与默认导出并存。",
+      "description": "水平分隔线：基于原生 <hr> 的 1px 发丝线，spacing 支持 boolean 或 small / medium / large / none 档位，根属性透传；命名与默认导出并存。",
       "occasion": [
         "内容分隔",
         "区块边界"
@@ -429,15 +426,14 @@
       "derived": false,
       "contractStatus": "contract-reviewed",
       "useWhen": [
-        "需要在上下内容块之间插入 1px 水平分隔线。",
-        "需要默认的区块级上下间距（--winery-layout-section-gap），或 spacing={false} 紧贴内容。",
-        "需要在 Vue 页面区块之间插入 1px 水平分隔线。",
-        "需要默认区块间距或 :spacing=\"false\" 无间距模式。"
+        "需要水平分隔线并控制上下间距：默认 medium（--winery-layout-section-gap），small=16px，large=96px，false/none 无间距。",
+        "需要透传 className/id/data-* 或原生 hr 属性到根节点。",
+        "需要在 Vue 页面区块之间插入 1px 水平分隔线并控制上下间距：默认 medium（--winery-layout-section-gap），small=16px，large=96px，false/none 无间距。",
+        "需要透传 class/style/id/data-* 到根 hr。"
       ],
       "avoidWhen": [
-        "需要大/中/小多档间距或虚线/点线/加粗/垂直分隔线时不要使用：divider.css 虽有预留类，组件仅支持 spacing 布尔值。",
-        "需要透传 className、style、id 或 data-* 时不要使用：组件未收集 ...rest。",
-        "需要多档间距（如 large）、虚线、点线、加粗或垂直分隔线时不要使用；对应 CSS 类未接线。"
+        "需要虚线/点线/加粗/垂直分隔线时不要使用：divider.css 虽有预留类，组件未提供对应 props。",
+        "需要虚线/点线/加粗或垂直分隔线时不要使用；对应 CSS 类未接线。"
       ],
       "platforms": {
         "react": "source-present",
@@ -450,7 +446,7 @@
       "registryName": "radio",
       "title": "Radio / RadioGroup",
       "category": "数据录入",
-      "description": "单选框与同文件 RadioGroup：RadioGroup 仅通过 React Context 下发 name，选中与取消完全遵循原生同名 radio 语义。两者均为命名导出，无默认导出。",
+      "description": "单选框与同文件 RadioGroup：RadioGroup 通过 React Context 下发 name 与 disabled，选中与取消遵循原生同名 radio 语义。两者均为命名导出，无默认导出。",
       "occasion": [
         "互斥单选",
         "选项可见"
@@ -471,12 +467,11 @@
         "需要 vertical 垂直排列或原生 name/value/checked/defaultChecked/disabled 语义。"
       ],
       "avoidWhen": [
-        "需要 RadioGroup 统一管理 value / onChange / disabled 时不要假设其存在：Group 只下发 name。",
+        "需要 RadioGroup 统一管理选中 value / onChange 时不要假设其存在：Group 只下发 name 与 disabled。",
         "需要默认导入（import Radio from ...）时不可行：radio.jsx 没有 default 导出。",
         "需要按钮式单选或卡片式单选时不要使用：CSS 中 .wui-radio--button 未接线。",
-        "需要 RadioGroup 提供 v-model 或组级 change 事件时不要使用：Group 仅提供 name。",
-        "需要动态修改 RadioGroup 的 name 并自动同步到子 Radio 时不要依赖 provide：当前 provide 的是非响应式快照。",
-        "需要组级 disabled 一键禁用所有子项时不要使用：未实现。"
+        "需要 RadioGroup 提供 v-model 或组级 change 事件时不要使用：Group 仅提供 name 与 disabled。",
+        "需要按钮式单选或卡片式单选时不要使用：CSS 的 --button 修饰类未接线。"
       ],
       "platforms": {
         "react": "source-present",
@@ -489,7 +484,7 @@
       "registryName": "alert",
       "title": "Alert",
       "category": "反馈",
-      "description": "内联告警：1px 发丝边框 + 左侧 2px 语义色条，danger 变体输出 role=alert，其余输出 role=status；React 端带 280ms 进出场动画。",
+      "description": "内联告警：1px 发丝边框 + 左侧 2px 语义色条，danger（含 error 归一）输出 role=alert，其余输出 role=status；支持 closable/onClose 与根属性透传，React 端带 280ms 进出场动画。",
       "occasion": [
         "页面级状态提示",
         "错误说明"
@@ -507,13 +502,13 @@
         "需要在页面或表单内联展示成功、警告、危险或一般提示信息。",
         "需要危险错误以 role=alert 即时播报、其余状态以 role=status 礼貌播报。",
         "需要在页面内联展示 info / success / warning / danger 提示。",
-        "需要用 description 纯文本或默认插槽富文本展示正文。"
+        "需要用 description 纯文本或默认插槽富文本展示正文，并可选内置关闭按钮。"
       ],
       "avoidWhen": [
-        "需要组件内置关闭按钮（closable/onClose）、自动消失或全局顶部通知时不要用（可考虑 Message/Notification）。",
-        "需要向根节点透传 id、data-*、className 或 style 做自动化定位时不要用，当前 props 不解构也不转发 rest。",
-        "需要内置关闭按钮、自动消失或全局通知时不要用（可考虑 Message/Notification）。",
-        "需要外部 class、id、data-* 透传到告警根节点时不要用，当前根节点未绑定 $attrs。"
+        "需要自动消失或全局顶部通知时不要用（可考虑 Message/Notification）。",
+        "需要图标位或复杂表单操作区时不要用；可通过 children 自行组合内容。",
+        "需要自动消失或全局通知时不要用（可考虑 Message/Notification）。",
+        "需要关闭后自动卸载时不要只依赖 close 事件：组件的 closable 只反射按钮并 emit close，由父级决定是否移除。"
       ],
       "platforms": {
         "react": "source-present",
@@ -604,7 +599,7 @@
       "registryName": "skeleton",
       "title": "Skeleton",
       "category": "反馈",
-      "description": "版面占位块：text / title / circle 变体 + 脉动/扫光动画，支持 width/height 内联覆盖，固定输出 role=status 与 aria-busy=true。",
+      "description": "版面占位块：text / title / circle 变体 + 透明度脉动动画，支持 width/height 内联覆盖与 className/style/rest 透传，固定输出 role=status 与 aria-busy=true。",
       "occasion": [
         "首屏加载占位",
         "列表加载"
@@ -620,14 +615,12 @@
       "contractStatus": "contract-reviewed",
       "useWhen": [
         "数据加载期间需要按最终版面轮廓展示文本行、标题或头像占位。",
-        "需要通过 width / height 快速覆盖占位块尺寸，且接受组件固定的「加载中」无障碍名称。",
+        "需要通过 width / height 快速覆盖占位块尺寸，并透传 className / id / style / data-*，且接受组件固定的「加载中」无障碍名称。",
         "需要通过 width / height 覆盖尺寸，同时需要透传 id、class 或 data-* 做样式扩展与测试定位。"
       ],
       "avoidWhen": [
-        "需要向根节点透传 className、id、data-*、style 合并或 onClick 时不要直接用 React Skeleton（未解构 ...rest，额外 props 被静默丢弃）。",
         "需要自定义骨架内部结构（多行组合、头像+段落插槽）或自定义可访问名称时，应在外层组合多个 Skeleton 或自行封装容器。",
-        "不要给 width / height 传裸 Number（如 :width=\"48\"）：Vue 3 对象语法 :style=\"{ width }\" 不会自动补 px，无单位值会被 CSSOM 丢弃，必须传带单位字符串（如 width=\"48px\"）。",
-        "需要自定义骨架内部结构（多行/头像组合插槽）时，应在外层组合多个 Skeleton。"
+        "需要自定义骨架内部结构（多行/头像组合插槽）时，应在外部组合多个 Skeleton。"
       ],
       "platforms": {
         "react": "source-present",
@@ -720,7 +713,7 @@
       "registryName": "message",
       "title": "Message",
       "category": "反馈",
-      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后回调 onDone / emit done，由父级负责卸载。",
+      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后通过 ref 调用最新 onDone / emit done，由父级负责卸载；根节点支持 className/style/rest 透传。",
       "occasion": [
         "操作结果反馈"
       ],
@@ -740,10 +733,8 @@
       ],
       "avoidWhen": [
         "需要命令式 API（如 message.success('...')）、全局队列管理或多条消息自动错层排列时不要使用：当前无命令式导出，多条同时挂载会重叠在同一 fixed 位置。",
-        "需要 error 类型语义色时注意：message.css 只定义了 --success / --warning / --danger，没有 --error。",
-        "React 端需要透传 id / className / onClick 时不要使用（未解构 ...rest）。",
-        "需要命令式 API（如 ElMessage / message.success()）、全局队列管理或多条消息自动错层时不要使用：当前无命令式导出，多条并列会重叠在相同 fixed 坐标。",
-        "需要错误语义色时注意：message.css 只定义了 --success / --warning / --danger，没有 --error。"
+        "需要手动关闭按钮或标题+描述结构时改用 Notification。",
+        "需要命令式 API（如 ElMessage / message.success()）、全局队列管理或多条消息自动错层时不要使用：当前无命令式导出，多条并列会重叠在相同 fixed 坐标。"
       ],
       "platforms": {
         "react": "source-present",
@@ -795,7 +786,7 @@
       "registryName": "empty",
       "title": "Empty",
       "category": "反馈",
-      "description": "空状态：固定 CSS 圆环横线图形 + 可选 description 说明 + 可选 children 操作区；命名与默认导出并存，不透传额外属性。",
+      "description": "空状态：固定 CSS 圆环横线图形 + 可选 description 说明 + 可选 children 操作区；命名与默认导出并存，根节点透传 rest 属性。",
       "occasion": [
         "无数据状态",
         "首次使用引导"
@@ -817,7 +808,6 @@
       ],
       "avoidWhen": [
         "需要自定义插画、替换图标、加载失败重试图标或不同尺寸/虚线边框变体时不要使用：组件未提供 icon/image/size/bordered props。",
-        "需要透传 className、style、id 或 data-* 时不要使用：组件仅解构 { description, children }。",
         "需要自定义插画/图标、尺寸变体或虚线边框时不要使用；组件未提供对应 props。"
       ],
       "platforms": {
@@ -1322,7 +1312,7 @@
       ],
       "avoidWhen": [
         "需要全屏模态加载并锁定焦点/滚动时不要直接用 Spin（遮罩仅 absolute 覆盖容器，无焦点管理或滚动锁定）。",
-        "React 端 children 为 0 或空字符串等 falsy 值时不会进入包裹模式；需要包裹数值 0 时应先包一层元素。",
+        "需要独立模式时不要传 children={0} 或空字符串：React 端只有 children 为 undefined / null / false 才视为无包裹内容，0 与空字符串仍会进入包裹模式。",
         "需要全屏模态加载并锁定焦点/滚动时不要直接用 Spin（遮罩仅 absolute 覆盖，无焦点管理或滚动锁定）。",
         "仅用 #tip 插槽而不传 tip prop 时，根节点仍保留 aria-label=\"加载中\"，会覆盖插槽文本成为可访问名称；需要精确名称时请同时传 tip 字符串。"
       ],
@@ -1835,7 +1825,7 @@
         "需要多选、搜索过滤、分组或远程分页加载时不要用，当前 options 仅支持扁平单选。",
         "需要外部受控菜单开合（open + onOpenChange）或右键/悬停上下文菜单触发时不要用。",
         "需要多选、搜索、分组或受控菜单开合（v-model:open）时不要用。",
-        "需要对禁用触发器做程序化 click 也绝对拦截的逻辑时不要只依赖 toggle()（其内部未检查 disabled）。"
+        "需要对禁用触发器做程序化 click 也绝对拦截时已由 toggle() 的 disabled 守卫覆盖；不要绕过组件直接修改内部 open 状态。"
       ],
       "platforms": {
         "react": "source-present",
@@ -1929,7 +1919,7 @@
       "registryName": "avatar",
       "title": "Avatar",
       "category": "数据展示",
-      "description": "头像容器：支持图片或文字/图标子节点、预设三档尺寸或数值像素尺寸、圆形/方形。React 端仅命名导出，无图片加载失败回退逻辑。",
+      "description": "头像容器：支持图片或文字/图标子节点、预设三档尺寸或数值像素尺寸、圆形/方形；React 端仅命名导出，src 加载失败时回退到 children 并在 src 变化后重试。",
       "occasion": [
         "用户标识",
         "头像"
@@ -1952,9 +1942,7 @@
       ],
       "avoidWhen": [
         "需要默认导入时不要使用：avatar.jsx 只有命名导出。",
-        "需要图片加载失败（404/网络错误）自动回退到首字母或占位图时不要使用：组件没有 onError 状态处理。",
         "需要头像组堆叠（AvatarGroup）、状态角标或点击交互组件时不要使用；需外层自行组合。",
-        "需要图片加载失败自动回退到插槽内容时不要使用；组件未绑定 img error 处理。",
         "需要头像组、在线状态点或内置点击交互时不要使用。"
       ],
       "platforms": {
@@ -2011,7 +1999,7 @@
       "registryName": "card",
       "title": "Card",
       "category": "数据展示",
-      "description": "内容卡片：可选 title/description 头部、body 正文与独立导出的 CardMeta 元信息块；仅命名导出（Card、CardMeta），无默认导出。",
+      "description": "内容卡片：可选 title/description 头部、body 正文、可选 meta prop（body 之后兄弟节点）与独立导出的 CardMeta 元信息块；仅命名导出（Card、CardMeta），无默认导出。",
       "occasion": [
         "内容卡片",
         "图文条目"
@@ -2028,7 +2016,7 @@
       "useWhen": [
         "需要将标题、描述与正文组织在 --winery-surface 背景与 --winery-radius-card 圆角容器中。",
         "需要 bordered 控制 1px 边框，或 hoverable 提供悬停阴影与 translateY(-2px) 反馈。",
-        "需要在卡片底部展示 meta 信息（可组合命名导出的 CardMeta）。",
+        "需要在卡片底部展示 meta 信息：React 用 meta prop 渲染 body 之后的 .wui-card__meta，与 Vue #meta 插槽对齐；也可组合命名导出的 CardMeta。",
         "需要在 Vue 中渲染带标题/描述头部的卡片容器。",
         "需要通过 #meta 插槽在卡片底部（.wui-card__body 之外）渲染元信息区域。",
         "需要 bordered / hoverable 视觉开关与根节点 attrs 透传。"
@@ -2097,7 +2085,7 @@
       "registryName": "notification",
       "title": "Notification",
       "category": "反馈",
-      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭，close 回调保证只触发一次。",
+      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭；error/danger 输出 role=alert，其余类型输出 role=status，close 回调保证只触发一次。",
       "occasion": [
         "后台任务通知",
         "系统消息"
@@ -2191,7 +2179,7 @@
         "需要区分「每次值同步」（update:modelValue）与「值实际变化后的提交」（change）。"
       ],
       "avoidWhen": [
-        "需要点击已选星再次清零时不要用：当前实现再次点击同一星仍提交该星分值，不会切换为 0。",
+        "需要点击已选星再次清零时不要用：当前实现重复点击同一星不会清零，且值未变化时不会触发 onChange（已去重）。",
         "需要自定义图标（非 ★）或非按钮展示型评分时，当前结构固定渲染 button + ★。",
         "需要点击当前星再次清零时不要用：再次点击同一星仍提交该星分值，不归零。",
         "需要自定义图标插槽时不要用：星形固定为文本 ★。"
@@ -2283,7 +2271,7 @@
       "registryName": "tag",
       "title": "Tag",
       "category": "数据展示",
-      "description": "分类/筛选标签：支持颜色变体、三档尺寸与可选关闭按钮；关闭仅触发回调，是否移除由父级决定。React 端仅命名导出。",
+      "description": "标签：颜色/尺寸变体、可关闭与 disabled 禁用态；关闭按钮可聚焦，disabled 时关闭按钮不可点且不触发 onClose；根节点透传 rest。",
       "occasion": [
         "分类标签",
         "可移除标记"
@@ -2302,16 +2290,16 @@
         "需要展示带语义底色的分类标签（default / accent / success / warning / danger）。",
         "需要可聚焦的关闭按钮（closable），并在 onClose 中自行更新列表状态移除标签。",
         "需要把 id、data-*、title 或原生事件透传到根 span 上。",
+        "需要禁用关闭按钮时使用 disabled prop：根 span 输出 aria-disabled，关闭按钮设 disabled。",
         "需要带语义底色的分类标签（default / accent / success / warning / danger）与 small/medium/large 尺寸。",
-        "需要 closable 关闭按钮，并监听 @close 获取原生 MouseEvent 后由父级移除标签。"
+        "需要 closable 关闭按钮，并监听 @close 获取原生 MouseEvent 后由父级移除标签。",
+        "需要禁用关闭按钮时传 disabled：根 span 输出 aria-disabled，关闭按钮 disabled 且不派发 close。"
       ],
       "avoidWhen": [
         "需要默认导入（import Tag from ...）时不要使用：tag.jsx 只有命名导出。",
         "需要组件点击关闭后自动从 DOM 消失时不要假设自动移除；必须父级受控移除。",
-        "需要禁用关闭按钮时不要用 disabled prop：它会落到根 span 上，内部 button 仍可点击。",
         "仅需静态状态徽标且不需要颜色填充/关闭按钮时可用 Badge。",
-        "需要 v-model 或点击关闭自动消失时不要使用；组件不持有可见性状态。",
-        "需要禁用关闭按钮时不要用 disabled 属性：它会落到根 span，内部 button 仍可点击。"
+        "需要 v-model 或点击关闭自动消失时不要使用；组件不持有可见性状态。"
       ],
       "platforms": {
         "react": "source-present",

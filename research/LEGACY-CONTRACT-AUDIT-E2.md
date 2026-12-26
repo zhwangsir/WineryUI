@@ -1,7 +1,7 @@
 # 老组件契约复核记录 · E2 批（14 个组件）
 
 > 2026-12-19 · 范围：badge、tag、avatar、card、divider、icon、empty（E2a）；skeleton、spin、progress、result、message、toast、notification（E2b）。
-> 纪律：复核时只记录与补测试；2026-12-26 已修复 Progress 边界/ARIA 与 React 根属性透传中的 Progress 条目（见文末），其余仍未改源码。
+> 纪律：复核时只记录与补测试；2026-12-26 已修复 Progress 边界/ARIA、React 根属性透传与第二阶段 E2 高优先级缺陷（见文末），其余仍按记录追踪。
 
 ## 1. 状态变化
 
@@ -39,3 +39,16 @@ jsdom 行为测试 + 静态契约/指纹/审计校验；未做真实浏览器视
 
 - React/Vue Progress：`value`/`max` 安全转有限数并夹取 `[0, effectiveMax]`，`max<=0` 输出 0% 与 0 ARIA 值；默认可访问名称「进度」，外部 `aria-label` 优先；React 透传 `className` / `id` / `data-*` 等 rest 属性，Vue 明确 `$attrs` 与显式 ARIA 的优先级。
 - 对应契约（`batch-e2b-{react,vue}.json`）、测试与共享指纹已同步；其余 E2 问题仍未改源码，未做本轮真实浏览器/读屏复验。
+
+## 6. 2026-12-26 第二阶段修复记录（E2 剩余高优先级与双端一致性）
+
+- **Avatar（React + Vue）**：绑定图片 `error` 事件，加载失败后隐藏 `<img>` 并回退渲染 children / 默认插槽；`src` 变化后重置失败状态重试。
+- **Tag（React + Vue）**：新增 `disabled` 受控禁用态（根节点 `wui-tag--disabled` + `aria-disabled="true"`，关闭按钮 `disabled` 且回调/emit 被守卫拦截）；CSS 增加禁用态样式。
+- **Card（React + Vue）**：React `Card` 新增 `meta` prop，渲染在 `.wui-card__body` 之后的兄弟节点 `.wui-card__meta`，与 Vue `#meta` 插槽结构对齐；CSS 去除 `.wui-card__body > .wui-card__meta`（children 内使用 CardMeta）时的双层 padding / border-top。
+- **Divider（React + Vue）**：`spacing` 支持 `false` / `"none"` / `"small"`（16px，2×base-unit）/ `"large"`（96px，12×base-unit）/ `"medium"`，React 新增 `className` 与 `...rest` 透传，Vue prop 类型改为 `[Boolean, String]`；CSS 增加 `.wui-divider--spaced-small` / `--spaced-large`；Docs 的 `spacing="large"` 现在真实输出 96px 间距。
+- **Badge / Empty / Skeleton / Message / Progress（React）**：补齐 `className` / `style` / `id` / `data-*` / 原生事件等 rest 透传（Skeleton 的 `width`/`height` 与外部 `style` 合并，Message 的 `onDone` 改为 ref 读取最新回调且不重置计时、Skeleton 固定 ARIA 不可被 rest 覆盖）。
+- **Skeleton（Vue）**：数字 `width` / `height` 自动补 `px`；`skeleton.css` 移除与「零渐变」注释矛盾的渐变扫光覆盖，保留透明度脉动动画。
+- **Spin（React）**：`children` 为 `0` 或空字符串时仍进入包裹模式（仅 `undefined`/`null`/`false` 视为无包裹）。
+- **Feedback 双端一致性**：`Message` / `Toast` / `Notification` 的 CSS 与逻辑同时接受 `danger` 与 `error`（`toast.css` / `notification.css` 增加 `--danger` 别名，`message.css` 增加 `--error` 别名并统一映射 `--winery-danger`）；`Notification` 仅 `error`/`danger` 输出 `role=alert` / `aria-live=assertive`，其余输出 `role=status` / `aria-live=polite`；关闭按钮最小尺寸提升为 `5.5×base-unit`（默认 44px）；`progress.css` 的 `--striped` / `--animated` 选择器由不存在的 `.wui-progress__bar` 修正为 `.wui-progress__fill`。
+- 测试与契约：`tests/batch-e2a-display.test.jsx` 36 项、`tests/batch-e2b-feedback.test.jsx` 36 项；`batch-e2a/e2b-{react,vue}.json`、`other-platforms.json`、`react-core.json` 内容/locator/指纹与 `components/registry.json` 描述已同步更新。
+- 仍未处理（保留在记录中）：Badge/Tag/Avatar/Card/Divider/Empty 的部分预留 CSS 修饰类仍未接线；Message/Toast/Notification 无队列与堆叠管理；Spin CSS 硬编码像素仍在 allowlist；真实浏览器/读屏/触屏/reduced-motion 复验未进行。

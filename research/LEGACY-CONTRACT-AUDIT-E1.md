@@ -2,7 +2,7 @@
 
 > 2026-12-19 · 范围：input、textarea、checkbox、radio、select、input-number、slider、rate、tooltip、popover、dropdown、alert。
 > 方法：逐文件读取 React / Vue / CSS 真实源码，独立 bundle（`batch-e1a-*` / `batch-e1b-*`）记录契约，新增 66 项 React + Vue 行为测试固化现状。
-> 纪律：复核时只记录与补测试；2026-12-26 已修复下列 P0 条目（见文末），其余仍未改源码。
+> 纪律：复核时只记录与补测试；2026-12-26 已修复下列 P0 条目与第二阶段高优先级缺陷（见文末），其余仍按记录追踪。
 
 ## 1. 状态变化
 
@@ -52,3 +52,13 @@
 - React/Vue Select：实现 `disabled` 与 `option.disabled`，键盘跳过禁用项，补 `label` → 触发器 `aria-labelledby`；Vue 改用 `useId()` 唯一 id，外部点击处理仅在菜单展开时生效。
 - React Tooltip：组合调用外部鼠标/焦点/键盘事件；支持 Escape 关闭与四个 `placement`；单个有效子元素仅在浮层可见时合并 `aria-describedby`。
 - 对应契约（`batch-e1a/e1b-{react,vue}.json`）、测试与共享指纹已同步；未做本轮真实浏览器/读屏复验。
+
+## 6. 2026-12-26 第二阶段修复记录（E1 剩余高优先级与双端一致性）
+
+- **Alert（React + Vue）**：新增 `closable` / 关闭回调（React `onClose(event)`、Vue `emit("close", event)`）与关闭按钮样式（`.wui-alert--dismissible` / `.wui-alert__close`，含 hover/focus-visible）；React 支持 `className` 与 `...rest` 透传、Vue 根节点绑定 `$attrs`；`variant="error"` 归一为 `danger`（输出 `wui-alert--danger` 与 `role=alert`）；Docs Alert 示例改用 canonical `danger`。关闭只回调，不自动卸载。
+- **Textarea（React + Vue）**：React 使用 `useId()` 生成唯一 id（`wui-area-<id>`），同时输出原生 `required` 与 `aria-required`，错误提示加 `role="alert"`，外部 `className` / `onFocus` / `onBlur` 与内部逻辑组合调用，外部 `aria-describedby` 与内部 hint/error id 合并；Vue 新增 `modelValue` / `update:modelValue`（v-model）、`defaultValue` 非受控与旧 `:value` + `@input` 兼容，`useId()` 生成 id，支持原生 `required` 与 `role="alert"` 错误提示。
+- **Rate（React）**：`onChange` 在 `next === current` 时去重不触发，与 Vue `change` 语义对齐；Vue `update:modelValue` 仍每次派发。
+- **Radio / RadioGroup（React + Vue）**：React Context 增加 `disabled` 下发并合并子项自身 disabled；React `RadioGroup` 新增 `disabled`（`wui-radio-group--disabled` + `aria-disabled`）；Vue `provide` 改为 `computed` 响应式下发 `name` 与 `disabled`，并新增组级 `disabled`；禁用时外层 label 加 `wui-radio--disabled`。
+- **Dropdown（React + Vue）**：`toggle()` 显式检查 `disabled`，禁用时程序化 click 也不会展开菜单。
+- 测试与契约：`tests/batch-e1a-forms.test.jsx` 39 项、`tests/batch-e1b-controls.test.jsx` 30 项；`batch-e1a/e1b-{react,vue}.json` 内容、locator 与 `reviewedSourceHashes` 已同步更新。
+- 仍未处理（保留在记录中）：InputNumber 受控键入文本滞留（双端）、Popover 嵌套按钮角色与焦点、React Dropdown 动画参数未读 motion token、Slider 仅监听鼠标事件。

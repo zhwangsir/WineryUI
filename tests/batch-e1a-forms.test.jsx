@@ -247,8 +247,11 @@ describe("Textarea (React + Vue)", () => {
     expect(textarea.tagName).toBe("TEXTAREA");
     expect(textarea).toHaveClass("wui-text-field__input", "wui-text-field__textarea");
     expect(textarea).toHaveAttribute("rows", "3");
+    expect(textarea).toHaveAttribute("required", "");
     expect(textarea).toHaveAttribute("aria-required", "true");
-    expect(textarea.getAttribute("aria-describedby")).toMatch(/-hint$/);
+    expect(textarea.id).toMatch(/^wui-area-/);
+    expect(textarea.id).not.toContain("undefined");
+    expect(textarea.getAttribute("aria-describedby")).toBe(textarea.id + "-hint");
     expect(textarea).toHaveValue("");
   });
 
@@ -277,28 +280,82 @@ describe("Textarea (React + Vue)", () => {
     expect(container.firstElementChild).toHaveClass("wui-text-field--error");
     expect(textarea).toHaveAttribute("aria-invalid", "true");
     expect(textarea).toBeDisabled();
-    expect(textarea.getAttribute("aria-describedby")).toMatch(/-error$/);
-    expect(container.querySelector(".wui-text-field__error")).toHaveTextContent("至少 10 个字符");
+    expect(textarea.getAttribute("aria-describedby")).toBe(textarea.id + "-error");
+    const errorNode = container.querySelector(".wui-text-field__error");
+    expect(errorNode).toHaveTextContent("至少 10 个字符");
+    expect(errorNode).toHaveAttribute("role", "alert");
   });
 
-  it("Vue Textarea forwards attrs to textarea and does not wire modelValue to value", async () => {
-    const { host } = await mountVue(() =>
-      h(VueTextarea, {
+  it("React Textarea 无 id/label 时用 useId 生成 id，并合并外部 aria-describedby、className 与 onFocus/onBlur", () => {
+    const onFocus = vi.fn();
+    const onBlur = vi.fn();
+    const { container } = render(
+      <ReactTextarea
+        error="必填"
+        aria-describedby="external-desc"
+        className="extra-area"
+        onFocus={onFocus}
+        onBlur={onBlur}
+      />
+    );
+    const textarea = container.querySelector("textarea");
+    expect(textarea.id).toMatch(/^wui-area-/);
+    expect(textarea.id).not.toContain("undefined");
+    expect(textarea).toHaveClass("wui-text-field__input", "wui-text-field__textarea", "extra-area");
+    expect(textarea.getAttribute("aria-describedby")).toBe("external-desc " + textarea.id + "-error");
+    const errorNode = container.querySelector(".wui-text-field__error");
+    expect(errorNode).toHaveAttribute("id", textarea.id + "-error");
+    expect(errorNode).toHaveAttribute("role", "alert");
+
+    fireEvent.focus(textarea);
+    fireEvent.blur(textarea);
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(onBlur).toHaveBeenCalledTimes(1);
+    expect(onFocus.mock.calls[0][0].target).toBe(textarea);
+    expect(onBlur.mock.calls[0][0].target).toBe(textarea);
+  });
+
+  it("Vue Textarea 支持 v-model、原生 required 与 useId，并透传 attrs", async () => {
+    const updates = [];
+    const tick = ref(0);
+    const { host } = await mountVue(() => {
+      tick.value;
+      return h(VueTextarea, {
         label: "简介",
         rows: 3,
         hint: "提示",
         required: true,
-        modelValue: "不会生效",
+        modelValue: "受控值",
+        "data-tick": tick.value,
+        "onUpdate:modelValue": (v) => {
+          updates.push(v);
+          tick.value++;
+        },
         "data-testid": "v-bio",
-      })
-    );
+      });
+    });
     const textarea = host.querySelector("textarea");
     expect(textarea).toHaveClass("wui-text-field__input", "wui-text-field__textarea");
     expect(textarea).toHaveAttribute("rows", "3");
+    expect(textarea).toHaveAttribute("required", "");
     expect(textarea).toHaveAttribute("aria-required", "true");
     expect(textarea).toHaveAttribute("data-testid", "v-bio");
-    expect(textarea).toHaveValue("");
-    expect(textarea).toHaveAttribute("modelvalue", "不会生效");
+    expect(textarea).toHaveValue("受控值");
+    expect(textarea.id).toMatch(/^wui-area-/);
+    expect(textarea.id).not.toContain("undefined");
+    expect(textarea.getAttribute("aria-describedby")).toBe(textarea.id + "-hint");
+    await dispatchVueInput(textarea, "新值");
+    expect(updates).toEqual(["新值"]);
+    // 受控且父级未更新 modelValue 时保持原值
+    expect(textarea).toHaveValue("受控值");
+
+    const { host: uncontrolledHost } = await mountVue(() =>
+      h(VueTextarea, { label: "自由", defaultValue: "初始" })
+    );
+    const freeTextarea = uncontrolledHost.querySelector("textarea");
+    expect(freeTextarea).toHaveValue("初始");
+    await dispatchVueInput(freeTextarea, "输入后");
+    expect(freeTextarea).toHaveValue("输入后");
   });
 
   it("Vue Textarea emits native input events and syncs value when parent updates on input", async () => {
@@ -337,8 +394,10 @@ describe("Textarea (React + Vue)", () => {
     expect(host.querySelector(".wui-text-field")).toHaveClass("wui-text-field--error");
     expect(textarea).toHaveAttribute("aria-invalid", "true");
     expect(textarea).toBeDisabled();
-    expect(textarea.getAttribute("aria-describedby")).toMatch(/-error$/);
-    expect(host.querySelector(".wui-text-field__error")).toHaveTextContent("出错了");
+    expect(textarea.getAttribute("aria-describedby")).toBe(textarea.id + "-error");
+    const errorNode = host.querySelector(".wui-text-field__error");
+    expect(errorNode).toHaveTextContent("出错了");
+    expect(errorNode).toHaveAttribute("role", "alert");
     expect(onInput).not.toHaveBeenCalled();
   });
 });
@@ -526,35 +585,49 @@ describe("Radio (React + Vue)", () => {
     expect(y).toBeChecked();
   });
 
-  it("React Radio disables only the native input when disabled (RadioGroup has no disabled prop)", async () => {
+  it("React RadioGroup 的 disabled 下发到子 Radio，并与子项自身 disabled 合并", async () => {
     const onChange = vi.fn();
     const { container } = render(
-      <ReactRadioGroup name="d" disabled>
-        <ReactRadio value="x" label="禁用" disabled onChange={onChange} />
+      <ReactRadioGroup name="d" disabled data-testid="grp">
+        <ReactRadio value="x" label="禁用" onChange={onChange} />
+        <ReactRadio value="y" label="子项也禁用" disabled onChange={onChange} />
       </ReactRadioGroup>
     );
-    const input = container.querySelector("input");
-    expect(input).toBeDisabled();
+    const group = screen.getByTestId("grp");
+    expect(group).toHaveClass("wui-radio-group--disabled");
+    expect(group).toHaveAttribute("aria-disabled", "true");
+    const inputs = container.querySelectorAll("input");
+    expect(inputs).toHaveLength(2);
+    inputs.forEach((input) => expect(input).toBeDisabled());
+    expect(container.querySelectorAll(".wui-radio--disabled")).toHaveLength(2);
     await act(async () => {
-      input.click();
+      inputs[0].click();
     });
     expect(onChange).not.toHaveBeenCalled();
-    expect(input).not.toBeChecked();
+    expect(inputs[0]).not.toBeChecked();
   });
 
-  it("Vue Radio / RadioGroup provide group name to child radios via inject", async () => {
-    const { host } = await mountVue(() =>
-      h(
-        VueRadioGroup,
-        { name: "v-tier", vertical: true, "data-testid": "v-grp" },
-        {
-          default: () => [
-            h(VueRadio, { value: "daily", label: "每日" }),
-            h(VueRadio, { value: "weekly", label: "每周" }),
-          ],
-        }
-      )
-    );
+  it("Vue Radio / RadioGroup provide 响应式 name 与 disabled 给子 Radio", async () => {
+    const name = ref("v-tier");
+    const disabled = ref(false);
+    const { host } = await mountVue(() => {
+      const Wrapper = {
+        setup() {
+          return () =>
+            h(
+              VueRadioGroup,
+              { name: name.value, vertical: true, disabled: disabled.value, "data-testid": "v-grp" },
+              {
+                default: () => [
+                  h(VueRadio, { value: "daily", label: "每日" }),
+                  h(VueRadio, { value: "weekly", label: "每周" }),
+                ],
+              }
+            );
+        },
+      };
+      return h(Wrapper);
+    });
     const group = host.querySelector(".wui-radio-group");
     const radios = host.querySelectorAll("input[type=radio]");
     expect(group).toHaveClass("wui-radio-group--vertical");
@@ -562,6 +635,16 @@ describe("Radio (React + Vue)", () => {
     expect(radios).toHaveLength(2);
     expect(radios[0]).toHaveAttribute("name", "v-tier");
     expect(radios[1]).toHaveAttribute("name", "v-tier");
+
+    name.value = "v-tier-2";
+    disabled.value = true;
+    await flush();
+    expect(radios[0]).toHaveAttribute("name", "v-tier-2");
+    expect(radios[1]).toHaveAttribute("name", "v-tier-2");
+    expect(group).toHaveClass("wui-radio-group--disabled");
+    expect(group).toHaveAttribute("aria-disabled", "true");
+    radios.forEach((radio) => expect(radio).toBeDisabled());
+    expect(host.querySelectorAll(".wui-radio--disabled")).toHaveLength(2);
   });
 
   it("Vue Radio updates uncontrolled group selection and emits native change Event", async () => {

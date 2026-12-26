@@ -6,7 +6,7 @@ import "../css/card.css";
  * 使用 --winery-shadow-card 与 --winery-radius-card。
  */
 export function Card({
-  title, description, bordered = true, hoverable = false, className = "", children, ...rest
+  title, description, bordered = true, hoverable = false, meta, className = "", children, ...rest
 }) {
   return (
     <div
@@ -25,6 +25,9 @@ export function Card({
         </div>
       ) : null}
       <div className="wui-card__body">{children}</div>
+      {meta !== undefined && meta !== null && meta !== false ? (
+        <div className="wui-card__meta">{meta}</div>
+      ) : null}
     </div>
   );
 }

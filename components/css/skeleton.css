@@ -38,18 +38,3 @@
 .wui-skeleton--small {
   height: calc(var(--winery-layout-base-unit) * 2);
 }
-
-.wui-skeleton--circle {
-  border-radius: 50%;
-}
-
-.wui-skeleton--text {
-  background: linear-gradient(90deg, var(--winery-surface) 25%, var(--winery-surface-alt) 50%, var(--winery-surface) 75%);
-  background-size: 200% 100%;
-  animation: wui-skeleton-loading 1.5s ease-in-out infinite;
-}
-
-@keyframes wui-skeleton-loading {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}

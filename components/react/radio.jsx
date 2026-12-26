@@ -6,20 +6,21 @@ import "../css/radio.css";
  * RadioGroup 用 context 下发 name；单独使用 Radio 时直接传 name。
  * 受控用 checked，非受控用 defaultChecked（原生 input 语义）。
  */
-const RadioGroupName = createContext(undefined);
+const RadioGroupContext = createContext({ name: undefined, disabled: false });
 
 export function Radio({ value, checked, defaultChecked, label, disabled, name, ...rest }) {
-  const groupName = useContext(RadioGroupName);
+  const group = useContext(RadioGroupContext);
+  const isDisabled = Boolean(disabled || group.disabled);
   return (
-    <label className="wui-radio">
+    <label className={"wui-radio" + (isDisabled ? " wui-radio--disabled" : "")}>
       <input
         type="radio"
         className="wui-radio__input"
         checked={checked}
         defaultChecked={defaultChecked}
         value={value}
-        name={name ?? groupName}
-        disabled={disabled}
+        name={name ?? group.name}
+        disabled={isDisabled}
         {...rest}
       />
       <span className="wui-radio__circle" aria-hidden="true"></span>
@@ -28,16 +29,24 @@ export function Radio({ value, checked, defaultChecked, label, disabled, name, .
   );
 }
 
-export function RadioGroup({ name, vertical, children, ...rest }) {
+export function RadioGroup({ name, vertical, disabled = false, className = "", children, ...rest }) {
   return (
-    <RadioGroupName.Provider value={name}>
+    <RadioGroupContext.Provider value={{ name, disabled }}>
       <div
-        className={"wui-radio-group" + (vertical ? " wui-radio-group--vertical" : "")}
-        role="radiogroup"
         {...rest}
+        className={[
+          "wui-radio-group",
+          vertical ? "wui-radio-group--vertical" : "",
+          disabled ? "wui-radio-group--disabled" : "",
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        role="radiogroup"
+        aria-disabled={disabled || undefined}
       >
         {children}
       </div>
-    </RadioGroupName.Provider>
+    </RadioGroupContext.Provider>
   );
 }

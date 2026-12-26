@@ -16,14 +16,13 @@
 
 ### 何时不用
 
-- 不要给 width / height 传裸 Number（如 :width="48"）：Vue 3 对象语法 :style="{ width }" 不会自动补 px，无单位值会被 CSSOM 丢弃，必须传带单位字符串（如 width="48px"）。
-- 需要自定义骨架内部结构（多行/头像组合插槽）时，应在外层组合多个 Skeleton。
+- 需要自定义骨架内部结构（多行/头像组合插槽）时，应在外部组合多个 Skeleton。
 
 ### 所需上下文
 
 - 应用入口加载一次 tokens/dist/wineryui.css；SFC 自身引入 ../css/skeleton.css。
-- SFC 默认导出；defineOptions({ inheritAttrs: false }) 且根 span 末尾 v-bind="$attrs"。
-- $attrs 位于 role / aria-busy / aria-label 之后，调用方可覆盖这些 ARIA 属性。
+- SFC 默认导出；defineOptions({ inheritAttrs: false }) 且根 span 首部 v-bind="$attrs"。
+- class 与组件类数组合并，id/data-* 透传；role / aria-busy / aria-label 绑定写在 v-bind="$attrs" 之后，不可被 $attrs 覆盖。
 
 ### 真实导入与路径基准
 
@@ -38,15 +37,16 @@
 
 ### 同源最小示例与状态例
 
-- {"path":"tests/batch-e2b-feedback.test.jsx","exportName":"Vue Skeleton 输出相同 ARIA 与变体类；数字 width 不会自动补 px（被 CSSOM 丢弃），带单位字符串生效","minimal":true,"scenario":"最小可用：<WuiSkeleton variant=\"title\" width=\"120px\" />"}
+- {"path":"tests/batch-e2b-feedback.test.jsx","exportName":"Vue Skeleton 输出相同 ARIA 与变体类；数字 width/height 自动补 px，带单位字符串原样保留","minimal":true,"scenario":"最小可用：<WuiSkeleton variant=\"title\" :width=\"120\" :height=\"32\" /> 或 width=\"120px\""}
 - {"path":"showcase/src/vue/LegacyExamples.vue","exportName":"Vue Skeleton 演示（showcase/src/vue/LegacyExamples.vue:104-105）","minimal":false,"scenario":"<WuiSkeleton variant=\"title\" /> 与默认 <WuiSkeleton />"}
+- {"path":"tests/batch-e2b-feedback.test.jsx","exportName":"Vue Skeleton 通过 v-bind=\"$attrs\" 透传 id / class / data-*","minimal":false,"scenario":"<WuiSkeleton id=\"s\" class=\"extra\" data-testid=\"sk\" />"}
 
 ### 属性与默认值
 
 - {"name":"variant","type":"String","default":"\"text\"","notes":"直接拼接为 wui-skeleton--<variant>。JSDoc/常规用法为 text / title / circle；CSS 另含 --large / --small 规则。"}
-- {"name":"width","type":"String | Number","default":"undefined","notes":"写入 :style=\"{ width }\"。字符串原样生效（如 \"50%\"、\"48px\"）；裸数字在 Vue 3 中不自动补 px，会被浏览器/jsdom CSSOM 拒绝（style.width 为空）。"}
-- {"name":"height","type":"String | Number","default":"undefined","notes":"同 width：请传带单位字符串；数字不会自动补 px。"}
-- {"name":"$attrs","type":"原生 span 属性、class、style、事件监听器","default":"未提供","notes":"inheritAttrs: false + 根节点末尾 v-bind=\"$attrs\"；class 与组件类数组合并，id/data-*/aria-label 等透传并可覆盖同名内置属性。"}
+- {"name":"width","type":"String | Number","default":"undefined","notes":"写入 :style=\"sizeStyle\"：数字自动补 px（如 :width=\"48\" → 48px），字符串原样使用（如 \"50%\"、\"2rem\"）。"}
+- {"name":"height","type":"String | Number","default":"undefined","notes":"同 width：数字自动补 px，字符串原样使用。"}
+- {"name":"$attrs","type":"原生 span 属性、class、style、事件监听器","default":"未提供","notes":"inheritAttrs: false + 根节点首部 v-bind=\"$attrs\"；class 与组件类数组合并，id/data-* 透传；role/aria-busy/aria-label 写在后面，不可覆盖同名内置属性。"}
 
 ### 事件签名
 
@@ -58,36 +58,35 @@
 
 ### 状态契约
 
-- 无内部状态；输出 <span class="wui-skeleton wui-skeleton--<variant>" role="status" aria-busy="true" aria-label="加载中">。
-- CSS 动画：基础类为 1.6s opacity 脉动；.wui-skeleton--text 在文件后部覆盖为 linear-gradient + 1.5s background-position 扫光（wui-skeleton-loading），与文件头「零渐变」注释不一致。
+- 无内部响应式状态（仅 sizeStyle computed）；输出 <span class="wui-skeleton wui-skeleton--<variant>" role="status" aria-busy="true" aria-label="加载中">。
+- CSS 动画：基础类为 1.6s opacity 脉动；skeleton.css 已移除渐变扫光覆盖块，与文件头「零渐变」注释一致。
 - @media (prefers-reduced-motion: reduce) 下 animation: none。
 
 ### 组合约束
 
 - 根节点 inline-block，可在外层容器中并列组合多个 Skeleton 模拟复杂版面。
-- 默认 aria-label="加载中"，可通过 $attrs 显式传入 aria-label 覆盖。
+- 默认 aria-label="加载中"，$attrs 写在 role/aria-* 之前，不能覆盖可访问名称；需要不同可访问名称时请在外层封装。
 
 ### 设计令牌
 
 - {"name":"--winery-surface-alt","usage":"基础底色及 text 变体渐变中段色"}
-- {"name":"--winery-surface","usage":"text 变体 linear-gradient 两端色"}
 - {"name":"--winery-layout-base-unit","usage":"text 高度（×3.5）、title 高度（×7）、circle 宽高（×10）、large 高度（×4）、small 高度（×2）"}
 
 ### 允许定制
 
-- 通过 variant、width、height 与 $attrs（class/style/aria-*）定制；无 --wui-* 局部变量。
+- 通过 variant、width、height 与 $attrs（class/id/data-*/style）定制；无 --wui-* 局部变量。
 
 ### 禁止做法
 
-- 不要传 :width="48" 或 :height="32" 裸数字期待自动补 px，Vue 3 会输出无单位值并被 CSSOM 丢弃。
+- 不要传 :width="48" 并期待输出无单位值：组件会自动补 px；需要百分比或 rem 时请传带单位字符串。
 - 不要传默认插槽期待自定义骨架内容，模板没有 <slot />。
-- 不要假设所有变体都是「零渐变透明度脉动」：skeleton.css 后部将 --text 覆盖为 linear-gradient 扫光。
-- 不要默认导入 React 路径或套用 React 的不透传行为，Vue 端会透传 $attrs。
+- 不要通过 $attrs 传 aria-label / role / aria-busy 期待覆盖组件内置值，显式绑定写在 v-bind="$attrs" 之后。
+- 不要认为 React 版仍不透传属性：当前 React 也支持 className/style/rest 透传，两端差异仅在实现方式。
 
 ### 跨平台及环境适配
 
 - 仅限 Vue 3 Web 路径；当前仓库无 motion-v 依赖，本组件也不依赖 JS 动画库。
-- React 对应 components/react/skeleton.jsx 的数字 width/height 会自动补 px，但不透传 className/id/data-*。
+- React 对应 components/react/skeleton.jsx 同样对数字 width/height 自动补 px，并透传 className/style/rest。
 
 ### 验证事实与缺口
 
@@ -96,8 +95,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/skeleton.vue:1-22",
-      "components/css/skeleton.css:1-55"
+      "components/vue/skeleton.vue:1-28",
+      "components/css/skeleton.css:1-40"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -107,7 +106,7 @@
       "tests/batch-e2b-feedback.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-    "scope": "本批 Skeleton 共 5 条用例通过（React 3 + Vue 2）：Vue 默认 ARIA 与变体、裸数字 width 被丢弃而带单位字符串生效、$attrs 透传与类名合并。"
+    "scope": "本批 Skeleton 共 5 条用例通过（React 3 + Vue 2）：Vue 默认 ARIA 与变体、数字 width/height 自动补 px、带单位字符串原样保留、$attrs 透传与类名合并。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -118,7 +117,7 @@
     "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；行为仅在 jsdom 中验证。"
   },
   "gaps": [
-    "未在真实浏览器验证渐变扫光与 reduced-motion 媒体查询。",
+    "未在真实浏览器验证脉动动画与 reduced-motion 媒体查询。",
     "未验证屏幕阅读器对多个并列 role=status 占位块的播报。"
   ]
 }
@@ -219,7 +218,7 @@
 ### 跨平台及环境适配
 
 - 仅限 Vue 3 Web 路径。
-- React 对应 components/react/spin.jsx 用 if (children) 判断是否包裹（0 / "" 不包裹），且不透传 class/style 到容器。
+- React 对应 components/react/spin.jsx 以 children !== undefined && children !== null && children !== false 判断是否包裹（0 与 "" 也包裹），className/style/...rest 落在 .wui-spin。
 
 ### 验证事实与缺口
 
@@ -239,7 +238,7 @@
       "tests/batch-e2b-feedback.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-    "scope": "本批 Spin 共 5 条用例通过（React 3 + Vue 2）：Vue 包裹插槽/wrapperClassName/$attrs、#tip 插槽保留默认 aria-label 现状、spinning=false 不渲染、delay 假定时器与切换重置及卸载清理。"
+    "scope": "本批 Spin 共 6 条用例通过（React 4 + Vue 2）：Vue 包裹插槽/wrapperClassName/$attrs、#tip 插槽保留默认 aria-label 现状、spinning=false 不渲染、delay 假定时器与切换重置及卸载清理。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -341,7 +340,7 @@
 ### 允许定制
 
 - 支持 value / max / label / showValue 与 $attrs（class/id/style/data-*/aria-label）；无 --wui-* 局部变量。
-- CSS 末尾的 .wui-progress--large / --small / --striped / --animated 无对应 prop；且 --striped / --animated 选择未使用的 .wui-progress__bar（实际类名为 __fill），属于失效规则。
+- CSS 末尾的 .wui-progress--large / --small / --striped / --animated 无对应 prop；--striped / --animated 已修正为作用于真实的 .wui-progress__fill 类名，需要时可经 class/$attrs 手动启用（组件不提供 prop）。
 
 ### 禁止做法
 
@@ -373,7 +372,7 @@
       "tests/batch-e2b-feedback.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-    "scope": "本批 35 条用例全部通过；Progress 5 条（Vue 2 + React 3）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度与 $attrs 透传、越界与零 max 安全夹取。"
+    "scope": "本批 36 条用例全部通过；Progress 5 条（Vue 2 + React 3）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度与 $attrs 透传、越界与零 max 安全夹取。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -542,7 +541,7 @@
 ### 何时不用
 
 - 需要命令式 API（如 ElMessage / message.success()）、全局队列管理或多条消息自动错层时不要使用：当前无命令式导出，多条并列会重叠在相同 fixed 坐标。
-- 需要错误语义色时注意：message.css 只定义了 --success / --warning / --danger，没有 --error。
+- 需要手动关闭按钮或标题+描述结构时改用 Notification。
 
 ### 所需上下文
 
@@ -568,7 +567,7 @@
 
 ### 属性与默认值
 
-- {"name":"type","type":"String","default":"undefined","notes":"truthy 时追加 wui-message--<type>；CSS 仅提供 success / warning / danger 三种语义色，error 无对应颜色规则。"}
+- {"name":"type","type":"String","default":"undefined","notes":"truthy 时追加 wui-message--<type>；CSS 同时定义 --danger 与 --error（均映射 --winery-danger），error 与 danger 都能显示危险色。"}
 - {"name":"autoClose","type":"Number","default":"3000","notes":"自动派发 done 的毫秒数；0（或 falsy）表示常显不启动定时器；watch props.autoClose 重新计时（模板可用 :auto-close）。"}
 - {"name":"$attrs","type":"原生 div 属性、class、style、事件监听器","default":"未提供","notes":"inheritAttrs: false + 根节点末尾 v-bind=\"$attrs\"；class 合并，id/data-*/aria-* 透传并可覆盖同名内置属性。"}
 
@@ -616,13 +615,13 @@
 
 - 不要调用 WuiMessage.success() 或期待全局命令式服务，SFC 没有命令式导出。
 - 不要在 @done 中不更新 v-if 而期待组件自行消失。
-- 不要使用 type="error" 期待红色危险条，message.css 只支持 danger（与 Toast/Notification 的 error 命名不一致）。
+- 不要假设 error 与 danger 会生成不同颜色：二者均映射 --winery-danger，仅类名不同。
 - 不要在同一位置同时挂载多条 Message 而期待自动堆叠。
 
 ### 跨平台及环境适配
 
 - 仅限 Vue 3 Web 路径。
-- React 对应 components/react/message.jsx 回调为 onDone prop，且 effect 未监听 onDone 引用变化、不透传 rest；Vue 端每次 emit 均调用最新监听器且透传 $attrs。
+- React 对应 components/react/message.jsx 回调为 onDone prop（通过 ref 调用最新回调且不重置计时，支持 className/style/rest 透传）；Vue 端每次 emit 均调用最新监听器且透传 $attrs。
 
 ### 验证事实与缺口
 
@@ -632,7 +631,7 @@
     "status": "reviewed",
     "locators": [
       "components/vue/message.vue:1-31",
-      "components/css/message.css:1-53"
+      "components/css/message.css:1-54"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -699,7 +698,7 @@
 
 ### 属性与默认值
 
-- {"name":"type","type":"String","default":"undefined","notes":"追加 wui-toast--<type>（左侧 2px 语义色条）。仅 type === \"error\" 时 role=\"alert\"、aria-live=\"assertive\"；其余均为 role=\"status\"、aria-live=\"polite\"。"}
+- {"name":"type","type":"String","default":"undefined","notes":"追加 wui-toast--<type>（左侧 2px 语义色条）。type === \"error\" 或 \"danger\" 时 role=\"alert\"、aria-live=\"assertive\"，CSS 也为二者定义危险色；其余均为 role=\"status\"、aria-live=\"polite\"。"}
 - {"name":"duration","type":"Number","default":"3000","notes":"自动派发 close 的毫秒数；0（或 falsy）表示常显；watch props.duration 重新计时。"}
 - {"name":"position","type":"String","default":"\"top-center\"","notes":"始终拼接 wui-toast--<position>，支持 top/bottom × center/right/left 共 6 种；未知值无定位 CSS。"}
 - {"name":"size","type":"String","default":"\"default\"","notes":"非 default 时追加 wui-toast--<size>（small / large）。"}
@@ -725,7 +724,7 @@
 ### 组合约束
 
 - 多个 Toast 并列挂载在同一 position 会相互重叠，需调用方管理队列或偏移。
-- 错误反馈使用 type="error" 才会获得 role="alert" 与危险色左边线。
+- 错误反馈使用 type="error" 或 "danger" 均获得 role="alert" 与危险色左边线。
 
 ### 设计令牌
 
@@ -756,7 +755,7 @@
 
 - 不要调用 WuiToast.success() 或期待全局命令式单例，SFC 仅提供声明式组件。
 - 不要在 @close 里不更新父级状态而期待 Toast 自动消失，组件没有内部 visible 状态。
-- 不要通过 $attrs 传 role 期待覆盖非 error 类型的 status 角色，:role 写在 v-bind="$attrs" 之后。
+- 不要通过 $attrs 传 role 期待覆盖非 error/danger 类型的 status 角色，:role 写在 v-bind="$attrs" 之后；error 与 danger 都会自动切到 alert。
 - 不要在同一位置同时挂载多个 Toast 而期待自动错层。
 
 ### 跨平台及环境适配
@@ -772,7 +771,7 @@
     "status": "reviewed",
     "locators": [
       "components/vue/toast.vue:1-64",
-      "components/css/toast.css:1-51"
+      "components/css/toast.css:1-52"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -782,7 +781,7 @@
       "tests/batch-e2b-feedback.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-    "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：Vue error 的 alert/assertive 语义、position/size/className/$attrs 透传、duration 变化重置计时、到期 emit close 不自行卸载、duration=0 常显。"
+    "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：Vue error/danger 的 alert/assertive 语义、position/size/className/$attrs 透传、duration 变化重置计时、到期 emit close 不自行卸载、duration=0 常显。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -820,7 +819,7 @@
 
 - 应用入口加载 tokens/dist/wineryui.css；SFC 引入 ../css/notification.css。
 - SFC 默认导出；defineOptions({ inheritAttrs: false })，根节点 v-if="visible" 且首部 v-bind="$attrs"。
-- 根节点固定 position: fixed; top/right: 3×base-unit; z-index: 1000，且始终 role="alert"。
+- 根节点固定 position: fixed; top/right: 3×base-unit; z-index: 1000；type 为 error 或 danger 时输出 role="alert" + aria-live="assertive"，其余输出 role="status" + aria-live="polite"。
 
 ### 真实导入与路径基准
 
@@ -835,16 +834,16 @@
 
 ### 同源最小示例与状态例
 
-- {"path":"tests/batch-e2b-feedback.test.jsx","exportName":"Vue Notification 渲染类型类、标题/描述/插槽、关闭按钮与 $attrs（任意 type 均为 role=alert）","minimal":true,"scenario":"最小可用：<WuiNotification v-if=\"open\" type=\"success\" title=\"已同步\" description=\"全部完成\" @close=\"open = false\" />"}
+- {"path":"tests/batch-e2b-feedback.test.jsx","exportName":"Vue Notification 渲染类型类、标题/描述/插槽、关闭按钮与 $attrs（info 为 status，error/danger 为 alert）","minimal":true,"scenario":"最小可用：<WuiNotification v-if=\"open\" type=\"success\" title=\"已同步\" description=\"全部完成\" @close=\"open = false\" />"}
 
 ### 属性与默认值
 
-- {"name":"type","type":"String","default":"\"info\"","notes":"拼接 wui-notification--<type>（左侧 3px 语义色条）；不改变 role，所有类型均为 role=\"alert\"。"}
+- {"name":"type","type":"String","default":"\"info\"","notes":"拼接 wui-notification--<type>（CSS 为 --error 与 --danger 都定义危险色条）；error/danger 输出 role=alert / aria-live=assertive，其余类型输出 role=status / aria-live=polite。"}
 - {"name":"title","type":"String","default":"\"\"","notes":"非空时渲染 .wui-notification__title（纯文本插值，不支持 VNode）。"}
 - {"name":"description","type":"String","default":"\"\"","notes":"非空时渲染 .wui-notification__description（纯文本插值）。"}
 - {"name":"duration","type":"Number","default":"4500","notes":"仅 duration > 0 且 visible 时启动自动关闭定时器；0 或负数不自动关闭；watch duration（immediate: true）重新计时。"}
 - {"name":"className","type":"String","default":"\"\"","notes":"追加到根节点类数组。"}
-- {"name":"$attrs","type":"原生 div 属性、class、事件监听器","default":"未提供","notes":"inheritAttrs: false + v-if 之后首部 v-bind=\"$attrs\"；id/data-*/class 透传，role=\"alert\" 写在 $attrs 之后不可覆盖。"}
+- {"name":"$attrs","type":"原生 div 属性、class、事件监听器","default":"未提供","notes":"inheritAttrs: false + v-if 之后首部 v-bind=\"$attrs\"；id/data-*/class 透传；role 与 aria-live 按 type 输出并写在 $attrs 之后，不可覆盖。"}
 
 ### 事件签名
 
@@ -860,11 +859,12 @@
 - 模板根节点 v-if="visible"，关闭后立即从 DOM 移除，无需父级额外 v-if（但父级状态若仍为 true，需自行同步以便再次打开）。
 - watch(() => props.duration, ..., { immediate: true })：清理旧定时器，若 duration > 0 && visible.value 则重新 setTimeout(close, duration)。
 - onUnmounted 清理定时器；无进出场动画。
+- isError = computed(() => type === "error" || type === "danger")，决定 role 与 aria-live。
 
 ### 组合约束
 
-- 内置关闭按钮 min-width / min-height 为 3×base-unit（默认 8px 基准下为 24px），低于 44px 设计触点目标。
-- 所有类型均使用 role="alert"，非紧急成功通知也可能打断读屏。
+- 内置关闭按钮 min-width / min-height 为 5.5×base-unit（默认 8px 基准下为 44px），达到 44px 设计触点目标。
+- error/danger 使用 role="alert"（assertive），info/success/warning 使用 role="status"（polite），避免普通通知打断读屏。
 - 多条通知同时挂载会重叠在右上角同一坐标。
 
 ### 设计令牌
@@ -904,7 +904,7 @@
 ### 跨平台及环境适配
 
 - 仅限 Vue 3 Web 路径。
-- React 对应 components/react/notification.jsx 仅命名导出（无 default），title/description/children 支持 ReactNode，回调为 onClose。
+- React 对应 components/react/notification.jsx 仅命名导出（无 default），同样仅在 error/danger 输出 role=alert / assertive，其余为 status / polite；title/description/children 支持 ReactNode，回调为 onClose。
 
 ### 验证事实与缺口
 
@@ -913,8 +913,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/notification.vue:1-50",
-      "components/css/notification.css:1-52"
+      "components/vue/notification.vue:1-52",
+      "components/css/notification.css:1-53"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -924,7 +924,7 @@
       "tests/batch-e2b-feedback.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-    "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：Vue success 类型类与统一 role=alert、title/description/默认插槽/关闭按钮/$attrs、duration 变化重计时、自动与手动关闭各 emit 一次、卸载清理定时器。"
+    "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：Vue 类型类与 info/status、error/danger/alert 角色、title/description/默认插槽/关闭按钮/$attrs、duration 变化重计时、自动与手动关闭各 emit 一次、卸载清理定时器。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -936,7 +936,7 @@
   },
   "gaps": [
     "未在真实浏览器验证多通知堆叠与 320px 最小宽度在移动端视口的溢出。",
-    "未验证统一 role=alert 对读屏的打断程度与 24px 关闭按钮触点的真机可用性。"
+    "未验证 error/danger assertive 与其余 polite 对读屏的播报差异，以及 44px 关闭按钮触点的真机可用性。"
   ]
 }
 ```

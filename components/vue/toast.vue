@@ -27,7 +27,7 @@ const props = defineProps({
 // 与 React 端 onClose 对齐：自动关闭时发出 close 事件。
 const emit = defineEmits(["close"]);
 
-const isError = computed(() => props.type === "error");
+const isError = computed(() => props.type === "error" || props.type === "danger");
 
 const toastClass = computed(() =>
   [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "status": "p0-contract-fixes-code-verified-browser-unverified",
-  "scope": "2026-12-26 第一阶段生产可用收口：修复 Select/Input/Checkbox/Tooltip/Progress 的 P0 行为缺陷并同步契约与回归测试，统一 registry/manifest 元数据口径为 88/88 contract-reviewed；全量测试、静态门禁与生产构建产物校验通过；本批未做真实浏览器视觉、读屏、触屏或跨浏览器复验。",
+  "status": "phase2-e1-e2-code-verified-browser-unverified",
+  "scope": "2026-12-26 第二阶段 E1/E2 收口：修复 Alert/Textarea/Rate/Radio/RadioGroup/Dropdown 与 Avatar/Tag/Card/Divider/Badge/Empty/Skeleton/Spin/Message/Toast/Notification/Progress 的高优先级行为缺陷与双端一致性，同步契约、共享指纹、registry/manifest 描述与测试；48 文件 / 1139 项全量测试、静态门禁与生产构建通过；本批未做真实浏览器、读屏、触屏、reduced-motion 系统设置或 Flutter 复验。",
   "handwrittenExamples": {
     "react": "15 same-source compiled examples",
     "vue": "15 compiled SFCs also used as raw copy source",
@@ -71,16 +71,15 @@
   "currentRegression": {
     "command": "npx vitest run --reporter=dot",
     "files": 48,
-    "tests": 1134,
+    "tests": 1139,
     "exitCode": 0,
-    "durationSeconds": 1096.23,
-    "startedAt": "2026-12-26T19:26:54+08:00",
-    "log": "research/validation/p0-contract-fixes-20261226-tests.txt",
-    "scope": "2026-12-26 最终全量测试：48 文件 / 1134 项全部通过；覆盖 P0 回归、文档页/首页 manifest 描述搜索与 AI 索引校验；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
+    "durationSeconds": 1120.88,
+    "log": "research/validation/phase2-contract-fixes-20261226-tests.txt",
+    "scope": "2026-12-26 第二阶段最终全量测试：48 文件 / 1139 项全部通过；包含新增/更新的 E1a/E1b/E2a/E2b 回归、manual-batch-a 的 Notification 角色断言更新、AI 索引、文档页与首页测试；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
   },
   "currentAiDirectedRegression": {
     "status": "not-run-this-round",
-    "note": "2026-12-26 本轮未重新生成或盲测 AI 生成代码；历史实验、冻结输入与旧 AI 回归字段保留在 aiGenerated 与 previousVisualRefreshEvidence。"
+    "note": "2026-12-26 第二阶段未重新生成或盲测 AI 生成代码；历史实验、冻结输入与旧 AI 回归字段保留在 aiGenerated 与 previousVisualRefreshEvidence。"
   },
   "currentCodeBuild": {
     "command": "npm run build",
@@ -89,10 +88,10 @@
     "additionalStaticPublicHtml": 1,
     "localResourceRefs": 271,
     "exitCode": 0,
-    "durationSeconds": 48.35,
-    "log": null,
-    "record": "research/validation/p0-contract-fixes-20261226.json",
-    "note": "2026-12-26 最终生产构建：Vite 663 modules / 48.35s，产物校验 13 入口 / 271 本地引用通过，showcase/dist 原子替换并退出 0；dist/ai 的 index.json、verification.json、selection-index.json、CATALOG.md 与 docs/ai 一致。未部署外部环境。"
+    "durationSeconds": 51.47,
+    "log": "research/validation/phase2-contract-fixes-20261226-build.txt",
+    "record": "research/validation/phase2-contract-fixes-20261226.json",
+    "note": "2026-12-26 第二阶段构建：Vite 663 modules / 51.47s，产物校验 13 入口 / 271 本地资源引用通过，showcase/dist 原子替换；旧 .dist-prev 已清理。"
   },
   "deviceEvidence": {
     "status": "current-visual-refresh-blocked",
@@ -1291,6 +1290,37 @@
   },
   "currentDeviceEvidence": {
     "status": "not-run-this-round",
-    "scope": "2026-12-26 P0 控件修复未做真实浏览器/读屏/触屏/跨浏览器复验；图表层 4 项视觉回归已于 2026-12-24/2026-12-26 通过内置 Chromium 1280/390/320 生产预览复验，详见 research/CHART-LAYER-20261221.md 第 7 节。deviceEvidence 字段保留 2026-12-11 视觉刷新阻塞历史，不覆盖。"
+    "scope": "2026-12-26 第二阶段 E1/E2 修复未做真实浏览器/读屏/触屏/reduced-motion 系统设置或 Flutter 复验；行为仅经 jsdom 测试、静态门禁与构建产物校验。图表层与 Tone UI 的历史浏览器证据保留在 deviceEvidence 与 research/CHART-LAYER-20261221.md。"
+  },
+  "currentTargetedRegression": {
+    "batches": {
+      "command": "npx vitest run tests/batch-e1a-forms.test.jsx tests/batch-e1b-controls.test.jsx tests/batch-e2a-display.test.jsx tests/batch-e2b-feedback.test.jsx --reporter=dot",
+      "files": 4,
+      "tests": 141,
+      "e1a": 39,
+      "e1b": 30,
+      "e2a": 36,
+      "e2b": 36,
+      "exitCode": 0,
+      "durationSeconds": 151.27,
+      "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
+    },
+    "indexDocs": {
+      "command": "npx vitest run tests/ai-index.test.js tests/core-docs.test.jsx tests/home.test.jsx --reporter=dot",
+      "files": 3,
+      "tests": 38,
+      "exitCode": 0,
+      "durationSeconds": 163.53,
+      "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
+    },
+    "manualBatchA": {
+      "command": "npx vitest run tests/manual-batch-a.test.jsx --reporter=dot",
+      "files": 1,
+      "tests": 64,
+      "exitCode": 0,
+      "durationSeconds": 27.63,
+      "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt",
+      "note": "首轮全量发现该文件 3 项仍在断言旧版 Notification 全类型 role=alert；更新为 info/status+polite 与 error/danger/alert+assertive 后单项复测 64/64 通过，随后全量 1139/1139 通过。"
+    }
   }
 }

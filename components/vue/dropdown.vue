@@ -64,6 +64,7 @@ function pick(option) {
 }
 
 function toggle() {
+  if (props.disabled) return;
   if (open.value) close(true);
   else if (enabledIndexes.value.length) openWith(enabledIndexes.value[0]);
 }

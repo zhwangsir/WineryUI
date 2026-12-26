@@ -19,7 +19,8 @@
 }
 
 .wui-toast--success { border-left: 2px solid var(--winery-success); }
-.wui-toast--error { border-left: 2px solid var(--winery-danger); }
+.wui-toast--error,
+.wui-toast--danger { border-left: 2px solid var(--winery-danger); }
 .wui-toast--warning { border-left: 2px solid var(--winery-warning); }
 .wui-toast--info { border-left: 2px solid var(--winery-accent); }
 

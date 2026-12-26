@@ -5,7 +5,7 @@
     "version": "0.1.0",
     "distribution": "repository-source; no published npm package asserted"
   },
-  "revision": "32dec7f5232ee30b8e8cdbd7c4ec221bbbb36dd69bfb1f84cd49494b063bf680",
+  "revision": "3a65ab82414c05883a32de42fcd5dd6004a1cfb7f7ec9c308ef7685be462a420",
   "entrypoints": {
     "guide": "/ai/README.md",
     "catalog": "/ai/CATALOG.md",
@@ -750,7 +750,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/textarea.jsx:1-83",
+                "components/react/textarea.jsx:1-106",
                 "components/css/text-field.css:1-100",
                 "components/css/text-field-extra.css:1-22"
               ],
@@ -762,7 +762,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控/非受控、错误态与 disabled 透传）。"
+              "scope": "E1a 全批 39 条用例全部通过（本组件 4 条 React 用例：默认渲染与 required/useId、受控/非受控、错误态 role=alert、无 id/label 关联与事件/className 组合）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -773,7 +773,6 @@
               "notes": "未执行真实浏览器、读屏、prefers-reduced-motion 系统设置或 Flutter 验收；jsdom 中 matchMedia 为测试桩。"
             },
             "gaps": [
-              "未修改 className 覆盖、onFocus/onBlur 覆盖与 undefined-* id 问题。",
               "未验证真实浏览器中 motion 动画与 reduced-motion 表现。"
             ]
           }
@@ -788,7 +787,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/textarea.vue:1-27",
+                "components/vue/textarea.vue:1-63",
                 "components/css/text-field.css:1-100",
                 "components/css/text-field-extra.css:1-22"
               ],
@@ -800,7 +799,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：attrs 透传与 modelValue 不接线验证、原生 input 同步、错误态与 disabled 透传）。"
+              "scope": "E1a 全批 39 条用例全部通过（本组件 3 条 Vue 用例：v-model/useId/required 与 attrs 透传、原生 input 同步、错误态 role=alert 与 disabled 透传）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -810,9 +809,7 @@
               "status": "not-run",
               "notes": "未执行真实浏览器、读屏、移动端尺寸或 Flutter 验收。"
             },
-            "gaps": [
-              "未实现 v-model / modelValue 支持，保持源码原样并已在契约中警示。"
-            ]
+            "gaps": []
           }
         }
       ],
@@ -1150,7 +1147,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/badge.jsx:1-26",
+                "components/react/badge.jsx:1-28",
                 "components/css/badge.css:1-43"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -1161,7 +1158,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例（React 19 + Vue 14）；Badge 覆盖默认/默认导出一致、accent 类名、status 语义、未声明属性丢弃及 motion 环境桩。"
+              "scope": "E2a 全批 36 条用例（React 22 + Vue 14）；Badge 覆盖双导出一致、默认/accent 类、status 语义、className/id/data-* 透传与 Vue $attrs 合并。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1173,7 +1170,7 @@
             },
             "gaps": [
               "CSS 中 large/small/outline/dot 修饰类未接线，保持源码原样。",
-              "未验证真实浏览器中的入场动画帧率与读屏播报时机。"
+              "未执行真实浏览器视觉/读屏与 reduced-motion 复验。"
             ]
           }
         },
@@ -1198,7 +1195,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例（React 19 + Vue 14）；Badge 覆盖默认渲染、status 语义、无内联动画样式、accent 类名与 class/attrs 合并。"
+              "scope": "E2a 全批 36 条用例（React 19 + Vue 14）；Badge 覆盖默认渲染、status 语义、无内联动画样式、accent 类名与 class/attrs 合并。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1359,8 +1356,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/divider.jsx:1-10",
-                "components/css/divider.css:1-29"
+                "components/react/divider.jsx:1-22",
+                "components/css/divider.css:1-39"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1370,7 +1367,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Divider 覆盖默认/命名导出一致、默认 spaced 类、隐式 separator 角色、spacing={false}、spacing=\"large\" 真值行为及额外属性丢弃。"
+              "scope": "E2a 全批 36 条用例；Divider 覆盖默认/命名导出一致、默认 spaced 类、隐式 separator 角色、spacing=false/none、small/large 档位与 rest 透传。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1381,8 +1378,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "showcase 中 spacing=\"large\" 用法与实现不符，已在契约与报告中标注，未改源码。",
-              "未验证真实浏览器中的边线渲染与读屏分隔符播报。"
+              "未验证真实浏览器中 large 档位的版面视觉；thick/dashed/dotted/vertical 仍未接线。"
             ]
           }
         },
@@ -1396,8 +1392,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/divider.vue:1-9",
-                "components/css/divider.css:1-29"
+                "components/vue/divider.vue:1-19",
+                "components/css/divider.css:1-39"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1407,7 +1403,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Divider 覆盖默认 spaced 类、attrs/class 合并与 :spacing=\"false\" 去除间距类。"
+              "scope": "E2a 全批 36 条用例；Divider 覆盖默认 spaced 类、attrs/class 合并、spacing=false/none 与 small/large 档位类。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1418,7 +1414,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "未验证真实浏览器与读屏表现。"
+              "未验证真实浏览器中 large 档位视觉；thick/dashed/dotted/vertical 仍未接线。"
             ]
           }
         }
@@ -1464,7 +1460,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/radio.jsx:1-43",
+                "components/react/radio.jsx:1-52",
                 "components/css/radio.css:1-97"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -1475,7 +1471,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、原生 .click() 禁用不触发回调）。"
+              "scope": "E1a 全批 39 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、RadioGroup disabled 下发与合并）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1486,8 +1482,7 @@
               "notes": "未执行真实浏览器、读屏、方向键漫游或 Flutter 验收；原生方向键行为未在 jsdom 中断言。"
             },
             "gaps": [
-              "未验证真实浏览器中 radiogroup 的方向键导航与读屏播报。",
-              "RadioGroup 不支持整体 disabled，保持源码原样。"
+              "未验证真实浏览器中 radiogroup 的方向键导航与读屏播报。"
             ]
           }
         },
@@ -1501,8 +1496,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/radio.vue:1-30",
-                "components/vue/radio-group.vue:1-21",
+                "components/vue/radio.vue:1-38",
+                "components/vue/radio-group.vue:1-32",
                 "components/css/radio.css:1-97"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -1513,7 +1508,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：provide/inject 组名与 vertical、原生互斥与 Event、禁用不触发 change）。"
+              "scope": "E1a 全批 39 条用例全部通过（本组件 3 条 Vue 用例：响应式 provide name/disabled 与 vertical、原生互斥与 Event、禁用不触发 change）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1523,9 +1518,7 @@
               "status": "not-run",
               "notes": "未执行真实浏览器、读屏、方向键导航或 Flutter 验收。"
             },
-            "gaps": [
-              "provide 非响应式与组级 disabled 缺失未改源码。"
-            ]
+            "gaps": []
           }
         }
       ],
@@ -1566,8 +1559,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/alert.jsx:1-33",
-                "components/css/alert.css:1-61"
+                "components/react/alert.jsx:1-60",
+                "components/css/alert.css:1-80"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1577,7 +1570,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：info/success/warning/danger 语义角色、条件渲染标题正文、无内置关闭按钮、error 变体现状、调用方插槽/children 组合关闭、Vue 根节点不透传 $attrs。"
+              "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：info/success/warning/danger/error 语义角色与归一、条件渲染标题正文、closable/onClose 与关闭按钮、rest/$attrs 透传、调用方插槽/children 组合关闭。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1603,8 +1596,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/alert.vue:1-26",
-                "components/css/alert.css:1-61"
+                "components/vue/alert.vue:1-49",
+                "components/css/alert.css:1-80"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1614,7 +1607,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：Vue 语义角色、description 与默认插槽优先级、无内置关闭按钮、根节点不透传 $attrs、插槽组合关闭按钮。"
+              "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：Vue 语义角色与 error 归一、description 与默认插槽优先级、closable/close 与 $attrs 透传、默认无关闭按钮与插槽组合关闭。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1779,7 +1772,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 35 条用例全部通过；Progress 5 条（React 3 + Vue 2）：React 双导出与 ARIA/label/showValue、越界与零 max 夹取、className/id/data-* 透传；Vue ARIA/宽度/$attrs 与边界夹取。"
+              "scope": "本批 36 条用例全部通过；Progress 5 条（React 3 + Vue 2）：React 双导出与 ARIA/label/showValue、越界与零 max 夹取、className/id/data-* 透传；Vue ARIA/宽度/$attrs 与边界夹取。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1816,7 +1809,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 35 条用例全部通过；Progress 5 条（Vue 2 + React 3）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度与 $attrs 透传、越界与零 max 安全夹取。"
+              "scope": "本批 36 条用例全部通过；Progress 5 条（Vue 2 + React 3）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度与 $attrs 透传、越界与零 max 安全夹取。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1870,8 +1863,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/skeleton.jsx:1-18",
-                "components/css/skeleton.css:1-55"
+                "components/react/skeleton.jsx:1-20",
+                "components/css/skeleton.css:1-40"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1881,7 +1874,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Skeleton 共 5 条用例通过（React 3 + Vue 2）：双导出与默认 ARIA、变体与数字/字符串宽高、React 不透传 rest、Vue ARIA 与无单位数字被丢弃现状、Vue $attrs 透传。"
+              "scope": "E2b 全批 36 条用例；Skeleton 共 5 条（React 3 + Vue 2）：双导出与默认 ARIA、变体与数字（自动补 px）/字符串宽高、React className/rest 透传与 style 合并、Vue 数字自动补 px 与 $attrs 透传。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1892,7 +1885,7 @@
               "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；行为仅在 jsdom 中验证。"
             },
             "gaps": [
-              "未在真实浏览器验证渐变扫光与 reduced-motion 媒体查询的实际渲染。",
+              "未在真实浏览器验证脉动动画与 reduced-motion 媒体查询的实际渲染。",
               "未验证屏幕阅读器对多个并列 role=status 占位块的播报噪声。"
             ]
           }
@@ -1907,8 +1900,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/skeleton.vue:1-22",
-                "components/css/skeleton.css:1-55"
+                "components/vue/skeleton.vue:1-28",
+                "components/css/skeleton.css:1-40"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1918,7 +1911,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Skeleton 共 5 条用例通过（React 3 + Vue 2）：Vue 默认 ARIA 与变体、裸数字 width 被丢弃而带单位字符串生效、$attrs 透传与类名合并。"
+              "scope": "本批 Skeleton 共 5 条用例通过（React 3 + Vue 2）：Vue 默认 ARIA 与变体、数字 width/height 自动补 px、带单位字符串原样保留、$attrs 透传与类名合并。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1929,7 +1922,7 @@
               "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；行为仅在 jsdom 中验证。"
             },
             "gaps": [
-              "未在真实浏览器验证渐变扫光与 reduced-motion 媒体查询。",
+              "未在真实浏览器验证脉动动画与 reduced-motion 媒体查询。",
               "未验证屏幕阅读器对多个并列 role=status 占位块的播报。"
             ]
           }
@@ -2269,8 +2262,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/message.jsx:1-22",
-                "components/css/message.css:1-53"
+                "components/react/message.jsx:1-28",
+                "components/css/message.css:1-54"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -2280,7 +2273,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Message 共 5 条用例通过（React 3 + Vue 2）：双导出与 ARIA/error 类名现状、3000ms 回调不自行卸载、autoClose=0 与旧 onDone 闭包及卸载清理、Vue $attrs 透传、Vue done 事件与重新计时。"
+              "scope": "本批 Message 共 5 条用例通过（React 3 + Vue 2）：双导出与 ARIA/type 类名、3000ms 回调不自行卸载、autoClose=0 与 onDone 引用变化调用最新回调且不重置计时、卸载清理、className/style/rest 透传、Vue $attrs 透传、Vue done 事件与重新计时。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -2307,7 +2300,7 @@
               "status": "reviewed",
               "locators": [
                 "components/vue/message.vue:1-31",
-                "components/css/message.css:1-53"
+                "components/css/message.css:1-54"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -2563,7 +2556,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/empty.jsx:1-16",
+                "components/react/empty.jsx:1-21",
                 "components/css/empty.css:1-56"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -2574,7 +2567,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Empty 覆盖默认/命名导出一致、status 语义、装饰图标 aria-hidden、无 children 时不渲染 action、children 操作按钮点击及额外属性丢弃。"
+              "scope": "E2a 全批 36 条用例；Empty 覆盖双导出一致、status 语义、装饰图标、description、children 操作区、className/data-* 透传与 Vue $attrs 合并。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -2585,7 +2578,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "未验证真实浏览器视觉间距与读屏对 role=\"status\" 内含按钮区域的朗读行为。"
+              "CSS 预留的 --large/--small/--bordered/--dashed 修饰类未接线；未做真实浏览器与读屏复验。"
             ]
           }
         },
@@ -2610,7 +2603,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Empty 覆盖 status 语义、装饰图标、$attrs 透传、无插槽时不渲染 action 及默认插槽按钮点击。"
+              "scope": "E2a 全批 36 条用例；Empty 覆盖 status 语义、装饰图标、$attrs 透传、无插槽时不渲染 action 及默认插槽按钮点击。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -2674,7 +2667,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Icon 覆盖 16 个导出名称与路径、默认装饰属性、size/strokeWidth、未知名称返回 null、...rest 覆盖 aria-hidden/className，以及与 Vue 端 16 条 path d 完全一致。"
+              "scope": "E2a 全批 36 条用例；Icon 覆盖 16 个导出名称与路径、默认装饰属性、size/strokeWidth、未知名称返回 null、...rest 覆盖 aria-hidden/className，以及与 Vue 端 16 条 path d 完全一致。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -2711,7 +2704,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Icon 覆盖 svg 属性、attrs 覆盖可访问性、未知名称为空、模块无 ICON_PATHS/ICON_NAMES 导出及与 React 16 条路径完全一致。"
+              "scope": "E2a 全批 36 条用例；Icon 覆盖 svg 属性、attrs 覆盖可访问性、未知名称为空、模块无 ICON_PATHS/ICON_NAMES 导出及与 React 16 条路径完全一致。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3737,7 +3730,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/spin.jsx:1-64",
+                "components/react/spin.jsx:1-66",
                 "components/css/spin.css:1-50"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -3748,7 +3741,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Spin 共 5 条用例通过（React 3 + Vue 2）：独立/包裹渲染、尺寸与 tip 的 aria-label 变化、delay 假定时器与重置清理、rest 透传边界、Vue #tip 插槽与 $attrs。"
+              "scope": "本批 Spin 共 6 条用例（React 4 + Vue 2）：独立/包裹渲染、尺寸与 tip 的 aria-label 变化、delay 假定时器与重置清理、rest 透传边界、children 为 0 或空串仍进入包裹模式、Vue #tip 插槽与 $attrs。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3785,7 +3778,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Spin 共 5 条用例通过（React 3 + Vue 2）：Vue 包裹插槽/wrapperClassName/$attrs、#tip 插槽保留默认 aria-label 现状、spinning=false 不渲染、delay 假定时器与切换重置及卸载清理。"
+              "scope": "本批 Spin 共 6 条用例通过（React 4 + Vue 2）：Vue 包裹插槽/wrapperClassName/$attrs、#tip 插槽保留默认 aria-label 现状、spinning=false 不渲染、delay 假定时器与切换重置及卸载清理。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4022,7 +4015,7 @@
               "status": "reviewed",
               "locators": [
                 "components/react/toast.jsx:1-54",
-                "components/css/toast.css:1-51"
+                "components/css/toast.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -4032,7 +4025,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：双导出与 error 的 alert 语义、6 向定位与尺寸/rest 透传、onCloseRef 不重置计时与 duration 重置、duration=0 与卸载清理、Vue 类名/ARIA/$attrs 与 close 事件。"
+              "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：双导出与 error/danger 的 alert 语义、6 向定位与尺寸/rest 透传、onCloseRef 不重置计时与 duration 重置、duration=0 与卸载清理、Vue 类名/ARIA/$attrs 与 close 事件。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4059,7 +4052,7 @@
               "status": "reviewed",
               "locators": [
                 "components/vue/toast.vue:1-64",
-                "components/css/toast.css:1-51"
+                "components/css/toast.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -4069,7 +4062,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：Vue error 的 alert/assertive 语义、position/size/className/$attrs 透传、duration 变化重置计时、到期 emit close 不自行卸载、duration=0 常显。"
+              "scope": "本批 Toast 共 5 条用例通过（React 4 + Vue 1）：Vue error/danger 的 alert/assertive 语义、position/size/className/$attrs 透传、duration 变化重置计时、到期 emit close 不自行卸载、duration=0 常显。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4878,7 +4871,7 @@
               "status": "reviewed",
               "locators": [
                 "components/react/dropdown.jsx:1-211",
-                "components/css/dropdown.css:1-155"
+                "components/css/dropdown.css:1-154"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -4888,7 +4881,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：键盘跳过禁用项与边界夹取、Enter 选中恢复焦点、外部 mousedown 与 Escape、placement 回退与 size/disabled 类名、Vue 双事件与禁用态边界。"
+              "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：键盘跳过禁用项与边界夹取、Enter 选中恢复焦点、外部 mousedown 与 Escape、placement 回退与 size/disabled 类名、Vue 双事件与禁用态守卫。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4915,7 +4908,7 @@
               "status": "reviewed",
               "locators": [
                 "components/vue/dropdown.vue:1-178",
-                "components/css/dropdown.css:1-155"
+                "components/css/dropdown.css:1-154"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -4925,7 +4918,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘跳过禁用项、点击/Enter 选中双事件、禁用态键盘守卫与程序化 click 边界、外部 mousedown 关闭、topRight 类名。"
+              "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘跳过禁用项、点击/Enter 选中双事件、禁用态键盘与程序化 click 守卫、外部 mousedown 关闭、topRight 类名。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5158,7 +5151,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/avatar.jsx:1-30",
+                "components/react/avatar.jsx:1-45",
                 "components/css/avatar.css:1-32"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -5169,7 +5162,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Avatar 覆盖无默认导出、预设尺寸/形状类名、数值尺寸内联覆盖优先级、src 忽略 children、alt=\"\" 默认值及触发 error 事件后无回退的源码现状。"
+              "scope": "E2a 全批 36 条用例；Avatar 覆盖无默认导出、预设尺寸/形状类名、数值尺寸内联覆盖优先级、src 渲染与 alt 默认值、error 回退 children 及 src 变化重试。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5180,7 +5173,6 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "缺少图片加载失败回退机制，属于源码能力缺口，本轮仅记录不修改。",
               "未在真实浏览器中加载远程图片或验证破图视觉表现。"
             ]
           }
@@ -5195,7 +5187,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/avatar.vue:1-31",
+                "components/vue/avatar.vue:1-45",
                 "components/css/avatar.css:1-32"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -5206,7 +5198,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Avatar 覆盖默认插槽、数值尺寸 px 内联样式、square 类、$attrs.class 合并、src 渲染 img、alt 默认空及 error 事件后无回退。"
+              "scope": "E2a 全批 36 条用例；Vue Avatar 覆盖默认插槽、数值尺寸 px 内联样式、square 类、$attrs.class 合并、src 渲染 img、alt 默认空、error 回退默认插槽及 src 变化重试。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5217,7 +5209,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "缺少加载失败回退机制，已记录未改源码；未在真实浏览器加载图片验证。"
+              "未在真实浏览器加载图片验证破图视觉表现。"
             ]
           }
         }
@@ -5347,8 +5339,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/card.jsx:1-40",
-                "components/css/card.css:1-55"
+                "components/react/card.jsx:1-43",
+                "components/css/card.css:1-60"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -5358,7 +5350,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Card 覆盖无默认导出、CardMeta 命名导出、无头部时仅渲染 body、ReactNode 标题/描述、bordered/hoverable 切换及 CardMeta 在 body 内的真实层级。"
+              "scope": "E2a 全批 36 条用例；Card 覆盖无默认导出、CardMeta 命名导出、无头部时仅渲染 body、ReactNode 标题/描述、bordered/hoverable 切换、meta prop 与 Vue #meta 同为 body 后兄弟节点，以及 CardMeta 在 body 内的层级。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5369,8 +5361,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "React CardMeta 置于 children 时位于 body 内部（padding 叠加），与 Vue #meta 层级不一致，已如实记录。",
-              "未验证真实浏览器 hover 阴影过渡与 reduced-motion 视觉效果。"
+              "未验证真实浏览器 hover 视觉效果与 CardMeta 放在 body 内时的视觉间距。"
             ]
           }
         },
@@ -5385,7 +5376,7 @@
               "status": "reviewed",
               "locators": [
                 "components/vue/card.vue:1-32",
-                "components/css/card.css:1-55"
+                "components/css/card.css:1-60"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -5395,7 +5386,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Card 覆盖默认/带头部渲染、hoverable/bordered 类、$attrs 透传、默认插槽与 #meta 作为 body 后继兄弟节点的真实层级。"
+              "scope": "E2a 全批 36 条用例；Vue Card 覆盖默认/带头部渲染、hoverable/bordered 类、$attrs 透传、默认插槽与 #meta 作为 body 后继兄弟节点，以及 React meta prop 对齐结构。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5406,7 +5397,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "与 React 版 meta 层级不一致，已记录未改源码；未验证真实浏览器 hover 视觉效果。"
+              "未验证真实浏览器 hover 视觉效果。"
             ]
           }
         }
@@ -5538,8 +5529,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/notification.jsx:1-47",
-                "components/css/notification.css:1-52"
+                "components/react/notification.jsx:1-50",
+                "components/css/notification.css:1-53"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -5549,7 +5540,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：仅命名导出与默认结构、手动关闭单次回调、4500ms 自动关闭/duration=0/重计时/卸载清理、Vue 结构/$attrs/role=alert、Vue 手动与自动关闭单次触发及卸载清理。"
+              "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：仅命名导出与默认结构、手动关闭单次回调、4500ms 自动关闭/duration=0/重计时/卸载清理、Vue 结构/$attrs/角色切换、Vue 手动与自动关闭单次触发及卸载清理。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5561,7 +5552,7 @@
             },
             "gaps": [
               "未在真实浏览器验证多通知堆叠与 320px 最小宽度在移动端视口的溢出。",
-              "未验证所有类型统一 role=alert 对读屏的打断程度与关闭按钮 24px 触点的真机可用性。"
+              "未验证屏幕阅读器对 error/danger assertive 与其余 polite 的播报差异，以及 44px 关闭按钮触点的真机可用性。"
             ]
           }
         },
@@ -5575,8 +5566,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/notification.vue:1-50",
-                "components/css/notification.css:1-52"
+                "components/vue/notification.vue:1-52",
+                "components/css/notification.css:1-53"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -5586,7 +5577,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：Vue success 类型类与统一 role=alert、title/description/默认插槽/关闭按钮/$attrs、duration 变化重计时、自动与手动关闭各 emit 一次、卸载清理定时器。"
+              "scope": "本批 Notification 共 5 条用例通过（React 3 + Vue 2）：Vue 类型类与 info/status、error/danger/alert 角色、title/description/默认插槽/关闭按钮/$attrs、duration 变化重计时、自动与手动关闭各 emit 一次、卸载清理定时器。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5598,7 +5589,7 @@
             },
             "gaps": [
               "未在真实浏览器验证多通知堆叠与 320px 最小宽度在移动端视口的溢出。",
-              "未验证统一 role=alert 对读屏的打断程度与 24px 关闭按钮触点的真机可用性。"
+              "未验证 error/danger assertive 与其余 polite 对读屏的播报差异，以及 44px 关闭按钮触点的真机可用性。"
             ]
           }
         }
@@ -5727,7 +5718,7 @@
               "status": "reviewed",
               "locators": [
                 "components/react/rate.jsx:1-105",
-                "components/css/rate.css:1-43"
+                "components/css/rate.css:1-42"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -5737,7 +5728,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：整星/半星点击与悬停预览恢复、roving tabindex 与键盘导航、禁用态、Vue 受控与 change 去重语义。"
+              "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：整星/半星点击与悬停预览恢复、重复提交去重、roving tabindex 与键盘导航边界夹取、禁用态、Vue 受控与 change 去重语义。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5763,8 +5754,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/rate.vue:1-115",
-                "components/css/rate.css:1-43"
+                "components/vue/rate.vue:1-114",
+                "components/css/rate.css:1-42"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -5774,7 +5765,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：Vue 受控下 update:modelValue 与 change 去重差异、半星键盘步进（Home=0.5、End=count）与焦点移动、禁用态。"
+              "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：Vue 受控下 update:modelValue 每次都派发、change 去重、半星键盘步进（Home=0.5、End=count）与焦点移动、禁用态。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6011,8 +6002,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/tag.jsx:1-29",
-                "components/css/tag.css:1-50"
+                "components/react/tag.jsx:1-42",
+                "components/css/tag.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -6022,7 +6013,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Tag 覆盖无默认导出、color/size/className、...rest 落点、关闭按钮可访问名、React 合成事件同步/异步 currentTarget 差异及不自动移除。"
+              "scope": "E2a 全批 36 条用例；Tag 覆盖无默认导出、color/size/className、...rest 落点、关闭按钮可访问名、React 合成事件 currentTarget 差异、不自动移除与 disabled 禁用关闭按钮。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6033,8 +6024,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "无 disabled 支持（透传到 span 无效），保持源码原样并在契约中警示。",
-              "未验证真实浏览器中的焦点顺序与屏幕阅读器对关闭按钮的朗读。"
+              "未在真实浏览器验证 44px 触屏命中与读屏焦点顺序；关闭按钮仍为 2×base-unit（16×16px）设计值。"
             ]
           }
         },
@@ -6048,8 +6038,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/tag.vue:1-31",
-                "components/css/tag.css:1-50"
+                "components/vue/tag.vue:1-45",
+                "components/css/tag.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -6059,7 +6049,7 @@
                 "tests/batch-e2a-display.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2a-display.test.jsx",
-              "scope": "E2a 全批 33 条用例；Tag 覆盖变体/尺寸类、className 与 $attrs.class 合并、原生 MouseEvent close 回调及不自动移除。"
+              "scope": "E2a 全批 36 条用例；Vue Tag 覆盖变体/尺寸类、className 与 $attrs.class 合并、关闭事件、不自动移除与 disabled 禁用关闭按钮。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6070,7 +6060,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "无 disabled 支持，保持源码原样；未验证真实读屏与触屏焦点。"
+              "未验证真实读屏与触屏焦点；CSS 中标签 disabled 态仅有透明度与光标提示。"
             ]
           }
         }
@@ -11906,7 +11896,7 @@
     },
     {
       "path": "components/css/alert.css",
-      "sha256": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",
+      "sha256": "c7cc7ed4c824f861e6a558dda2b71fcd04ba6920d677872c6dc51dc9976b4811",
       "url": "/ai/source/components/css/alert.css.txt"
     },
     {
@@ -11956,7 +11946,7 @@
     },
     {
       "path": "components/css/card.css",
-      "sha256": "aedb9bcfec6844e6752de2620e7532bc84682bbf22ad98841d3e68b2d22c17a0",
+      "sha256": "7e0009d8a8e8a6a734eb8b558894d55bdfba72498b2c53a472a483565ef5461c",
       "url": "/ai/source/components/css/card.css.txt"
     },
     {
@@ -12026,7 +12016,7 @@
     },
     {
       "path": "components/css/divider.css",
-      "sha256": "b0fa629859d6d9bf1fffc514d688dea6a80d900f6b95e8902b8b27dfcdf0f374",
+      "sha256": "569dcd04ef0ece6e24a7e06e303268f7ba957261bf44bf782785b9accfd95492",
       "url": "/ai/source/components/css/divider.css.txt"
     },
     {
@@ -12121,7 +12111,7 @@
     },
     {
       "path": "components/css/message.css",
-      "sha256": "6f0412e9fa89099a098201c4bcad3ec2bcdff4cbe8393278292eca193ad29cd2",
+      "sha256": "8cbce868959ece6a3853b0a372e479e978d89d212b059c1a4a5e187c18bc4eb6",
       "url": "/ai/source/components/css/message.css.txt"
     },
     {
@@ -12136,7 +12126,7 @@
     },
     {
       "path": "components/css/notification.css",
-      "sha256": "802425da4a2ff5e39309f0ac3134f85448712f7c7cbc21bcd657306190b3f42c",
+      "sha256": "6c7c0e63c7653c88e7bd5503c973af75199aea97d99e04d800e057c621e546f7",
       "url": "/ai/source/components/css/notification.css.txt"
     },
     {
@@ -12156,7 +12146,7 @@
     },
     {
       "path": "components/css/progress.css",
-      "sha256": "79e4d5aede606711b3db3e155ca1fe2881f2eb332342b6cb01e06ef4d9ebc15b",
+      "sha256": "3ebc89393379ba483ad1721d8ee959c04691d167e02bf871615b6e2a964318ea",
       "url": "/ai/source/components/css/progress.css.txt"
     },
     {
@@ -12206,7 +12196,7 @@
     },
     {
       "path": "components/css/skeleton.css",
-      "sha256": "a724b087566514a4389fc41ce11a7a812854dafa89e669c700641bd314eb3183",
+      "sha256": "fb62ecec3fe5891a7f67ed8741ea18390f2cbcb29ed8615f2ab891f1581b0882",
       "url": "/ai/source/components/css/skeleton.css.txt"
     },
     {
@@ -12261,7 +12251,7 @@
     },
     {
       "path": "components/css/tag.css",
-      "sha256": "8d8ed8777ccac90e5a090f30ca664223eace1f7ab61e1d46e23a29ec2ce878cc",
+      "sha256": "47e6202e4af2d067d4d5684d30cb83945778bde37df97f395404aa8ebfe82260",
       "url": "/ai/source/components/css/tag.css.txt"
     },
     {
@@ -12291,7 +12281,7 @@
     },
     {
       "path": "components/css/toast.css",
-      "sha256": "baddb242ff39d0aeb38805bfa2728b0eafc3d9d61d6247676010195eaf0e5bd2",
+      "sha256": "29fd22ea20b645d76fa6e88c50741a93899ee032c4ecdf4333bd291fa5a87e69",
       "url": "/ai/source/components/css/toast.css.txt"
     },
     {
@@ -12451,7 +12441,7 @@
     },
     {
       "path": "components/react/alert.jsx",
-      "sha256": "10378f9d6360327c908fe558d41685992487cf20e41a3a8500b50a363e13a416",
+      "sha256": "9c6dac06463170b836d0782a1bca9c3b6aee1e32290c4fd1994d08b4cfb8f9a1",
       "url": "/ai/source/components/react/alert.jsx.txt"
     },
     {
@@ -12471,12 +12461,12 @@
     },
     {
       "path": "components/react/avatar.jsx",
-      "sha256": "2d074f11fd848d5fe9d196edfcdad3ac21af4382262b9d1d9c2a7f4cc70832d2",
+      "sha256": "608ff551713f7d651e87e64d7325d5eee07d6d20b0a9cee96345ea65d34a54e7",
       "url": "/ai/source/components/react/avatar.jsx.txt"
     },
     {
       "path": "components/react/badge.jsx",
-      "sha256": "c49774660d062354a17399825cee710f37a524e078816b837b58983cc2920a7e",
+      "sha256": "2f391f7299583f47a45684c0d3f3584cf09cab995d2dd7ac501f998e57fb3f8d",
       "url": "/ai/source/components/react/badge.jsx.txt"
     },
     {
@@ -12501,7 +12491,7 @@
     },
     {
       "path": "components/react/card.jsx",
-      "sha256": "bf4c5156de067206231abaf34548595d12affc9ac16f44c41a57e908e83aa0dc",
+      "sha256": "423218dcd5e7833698890a1a738a526634fe3ac4e580327537fb0e7796705f4e",
       "url": "/ai/source/components/react/card.jsx.txt"
     },
     {
@@ -12571,7 +12561,7 @@
     },
     {
       "path": "components/react/divider.jsx",
-      "sha256": "83ac88bdc567b6376caf19ca600a43dabe3b17d449321b127146559026294ca5",
+      "sha256": "3e63af3ed9d8c0141b1372542cd0e3ff893f4e5500db1fce26789d37c1c2e5ff",
       "url": "/ai/source/components/react/divider.jsx.txt"
     },
     {
@@ -12586,12 +12576,12 @@
     },
     {
       "path": "components/react/dropdown.jsx",
-      "sha256": "02529c322a27b018764cece63e25ea0cbe03b677a5953642c42d44d306084cdd",
+      "sha256": "de6a252084f3aee75450a1ac411de234cf5eb360ade5a6c093de456d2fd08502",
       "url": "/ai/source/components/react/dropdown.jsx.txt"
     },
     {
       "path": "components/react/empty.jsx",
-      "sha256": "cd23ef18a3795126994f93a9a15f299ec3005a143143ab53709f211097223fd2",
+      "sha256": "8468106bf0b29740d5b1850606e5256db585491e76f0bb09333c750d9070652c",
       "url": "/ai/source/components/react/empty.jsx.txt"
     },
     {
@@ -12666,7 +12656,7 @@
     },
     {
       "path": "components/react/message.jsx",
-      "sha256": "e493de3bf06f72a8855495962f887fc6703361df91969f866108a2b9e7d8c711",
+      "sha256": "893c020ae490f017a054d24a4470dd619d27788627bb4b302464b899f7694ea8",
       "url": "/ai/source/components/react/message.jsx.txt"
     },
     {
@@ -12681,7 +12671,7 @@
     },
     {
       "path": "components/react/notification.jsx",
-      "sha256": "d545870b82e164dc5e419eca0ae35d5e611cccc68c12d58cabcdc862e7185576",
+      "sha256": "aec4e7d59045e34a48d675d5fca3b553a3d08a57ea5a0af06634634bfce9e777",
       "url": "/ai/source/components/react/notification.jsx.txt"
     },
     {
@@ -12716,12 +12706,12 @@
     },
     {
       "path": "components/react/radio.jsx",
-      "sha256": "bb77cf6dc8a481d65debd5b7a680e2729b3c581b43cbe92146b9a450671aa508",
+      "sha256": "e52d91c182f08b5122364b5b1406539b149f977fa51bf366ab8421af88a482fb",
       "url": "/ai/source/components/react/radio.jsx.txt"
     },
     {
       "path": "components/react/rate.jsx",
-      "sha256": "39dbc835d84dda26270373ebe27307ce486846d48b135da99205678ad253d959",
+      "sha256": "cefee337ca9325bffb25efbc8397538188bf1decc374c75524868dc68ad6a902",
       "url": "/ai/source/components/react/rate.jsx.txt"
     },
     {
@@ -12751,7 +12741,7 @@
     },
     {
       "path": "components/react/skeleton.jsx",
-      "sha256": "2795214acf42cbb993028c35b0a233036d662727d2cdf5e0a6c5bf83827eab13",
+      "sha256": "f753032f7d2165b129f9f2d0bb071aafc17c5034d05bcfe97d7cd2c343e508bd",
       "url": "/ai/source/components/react/skeleton.jsx.txt"
     },
     {
@@ -12771,7 +12761,7 @@
     },
     {
       "path": "components/react/spin.jsx",
-      "sha256": "a865e8a32a26364f37200d4af150d1ab609d573fc57e1db48cef8368a8c33b43",
+      "sha256": "603a8735a50efd2b738fb983f13f97527d4dc6cdf620559c48e8200ac59bd602",
       "url": "/ai/source/components/react/spin.jsx.txt"
     },
     {
@@ -12806,7 +12796,7 @@
     },
     {
       "path": "components/react/tag.jsx",
-      "sha256": "1731467edcafc8cd7b67c1e04226cead1cdd1cbb9e2e4166ca5717c10ac4b252",
+      "sha256": "df37914d38b179ad9d31e1a45c1e3d113c01d26f57b875499fa8cefb8c705d45",
       "url": "/ai/source/components/react/tag.jsx.txt"
     },
     {
@@ -12816,7 +12806,7 @@
     },
     {
       "path": "components/react/textarea.jsx",
-      "sha256": "29a303b5b887f2385feee6965b0d2df3e5304f4273f9df3a12d2f32e9bc8262e",
+      "sha256": "fe47e683e48428ae03208bda76f6f6c803295b62a5aad35d3b21165c3f0893d9",
       "url": "/ai/source/components/react/textarea.jsx.txt"
     },
     {
@@ -12836,7 +12826,7 @@
     },
     {
       "path": "components/react/toast.jsx",
-      "sha256": "aa06de780c5f5a8fd9add53992c420d906fe7b3cc43c62785ddaf4f1f1ec88a6",
+      "sha256": "cf10e93303f871fd27f0450938c9b423d1571a95cf8df00069b15c06b3ab803a",
       "url": "/ai/source/components/react/toast.jsx.txt"
     },
     {
@@ -12881,7 +12871,7 @@
     },
     {
       "path": "components/registry.json",
-      "sha256": "10d4b739c11922d7f854f16f1ffbf58bf7881163f6ba1abf67d5a9bcb8d9beb7",
+      "sha256": "c5034df135a93341a0cbf11f352e028123fe0d3ac70fd6d4c2f27724e925ebb9",
       "url": "/ai/source/components/registry.json.txt"
     },
     {
@@ -12901,7 +12891,7 @@
     },
     {
       "path": "components/vue/alert.vue",
-      "sha256": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
+      "sha256": "04fa5a83c8e786ec6aff4c1bd1d2f3b56e6377ad7fd17396cb52e205da18a058",
       "url": "/ai/source/components/vue/alert.vue.txt"
     },
     {
@@ -12921,7 +12911,7 @@
     },
     {
       "path": "components/vue/avatar.vue",
-      "sha256": "32c138a39a807249398456f973a737177a0d71d1f27c186908383cddd6d93fe0",
+      "sha256": "9d7eb10a6de88d75c3811c5220d86b98ee45ab0c1a8591ab0be9d2114fb95c0e",
       "url": "/ai/source/components/vue/avatar.vue.txt"
     },
     {
@@ -13031,7 +13021,7 @@
     },
     {
       "path": "components/vue/divider.vue",
-      "sha256": "618ccf57589f16855132cadfa26260032d44c0ecdf1ff3b02135750b5f450897",
+      "sha256": "fd2d4e7698922829158264219082dfd55a24a9bd6f750d01c3999563c1008cd8",
       "url": "/ai/source/components/vue/divider.vue.txt"
     },
     {
@@ -13046,7 +13036,7 @@
     },
     {
       "path": "components/vue/dropdown.vue",
-      "sha256": "27b7ea213867843b57a5d54fd089878ebc3a9fe0743921747c34a6390c88e3b1",
+      "sha256": "ef8d4c6b6f8ac846f37dd772a760f29938feb77474434d79fa120b5e78bc9993",
       "url": "/ai/source/components/vue/dropdown.vue.txt"
     },
     {
@@ -13171,7 +13161,7 @@
     },
     {
       "path": "components/vue/notification.vue",
-      "sha256": "5a5c3bff2545653ea6f243378ad3cacb620cec2d0683ffffc5d8ed29776f83c8",
+      "sha256": "d18571261f304bab4b0eb93b8ae53b0125e1dfa174aa5cc37e3bb0e9087d98e8",
       "url": "/ai/source/components/vue/notification.vue.txt"
     },
     {
@@ -13206,12 +13196,12 @@
     },
     {
       "path": "components/vue/radio-group.vue",
-      "sha256": "6e17b8b8594af97c2fff7b7e02ba1d6ef618f8be18829c7f56d092faa7c89079",
+      "sha256": "d638ecb46e591b173991f33f4965f2dd8a7646e79bedfc44c610e49c2c4c2f08",
       "url": "/ai/source/components/vue/radio-group.vue.txt"
     },
     {
       "path": "components/vue/radio.vue",
-      "sha256": "bb2dc029b927bd4cd17e88cb0b96abc7c50299376595c0506d01bfca0f4ab70f",
+      "sha256": "232135a0868f65479d3a25c05f2774e7996a7b13abf212e7bafe105f34762cfb",
       "url": "/ai/source/components/vue/radio.vue.txt"
     },
     {
@@ -13251,7 +13241,7 @@
     },
     {
       "path": "components/vue/skeleton.vue",
-      "sha256": "0638253855240c53125315d031e7103ac6bf58418c7414899d8a4fcb4d82d86a",
+      "sha256": "b291ad407842e071fa5bd8d4613462143883de6d055a497f1c120a177376173c",
       "url": "/ai/source/components/vue/skeleton.vue.txt"
     },
     {
@@ -13311,7 +13301,7 @@
     },
     {
       "path": "components/vue/tag.vue",
-      "sha256": "3d4b4b9f93775eeade00fc976bdb50aeb69484649f3bb23c556a30257afffd66",
+      "sha256": "d649ccf62129061e9d8cad3fb23f2c9421dab1db25615a0a0d279f0dc3711a5b",
       "url": "/ai/source/components/vue/tag.vue.txt"
     },
     {
@@ -13321,7 +13311,7 @@
     },
     {
       "path": "components/vue/textarea.vue",
-      "sha256": "04e7c26b4ee4f3aca623e5071f0cdbc07c9bf8c08535ef18e50cc6e681dc6692",
+      "sha256": "9da9593cc872caf91dd9ead44d3878da5fe520dbd2f7d1810624842210ed82b2",
       "url": "/ai/source/components/vue/textarea.vue.txt"
     },
     {
@@ -13346,7 +13336,7 @@
     },
     {
       "path": "components/vue/toast.vue",
-      "sha256": "c8adfd828ebdbf172f18bf4cc30037f7bdc35f95e6c89e3c6b6cf8e2ccc1e666",
+      "sha256": "0209760bc1523b96a79bfc59cbc4347a4e7a43f50b820a6bee0f9e35fc87939c",
       "url": "/ai/source/components/vue/toast.vue.txt"
     },
     {
@@ -13421,7 +13411,7 @@
     },
     {
       "path": "docs/manifest.json",
-      "sha256": "9463104cc4bcc3ed3dcbeb34e705b73dd58aa7f182bcacf60df79fce222a65ff",
+      "sha256": "88d36abb5aee2100eb986c0852140d5f0dcf2ed3d69aaef34e0f0ab6cc8b67d0",
       "url": "/ai/source/docs/manifest.json.txt"
     },
     {
@@ -13511,7 +13501,7 @@
     },
     {
       "path": "showcase/src/Docs.jsx",
-      "sha256": "e1971f51e4ec2d64677a5b6a04c78789613b5dc09666e1536559defd40308eea",
+      "sha256": "6d5a5f27c44550ca3eaa63032faf32efe4935ecb98d9913f3e689138ae084e86",
       "url": "/ai/source/showcase/src/Docs.jsx.txt"
     },
     {
@@ -13792,8 +13782,8 @@
   ],
   "verification": {
     "schemaVersion": 1,
-    "status": "p0-contract-fixes-code-verified-browser-unverified",
-    "scope": "2026-12-26 第一阶段生产可用收口：修复 Select/Input/Checkbox/Tooltip/Progress 的 P0 行为缺陷并同步契约与回归测试，统一 registry/manifest 元数据口径为 88/88 contract-reviewed；全量测试、静态门禁与生产构建产物校验通过；本批未做真实浏览器视觉、读屏、触屏或跨浏览器复验。",
+    "status": "phase2-e1-e2-code-verified-browser-unverified",
+    "scope": "2026-12-26 第二阶段 E1/E2 收口：修复 Alert/Textarea/Rate/Radio/RadioGroup/Dropdown 与 Avatar/Tag/Card/Divider/Badge/Empty/Skeleton/Spin/Message/Toast/Notification/Progress 的高优先级行为缺陷与双端一致性，同步契约、共享指纹、registry/manifest 描述与测试；48 文件 / 1139 项全量测试、静态门禁与生产构建通过；本批未做真实浏览器、读屏、触屏、reduced-motion 系统设置或 Flutter 复验。",
     "handwrittenExamples": {
       "react": "15 same-source compiled examples",
       "vue": "15 compiled SFCs also used as raw copy source",
@@ -13863,16 +13853,15 @@
     "currentRegression": {
       "command": "npx vitest run --reporter=dot",
       "files": 48,
-      "tests": 1134,
+      "tests": 1139,
       "exitCode": 0,
-      "durationSeconds": 1096.23,
-      "startedAt": "2026-12-26T19:26:54+08:00",
-      "log": "research/validation/p0-contract-fixes-20261226-tests.txt",
-      "scope": "2026-12-26 最终全量测试：48 文件 / 1134 项全部通过；覆盖 P0 回归、文档页/首页 manifest 描述搜索与 AI 索引校验；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
+      "durationSeconds": 1120.88,
+      "log": "research/validation/phase2-contract-fixes-20261226-tests.txt",
+      "scope": "2026-12-26 第二阶段最终全量测试：48 文件 / 1139 项全部通过；包含新增/更新的 E1a/E1b/E2a/E2b 回归、manual-batch-a 的 Notification 角色断言更新、AI 索引、文档页与首页测试；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
     },
     "currentAiDirectedRegression": {
       "status": "not-run-this-round",
-      "note": "2026-12-26 本轮未重新生成或盲测 AI 生成代码；历史实验、冻结输入与旧 AI 回归字段保留在 aiGenerated 与 previousVisualRefreshEvidence。"
+      "note": "2026-12-26 第二阶段未重新生成或盲测 AI 生成代码；历史实验、冻结输入与旧 AI 回归字段保留在 aiGenerated 与 previousVisualRefreshEvidence。"
     },
     "currentCodeBuild": {
       "command": "npm run build",
@@ -13881,10 +13870,10 @@
       "additionalStaticPublicHtml": 1,
       "localResourceRefs": 271,
       "exitCode": 0,
-      "durationSeconds": 48.35,
-      "log": null,
-      "record": "research/validation/p0-contract-fixes-20261226.json",
-      "note": "2026-12-26 最终生产构建：Vite 663 modules / 48.35s，产物校验 13 入口 / 271 本地引用通过，showcase/dist 原子替换并退出 0；dist/ai 的 index.json、verification.json、selection-index.json、CATALOG.md 与 docs/ai 一致。未部署外部环境。"
+      "durationSeconds": 51.47,
+      "log": "research/validation/phase2-contract-fixes-20261226-build.txt",
+      "record": "research/validation/phase2-contract-fixes-20261226.json",
+      "note": "2026-12-26 第二阶段构建：Vite 663 modules / 51.47s，产物校验 13 入口 / 271 本地资源引用通过，showcase/dist 原子替换；旧 .dist-prev 已清理。"
     },
     "deviceEvidence": {
       "status": "current-visual-refresh-blocked",
@@ -15083,7 +15072,38 @@
     },
     "currentDeviceEvidence": {
       "status": "not-run-this-round",
-      "scope": "2026-12-26 P0 控件修复未做真实浏览器/读屏/触屏/跨浏览器复验；图表层 4 项视觉回归已于 2026-12-24/2026-12-26 通过内置 Chromium 1280/390/320 生产预览复验，详见 research/CHART-LAYER-20261221.md 第 7 节。deviceEvidence 字段保留 2026-12-11 视觉刷新阻塞历史，不覆盖。"
+      "scope": "2026-12-26 第二阶段 E1/E2 修复未做真实浏览器/读屏/触屏/reduced-motion 系统设置或 Flutter 复验；行为仅经 jsdom 测试、静态门禁与构建产物校验。图表层与 Tone UI 的历史浏览器证据保留在 deviceEvidence 与 research/CHART-LAYER-20261221.md。"
+    },
+    "currentTargetedRegression": {
+      "batches": {
+        "command": "npx vitest run tests/batch-e1a-forms.test.jsx tests/batch-e1b-controls.test.jsx tests/batch-e2a-display.test.jsx tests/batch-e2b-feedback.test.jsx --reporter=dot",
+        "files": 4,
+        "tests": 141,
+        "e1a": 39,
+        "e1b": 30,
+        "e2a": 36,
+        "e2b": 36,
+        "exitCode": 0,
+        "durationSeconds": 151.27,
+        "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
+      },
+      "indexDocs": {
+        "command": "npx vitest run tests/ai-index.test.js tests/core-docs.test.jsx tests/home.test.jsx --reporter=dot",
+        "files": 3,
+        "tests": 38,
+        "exitCode": 0,
+        "durationSeconds": 163.53,
+        "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
+      },
+      "manualBatchA": {
+        "command": "npx vitest run tests/manual-batch-a.test.jsx --reporter=dot",
+        "files": 1,
+        "tests": 64,
+        "exitCode": 0,
+        "durationSeconds": 27.63,
+        "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt",
+        "note": "首轮全量发现该文件 3 项仍在断言旧版 Notification 全类型 role=alert；更新为 info/status+polite 与 error/danger/alert+assertive 后单项复测 64/64 通过，随后全量 1139/1139 通过。"
+      }
     }
   }
 }

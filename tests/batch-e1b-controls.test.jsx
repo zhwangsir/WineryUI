@@ -248,6 +248,10 @@ describe("Rate (React + Vue)", () => {
     expect(onChange).toHaveBeenLastCalledWith(4);
     expect(stars[3]).toHaveClass("wui-rate__star--active");
     expect(stars[3]).toHaveAttribute("aria-checked", "true");
+
+    // 与 Vue change 语义对齐：重复提交相同分值不触发 onChange。
+    fireEvent.click(stars[3], { clientX: 158 });
+    expect(onChange).toHaveBeenCalledTimes(2);
   });
 
   it("React Rate 键盘方向键 / Home / End 调节分值并移动焦点", () => {
@@ -268,8 +272,9 @@ describe("Rate (React + Vue)", () => {
     expect(onChange).toHaveBeenLastCalledWith(5);
     expect(stars[4]).toHaveFocus();
 
+    const callsAtMax = onChange.mock.calls.length;
     fireEvent.keyDown(stars[4], { key: "ArrowUp" });
-    expect(onChange).toHaveBeenLastCalledWith(5);
+    expect(onChange).toHaveBeenCalledTimes(callsAtMax);
 
     fireEvent.keyDown(stars[4], { key: "Home" });
     expect(onChange).toHaveBeenLastCalledWith(1);
@@ -767,11 +772,10 @@ describe("Dropdown (React + Vue)", () => {
     await flush();
     expect(disabledTrigger).toHaveAttribute("aria-expanded", "false");
 
-    // 源码 toggle() 未检查 disabled：原生 <button disabled> 在真实浏览器中拦截用户点击，
-    // 但程序化派发的 click 事件仍会触发 Vue 的 @click 监听器（React 端由框架过滤禁用按钮 click）。
+    // toggle() 自身有 disabled 守卫：即使程序化派发 click 也不会展开。
     fireEvent.click(disabledTrigger);
     await flush();
-    expect(disabledTrigger).toHaveAttribute("aria-expanded", "true");
+    expect(disabledTrigger).toHaveAttribute("aria-expanded", "false");
 
     const { host } = await mountVue(() =>
       h(VueDropdown, { options: dropdownOptions, placement: "topRight", onChange })
@@ -790,7 +794,7 @@ describe("Dropdown (React + Vue)", () => {
 });
 
 describe("Alert (React + Vue)", () => {
-  it("React Alert danger 输出 role=alert，其余变体输出 role=status，标题与正文按条件渲染", () => {
+  it("React Alert danger 输出 role=alert，其余变体输出 role=status，error 归一为 danger，标题与正文按条件渲染", () => {
     const { container, rerender } = render(<ReactAlertNamed title="提示标题">正文内容</ReactAlertNamed>);
     const root = container.firstElementChild;
     expect(root).toHaveClass("wui-alert");
@@ -809,23 +813,51 @@ describe("Alert (React + Vue)", () => {
     expect(root).toHaveClass("wui-alert--danger");
     expect(root).toHaveAttribute("role", "alert");
 
+    rerender(<ReactAlert variant="error" title="错误">危险内容</ReactAlert>);
+    expect(root).toHaveClass("wui-alert--danger");
+    expect(root).not.toHaveClass("wui-alert--error");
+    expect(root).toHaveAttribute("role", "alert");
+
     rerender(<ReactAlert />);
     expect(root.querySelector(".wui-alert__title")).toBeNull();
     expect(root.querySelector(".wui-alert__desc")).toBeNull();
   });
 
-  it("React Alert 不内置关闭按钮，且 variant=error 无对应样式类与 alert 角色（源码现状）", () => {
-    const { container, rerender } = render(<ReactAlert title="Heads Up">没有关闭按钮</ReactAlert>);
-    expect(container.querySelector("button")).toBeNull();
-    expect(container.querySelector(".wui-alert__close")).toBeNull();
-
-    rerender(<ReactAlert variant="error" title="Error">错误</ReactAlert>);
-    expect(container.firstElementChild).toHaveClass("wui-alert--error");
-    expect(container.firstElementChild).not.toHaveClass("wui-alert--danger");
-    expect(container.firstElementChild).toHaveAttribute("role", "status");
+  it("React Alert closable 渲染关闭按钮并回调 onClose，不自动卸载；透传 rest 与 className", () => {
+    const onClose = vi.fn();
+    const { container } = render(
+      <ReactAlert
+        variant="warning"
+        title="可关闭"
+        closable
+        onClose={onClose}
+        id="alert-1"
+        className="extra"
+        data-testid="alert"
+      >
+        正文
+      </ReactAlert>
+    );
+    const root = container.firstElementChild;
+    expect(root).toHaveClass("wui-alert", "wui-alert--warning", "wui-alert--dismissible", "extra");
+    expect(root).toHaveAttribute("id", "alert-1");
+    expect(root).toHaveAttribute("data-testid", "alert");
+    const close = screen.getByRole("button", { name: "关闭" });
+    expect(close).toHaveClass("wui-alert__close");
+    expect(close).toHaveAttribute("type", "button");
+    fireEvent.click(close);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onClose.mock.calls[0][0].target).toBe(close);
+    expect(container.querySelector(".wui-alert")).toBe(root);
   });
 
-  it("React Alert 调用方可通过 children 组合自定义关闭按钮并在父级移除告警", () => {
+  it("React Alert 默认不渲染关闭按钮，调用方可通过 children 组合自定义按钮并移除告警", () => {
+    const plainView = render(<ReactAlert title="Heads Up">没有关闭按钮</ReactAlert>);
+    expect(plainView.container.querySelector("button")).toBeNull();
+    expect(plainView.container.querySelector(".wui-alert__close")).toBeNull();
+    expect(plainView.container.firstElementChild).not.toHaveClass("wui-alert--dismissible");
+    plainView.unmount();
+
     function Demo() {
       const [open, setOpen] = useState(true);
       return open ? (
@@ -841,17 +873,50 @@ describe("Alert (React + Vue)", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("Vue Alert 支持 description 属性与默认插槽（插槽优先），无内置关闭按钮", async () => {
-    const { host, unmount } = await mountVue(() =>
-      h(VueAlert, { variant: "warning", title: "注意", description: "属性描述" })
+  it("Vue Alert 支持 description、默认插槽与 closable 关闭事件，error 归一为 danger 并透传 $attrs", async () => {
+    const onClose = vi.fn();
+    const { host } = await mountVue(() =>
+      h(VueAlert, {
+        variant: "error",
+        title: "注意",
+        description: "属性描述",
+        closable: true,
+        onClose,
+        id: "vue-alert",
+        class: "custom-alert",
+        "data-x": "1",
+      })
+    );
+    const root = host.querySelector(".wui-alert");
+    expect(root).toHaveClass("wui-alert", "wui-alert--danger", "wui-alert--dismissible", "custom-alert");
+    expect(root).not.toHaveClass("wui-alert--error");
+    expect(root).toHaveAttribute("role", "alert");
+    expect(root).toHaveAttribute("id", "vue-alert");
+    expect(root).toHaveAttribute("data-x", "1");
+    expect(root.querySelector(".wui-alert__title")).toHaveTextContent("注意");
+    expect(root.querySelector(".wui-alert__desc")).toHaveTextContent("属性描述");
+    const close = root.querySelector(".wui-alert__close");
+    expect(close).not.toBeNull();
+    expect(close).toHaveAttribute("type", "button");
+    await act(async () => {
+      close.click();
+      await nextTick();
+    });
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onClose.mock.calls[0][0]).toBeInstanceOf(MouseEvent);
+    expect(host.querySelector(".wui-alert")).toBe(root);
+  });
+
+  it("Vue Alert 默认无关闭按钮，插槽优先于 description，调用方可经插槽组合关闭按钮", async () => {
+    const { host } = await mountVue(() =>
+      h(VueAlert, { variant: "warning", title: "警告", description: "属性描述" })
     );
     const root = host.querySelector(".wui-alert");
     expect(root).toHaveClass("wui-alert--warning");
     expect(root).toHaveAttribute("role", "status");
-    expect(root.querySelector(".wui-alert__title")).toHaveTextContent("注意");
     expect(root.querySelector(".wui-alert__desc")).toHaveTextContent("属性描述");
     expect(root.querySelector("button")).toBeNull();
-    unmount();
+    expect(root).not.toHaveClass("wui-alert--dismissible");
 
     const slotted = await mountVue(() =>
       h(
@@ -864,37 +929,5 @@ describe("Alert (React + Vue)", () => {
     expect(slottedRoot).toHaveAttribute("role", "alert");
     expect(slottedRoot.querySelector(".wui-alert__desc .slot-desc")).toHaveTextContent("插槽正文");
     expect(slottedRoot.textContent).not.toContain("会被插槽覆盖");
-  });
-
-  it("Vue Alert 根节点未绑定 $attrs（外部 id/class 不透传），调用方可经插槽组合关闭按钮", async () => {
-    const { host } = await mountVue(() =>
-      h(VueAlert, { title: "属性测试", id: "alert-1", class: "custom-alert", "data-x": "1" })
-    );
-    const root = host.querySelector(".wui-alert");
-    expect(root).not.toHaveAttribute("id");
-    expect(root).not.toHaveClass("custom-alert");
-    expect(root).not.toHaveAttribute("data-x");
-
-    const Demo = {
-      setup() {
-        const open = ref(true);
-        return () =>
-          open.value
-            ? h(
-                VueAlert,
-                { title: "可关闭" },
-                {
-                  default: () =>
-                    h("button", { type: "button", onClick: () => { open.value = false; } }, "关闭"),
-                }
-              )
-            : null;
-      },
-    };
-    const demo = await mountVue(() => h(Demo));
-    expect(demo.host.querySelector(".wui-alert")).not.toBeNull();
-    fireEvent.click(demo.host.querySelector("button"));
-    await flush();
-    expect(demo.host.querySelector(".wui-alert")).toBeNull();
   });
 });

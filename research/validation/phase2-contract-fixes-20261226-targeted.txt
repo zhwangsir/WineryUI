@@ -1,0 +1,49 @@
+=== targeted batches (4 files, 141 tests) ===
+
+ RUN  v3.2.7 /Volumes/NAS/WineryUI
+
+·············································································································································
+
+ Test Files  4 passed (4)
+      Tests  141 passed (141)
+   Start at  21:04:23
+   Duration  151.27s (transform 3.68s, setup 16.09s, collect 60.80s, tests 1.96s, environment 60.28s, prepare 5.90s)
+
+EXIT:0
+
+=== ai-index/core-docs/home (3 files, 38 tests) ===
+
+ RUN  v3.2.7 /Volumes/NAS/WineryUI
+
+········stderr | tests/core-docs.test.jsx > Product Studio documentation structure > filters the directory, recovers empty results and preserves all seventeen legacy routes and JSX copy
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+························stderr | tests/home.test.jsx > homepage > keeps content visible and respects initial reduced motion=true
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+······
+
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  21:07:02
+   Duration  163.53s (transform 2.65s, setup 10.37s, collect 43.43s, tests 70.76s, environment 31.07s, prepare 3.69s)
+
+EXIT:0
+
+=== manual-batch-a (1 file, 64 tests) ===
+
+ RUN  v3.2.7 /Volumes/NAS/WineryUI
+
+································································
+
+ Test Files  1 passed (1)
+      Tests  64 passed (64)
+   Start at  21:35:04
+   Duration  27.63s (transform 1.68s, setup 4.03s, collect 4.67s, tests 324ms, environment 15.96s, prepare 1.15s)
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+EXIT:0

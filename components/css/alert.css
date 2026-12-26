@@ -47,14 +47,34 @@
 
 .wui-alert--dismissible {
   position: relative;
+  padding-right: calc(var(--winery-layout-base-unit) * 6);
 }
 
 .wui-alert__close {
   position: absolute;
   top: calc(var(--winery-layout-base-unit) * 0.5);
   right: calc(var(--winery-layout-base-unit) * 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--winery-layout-base-unit) * 4);
+  min-height: calc(var(--winery-layout-base-unit) * 4);
+  padding: 0;
   background: none;
   border: none;
+  border-radius: var(--winery-radius-control);
   cursor: pointer;
   color: var(--winery-text-muted);
+  font-size: var(--winery-text-body-lg-size);
+  line-height: 1;
+}
+
+.wui-alert__close:hover {
+  color: var(--winery-text);
+  background: var(--winery-surface);
+}
+
+.wui-alert__close:focus-visible {
+  outline: 2px solid var(--winery-focus);
+  outline-offset: 2px;
 }

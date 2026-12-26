@@ -46,7 +46,9 @@ export function Spin({
     </div>
   );
 
-  if (children) {
+  const hasChildren = children !== undefined && children !== null && children !== false;
+
+  if (hasChildren) {
     return (
       <div
         className={["wui-spin__container", wrapperClassName].filter(Boolean).join(" ")}

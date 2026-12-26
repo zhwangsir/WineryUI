@@ -27,7 +27,7 @@ export function Toast({
     return () => clearTimeout(timer);
   }, [duration]);
 
-  const isError = type === "error";
+  const isError = type === "error" || type === "danger";
   const cls = [
     "wui-toast",
     type && `wui-toast--${type}`,

@@ -178,14 +178,12 @@
 
 - 需要自动高度、字数统计或 maxLength 计数器时当前实现不提供。
 - 不想引入 motion/react 或不需要 label 位移动画时不要默认选用。
-- 需要可靠的唯一 id 关联且不方便显式传 id 时需谨慎：默认 id 由 label 文本拼接，同页同 label 会重复。
 
 ### 所需上下文
 
 - 依赖 motion/react（package.json 中 motion 15.0.2）；组件自动引入 text-field.css 与 text-field-extra.css（不存在独立的 textarea.css）。
-- value / defaultValue / onChange / disabled / placeholder / name / className 均未在签名中解构，全部经 ...rest 展开到 <textarea> 末尾。
-- ...rest 在内部属性之后展开：传入 className 会完全覆盖 wui-text-field__input wui-text-field__textarea；传入 onFocus/onBlur 会覆盖内部 setFocused。
-- 未提供 id 且未提供 label 时，error/hint 的 <p> id 会变成字面量 "undefined-error" / "undefined-hint"，而 textarea 的 aria-describedby 为 undefined。
+- value / defaultValue / onChange / disabled / placeholder / name 等原生属性经 ...rest 透传到 <textarea>；className 与外部 onFocus/onBlur 会与内部值组合，不再被覆盖。
+- 未传 id 时由 useId() 生成 wui-area-<id>；label 的 htmlFor、hint/error 的 id 与 aria-describedby 自动关联，外部 aria-describedby 会与内部提示 id 合并。
 
 ### 真实导入与路径基准
 
@@ -208,18 +206,18 @@
 
 ### 属性与默认值
 
-- {"name":"label","type":"string","default":"undefined","notes":"渲染 motion.label；未传 id 时用 `wui-area-${label}` 作为 textarea id。"}
+- {"name":"label","type":"string","default":"undefined","notes":"渲染 motion.label；未传 id 时 htmlFor 指向 useId() 生成的 wui-area-<id>。"}
 - {"name":"hint","type":"ReactNode","default":"undefined","notes":"无 error 时经 AnimatePresence 渲染 motion.p.wui-text-field__hint。"}
-- {"name":"error","type":"ReactNode","default":"undefined","notes":"根节点加 wui-text-field--error，textarea 设 aria-invalid=true；错误 <p> 没有 role=\"alert\"。"}
+- {"name":"error","type":"ReactNode","default":"undefined","notes":"根节点加 wui-text-field--error，textarea 设 aria-invalid=true；错误 <p> 输出 role=\"alert\" 并通过 aria-describedby 关联。"}
 - {"name":"rows","type":"number","default":"4","notes":"原生 textarea rows 属性。"}
-- {"name":"id","type":"string","default":"undefined","notes":"显式 id；否则回退为 `wui-area-${label}`，两者皆无时为 undefined。"}
-- {"name":"required","type":"boolean","default":"undefined","notes":"仅映射为 aria-required={required || undefined}；required 已被组件解构，不会作为原生 required 属性输出到 <textarea>；当前无法通过 rest 再传原生 required。"}
-- {"name":"value / defaultValue / onChange / disabled / placeholder / name / className / ...rest","type":"原生 textarea 属性与事件","default":"未提供","notes":"全部展开在 <textarea> 最后；className 会覆盖基础类，onFocus/onBlur 会覆盖内部聚焦状态更新。禁用态仅原生 disabled 生效，根节点不会加 wui-text-field--disabled。"}
+- {"name":"id","type":"string","default":"undefined","notes":"显式 id；否则由 useId() 生成唯一 wui-area-<id>。"}
+- {"name":"required","type":"boolean","default":"undefined","notes":"同时输出原生 required 与 aria-required={required || undefined}。"}
+- {"name":"value / defaultValue / onChange / disabled / placeholder / name / className / ...rest","type":"原生 textarea 属性与事件","default":"未提供","notes":"展开在 <textarea> 上；className 与基础类合并，onFocus/onBlur 与内部聚焦状态组合调用，aria-describedby 与内部 hint/error id 合并。禁用态仅原生 disabled 生效，根节点不会加 wui-text-field--disabled。"}
 
 ### 事件签名
 
 - {"name":"onChange","signature":"(event: React.ChangeEvent<HTMLTextAreaElement>) => void","notes":"由 ...rest 直接透传给原生 <textarea>，组件不拦截也不改写参数。"}
-- {"name":"onFocus / onBlur","signature":"(event: React.FocusEvent<HTMLTextAreaElement>) => void","notes":"内部先注册了 setFocused(true/false)，但 ...rest 在其后展开：一旦调用方传入 onFocus/onBlur，内部聚焦动画状态将不再更新。"}
+- {"name":"onFocus / onBlur","signature":"(event: React.FocusEvent<HTMLTextAreaElement>) => void","notes":"内部先调用 setFocused(true/false)，再调用调用方传入的 onFocus/onBlur，两者互不覆盖。"}
 
 ### 插槽
 
@@ -230,11 +228,11 @@
 - 组件不持有输入值：受控/非受控完全遵循原生 <textarea> 语义。
 - 内部 focused 仅驱动 label 位移（y: -2, scale: 0.95）与底部 1px motion.div 下划线（160ms；useReducedMotion 为真时 duration=0）。
 - error / hint 切换使用 AnimatePresence mode="wait"，160ms 透明度和 y 位移过渡。
-- aria-describedby 只在 inputId 存在时指向 `${inputId}-error` 或 `${inputId}-hint`。
+- inputId 由 id 或 useId() 生成；aria-describedby 合并外部值并指向 inputId 派生出的 -error 或 -hint，不再出现 undefined-* id。
 
 ### 组合约束
 
-- 需要表单校验时显式传 id 与原生 required/name；label 的 required prop 只写 aria-required，不写原生 required。
+- 需要表单校验时传 required（原生 required 与 aria-required 同时输出）；显式 id 可选。
 - showcase/src/Docs.jsx:175-177 与 showcase/src/Playground.jsx 有真实引用。
 
 ### 设计令牌
@@ -258,19 +256,17 @@
 
 ### 允许定制
 
-- 建议显式传 id 以避免 label 拼接造成的重复 id 或 undefined-* id。
-- 若需追加类名，必须同时保留 wui-text-field__input 与 wui-text-field__textarea，因为 rest.className 会覆盖默认值。
+- 无需强制显式传 id，useId() 已保证同页唯一；追加 className 会与基础类合并。
+- label 上移与下划线动画由内部 focused 与外部 onFocus/onBlur 共同触发。
 
 ### 禁止做法
 
-- 不要直接传 className="my-textarea" 而丢掉 wui-text-field__input / wui-text-field__textarea 基础类。
-- 不要传入自定义 onFocus/onBlur 后仍期望 label 上移与下划线动画正常工作。
-- 不要省略 id 和 label 却依赖 aria-describedby 关联错误提示；此时 id 会变成 undefined-error。
-- 不要把 required prop 当成原生 required 表单校验属性。
+- 不要把 children 当成输入值或正文；组件不使用 children。
+- 不要在传入自定义 onFocus/onBlur 时期待内部聚焦动画失效——两者会组合调用。
 
 ### 跨平台及环境适配
 
-- React 端使用 motion/react 与 AnimatePresence；Vue 端 components/vue/textarea.vue 无 motion 动画，其余 DOM 类名与 id 回退逻辑一致。
+- React 端使用 useId()、motion/react 与 AnimatePresence；Vue 端 components/vue/textarea.vue 支持 v-model、useId()、原生 required 与 role="alert"，无 motion 动画。
 
 ### 验证事实与缺口
 
@@ -279,7 +275,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/react/textarea.jsx:1-83",
+      "components/react/textarea.jsx:1-106",
       "components/css/text-field.css:1-100",
       "components/css/text-field-extra.css:1-22"
     ],
@@ -291,7 +287,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控/非受控、错误态与 disabled 透传）。"
+    "scope": "E1a 全批 39 条用例全部通过（本组件 4 条 React 用例：默认渲染与 required/useId、受控/非受控、错误态 role=alert、无 id/label 关联与事件/className 组合）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -302,7 +298,6 @@
     "notes": "未执行真实浏览器、读屏、prefers-reduced-motion 系统设置或 Flutter 验收；jsdom 中 matchMedia 为测试桩。"
   },
   "gaps": [
-    "未修改 className 覆盖、onFocus/onBlur 覆盖与 undefined-* id 问题。",
     "未验证真实浏览器中 motion 动画与 reduced-motion 表现。"
   ]
 }
@@ -466,7 +461,7 @@
 
 ### 何时不用
 
-- 需要 RadioGroup 统一管理 value / onChange / disabled 时不要假设其存在：Group 只下发 name。
+- 需要 RadioGroup 统一管理选中 value / onChange 时不要假设其存在：Group 只下发 name 与 disabled。
 - 需要默认导入（import Radio from ...）时不可行：radio.jsx 没有 default 导出。
 - 需要按钮式单选或卡片式单选时不要使用：CSS 中 .wui-radio--button 未接线。
 
@@ -474,7 +469,7 @@
 
 - 必须使用命名导入：import { Radio, RadioGroup } from '../components/react/radio.jsx'。
 - 同一组 Radio 必须处于同一 RadioGroup（或显式传相同 name）且位于同一文档树中，浏览器才会原生互斥。
-- RadioGroup 的 ...rest 落在 div[role="radiogroup"] 上；disabled 传给 RadioGroup 不会下发给子 Radio。
+- RadioGroup 的 ...rest 落在 div[role="radiogroup"] 上；RadioGroup disabled 会下发到子 Radio 并与子项自身 disabled 合并。
 
 ### 真实导入与路径基准
 
@@ -498,12 +493,13 @@
 - {"name":"Radio.checked","type":"boolean","default":"undefined","notes":"受控选中态；需配合 onChange 更新。"}
 - {"name":"Radio.defaultChecked","type":"boolean","default":"undefined","notes":"非受控初始选中态。"}
 - {"name":"Radio.label","type":"ReactNode","default":"undefined","notes":"渲染 <span class=\"wui-radio__label\">，由外层 <label> 隐式关联。"}
-- {"name":"Radio.disabled","type":"boolean","default":"undefined","notes":"原生 disabled；圆圈边框与 label 文字变为 --winery-text-muted。"}
-- {"name":"Radio.name","type":"string","default":"undefined","notes":"优先级高于 RadioGroup Context 的 name（name ?? groupName）。"}
+- {"name":"Radio.disabled","type":"boolean","default":"undefined","notes":"原生 disabled；与 RadioGroup disabled 合并。禁用时外层 label 加 wui-radio--disabled，input 设 disabled。"}
+- {"name":"Radio.name","type":"string","default":"undefined","notes":"优先级高于 RadioGroup Context 的 name（name ?? group.name）。"}
 - {"name":"Radio....rest","type":"原生 radio 属性与事件（如 id、required、onChange）","default":"未提供","notes":"透传到内部 <input type=\"radio\">。"}
-- {"name":"RadioGroup.name","type":"string","default":"undefined","notes":"通过 RadioGroupName.Provider 下发；Provider value 随渲染响应式更新。"}
+- {"name":"RadioGroup.name","type":"string","default":"undefined","notes":"通过 Context 下发；Provider value 随渲染响应式更新。"}
 - {"name":"RadioGroup.vertical","type":"boolean","default":"undefined","notes":"为真时根节点加 wui-radio-group--vertical（flex-direction: column）。"}
-- {"name":"RadioGroup.children / ...rest","type":"ReactNode / 原生 div 属性","default":"未提供","notes":"children 渲染在 div.wui-radio-group[role=radiogroup] 内，rest 透传到该 div。"}
+- {"name":"RadioGroup.children / ...rest","type":"ReactNode / 原生 div 属性","default":"未提供","notes":"children 渲染在 div.wui-radio-group[role=radiogroup] 内；rest 透传到该 div，className 与内置类合并。"}
+- {"name":"RadioGroup.disabled","type":"boolean","default":"false","notes":"下发到所有子 Radio，并在根节点输出 wui-radio-group--disabled 与 aria-disabled=\"true\"。"}
 
 ### 事件签名
 
@@ -517,7 +513,7 @@
 ### 状态契约
 
 - 无组件内部选中状态：非受控由原生同名 radio 组互斥维护，受控由 checked + onChange 维护。
-- Context 仅包含 name 字符串；不包含 checked value、onChange 或 disabled。
+- Context 包含 name 与 disabled，不包含 checked value 或 onChange。
 - 隐藏原生 input（opacity: 0, width/height: 0），选中圆点由 CSS :checked + .wui-radio__circle::after 绘制，无 motion 依赖。
 
 ### 组合约束
@@ -543,19 +539,19 @@
 
 ### 允许定制
 
-- 用 Radio.name 覆盖组名；用 vertical 切换排列方向。
+- 用 Radio.name 覆盖组名；用 vertical 切换排列方向；用 disabled 统一禁用整组。
 - 组级 aria-label / aria-labelledby 通过 RadioGroup 的 ...rest 传到 role="radiogroup" 容器。
 
 ### 禁止做法
 
 - 不要使用默认导入；components/react/radio.jsx 只导出 Radio 与 RadioGroup 两个命名导出。
-- 不要在 RadioGroup 上传 value / onChange / disabled 并期望自动管理子项；当前不支持。
+- 不要在 RadioGroup 上传 value / onChange 并期望自动管理选中值；当前只下发 name 与 disabled。
 - 不要让同页不同组共用同一个 name。
 
 ### 跨平台及环境适配
 
 - React 将 Radio 与 RadioGroup 放在同一文件；Vue 拆分为 components/vue/radio.vue 与 components/vue/radio-group.vue 两个默认导出 SFC。
-- React Context 的 name 更新会触发子树重渲染；Vue 的 provide(props.name) 为非响应式快照。
+- React Context 与 Vue provide(computed(...)) 都会响应 name/disabled 更新。
 
 ### 验证事实与缺口
 
@@ -564,7 +560,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/react/radio.jsx:1-43",
+      "components/react/radio.jsx:1-52",
       "components/css/radio.css:1-97"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -575,7 +571,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、原生 .click() 禁用不触发回调）。"
+    "scope": "E1a 全批 39 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、RadioGroup disabled 下发与合并）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -586,8 +582,7 @@
     "notes": "未执行真实浏览器、读屏、方向键漫游或 Flutter 验收；原生方向键行为未在 jsdom 中断言。"
   },
   "gaps": [
-    "未验证真实浏览器中 radiogroup 的方向键导航与读屏播报。",
-    "RadioGroup 不支持整体 disabled，保持源码原样。"
+    "未验证真实浏览器中 radiogroup 的方向键导航与读屏播报。"
   ]
 }
 ```

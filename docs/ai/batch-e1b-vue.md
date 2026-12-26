@@ -185,7 +185,7 @@
 
 ### 事件签名
 
-- {"name":"update:modelValue","signature":"(next: number) => void","notes":"每次点击或键盘提交都派发（即使 next 与当前值相同），与 React onChange 触发时机一致。"}
+- {"name":"update:modelValue","signature":"(next: number) => void","notes":"每次点击或键盘提交都派发（即使 next 与当前值相同），供 v-model 同步；与 React onChange 的去重不同，change 才与 React onChange 一样仅在值变化时派发。"}
 - {"name":"change","signature":"(next: number) => void","notes":"仅当 next !== previous 时派发（源码注释对标 Element Plus 提交语义）。"}
 
 ### 插槽
@@ -231,7 +231,7 @@
 ### 跨平台及环境适配
 
 - Vue 3 SFC；与 React components/react/rate.jsx 共享 rate.css 与视觉配方。
-- 事件模型差异已在 events 中明确：update:modelValue ≈ React onChange，change 为去重后的提交事件。
+- 事件模型：update:modelValue 每次提交都派发，change 与 React onChange 均为去重后的提交事件。
 
 ### 验证事实与缺口
 
@@ -240,8 +240,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/rate.vue:1-115",
-      "components/css/rate.css:1-43"
+      "components/vue/rate.vue:1-114",
+      "components/css/rate.css:1-42"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -251,7 +251,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：Vue 受控下 update:modelValue 与 change 去重差异、半星键盘步进（Home=0.5、End=count）与焦点移动、禁用态。"
+    "scope": "本批 Rate 共 5 条用例通过（React 3 + Vue 2）：Vue 受控下 update:modelValue 每次都派发、change 去重、半星键盘步进（Home=0.5、End=count）与焦点移动、禁用态。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -548,7 +548,7 @@
 ### 何时不用
 
 - 需要多选、搜索、分组或受控菜单开合（v-model:open）时不要用。
-- 需要对禁用触发器做程序化 click 也绝对拦截的逻辑时不要只依赖 toggle()（其内部未检查 disabled）。
+- 需要对禁用触发器做程序化 click 也绝对拦截时已由 toggle() 的 disabled 守卫覆盖；不要绕过组件直接修改内部 open 状态。
 
 ### 所需上下文
 
@@ -577,7 +577,7 @@
 - {"name":"modelValue","type":"String | Number | undefined","default":"undefined","notes":"受控选中值；modelValue !== undefined 时不更新内部 inner。"}
 - {"name":"defaultValue","type":"String | Number | undefined","default":"undefined","notes":"非受控初始值。"}
 - {"name":"placeholder","type":"String","default":"\"请选择\"","notes":"未匹配到选中项时显示。"}
-- {"name":"disabled","type":"Boolean","default":"false","notes":"按钮设 disabled 并追加 wui-dropdown--disabled；handleKeydown 检查 props.disabled，但 toggle() 未显式检查。"}
+- {"name":"disabled","type":"Boolean","default":"false","notes":"按钮设 disabled 并追加 wui-dropdown--disabled；handleKeydown 与 toggle() 均检查 props.disabled，程序化 click 也不会展开。"}
 - {"name":"placement","type":"String","default":"\"bottomLeft\"","notes":"'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'，非法值回退 bottomLeft。"}
 - {"name":"size","type":"String","default":"\"default\"","notes":"非 default 时追加 wui-dropdown--<size>（CSS 支持 large / small）。"}
 - {"name":"label","type":"String","default":"\"下拉选择\"","notes":"触发按钮与 listbox 的 aria-label。"}
@@ -598,7 +598,7 @@
 - open 为内部 ref，不支持外部受控；activeIndex 初始 -1，打开时指向首个或最后一个可用项。
 - moveActive 在可用项内移动并夹取边界，不循环。
 - close(restoreFocus)：选中与 Escape 传 true 恢复触发器焦点；外部 mousedown 与 Tab 传 false。
-- 源码差异/坑：toggle() 未检查 props.disabled。真实浏览器中原生 <button disabled> 会拦截用户点击，但 jsdom/程序化 dispatchEvent 的 click 会触发 Vue @click 打开菜单（React 端由 React 事件系统过滤禁用按钮 click）。
+- toggle() 与 handleKeydown 均检查 props.disabled，禁用时程序化 click/keydown 也不会展开菜单。
 - 关闭时 <Transition> 播放离场过渡，aria-expanded 立即变 false，节点待过渡结束后移除。
 
 ### 组合约束
@@ -636,7 +636,7 @@
 - 不要用 value / onChange 替代 v-model；change 在 Vue 中是 emit('change', value)，不是原生 change 事件。
 - 不要传 v-model:open / onOpenChange，菜单开合不可外部受控。
 - 不要用 getByRole('combobox') 定位触发器，实际角色是 button。
-- 不要在禁用态依赖程序化 click 被 toggle() 拦截，也不要在离场过渡完成前断言菜单节点已移出 DOM。
+- 不要在禁用态期待程序化 click 能展开菜单：toggle() 检查 props.disabled 会直接返回；也不要在离场过渡完成前断言菜单节点已移出 DOM。
 
 ### 跨平台及环境适配
 
@@ -651,7 +651,7 @@
     "status": "reviewed",
     "locators": [
       "components/vue/dropdown.vue:1-178",
-      "components/css/dropdown.css:1-155"
+      "components/css/dropdown.css:1-154"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -661,7 +661,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘跳过禁用项、点击/Enter 选中双事件、禁用态键盘守卫与程序化 click 边界、外部 mousedown 关闭、topRight 类名。"
+    "scope": "本批 Dropdown 共 5 条用例通过（React 3 + Vue 2）：Vue 键盘跳过禁用项、点击/Enter 选中双事件、禁用态键盘与程序化 click 守卫、外部 mousedown 关闭、topRight 类名。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -688,18 +688,18 @@
 ### 何时选用
 
 - 需要在页面内联展示 info / success / warning / danger 提示。
-- 需要用 description 纯文本或默认插槽富文本展示正文。
+- 需要用 description 纯文本或默认插槽富文本展示正文，并可选内置关闭按钮。
 
 ### 何时不用
 
-- 需要内置关闭按钮、自动消失或全局通知时不要用（可考虑 Message/Notification）。
-- 需要外部 class、id、data-* 透传到告警根节点时不要用，当前根节点未绑定 $attrs。
+- 需要自动消失或全局通知时不要用（可考虑 Message/Notification）。
+- 需要关闭后自动卸载时不要只依赖 close 事件：组件的 closable 只反射按钮并 emit close，由父级决定是否移除。
 
 ### 所需上下文
 
 - 应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/alert.css。
-- defineOptions({ inheritAttrs: false })，但模板根 div 没有 v-bind="$attrs"，因此外部属性（含 class/style/id）不会落到根节点。
-- 错误变体名为 danger，不是 error。
+- defineOptions({ inheritAttrs: false })，根 div v-bind="$attrs"：外部 class/style/id/data-* 会落到根节点并与内置类合并。
+- 推荐使用 danger 作为错误变体；variant="error" 会归一为 danger（wui-alert--danger + role=alert）。
 
 ### 真实导入与路径基准
 
@@ -714,18 +714,20 @@
 
 ### 同源最小示例与状态例
 
-- {"path":"tests/batch-e1b-controls.test.jsx","exportName":"Vue Alert 支持 description 属性与默认插槽（插槽优先），无内置关闭按钮","minimal":true,"scenario":"最小可用：<WuiAlert variant=\"warning\" title=\"注意\" description=\"...\" />"}
+- {"path":"tests/batch-e1b-controls.test.jsx","exportName":"Vue Alert 支持 description、默认插槽与 closable 关闭事件，error 归一为 danger 并透传 $attrs","minimal":true,"scenario":"最小可用：<WuiAlert variant=\"warning\" title=\"注意\" description=\"...\" />"}
 
 ### 属性与默认值
 
-- {"name":"variant","type":"String","default":"\"info\"","notes":"'info' | 'success' | 'warning' | 'danger'；info 不追加修饰类；仅 danger 输出 role=alert，其余一律 role=status。"}
+- {"name":"variant","type":"String","default":"\"info\"","notes":"'info' | 'success' | 'warning' | 'danger' | 'error'；error 归一为 danger；info 不追加修饰类；仅 danger 输出 role=alert，其余一律 role=status。"}
 - {"name":"title","type":"String","default":"undefined","notes":"非空时渲染 div.wui-alert__title（CSS text-transform: uppercase）。"}
 - {"name":"description","type":"String","default":"undefined","notes":"无默认插槽时作为 div.wui-alert__desc 的兜底文本；有默认插槽时被插槽覆盖。"}
-- {"name":"$attrs","type":"未绑定到模板","default":"被忽略","notes":"inheritAttrs: false 且根节点未 v-bind=\"$attrs\"，传入的 id/class/style/data-* 均不透传。"}
+- {"name":"closable","type":"Boolean","default":"false","notes":"为真时追加 wui-alert--dismissible 并渲染 button.wui-alert__close（aria-label=\"关闭\"）；点击时 emit close。"}
+- {"name":"className","type":"String","default":"\"\"","notes":"追加到根 div 类名数组；与 $attrs.class 合并。"}
+- {"name":"$attrs","type":"原生 div 属性与监听器","default":"未提供","notes":"v-bind=\"$attrs\" 落到根 div.wui-alert，外部 id/class/style/data-* 均透传。"}
 
 ### 事件签名
 
-- {"name":"（无自定义事件）","signature":"—","notes":"无 defineEmits，无内置关闭按钮或 onClose。"}
+- {"name":"close","signature":"(event: MouseEvent) => void","notes":"点击内置关闭按钮时 emit 原生 MouseEvent；组件不自动隐藏或卸载。"}
 
 ### 插槽
 
@@ -735,12 +737,13 @@
 
 - 无内部状态、无 JS 动画（纯 div，不使用 motion）。
 - title 与 description/$slots.default 分别按 truthy 条件渲染。
-- 关闭行为需调用方在默认插槽中放按钮并控制父级 v-if。
+- closable 只渲染关闭按钮并 emit close，不管理自身移除；由父级 v-if/state 控制。
+- 根节点绑定 $attrs 并按归一后的 variant 输出 role。
 
 ### 组合约束
 
 - 与 React 端差异：Vue 多一个 description String prop 与默认插槽兜底；React 只有 title + children。
-- 与 React 相同点：均不支持 error 变体（无 CSS 规则且 role=status），均无内置关闭按钮，均不透传外部 class/id 到根节点。
+- 两端一致：均支持 closable/onClose 或 close、error 归一为 danger、根属性透传。
 
 ### 设计令牌
 
@@ -761,23 +764,26 @@
 - {"name":"--winery-text-secondary","usage":"正文颜色"}
 - {"name":"--winery-text-caption-size","usage":"CSS --small 修饰类字号（组件不输出该类）"}
 - {"name":"--winery-text-muted","usage":"CSS .wui-alert__close 颜色（组件未实现该节点）"}
+- {"name":"--winery-surface","usage":"关闭按钮 hover 背景"}
+- {"name":"--winery-radius-control","usage":"关闭按钮圆角"}
+- {"name":"--winery-text-body-lg-size","usage":"关闭按钮 × 字号"}
+- {"name":"--winery-focus","usage":"关闭按钮 focus-visible 轮廓色"}
 
 ### 允许定制
 
-- 通过 variant、title、description 或默认插槽定制；根节点无法通过外部 class/style 定制（未绑定 $attrs）。
-- CSS 中的 --large / --small / --dismissible / .wui-alert__close 无对应组件输出。
+- 通过 variant、title、description、closable、className、默认插槽或 $attrs 定制。
+- CSS 中的 --large / --small 修饰类仍未接线；--dismissible / .wui-alert__close 已接线。
 
 ### 禁止做法
 
-- 不要传 variant="error"；应使用 danger，否则无危险色条且角色为 status。
-- 不要依赖外部传入的 class、id、style 或 data-* 定位根节点，根 div 未 v-bind="$attrs"。
-- 不要传 closable / onClose 或查找内置 .wui-alert__close 按钮，组件未实现。
+- 不要期待 closable 自动移除 Alert；请在 close 回调中更新父级状态。
+- 不要假设 close 事件会收到自定义 payload；参数是原生 MouseEvent。
 - 不要同时传 description 与默认插槽并期待两者拼接显示，插槽会完全覆盖 description。
 
 ### 跨平台及环境适配
 
 - Vue 3 SFC，零动画依赖；与 React components/react/alert.jsx 共享 alert.css。
-- 如需根节点透传或关闭按钮，需在调用方外层包裹元素或等待组件后续修订，本轮不修改源码。
+- React 端额外导出 onClose 回调并透传 rest，Vue 端通过 close 事件与 $attrs 达成同等能力。
 
 ### 验证事实与缺口
 
@@ -786,8 +792,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/alert.vue:1-26",
-      "components/css/alert.css:1-61"
+      "components/vue/alert.vue:1-49",
+      "components/css/alert.css:1-80"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -797,7 +803,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：Vue 语义角色、description 与默认插槽优先级、无内置关闭按钮、根节点不透传 $attrs、插槽组合关闭按钮。"
+    "scope": "本批 Alert 共 5 条用例通过（React 3 + Vue 2）：Vue 语义角色与 error 归一、description 与默认插槽优先级、closable/close 与 $attrs 透传、默认无关闭按钮与插槽组合关闭。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

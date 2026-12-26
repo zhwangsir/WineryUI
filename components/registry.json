@@ -172,7 +172,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "多行文本输入：复用 TextField 配方与 motion 聚焦下划线/label 微交互，支持 label/hint/error 与 rows；原生 value/defaultValue/onChange 通过 ...rest 透传。",
+      "description": "多行文本输入：复用 TextField 配方与 motion 聚焦下划线/label 微交互，支持 label/hint/error 与 rows；useId() 生成唯一 id，原生 required 与 aria-required 同时输出，错误提示带 role=\"alert\"；value/defaultValue/onChange 等原生属性经 ...rest 透传。",
       "dependencies": [],
       "files": [
         {
@@ -275,7 +275,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "状态徽标：1px 描边、大写字距标签，可选 accent 强调色；React 端带 motion 入场动画，命名与默认导出并存。",
+      "description": "状态徽标：1px 描边标签，accent 变体使用强调色；根节点透传 className/id/style/data-* 等 rest 属性，React 端带 160ms scale+fade 入场。",
       "dependencies": [],
       "files": [
         {
@@ -341,7 +341,7 @@
       "name": "divider",
       "type": "registry:ui",
       "title": "Divider",
-      "description": "水平分隔线：基于原生 <hr> 的 1px 发丝线，通过 spacing 布尔值控制是否附加上下区块间距。命名与默认导出并存。",
+      "description": "水平分隔线：基于原生 <hr> 的 1px 发丝线，spacing 支持 boolean 或 small / medium / large / none 档位，根属性透传；命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -374,7 +374,7 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio / RadioGroup",
-      "description": "单选框与同文件 RadioGroup：RadioGroup 仅通过 React Context 下发 name，选中与取消完全遵循原生同名 radio 语义。两者均为命名导出，无默认导出。",
+      "description": "单选框与同文件 RadioGroup：RadioGroup 通过 React Context 下发 name 与 disabled，选中与取消遵循原生同名 radio 语义。两者均为命名导出，无默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -411,7 +411,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "内联告警：1px 发丝边框 + 左侧 2px 语义色条，danger 变体输出 role=alert，其余输出 role=status；React 端带 280ms 进出场动画。",
+      "description": "内联告警：1px 发丝边框 + 左侧 2px 语义色条，danger（含 error 归一）输出 role=alert，其余输出 role=status；支持 closable/onClose 与根属性透传，React 端带 280ms 进出场动画。",
       "dependencies": [],
       "files": [
         {
@@ -510,7 +510,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "版面占位块：text / title / circle 变体 + 脉动/扫光动画，支持 width/height 内联覆盖，固定输出 role=status 与 aria-busy=true。",
+      "description": "版面占位块：text / title / circle 变体 + 透明度脉动动画，支持 width/height 内联覆盖与 className/style/rest 透传，固定输出 role=status 与 aria-busy=true。",
       "dependencies": [],
       "files": [
         {
@@ -609,7 +609,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后回调 onDone / emit done，由父级负责卸载。",
+      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后通过 ref 调用最新 onDone / emit done，由父级负责卸载；根节点支持 className/style/rest 透传。",
       "dependencies": [],
       "files": [
         {
@@ -675,7 +675,7 @@
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "空状态：固定 CSS 圆环横线图形 + 可选 description 说明 + 可选 children 操作区；命名与默认导出并存，不透传额外属性。",
+      "description": "空状态：固定 CSS 圆环横线图形 + 可选 description 说明 + 可选 children 操作区；命名与默认导出并存，根节点透传 rest 属性。",
       "dependencies": [],
       "files": [
         {
@@ -1614,7 +1614,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "头像容器：支持图片或文字/图标子节点、预设三档尺寸或数值像素尺寸、圆形/方形。React 端仅命名导出，无图片加载失败回退逻辑。",
+      "description": "头像容器：支持图片或文字/图标子节点、预设三档尺寸或数值像素尺寸、圆形/方形；React 端仅命名导出，src 加载失败时回退到 children 并在 src 变化后重试。",
       "dependencies": [],
       "files": [
         {
@@ -1684,7 +1684,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "内容卡片：可选 title/description 头部、body 正文与独立导出的 CardMeta 元信息块；仅命名导出（Card、CardMeta），无默认导出。",
+      "description": "内容卡片：可选 title/description 头部、body 正文、可选 meta prop（body 之后兄弟节点）与独立导出的 CardMeta 元信息块；仅命名导出（Card、CardMeta），无默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -1754,7 +1754,7 @@
       "name": "notification",
       "type": "registry:ui",
       "title": "Notification",
-      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭，close 回调保证只触发一次。",
+      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭；error/danger 输出 role=alert，其余类型输出 role=status，close 回调保证只触发一次。",
       "dependencies": [],
       "files": [
         {
@@ -1923,7 +1923,7 @@
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag",
-      "description": "分类/筛选标签：支持颜色变体、三档尺寸与可选关闭按钮；关闭仅触发回调，是否移除由父级决定。React 端仅命名导出。",
+      "description": "标签：颜色/尺寸变体、可关闭与 disabled 禁用态；关闭按钮可聚焦，disabled 时关闭按钮不可点且不触发 onClose；根节点透传 rest。",
       "dependencies": [],
       "files": [
         {

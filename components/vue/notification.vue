@@ -1,5 +1,5 @@
 <script setup>
-import { onUnmounted, ref, watch } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 import "../css/notification.css";
 
 defineOptions({ inheritAttrs: false });
@@ -14,6 +14,7 @@ const props = defineProps({
 const emit = defineEmits(["close"]);
 
 const visible = ref(true);
+const isError = computed(() => props.type === "error" || props.type === "danger");
 let timer = null;
 
 // 手动关闭后计时器被清理，close 事件只触发一次。
@@ -38,7 +39,8 @@ onUnmounted(() => { if (timer) clearTimeout(timer); });
     v-if="visible"
     v-bind="$attrs"
     :class="['wui-notification', 'wui-notification--' + type, className]"
-    role="alert"
+    :role="isError ? 'alert' : 'status'"
+    :aria-live="isError ? 'assertive' : 'polite'"
   >
     <div class="wui-notification__content">
       <div v-if="title" class="wui-notification__title">{{ title }}</div>
