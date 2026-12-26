@@ -50,6 +50,20 @@ function collectDescendantKeys(node) {
   return keys;
 }
 
+// 勾选级联只作用于可用后代：disabled 节点及其子树保持原状态。
+function collectEnabledDescendantKeys(node) {
+  const keys = [];
+  const walk = (nodes) => {
+    for (const child of nodes) {
+      if (child.disabled) continue;
+      keys.push(child.key);
+      if (child.children && child.children.length) walk(child.children);
+    }
+  };
+  if (node.children && node.children.length) walk(node.children);
+  return keys;
+}
+
 // 半选（indeterminate）节点：后代被部分勾选，或某个子节点本身处于半选状态。
 function computeHalfCheckedKeys(treeData, checkedKeys) {
   const half = new Set();
@@ -132,7 +146,9 @@ function TreeNode({
       aria-checked={checkable ? (isIndeterminate ? "mixed" : isChecked) : undefined}
       aria-disabled={isDisabled || undefined}
       tabIndex={isFocused ? 0 : -1}
-      onFocus={() => onFocusKey(node.key)}
+      onFocus={(event) => {
+        if (event.target === event.currentTarget) onFocusKey(node.key);
+      }}
       onKeyDown={(event) => onKeyDown(event, node)}
     >
       <div
@@ -230,9 +246,12 @@ export function Tree({
   const [focusedKey, setFocusedKey] = useState(null);
   const nodeRefs = useRef(new Map());
 
-  const checkedKeys = controlledChecked ?? innerChecked;
-  const selectedKeys = controlledSelected ?? innerSelected;
-  const expandedKeys = controlledExpanded ?? innerExpanded;
+  const checkedControlled = controlledChecked !== undefined && controlledChecked !== null;
+  const selectedControlled = controlledSelected !== undefined && controlledSelected !== null;
+  const expandedControlled = controlledExpanded !== undefined && controlledExpanded !== null;
+  const checkedKeys = checkedControlled ? controlledChecked : innerChecked;
+  const selectedKeys = selectedControlled ? controlledSelected : innerSelected;
+  const expandedKeys = expandedControlled ? controlledExpanded : innerExpanded;
 
   const visibleNodes = useMemo(() => flattenVisible(treeData, expandedKeys), [treeData, expandedKeys]);
   const parentMap = useMemo(() => buildParentMap(treeData), [treeData]);
@@ -248,8 +267,8 @@ export function Tree({
   const handleCheck = (node) => {
     if (disabled || node.disabled) return;
     const isChecked = checkedKeys.includes(node.key);
-    // 勾选/取消父节点级联到所有后代；disabled 的后代保持原状态，用户无法操作它们。
-    const targets = [node.key, ...collectDescendantKeys(node)];
+    // 勾选/取消父节点级联到可用后代；disabled 的后代保持原状态，用户无法操作它们。
+    const targets = [node.key, ...collectEnabledDescendantKeys(node)];
     const next = [...checkedKeys];
     for (const key of targets) {
       const index = next.indexOf(key);
@@ -259,7 +278,7 @@ export function Tree({
         next.push(key);
       }
     }
-    if (controlledChecked === undefined) setInnerChecked(next);
+    if (!checkedControlled) setInnerChecked(next);
     onCheck?.(next, { node, checked: !isChecked });
   };
 
@@ -269,7 +288,7 @@ export function Tree({
     const next = isSelected
       ? selectedKeys.filter((key) => key !== node.key)
       : [...selectedKeys, node.key];
-    if (controlledSelected === undefined) setInnerSelected(next);
+    if (!selectedControlled) setInnerSelected(next);
     onSelect?.(next, { node, selected: !isSelected });
   };
 
@@ -279,7 +298,7 @@ export function Tree({
     const next = isExpanded
       ? expandedKeys.filter((key) => key !== node.key)
       : [...expandedKeys, node.key];
-    if (controlledExpanded === undefined) setInnerExpanded(next);
+    if (!expandedControlled) setInnerExpanded(next);
     onExpand?.(next);
   };
 
@@ -352,8 +371,8 @@ export function Tree({
   useEffect(() => {
     if (previousTreeData.current === treeData) return;
     previousTreeData.current = treeData;
-    if (controlledExpanded === undefined && defaultExpandAll) setInnerExpanded(collectKeys(treeData));
-  }, [treeData, defaultExpandAll, controlledExpanded]);
+    if (!expandedControlled && defaultExpandAll) setInnerExpanded(collectKeys(treeData));
+  }, [treeData, defaultExpandAll, expandedControlled]);
 
   const cls = [
     "wui-tree",

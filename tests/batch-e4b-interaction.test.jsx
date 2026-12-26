@@ -1305,7 +1305,7 @@ describe("Anchor (React + Vue)", () => {
     expect(links[0]).not.toHaveClass("wui-anchor__link--active");
   });
 
-  it("Vue Anchor computes active key on scroll, supports getCurrentAnchor, affix style, and resets on items watch", async () => {
+  it("Vue Anchor computes active key on scroll, supports getCurrentAnchor, affix style, and preserves active item on items watch", async () => {
     const containerEl = document.createElement("div");
     containerEl.setAttribute("data-e4b-target", "");
     document.body.append(containerEl);
@@ -1371,8 +1371,9 @@ describe("Anchor (React + Vue)", () => {
       await nextTick();
     });
     const afterLinks = customNav.querySelectorAll("a");
-    expect(afterLinks[0]).toHaveClass("wui-anchor__link--active");
-    expect(afterLinks[4]).not.toHaveClass("wui-anchor__link--active");
+    // items 变化后当前激活项仍存在时保持激活，不被重置为首项
+    expect(afterLinks[0]).not.toHaveClass("wui-anchor__link--active");
+    expect(afterLinks[4]).toHaveClass("wui-anchor__link--active");
   });
 });
 
@@ -1896,7 +1897,8 @@ describe("Affix (React + Vue)", () => {
       flushRaf();
       await nextTick();
     });
-    expect(content).toHaveClass("wui-affix__content", "wui-affix--fixed", "wui-affix--top", "wui-affix--bottom");
+    expect(content).toHaveClass("wui-affix__content", "wui-affix--fixed", "wui-affix--bottom");
+    expect(content).not.toHaveClass("wui-affix--top");
     expect(content.style.bottom).toBe(`${window.innerHeight - (400 - 20)}px`);
     expect(content.style.left).toBe("5px");
     expect(content.style.width).toBe("150px");
@@ -1984,11 +1986,12 @@ describe("ColorPicker (React + Vue)", () => {
     fireEvent.change(input, { target: { value: "#12345" } });
     expect(input).toHaveClass("wui-color-picker__input--invalid");
     expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(input).toHaveAttribute("aria-errormessage", "wui-color-picker__input-error");
-    expect(root.querySelector("#wui-color-picker__input-error").textContent).toBe("颜色格式无效");
+    const errorId = input.getAttribute("aria-errormessage");
+    expect(errorId).toMatch(/^wui-color-picker-input-error-/);
+    expect(root.querySelector(`#${errorId}`).textContent).toBe("颜色格式无效");
     expect(onChange).toHaveBeenCalledTimes(1);
     fireEvent.blur(input);
-    expect(root.querySelector("#wui-color-picker__input-error")).toBeNull();
+    expect(root.querySelector(`#${errorId}`)).toBeNull();
     expect(input).not.toHaveAttribute("aria-invalid");
     expect(input.value).toBe("#00ff00");
     const formatBtn = findButtonByText(root, "切换为 RGB");
@@ -2137,10 +2140,12 @@ describe("ColorPicker (React + Vue)", () => {
     await inputVue(input, "#12345");
     expect(input).toHaveClass("wui-color-picker__input--invalid");
     expect(input).toHaveAttribute("aria-invalid", "true");
-    expect(root.querySelector("#wui-color-picker__input-error").textContent).toBe("颜色格式无效");
+    const errorId = input.getAttribute("aria-errormessage");
+    expect(errorId).toMatch(/^wui-color-picker-input-error-/);
+    expect(root.querySelector(`#${errorId}`).textContent).toBe("颜色格式无效");
     expect(onUpdate).toHaveBeenCalledTimes(countBeforeInvalid);
     await blurVue(input);
-    expect(root.querySelector("#wui-color-picker__input-error")).toBeNull();
+    expect(root.querySelector(`#${errorId}`)).toBeNull();
     expect(input.value).toBe("#00ff00");
     await clickVue(findButtonByText(root, "切换为 RGB"));
     expect(onUpdate.mock.calls.at(-1)).toEqual(["rgb(0, 255, 0)"]);

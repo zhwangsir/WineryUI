@@ -311,9 +311,9 @@ describe("Tree (React + Vue)", () => {
 
     fireEvent.keyDown(items()[0], { key: "ArrowDown" });
     expect(document.activeElement).toBe(items()[1]);
-    // React onFocus bubbles to the ancestor treeitem, resetting focusedKey to "a" (source quirk).
-    expect(items()[0].tabIndex).toBe(0);
-    expect(items()[1].tabIndex).toBe(-1);
+    // 子节点 focus 不再冒泡覆盖 focusedKey，roving tabindex 随焦点移动
+    expect(items()[0].tabIndex).toBe(-1);
+    expect(items()[1].tabIndex).toBe(0);
 
     fireEvent.keyDown(items()[1], { key: "Enter" });
     expect(onSelect).toHaveBeenLastCalledWith(
@@ -1863,12 +1863,15 @@ describe("Pagination (React + Vue)", () => {
     expect(pageButton("第 3 页")).not.toHaveAttribute("aria-current");
 
     fireEvent.click(pageButton("第 2 页"));
-    expect(onChange).toHaveBeenLastCalledWith(2, 10);
+    // 点击当前页不重复触发 onChange
+    expect(onChange).toHaveBeenLastCalledWith(3, 10);
+    expect(onChange).toHaveBeenCalledTimes(1);
     fireEvent.click(container.querySelector(".wui-pagination__next"));
     expect(onChange).toHaveBeenLastCalledWith(3, 10);
+    expect(onChange).toHaveBeenCalledTimes(2);
     fireEvent.click(container.querySelector(".wui-pagination__prev"));
     expect(onChange).toHaveBeenLastCalledWith(1, 10);
-    expect(onChange).toHaveBeenCalledTimes(4);
+    expect(onChange).toHaveBeenCalledTimes(3);
 
     rerender(<ReactPagination total={25} pageSize={10} current={99} onChange={onChange} />);
     expect(pageButton("第 3 页")).toHaveAttribute("aria-current", "page");
@@ -2015,9 +2018,10 @@ describe("Pagination (React + Vue)", () => {
     expect(change).toHaveBeenLastCalledWith(3, 10);
     expect(pageButton("第 2 页")).toHaveAttribute("aria-current", "page");
     await clickVue(pageButton("第 2 页"));
-    expect(update).toHaveBeenLastCalledWith(2);
-    expect(change).toHaveBeenLastCalledWith(2, 10);
-    expect(update).toHaveBeenCalledTimes(2);
+    // 点击当前页不重复触发事件
+    expect(update).toHaveBeenLastCalledWith(3);
+    expect(change).toHaveBeenLastCalledWith(3, 10);
+    expect(update).toHaveBeenCalledTimes(1);
 
     const clamped = await mountVue(() =>
       h(VuePagination, { total: 25, pageSize: 10, modelValue: 99 })

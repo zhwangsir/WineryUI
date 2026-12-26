@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "status": "phase2-e1-e2-code-verified-browser-unverified",
-  "scope": "2026-12-26 第二阶段 E1/E2 收口：修复 Alert/Textarea/Rate/Radio/RadioGroup/Dropdown 与 Avatar/Tag/Card/Divider/Badge/Empty/Skeleton/Spin/Message/Toast/Notification/Progress 的高优先级行为缺陷与双端一致性，同步契约、共享指纹、registry/manifest 描述与测试；48 文件 / 1139 项全量测试、静态门禁与生产构建通过；本批未做真实浏览器、读屏、触屏、reduced-motion 系统设置或 Flutter 复验。",
+  "status": "phase3-e3-e4-code-verified-browser-unverified",
+  "scope": "2026-12-26 第三阶段 E3/E4 收口：修复 TextLink/SectionLabel/HairlineCard/PullQuote、Vue Descriptions、AutoComplete/Typography/Statistic/Segmented/Watermark/Transfer、Tree/Form/Pagination/Drawer/Breadcrumb、Steps/Anchor/Upload/Affix/ColorPicker 等高优先级行为缺陷与双端一致性，同步契约、指纹、索引、registry/manifest 描述与测试；49 文件 / 1157 项全量测试、静态门禁与生产构建通过；本批未做真实浏览器、读屏、触屏、reduced-motion 系统设置或 Flutter 复验。",
   "handwrittenExamples": {
     "react": "15 same-source compiled examples",
     "vue": "15 compiled SFCs also used as raw copy source",
@@ -70,12 +70,12 @@
   },
   "currentRegression": {
     "command": "npx vitest run --reporter=dot",
-    "files": 48,
-    "tests": 1139,
+    "files": 49,
+    "tests": 1157,
     "exitCode": 0,
-    "durationSeconds": 1120.88,
-    "log": "research/validation/phase2-contract-fixes-20261226-tests.txt",
-    "scope": "2026-12-26 第二阶段最终全量测试：48 文件 / 1139 项全部通过；包含新增/更新的 E1a/E1b/E2a/E2b 回归、manual-batch-a 的 Notification 角色断言更新、AI 索引、文档页与首页测试；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
+    "durationSeconds": 1124.72,
+    "log": "research/validation/phase3-contract-fixes-20261226-tests.txt",
+    "scope": "2026-12-26 第三阶段最终全量测试：49 文件 / 1157 项全部通过；包含新增 tests/batch-phase3-e3-e4-regression.test.jsx（18 项跨批回归）与更新的 E3a/E3b/E4a/E4b 批测试断言，以及 AI 索引、文档页与首页测试；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
   },
   "currentAiDirectedRegression": {
     "status": "not-run-this-round",
@@ -88,10 +88,9 @@
     "additionalStaticPublicHtml": 1,
     "localResourceRefs": 271,
     "exitCode": 0,
-    "durationSeconds": 51.47,
-    "log": "research/validation/phase2-contract-fixes-20261226-build.txt",
-    "record": "research/validation/phase2-contract-fixes-20261226.json",
-    "note": "2026-12-26 第二阶段构建：Vite 663 modules / 51.47s，产物校验 13 入口 / 271 本地资源引用通过，showcase/dist 原子替换；旧 .dist-prev 已清理。"
+    "log": "research/validation/phase3-contract-fixes-20261226-build.txt",
+    "record": "research/validation/phase3-contract-fixes-20261226.json",
+    "note": "2026-12-26 第三阶段构建：Vite 663 modules，产物校验 13 入口 / 271 本地资源引用通过，showcase/dist 原子替换；旧 .dist-prev 已清理。"
   },
   "deviceEvidence": {
     "status": "current-visual-refresh-blocked",
@@ -570,13 +569,14 @@
     ]
   },
   "contractVerificationScope": "Per-entry verification is the earlier source-review snapshot; 2026-12-26 P0 fixes update Select/Input/Checkbox/Tooltip/Progress entries and tests. Composition evidence remains bounded and does not upgrade every prop, variant, platform or environment.",
-  "countingRule": "2026-12-26 本轮全量测试为 48 文件 / 1134 项（1096.23s，exit 0）；历史 190 / 188 / 174 等快照仅作历史，不与本轮相加。",
+  "countingRule": "2026-12-26 第三阶段全量测试为 49 文件 / 1157 项（1124.72s，exit 0）；历史 1139 / 1134 等快照仅作历史，不与本轮相加。",
   "publicationEvidence": {
     "record": "research/validation/visual-refresh/round-20261211-1107-http-before-metadata.json",
     "checks": 241,
     "note": "仅原本地preview运行源构建后字节/类型检查；元数据复建与最终HTTP另列1107证据，非页面执行或外部部署。"
   },
   "notValidated": [
+    "第三阶段 E3/E4 修复（TextLink/SectionLabel/HairlineCard/PullQuote、Vue Descriptions、AutoComplete/Typography/Statistic/Segmented/Watermark/Transfer、Tree/Form/Pagination/Drawer/Breadcrumb、Steps/Anchor/Upload/Affix/ColorPicker）的真实浏览器视觉/交互、屏幕阅读器、触屏与 reduced-motion 复验",
     "本批 P0 修复（Select/Input/Checkbox/Tooltip/Progress）的真实浏览器视觉、屏幕阅读器、触屏与跨浏览器复验",
     "Vue SSR hydration 下 useId 生成 id 的稳定性",
     "Tooltip 四方向 placement 的视口溢出/自动翻转（实现无碰撞检测）",
@@ -1294,33 +1294,25 @@
   },
   "currentTargetedRegression": {
     "batches": {
-      "command": "npx vitest run tests/batch-e1a-forms.test.jsx tests/batch-e1b-controls.test.jsx tests/batch-e2a-display.test.jsx tests/batch-e2b-feedback.test.jsx --reporter=dot",
-      "files": 4,
-      "tests": 141,
-      "e1a": 39,
-      "e1b": 30,
-      "e2a": 36,
-      "e2b": 36,
+      "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-e3b-data-display.test.jsx tests/batch-e4a-navigation-data.test.jsx tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx --reporter=dot",
+      "files": 5,
+      "tests": 188,
+      "e3a": 35,
+      "e3b": 39,
+      "e4a": 50,
+      "e4b": 46,
+      "regression": 18,
       "exitCode": 0,
-      "durationSeconds": 151.27,
-      "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
+      "durationSeconds": 168.97,
+      "log": "research/validation/phase3-contract-fixes-20261226-targeted.txt"
     },
     "indexDocs": {
       "command": "npx vitest run tests/ai-index.test.js tests/core-docs.test.jsx tests/home.test.jsx --reporter=dot",
       "files": 3,
       "tests": 38,
       "exitCode": 0,
-      "durationSeconds": 163.53,
-      "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
-    },
-    "manualBatchA": {
-      "command": "npx vitest run tests/manual-batch-a.test.jsx --reporter=dot",
-      "files": 1,
-      "tests": 64,
-      "exitCode": 0,
-      "durationSeconds": 27.63,
-      "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt",
-      "note": "首轮全量发现该文件 3 项仍在断言旧版 Notification 全类型 role=alert；更新为 info/status+polite 与 error/danger/alert+assertive 后单项复测 64/64 通过，随后全量 1139/1139 通过。"
+      "log": "research/validation/phase3-contract-fixes-20261226-targeted.txt",
+      "note": "契约与索引刷新后复跑 AI 索引、文档页与首页测试 38/38 通过。"
     }
   }
 }

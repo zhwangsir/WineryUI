@@ -40,7 +40,7 @@
       "name": "text-link",
       "type": "registry:ui",
       "title": "TextLink",
-      "description": "React 下划线文字链接：12px 大写标签排版，仅含 accent 强调色开关；默认导出与命名导出并存，...rest 透传到根 a。",
+      "description": "React 下划线文字链接：12px 大写标签排版，支持 accent 强调色、size（small/large）尺寸、underline 常显下划线、disabled 禁用与 className 合并；默认导出与命名导出并存，其余原生 a 属性与事件经 ...rest 透传到根 a。",
       "dependencies": [],
       "files": [
         {
@@ -73,7 +73,7 @@
       "name": "section-label",
       "type": "registry:ui",
       "title": "SectionLabel",
-      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；仅接收 children，不接收任何额外属性。",
+      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；支持 size（small/large）、tone（primary/secondary）、className 合并与 ...rest 透传到根 span。",
       "dependencies": [],
       "files": [
         {
@@ -106,7 +106,7 @@
       "name": "hairline-card",
       "type": "registry:ui",
       "title": "HairlineCard",
-      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
+      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽，支持 size（small/large）、elevated、bordered 与 className 合并；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
       "dependencies": [],
       "files": [
         {
@@ -308,7 +308,7 @@
       "name": "pull-quote",
       "type": "registry:ui",
       "title": "PullQuote",
-      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处。",
+      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处；支持 size（small/large）、bordered、centered、className 合并与 ...rest 透传。",
       "dependencies": [],
       "files": [
         {
@@ -897,7 +897,7 @@
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "AutoComplete",
-      "description": "自动完成：受控/非受控文本输入框 + 过滤下拉列表，支持选项字符串归一化、过滤函数、键盘高亮导航、loading/空状态与外点关闭；命名导出与默认导出并存。",
+      "description": "自动完成：受控/非受控文本输入框 + 过滤下拉列表，支持选项字符串归一化、过滤函数、键盘高亮导航、loading/空状态、外点关闭与 onOpenChange 展开状态回调；命名导出与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -1247,7 +1247,7 @@
       "name": "transfer",
       "type": "registry:ui",
       "title": "Transfer",
-      "description": "穿梭框：双列表 + 搜索框 + 左右移动按钮，支持受控 targetKeys/defaultTargetKeys、禁用项、onChange(nextTargetKeys, direction, movedKeys) 与基础键盘/鼠标选择；命名导出与默认导出并存。",
+      "description": "穿梭框：双列表 + 搜索框 + 左右移动按钮，支持受控 targetKeys/defaultTargetKeys、禁用项与根 disabled 全量禁用、titles 缺项回退 Source/Target、onChange(nextTargetKeys, direction, movedKeys) 与基础键盘/鼠标选择；命名导出与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -1280,7 +1280,7 @@
       "name": "tree",
       "type": "registry:ui",
       "title": "Tree",
-      "description": "React 树形控件：层级展开、复选（含后代级联与半选态）与选择，支持三组键受控/非受控、roving tabindex 与方向键/Enter/空格导航；无 motion 依赖，命名与默认导出并存。",
+      "description": "React 树形控件：层级展开、复选（含可用后代级联与半选态）与选择，支持三组键受控/非受控（null 与 undefined 均按非受控处理）、roving tabindex 与方向键/Enter/空格导航；focus 只在节点自身为事件目标时更新；无 motion 依赖，命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -1350,7 +1350,7 @@
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
-      "description": "React 表单布局与受控校验配方：Form（默认与命名导出）+ FormItem（命名导出），支持 vertical/horizontal/inline、onValidate 返回布尔或字段错误对象、FormItem 自动关联 label/错误/aria 且支持元素克隆或函数子节点；内置 motion 提交按钮。",
+      "description": "React 表单布局与受控校验配方：Form（默认与命名导出）+ FormItem（命名导出），支持 vertical/horizontal/inline、onValidate 返回布尔或字段错误对象、FormItem 自动关联 label/错误/aria（aria-describedby 按空白 token 去重）且支持元素克隆或函数子节点；内置 motion 提交按钮。",
       "dependencies": [],
       "files": [
         {
@@ -1482,7 +1482,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "React 抽屉：受控 open + onClose，四方向滑入，含遮罩、可选标题/关闭按钮/页脚、body 滚动锁（模块级计数）、焦点陷阱与关闭后焦点还原；非 Portal，直接渲染在组件位置。",
+      "description": "React 抽屉：受控 open + onClose，四方向滑入，含遮罩、可选标题/关闭按钮/页脚、body 滚动锁（模块级计数）、焦点陷阱与关闭后焦点还原；rest 在面板显式 role/aria-modal/aria-labelledby/aria-label/tabIndex 之前展开，这些属性不可被外部覆盖；非 Portal，直接渲染在组件位置。",
       "dependencies": [],
       "files": [
         {
@@ -1548,7 +1548,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "React 分页导航：页码窗口 + 省略号、上一页/下一页、可选每页条数选择与总数；current 受控/非受控、pageSize 受控/非受控；当前页按钮使用 motion 淡入，其余为原生按钮。",
+      "description": "React 分页导航：页码窗口 + 省略号、上一页/下一页、可选每页条数选择与总数；current 受控/非受控、pageSize 受控/非受控；disabled 守卫阻止程序化回调，同页或 pageSize 与页码均未变化时不重复触发 onChange；当前页按钮使用 motion 淡入，其余为原生按钮。",
       "dependencies": [],
       "files": [
         {
@@ -1647,7 +1647,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "React 面包屑：Breadcrumb 与 BreadcrumbItem 两个命名导出（无默认导出）；支持根 separator 与条目 separator 覆盖、slash/arrow 命名变体修饰类、链接项与当前页 aria-current；条目自身不判断末项，末项分隔符靠 CSS :last-child 隐藏。",
+      "description": "React 面包屑：Breadcrumb 与 BreadcrumbItem 两个命名导出（无默认导出）；支持根 separator 与条目 separator 覆盖、slash/arrow 命名变体修饰类、链接项与当前页 aria-current；Breadcrumb 用 Children.toArray + cloneElement 给每个有效元素子节点注入 isLast（默认 true），仅最后一个无 href 条目输出 aria-current=\"page\"；末项分隔符靠 CSS :last-child 隐藏。",
       "dependencies": [],
       "files": [
         {
@@ -1886,7 +1886,7 @@
       "name": "steps",
       "type": "registry:ui",
       "title": "Steps",
-      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status 时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
+      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status（或 status 为空字符串）时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -2063,7 +2063,7 @@
       "name": "anchor",
       "type": "registry:ui",
       "title": "Anchor",
-      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy 当前项高亮、指示器位置测量与平滑滚动；React 端同时提供命名导出与默认导出。",
+      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy（flattenItems 扫描顶层与一层子项）当前项高亮、指示器位置测量与平滑滚动；点击先 preventDefault；React 端同时提供命名导出与默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -2129,7 +2129,7 @@
       "name": "affix",
       "type": "registry:ui",
       "title": "Affix",
-      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)。React 端命名与默认导出并存。",
+      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)，--top/--bottom 类按实际命中侧互斥输出。React 端命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {

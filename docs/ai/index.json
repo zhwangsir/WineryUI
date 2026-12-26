@@ -5,7 +5,7 @@
     "version": "0.1.0",
     "distribution": "repository-source; no published npm package asserted"
   },
-  "revision": "3a65ab82414c05883a32de42fcd5dd6004a1cfb7f7ec9c308ef7685be462a420",
+  "revision": "ffcbab2e79b0ed9a98184d3fd28bffc19a5d36b3ea4d67b083ddd5b0184fc4a0",
   "entrypoints": {
     "guide": "/ai/README.md",
     "catalog": "/ai/CATALOG.md",
@@ -252,7 +252,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/link.jsx:1-18",
+                "components/react/link.jsx:1-57",
                 "components/css/link.css:1-62"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -260,10 +260,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；TextLink 覆盖默认/命名导出一致、accent 类名、aria-label 与 rest 透传、className 覆盖基础类边界。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 TextLink 1 条（TextLink wires size/underline/disabled and keeps base class on both platforms）；React TextLink 覆盖默认/命名导出一致、accent 类名、aria-label、className 与基础类合并、onClick 透传、size/underline/disabled 类及 disabled 移除 href/aria-disabled/tabindex=-1/阻止点击。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -274,8 +275,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "link.css 预留 large/small/underline/disabled 修饰类未接线，保持源码原样。",
-              "未验证真实浏览器中下划线动画、focus-visible 轮廓与读屏朗读。"
+              "未验证真实浏览器中下划线动画、focus-visible 轮廓、读屏朗读与 disabled 键盘/辅助技术行为。"
             ]
           }
         },
@@ -289,7 +289,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/link.vue:1-12",
+                "components/vue/link.vue:1-43",
                 "components/css/link.css:1-62"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -297,10 +297,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；Vue TextLink 覆盖默认插槽、ariaLabel -> aria-label、accent 类、attrs 合并（class/href/data-*）与原生 click 回调。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 TextLink 1 条（TextLink wires size/underline/disabled and keeps base class on both platforms）；Vue TextLink 覆盖默认插槽、ariaLabel -> aria-label、accent 类、attrs 合并（class/href/data-*）与 click 回调一次触发，以及 size/underline/disabled 类与 disabled 移除 href/aria-disabled/tabindex=-1/阻止 emit。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -311,8 +312,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "link.css 预留 large/small/underline/disabled 类未接线，保持源码原样。",
-              "未验证真实浏览器中下划线动画、focus-visible 与读屏。"
+              "未验证真实浏览器中下划线动画、focus-visible、读屏与 disabled 键盘/辅助技术行为。"
             ]
           }
         }
@@ -348,7 +348,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/section-label.jsx:1-12",
+                "components/react/section-label.jsx:1-25",
                 "components/css/section-label.css:1-39"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -356,10 +356,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；SectionLabel 覆盖默认/命名导出一致、根 span 结构、额外属性丢弃与 Vue attrs 透传。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；SectionLabel 覆盖默认/命名导出一致、className 与 data-testid 合并/透传，以及 size/tone 修饰类。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -370,7 +371,6 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "section-label.css 预留 large/small/primary/secondary 类未接线，保持源码原样。",
               "未验证真实浏览器排版与读屏语义。"
             ]
           }
@@ -385,7 +385,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/section-label.vue:1-8",
+                "components/vue/section-label.vue:1-23",
                 "components/css/section-label.css:1-39"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -393,10 +393,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；Vue SectionLabel 覆盖默认插槽、根 span 基础类与 class/style/data-testid attrs 合并。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；Vue SectionLabel 覆盖默认插槽、根 span 基础类、class/style/data-testid attrs 合并，以及 size/tone/className 与 data-x 透传。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -407,7 +408,6 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "section-label.css 预留 large/small/primary/secondary 类未接线，保持源码原样。",
               "未验证真实浏览器排版与读屏语义。"
             ]
           }
@@ -453,7 +453,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/hairline-card.jsx:1-33",
+                "components/react/hairline-card.jsx:1-55",
                 "components/css/hairline-card.css:1-73"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -461,10 +461,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；HairlineCard 覆盖默认/命名导出、媒体/标题/meta/children 结构、可选区省略、imageAlt 默认值与 rest 覆盖 className 边界。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；HairlineCard 覆盖默认/命名导出一致、媒体/标题/meta/children 结构、可选区省略、imageAlt 默认值、className 与基础类合并、size/elevated/bordered 修饰类与 data-* 透传。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -475,8 +476,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "hairline-card.css 预留 large/small/elevated/bordered 类未接线；--elevated 硬编码 rgba 阴影。",
-              "未验证真实浏览器中的 motion 悬停动画、reduced-motion 行为与图片加载。"
+              "未验证真实浏览器中的 motion 悬停动画、reduced-motion 行为、图片加载与 --elevated/--bordered 视觉效果。"
             ]
           }
         },
@@ -490,7 +490,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/hairline-card.vue:1-24",
+                "components/vue/hairline-card.vue:1-36",
                 "components/css/hairline-card.css:1-73"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -498,10 +498,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；Vue HairlineCard 覆盖默认插槽与 props 结构、imageAlt 默认空串、attrs 合并 class、无内联 motion 样式与可选取省略。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；Vue HairlineCard 覆盖默认插槽与 props 结构、imageAlt 默认空串、attrs 合并 class、无内联 motion 样式、可选区省略，以及 size/elevated/bordered/className 与 data-x 透传。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -512,8 +513,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "hairline-card.css 预留 large/small/elevated/bordered 类未接线；--elevated 硬编码 rgba 阴影。",
-              "未验证真实浏览器中的 CSS 悬停过渡与 reduced-motion 行为。"
+              "未验证真实浏览器中的 CSS 悬停过渡、reduced-motion 行为与 --elevated/--bordered 视觉效果。"
             ]
           }
         }
@@ -1251,7 +1251,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/pull-quote.jsx:1-20",
+                "components/react/pull-quote.jsx:1-30",
                 "components/css/pull-quote.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -1259,10 +1259,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；PullQuote 覆盖默认/命名导出、装饰引号 aria-hidden、body/cite 结构、无 cite 分支与额外属性丢弃。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；PullQuote 覆盖默认/命名导出一致、装饰引号 aria-hidden、body/cite 结构、无 cite 分支、className 与基础类合并、size/bordered/centered 修饰类与 data-* 透传。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1273,8 +1274,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "pull-quote.css 预留 large/small/bordered/centered 类未接线，保持源码原样。",
-              "未验证真实浏览器字体回退、排版与读屏朗读（mark 已 aria-hidden）。"
+              "未验证真实浏览器字体回退、排版、修饰类视觉效果与读屏朗读（mark 已 aria-hidden）。"
             ]
           }
         },
@@ -1288,7 +1288,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/pull-quote.vue:1-14",
+                "components/vue/pull-quote.vue:1-28",
                 "components/css/pull-quote.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -1296,10 +1296,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；Vue PullQuote 覆盖默认插槽、装饰引号 aria-hidden、cite 可选 footer 与 attrs 合并。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；Vue PullQuote 覆盖默认插槽、装饰引号 aria-hidden、cite 可选 footer、attrs 合并，以及 size/bordered/centered/className 与 data-x 透传。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1310,8 +1311,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "pull-quote.css 预留 large/small/bordered/centered 类未接线，保持源码原样。",
-              "未验证真实浏览器字体回退、排版与读屏朗读。"
+              "未验证真实浏览器字体回退、排版、修饰类视觉效果与读屏朗读。"
             ]
           }
         }
@@ -2791,8 +2791,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/descriptions.vue:1-165",
-                "components/vue/descriptions-item.vue:1-31",
+                "components/vue/descriptions.vue:1-167",
+                "components/vue/descriptions-item.vue:1-32",
                 "components/css/descriptions.css:1-85"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -2800,10 +2800,11 @@
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3a-navigation.test.jsx"
+                "tests/batch-e3a-navigation.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-              "scope": "E3a 批 35 条用例（React + Vue）；Vue Descriptions 覆盖 items 水平表格与 VNode label/children、header extra 插槽与空 extra 容器、vertical/bordered/size 类、响应式列数与 span 封顶、默认插槽 + DescriptionsItem 的 inject 布局、th/td attrs 与独立默认 inject。"
+              "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3a 批 35 条用例 + 回归文件 1 条（Vue Descriptions renders title slot and omits header/extra when absent）；Vue Descriptions 覆盖 items 水平表格与 VNode label/children、无 extra 时不输出 extra 容器、#extra 插槽、#title 插槽与无头部时省略 header、vertical/bordered/size 类、响应式列数与 span 封顶、默认插槽 + DescriptionsItem 的 inject 布局、th/td attrs 与独立默认 inject（DescriptionsItem 自动引入 descriptions.css）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -2816,7 +2817,7 @@
             "gaps": [
               "未验证真实浏览器中 table-layout: fixed 下的列宽分配与断点切换。",
               "未验证读屏对 th scope=row 与 vertical td 结构的朗读。",
-              "Vue header 中 extra 容器总是输出、DescriptionsItem 无独立 CSS 导入，均按源码记录未修改。"
+              "未验证真实浏览器中 #title/#extra 插槽头部布局与修饰类视觉效果。"
             ]
           }
         }
@@ -3145,18 +3146,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/autocomplete.jsx:1-269",
-                "components/css/autocomplete.css:1-102"
+                "components/react/autocomplete.jsx:1-273",
+                "components/css/autocomplete.css:1-101"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；AutoComplete 覆盖 5 条（React 3 + Vue 2）：导出形态、combobox/listbox ARIA、过滤、键盘/外点关闭、受控 value/open、loading/空状态、filterOption 函数、rest 落 input 与 Vue 事件/attrs。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；AutoComplete 覆盖 5 条（React 3 + Vue 2）：导出形态、combobox/listbox ARIA、过滤、键盘/外点关闭、受控 value/open、loading/空状态、filterOption 函数、rest 落 input 与 Vue 事件/attrs；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 onOpenChange 与 update:open/openChange 的打开/关闭派发与去重。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3167,9 +3169,9 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "受控 open 没有回调通道，保持源码原样记录。",
               "失焦 150ms 延迟关闭未用真实计时等待验证；jsdom 中未验证 focus 后鼠标选中与滚动 scrollIntoView 的真实时序。",
-              "Vue 端 class 属性落 input 而非根 div，已按源码记录但未在真实浏览器验证视觉影响。"
+              "Vue 端 class 属性落 input 而非根 div，已按源码记录但未在真实浏览器验证视觉影响。",
+              "受控 open 下 onOpenChange/update:open 只验证了事件值与次数，父级回写 open 后 listbox hidden 切换的真实浏览器时序未验证。"
             ]
           }
         },
@@ -3183,18 +3185,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/autocomplete.vue:1-258",
-                "components/css/autocomplete.css:1-102"
+                "components/vue/autocomplete.vue:1-260",
+                "components/css/autocomplete.css:1-101"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Vue AutoComplete 覆盖 2 条：基础渲染/过滤/带事件选中、attrs 落 input 与受控 open/loading/空状态。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Vue AutoComplete 覆盖 2 条：基础渲染/过滤/带事件选中、attrs 落 input 与受控 open/loading/空状态；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 update:open/openChange 与 React onOpenChange 的打开/关闭派发与去重。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3205,9 +3208,9 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "受控 open 无回调通道，保持源码原样记录。",
               "未用真实浏览器验证 input 上 class 属性合并与失焦 150ms 定时行为。",
-              "未验证 composition 输入法事件（源码未处理）。"
+              "未验证 composition 输入法事件（源码未处理）。",
+              "受控 open 下 update:open/openChange 只验证了事件值与次数，父级回写 open 后 listbox hidden 切换的真实浏览器时序未验证。"
             ]
           }
         }
@@ -3434,18 +3437,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/watermark.jsx:1-121",
-                "components/css/watermark.css:1-12"
+                "components/react/watermark.jsx:1-133",
+                "components/css/watermark.css:1-11"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Watermark 覆盖 4 条（React 2 + Vue 2）：空内容不创建 canvas、多行文本/Canvas 参数与覆盖层、MutationObserver onRemove/remove、Vue slot/attrs、图片成功与失败降级。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Watermark 覆盖 4 条（React 2 + Vue 2）：空内容不创建 canvas、多行文本/Canvas 参数与覆盖层、MutationObserver onRemove/remove、Vue slot/attrs、图片成功与失败降级；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 getContext(\"2d\") 为 null 的守卫与 gap=[40] 归一为 [40,100]。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3472,18 +3476,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/watermark.vue:1-132",
-                "components/css/watermark.css:1-12"
+                "components/vue/watermark.vue:1-145",
+                "components/css/watermark.css:1-11"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Vue Watermark 覆盖 2 条：挂载绘制/插槽/attrs/remove 事件、空内容与图片成功/失败降级。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Vue Watermark 覆盖 2 条：挂载绘制/插槽/attrs/remove 事件、空内容与图片成功/失败降级；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 getContext(\"2d\") 为 null 的守卫与 gap=[40] 归一为 [40,100]。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3534,18 +3539,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/typography.jsx:1-125",
-                "components/css/typography.css:1-72"
+                "components/react/typography.jsx:1-134",
+                "components/css/typography.css:1-71"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Typography 覆盖 6 条（React 3 + Vue 3）：导出/命名空间身份、Title level/type/rest、Text 标签优先级与类、Paragraph 内层包裹与 Link rel 覆盖、Vue 包装/标题/文本/段落/链接 attrs 与类合并。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Typography 覆盖 6 条（React 3 + Vue 3）：导出/命名空间身份、Title level/type/rest、Text 标签优先级与类、Paragraph 内层包裹与 Link rel 合并、Vue 包装/标题/文本/段落/链接 attrs 与类合并；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 Title level clamp（9→h5、0→h1）与 Link rel 合并去重。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3556,9 +3562,8 @@
               "notes": "未执行真实浏览器排印/行高/换行/读屏语义验收；仅在 jsdom 中验证标签、类与属性。"
             },
             "gaps": [
-              "Vue 子组件未自动引入 typography.css，独立导入时依赖宿主样式，测试未验证样式加载效果。",
               "未验证段落内同时多个布尔修饰的视觉与语义组合，仅验证优先级所产生标签。",
-              "未验证 Link 非 _blank 时覆盖调用方 rel 在真实表单/安全策略下的行为。"
+              "未在真实浏览器验证 Link 合并 rel（含重复 token 去重）在真实导航/安全策略下的行为。"
             ]
           }
         },
@@ -3572,22 +3577,23 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/typography.vue:1-13",
-                "components/vue/typography-title.vue:1-21",
+                "components/vue/typography.vue:1-12",
+                "components/vue/typography-title.vue:1-28",
                 "components/vue/typography-text.vue:1-44",
                 "components/vue/typography-paragraph.vue:1-40",
-                "components/vue/typography-link.vue:1-20",
-                "components/css/typography.css:1-72"
+                "components/vue/typography-link.vue:1-28",
+                "components/css/typography.css:1-71"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Vue Typography 覆盖 3 条：包装容器与 Title、Text 标签优先级与类合并、Paragraph 内层包裹与 Link rel/attrs。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Vue Typography 覆盖 3 条：包装容器与 Title、Text 标签优先级与类合并、Paragraph 内层包裹与 Link rel/attrs；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 Title level clamp（9→h5、0→h1）与 Link rel 合并去重（含 rel prop）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3598,8 +3604,8 @@
               "notes": "未执行真实浏览器排印/换行/读屏验收；仅在 jsdom 中验证标签、类与属性。"
             },
             "gaps": [
-              "4 个子组件未 import typography.css；测试仅验证 DOM 类名，未验证独立导入时的样式缺失表现。",
-              "未验证 Link 上通过 $attrs 传 rel 与组件显式 :rel 的合并顺序（测试未传自定义 rel）。",
+              "未在真实浏览器验证 4 个子组件独立导入时 typography.css 的实际样式加载效果（测试仅验证 DOM 类名与模块导入）。",
+              "未在真实浏览器验证 Link 合并 rel（含重复 token 去重）在真实导航/安全策略下的行为。",
               "Typography.vue 的 style 通过 $attrs 落根（测试已验证 color 生效），未验证复杂 style 对象合并。"
             ]
           }
@@ -3634,18 +3640,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/statistic.jsx:1-57",
-                "components/css/statistic.css:1-35"
+                "components/react/statistic.jsx:1-64",
+                "components/css/statistic.css:1-34"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Statistic 覆盖 4 条（React 2 + Vue 2）：默认/精度/分隔符格式化、formatter 原始值、字符串/null/0、loading/aria-busy、rest、Vue valueStyle/attrs、title/prefix/suffix 命名插槽与 VNode title。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Statistic 覆盖 4 条（React 2 + Vue 2）：默认/精度/分隔符格式化、formatter 原始值、字符串/null/0、loading/aria-busy、rest、Vue valueStyle/attrs、title/prefix/suffix 命名插槽与 VNode title；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖零值 title/prefix/suffix 渲染与 precision=-2 clamp 到 0 位。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3672,18 +3679,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/statistic.vue:1-73",
-                "components/css/statistic.css:1-35"
+                "components/vue/statistic.vue:1-79",
+                "components/css/statistic.css:1-34"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Vue Statistic 覆盖 2 条：格式化/valueStyle/loading/attrs、命名插槽与 VNode title/formatter/字符串值。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Vue Statistic 覆盖 2 条：格式化/valueStyle/loading/attrs、命名插槽与 VNode title/formatter/字符串值；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖零值 title/prefix/suffix 渲染与 precision=-2 clamp 到 0 位。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3824,18 +3832,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/segmented.jsx:1-159",
-                "components/css/segmented.css:1-82"
+                "components/react/segmented.jsx:1-158",
+                "components/css/segmented.css:1-81"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Segmented 覆盖 6 条（React 4 + Vue 2）：默认首个启用项、thumb/ARIA、block/size/disabled、受控与非受控点击、禁用值回退、方向键/Home/End/修饰键、空选项与全禁用、Vue 事件/attrs/键盘。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Segmented 覆盖 6 条（React 4 + Vue 2）：默认首个启用项、thumb/ARIA、block/size/disabled、受控与非受控点击、禁用值回退、方向键/Home/End/修饰键、空选项与全禁用、Vue 事件/attrs/键盘；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖全局 disabled 时键盘不触发 onChange/update:modelValue。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3847,8 +3856,8 @@
             },
             "gaps": [
               "thumb 几何依赖 offsetLeft/offsetWidth，jsdom 中恒为 0，未验证真实布局与动画过渡。",
-              "全局 disabled 时 handleKeyDown 未检查 disabled 的源码行为已记录，未在真实浏览器验证焦点副作用。",
-              "Vue optionsSignature 对 disabled/icon 变更不重算 thumb 的边界未单测覆盖。"
+              "Vue optionsSignature 对 disabled/icon 变更不重算 thumb 的边界未单测覆盖。",
+              "未在真实浏览器验证全局 disabled 下键盘/指针交互的焦点与 pointer 副作用（键盘不触发回调已在 jsdom 验证）。"
             ]
           }
         },
@@ -3862,18 +3871,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/segmented.vue:1-171",
-                "components/css/segmented.css:1-82"
+                "components/vue/segmented.vue:1-170",
+                "components/css/segmented.css:1-81"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Vue Segmented 覆盖 2 条：类/attrs/事件/禁用值回退、键盘导航/全局禁用/空选项。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Vue Segmented 覆盖 2 条：类/attrs/事件/禁用值回退、键盘导航/全局禁用/空选项；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖全局 disabled 时键盘不触发 update:modelValue/change 与 React onChange。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -3886,7 +3896,7 @@
             "gaps": [
               "thumb 在 jsdom 中 offset 恒为 0，真实滑动位置与过渡未验证。",
               "optionsSignature 未包含 disabled/icon 导致 thumb 重算边界的观察未单测覆盖。",
-              "全局 disabled 下键盘 preventDefault/聚焦副作用未在真实浏览器验证。"
+              "全局 disabled 下键盘不触发 update:modelValue/change 已在 jsdom 验证；真实浏览器中 preventDefault/焦点副作用未验证。"
             ]
           }
         }
@@ -4108,18 +4118,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/transfer.jsx:1-157",
-                "components/css/transfer.css:1-133"
+                "components/react/transfer.jsx:1-159",
+                "components/css/transfer.css:1-132"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Transfer 覆盖 6 条（React 3 + Vue 3）：导出形态、双列表默认切分与计数、选中/右移/左移载荷、双侧搜索与受控不回写、空数据/disabled、Vue 事件（update:targetKeys/update:modelValue/change）、modelValue 别名、checkbox 切换与 className 模板属性实际类名。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Transfer 覆盖 6 条（React 3 + Vue 3）：导出形态、双列表默认切分与计数、选中/右移/左移载荷、双侧搜索与受控不回写、空数据/disabled、Vue 事件（update:targetKeys/update:modelValue/change）、modelValue 别名、checkbox 切换与 className 模板属性实际类名；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 titles 缺项回退 \"Target\" 与根 disabled 行禁用类。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4146,18 +4157,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/transfer.vue:1-190",
-                "components/css/transfer.css:1-133"
+                "components/vue/transfer.vue:1-193",
+                "components/css/transfer.css:1-132"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e3b-data-display.test.jsx"
+                "tests/batch-e3b-data-display.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-              "scope": "E3b 全批 39 条用例；Vue Transfer 覆盖 3 条：默认切分/移动事件/类名解析、搜索与受控 targetKeys/modelValue 别名、checkbox 切换/禁用/空状态。"
+              "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E3b 批 39 条用例；Vue Transfer 覆盖 3 条：默认切分/移动事件/类名解析、搜索与受控 targetKeys/modelValue 别名、checkbox 切换/禁用/空状态；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 titles 缺项回退 \"Target\" 与根 disabled 行禁用类。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4205,18 +4217,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/tree.jsx:1-395",
-                "components/css/tree.css:1-88"
+                "components/react/tree.jsx:1-413",
+                "components/css/tree.css:1-87"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue 19 个组件用例）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Tree 6 条（React 4 + Vue 2），以及 batch-phase3-e3-e4-regression.test.jsx 中 Tree 回归 1 条（disabled 后代级联跳过与 null 键按非受控）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4227,9 +4240,9 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "React 子节点聚焦时 focusedKey 被祖先 onFocus 覆盖，测试用例已记录该现象但源码未修改。",
-              "disabled 后代被父节点级联勾选/取消的源码注释与实现不一致，未修改。",
-              "未验证真实浏览器读屏播报、虚拟滚动与大数据性能。"
+              "半选态仍按全部后代计算（含 disabled），与勾选级联跳过 disabled 子树的规则不同，已在 prohibited 标注。",
+              "未验证真实浏览器读屏播报、虚拟滚动与大数据性能。",
+              "未验证 loadData/拖拽/节点自定义渲染（当前未实现）。"
             ]
           }
         },
@@ -4243,19 +4256,20 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/tree.vue:1-279",
+                "components/vue/tree.vue:1-293",
                 "components/vue/tree-node.vue:1-124",
-                "components/css/tree.css:1-88"
+                "components/css/tree.css:1-87"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Tree 6 条（React 4 + Vue 2），以及 batch-phase3-e3-e4-regression.test.jsx 中 Tree 回归 1 条（disabled 后代级联跳过与 null 键按非受控）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4267,8 +4281,8 @@
             },
             "gaps": [
               "未验证真实浏览器中复选框 indeterminate 属性同步与虚拟滚动性能。",
-              "disabled 后代级联勾选与 React 版同样未过滤，仅记录不改源码。",
-              "独立 tree-node 仅验证无 nav 不抛错与不改变状态。"
+              "独立 tree-node 仅验证无 nav 不抛错与不改变状态。",
+              "半选态仍按全部后代计算（含 disabled），已在 prohibited 标注。"
             ]
           }
         }
@@ -4394,18 +4408,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/form.jsx:1-180",
-                "components/css/form.css:1-107"
+                "components/react/form.jsx:1-187",
+                "components/css/form.css:1-106"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue 19 个组件用例）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Form 6 条（React 3 + Vue 3），以及 batch-phase3-e3-e4-regression.test.jsx 中 Form 回归 1 条（React/Vue aria-describedby token 去重）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4416,7 +4431,6 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "Vue FormItem aria-describedby 重复拼接 id 的源码现象已由测试记录，未改源码。",
               "未验证真实浏览器中 motion 提交按钮 hover/tap 动画帧与读屏错误播报时机。",
               "未验证 useId 生成的 id 在特殊字符环境下的可用性。"
             ]
@@ -4432,18 +4446,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/form.vue:1-155",
-                "components/css/form.css:1-107"
+                "components/vue/form.vue:1-165",
+                "components/css/form.css:1-106"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Form 6 条（React 3 + Vue 3），以及 batch-phase3-e3-e4-regression.test.jsx 中 Form 回归 1 条（React/Vue aria-describedby token 去重）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4454,7 +4469,6 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "FormItem aria-describedby 重复拼接已由测试观测（id id），未改源码。",
               "未验证真实浏览器中表单原生校验关闭、Enter 提交与错误播报。",
               "FORM_CONTEXT 仅验证为 Symbol 导出。"
             ]
@@ -4775,18 +4789,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/drawer.jsx:1-215",
-                "components/css/drawer.css:1-174"
+                "components/react/drawer.jsx:1-214",
+                "components/css/drawer.css:1-173"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue 19 个组件用例）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Drawer 6 条（React 3 + Vue 3），以及 batch-phase3-e3-e4-regression.test.jsx 中 Drawer 回归 1 条（rest/$attrs 不可覆盖 role/aria-modal/aria-label/tabIndex）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4812,18 +4827,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/drawer.vue:1-211",
-                "components/css/drawer.css:1-174"
+                "components/vue/drawer.vue:1-210",
+                "components/css/drawer.css:1-173"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Drawer 6 条（React 3 + Vue 3），以及 batch-phase3-e3-e4-regression.test.jsx 中 Drawer 回归 1 条（rest/$attrs 不可覆盖 role/aria-modal/aria-label/tabIndex）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4964,8 +4980,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/pagination.jsx:1-170",
-                "components/css/pagination.css:1-123"
+                "components/react/pagination.jsx:1-173",
+                "components/css/pagination.css:1-122"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -4975,7 +4991,7 @@
                 "tests/batch-e4a-navigation-data.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue 19 个组件用例）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "scope": "E4a 导航与数据批 50 条用例中 Pagination 5 条（React 3 + Vue 2），覆盖受控/非受控翻页、每页条数切换、点击当前页不重复触发与 disabled 阻止回调；无跨批回归用例；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4987,7 +5003,8 @@
             },
             "gaps": [
               "未在真实浏览器验证大页码窗口布局换行与 motion 当前页过渡。",
-              "页码算法边界（超多页/当前页边缘）仅覆盖 total=95、25、35 与 total=0。"
+              "页码算法边界（超多页/当前页边缘）仅覆盖 total=95、25、35 与 total=0。",
+              "Pagination 本轮修改无独立跨批回归用例，仅由 E4a 批内测试覆盖。"
             ]
           }
         },
@@ -5001,8 +5018,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/pagination.vue:1-141",
-                "components/css/pagination.css:1-123"
+                "components/vue/pagination.vue:1-144",
+                "components/css/pagination.css:1-122"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -5012,7 +5029,7 @@
                 "tests/batch-e4a-navigation-data.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "scope": "E4a 导航与数据批 50 条用例中 Pagination 5 条（React 3 + Vue 2），覆盖受控/非受控翻页、每页条数切换、点击当前页不重复触发与 disabled 阻止事件；无跨批回归用例；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5024,7 +5041,8 @@
             },
             "gaps": [
               "未覆盖超多页/边缘页码所有组合；已覆盖 total=95 初始页、翻页与切换 pageSize。",
-              "未验证真实浏览器布局换行与 a11y 朗读。"
+              "未验证真实浏览器布局换行与 a11y 朗读。",
+              "Pagination 本轮修改无独立跨批回归用例，仅由 E4a 批内测试覆盖。"
             ]
           }
         }
@@ -5244,18 +5262,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/breadcrumb.jsx:1-58",
-                "components/css/breadcrumb.css:1-53"
+                "components/react/breadcrumb.jsx:1-61",
+                "components/css/breadcrumb.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue 19 个组件用例）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Breadcrumb 4 条（React 2 + Vue 2），以及 batch-phase3-e3-e4-regression.test.jsx 中 Breadcrumb 回归 1 条（仅末项无 href 输出 aria-current）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5266,7 +5285,7 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "末项分隔符仍在 DOM 中（仅 CSS 隐藏），已在契约 prohibited 中标注；未改源码。",
+              "末项分隔符仍在 DOM 中（仅 CSS 隐藏），已在 prohibited 中标注；未改源码。",
               "未验证真实浏览器伪元素隐藏与 :last-child 在动态列表中的表现。"
             ]
           }
@@ -5281,19 +5300,20 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/breadcrumb.vue:1-40",
-                "components/vue/breadcrumb-item.vue:1-25",
-                "components/css/breadcrumb.css:1-53"
+                "components/vue/breadcrumb.vue:1-59",
+                "components/vue/breadcrumb-item.vue:1-30",
+                "components/css/breadcrumb.css:1-52"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4a-navigation-data.test.jsx"
+                "tests/batch-e4a-navigation-data.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-              "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+              "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4a 导航与数据批 50 条用例中 Breadcrumb 4 条（React 2 + Vue 2），以及 batch-phase3-e3-e4-regression.test.jsx 中 Breadcrumb 回归 1 条（仅末项无 href 输出 aria-current）；修复后运行该命令通过。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5304,8 +5324,8 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "末项分隔符 DOM 与 CSS 隐藏行为与 React 相同，已在 prohibited 标注。",
-              "未验证真实浏览器伪元素隐藏与动态列表 :last-child。"
+              "末项分隔符仍在 DOM 中（仅 CSS 隐藏），已在 prohibited 中标注；未改源码。",
+              "未验证真实浏览器伪元素隐藏与 :last-child 在动态列表中的表现。"
             ]
           }
         }
@@ -5906,18 +5926,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/steps.jsx:1-79",
-                "components/css/steps.css:1-59"
+                "components/react/steps.jsx:1-78",
+                "components/css/steps.css:1-58"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Steps 覆盖 5 条（React 3 + Vue 2）：仅命名导出、序号推导与角色/ARIA、status 覆盖与 rest、MutationObserver 插入重测、Vue 响应式 current 与插槽。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Steps 覆盖 E4b 5 条（React 3 + Vue 2）及回归「Steps falls back to derived status when status is empty on both platforms」1 条（两端同时验证）：仅命名导出、序号推导与角色/ARIA、status 覆盖与 rest、MutationObserver 插入重测、Vue 响应式 current 与插槽、status 空串回退。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5929,8 +5950,7 @@
             },
             "gaps": [
               "未在真实浏览器验证流程步骤的视觉间距、长标题换行与窄屏溢出。",
-              "MutationObserver 缺失环境下序号不更新，属于源码现状。",
-              "React status=\"\" 边界与 Vue 行为不一致，保持源码原样记录。"
+              "MutationObserver 缺失环境下序号不更新，属于源码现状。"
             ]
           }
         },
@@ -5944,19 +5964,20 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/steps.vue:1-32",
-                "components/vue/step.vue:1-78",
-                "components/css/steps.css:1-59"
+                "components/vue/steps.vue:1-31",
+                "components/vue/step.vue:1-77",
+                "components/css/steps.css:1-58"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Vue Steps/Step 覆盖 2 条：角色/类名/attrs 与 current 推导、current 响应式更新、status 覆盖与默认插槽。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Vue Steps/Step 覆盖 E4b 2 条及回归「Steps falls back to derived status when status is empty on both platforms」1 条（两端同时验证）：角色/类名/attrs 与 current 推导、current 响应式更新、status 覆盖与默认插槽、status 空字符串回退自动推导。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5968,7 +5989,7 @@
             },
             "gaps": [
               "未在真实浏览器验证流程条视觉与窄屏溢出。",
-              "Vue status 空字符串回退与 React 不一致、无 MutationObserver 时序号陈旧等保持源码原样。"
+              "无 MutationObserver 时序号陈旧等保持源码原样；两端 status 空字符串均回退自动推导已由回归测试覆盖。"
             ]
           }
         }
@@ -6191,17 +6212,18 @@
               "status": "reviewed",
               "locators": [
                 "components/react/upload.jsx:1-122",
-                "components/css/upload.css:1-88"
+                "components/css/upload.css:1-87"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Upload 覆盖 6 条（React 4 + Vue 2）：无默认导出、默认结构/样式、accept 规则与追加替换、大小格式化、移除引用、disabled/拖拽/键盘、children 替换，以及 Vue emits/插槽/attrs。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Upload 覆盖 E4b 6 条（React 4 + Vue 2）及回归「Upload tolerates missing dataTransfer and keeps disabled input reset consistent」1 条（两端同时验证）：无默认导出、默认结构、accept 规则与追加/替换、大小格式化、移除引用、disabled/拖拽/键盘、children 替换、dataTransfer 缺失保护与 disabled input value 不重置、Vue emits/插槽/attrs。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6214,7 +6236,7 @@
             "gaps": [
               "未验证真实浏览器选择文件对话框、拖拽 FileList 与触摸设备行为。",
               "未验证真实上传网络请求与进度（源码无此功能）。",
-              "Vue 默认 hint 无 .wui-upload__hint 包装、disabled onChange 不重置 value 等差异保持源码原样记录。"
+              "Vue 默认 hint 无 .wui-upload__hint 包装、accept 默认空串导致模板渲染 accept=\"\" 等平台差异保持源码原样记录。"
             ]
           }
         },
@@ -6229,17 +6251,18 @@
               "status": "reviewed",
               "locators": [
                 "components/vue/upload.vue:1-131",
-                "components/css/upload.css:1-88"
+                "components/css/upload.css:1-87"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Vue Upload 覆盖 2 条：默认 hint 文本/大小写/input change 追加与 upload/remove 事件；drag/drop 切换 --dragging、默认插槽替换、attrs 合并与 disabled 阻断。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Vue Upload 覆盖 E4b 2 条及回归「Upload tolerates missing dataTransfer and keeps disabled input reset consistent」1 条（两端同时验证）：默认 hint 文本与 input change 追加/替换及 upload/remove 事件、drag/drop 切换 --dragging、默认插槽替换、attrs 合并与 disabled 阻断、dataTransfer 缺失保护。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6251,7 +6274,7 @@
             },
             "gaps": [
               "未在真实浏览器验证文件选择对话框、拖拽 FileList、触摸与视觉焦点。",
-              "Vue 默认 hint 无包装 span、disabled onChange 不重置 value、accept 默认空串等差异保持源码原样。"
+              "Vue 默认 hint 无包装 span、accept 默认空串导致模板渲染 accept=\"\" 等平台差异保持源码原样。"
             ]
           }
         }
@@ -6383,18 +6406,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/anchor.jsx:1-158",
-                "components/css/anchor.css:1-80"
+                "components/react/anchor.jsx:1-167",
+                "components/css/anchor.css:1-79"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Anchor 覆盖 6 条（React 4 + Vue 2）：默认/命名导出一致、nav 结构/子链接/rest 与 className、点击回调/滚动偏移/激活态、container 滚动计算与 getCurrentAnchor、横向/纵向指示器与 affix top、Vue emits/attrs 与 items watch 重置。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Anchor 覆盖 E4b 6 条（React 4 + Vue 2）及回归「Anchor prevents default, falls back when container misses, scans nested items, and keeps role/aria on Vue」1 条（两端同时验证）：默认/命名导出一致、nav 结构/子链接/rest 与 className、点击 preventDefault/回调/滚动偏移/激活态、container 缺失回退 window、flattenItems 嵌套子项滚动高亮、getCurrentAnchor、横向/纵向指示器与 affix top、Vue emits/attrs 不可覆盖 role/aria-label 与 items watch 保留仍存在的激活项。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6405,9 +6429,9 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "未在真实浏览器验证 sticky 吸顶、smooth scroll 与 scroll-margin-top 视觉行为及 URL hash 变化。",
-              "container 选择器未匹配时抛错、子链接不参与 scrollspy、Vue items deep watch 重置 activeKey 等源码行为仅记录未改动。",
-              "未验证 bounds/targetOffset 在复杂布局与缩放下的实际高亮时机。"
+              "未在真实浏览器验证 sticky 吸顶、smooth scroll 与 scroll-margin-top 视觉行为；点击已 preventDefault，URL hash 不更新。",
+              "未验证 bounds/targetOffset 在复杂布局与缩放下的实际高亮时机。",
+              "flattenItems 只展开一层子项，三层及以上嵌套既不渲染也不参与 scrollspy，属于源码现状。"
             ]
           }
         },
@@ -6421,18 +6445,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/anchor.vue:1-152",
-                "components/css/anchor.css:1-80"
+                "components/vue/anchor.vue:1-168",
+                "components/css/anchor.css:1-79"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Vue Anchor 覆盖 2 条：nav/子链接/attrs 合并与 click emit/滚动/激活更新；container 滚动计算、getCurrentAnchor、横向 affix style 与 items deep watch 重置。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Vue Anchor 覆盖 E4b 2 条及回归「Anchor prevents default, falls back when container misses, scans nested items, and keeps role/aria on Vue」1 条（两端同时验证）：nav/子链接/attrs 合并与 click preventDefault/emit/滚动/激活更新、container 缺失回退 window、flattenItems 嵌套子项滚动计算、getCurrentAnchor、横向 affix style、items watch 保留仍存在的 activeKey，以及外部 role/aria-label 不覆盖默认值。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6443,9 +6468,9 @@
               "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
             },
             "gaps": [
-              "未在真实浏览器验证 sticky/smooth scroll、hash 跳转与指示器动画。",
-              "子链接不参与 scrollspy、items watch 重置激活项、attrs 可覆盖 role/aria-label 等源码现状仅记录。",
-              "未验证 container 选择器缺失抛错路径（避免在测试中触发未实现错误）。"
+              "未在真实浏览器验证 sticky/smooth scroll、指示器动画与 scroll-margin-top 视觉效果；点击已 preventDefault，URL hash 不更新。",
+              "多层嵌套（三层及以上）不渲染也不参与 scrollspy，属于 flattenItems 仅展开一层的源码现状。",
+              "未验证 bounds/targetOffset 在复杂布局与缩放下的实际高亮时机。"
             ]
           }
         }
@@ -6575,18 +6600,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/affix.jsx:1-123",
-                "components/css/affix.css:1-30"
+                "components/react/affix.jsx:1-127",
+                "components/css/affix.css:1-29"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Affix 覆盖 4 条（React 2 + Vue 2）：默认/命名导出、顶部固定与占位、滚动解除与 onChange 切换、offsetTop null + offsetBottom 固定、自定义 target 与卸载移除监听、Vue px 样式/attrs 与底部固定双类。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Affix 覆盖 E4b 4 条（React 2 + Vue 2）及回归「Affix marks only the active side and handles missing or changed target on both platforms」1 条（两端同时验证）：默认/命名导出、顶部固定与占位、滚动解除与 onChange 切换、offsetTop null + offsetBottom、自定义 target 与监听清理、Vue px 样式/attrs、--top/--bottom 互斥与 target 缺失/变更重绑。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6598,8 +6624,8 @@
             },
             "gaps": [
               "未在真实浏览器验证 position:fixed 视觉、sticky 与滚动性能。",
-              "offsetBottom 仅传时默认 offsetTop=0 导致同时带 --top/--bottom 类的拉伸风险已在契约标注并保留源码原样；Vue 测试已验证双类行为。",
-              "target 选择器缺失抛错、Vue 挂载后 target 变更不重绑监听、底部固定混用 innerHeight 等未改动源码。"
+              "底部固定公式混用 window.innerHeight 与 targetRect.bottom，非视口滚动容器内的实际位置精度未验证。",
+              "顶部判定优先于底部，纯底部固定仍需显式关闭 offsetTop；占位宽高无 ResizeObserver，仅随 scroll/resize 更新。"
             ]
           }
         },
@@ -6613,18 +6639,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/affix.vue:1-119",
-                "components/css/affix.css:1-30"
+                "components/vue/affix.vue:1-138",
+                "components/css/affix.css:1-29"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Vue Affix 覆盖 2 条：顶部固定与占位/px 样式/attrs/滚动解除 change；offsetBottom + target 函数、默认 offsetTop=0 双类行为与卸载移除监听。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Vue Affix 覆盖 E4b 2 条及回归「Affix marks only the active side and handles missing or changed target on both platforms」1 条（两端同时验证）：顶部固定/占位/px 样式/attrs/滚动解除 change、offsetBottom + target 函数、仅带命中侧类、target 缺失回退与 target 变更重绑、卸载移除监听。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6636,8 +6663,8 @@
             },
             "gaps": [
               "未在真实浏览器验证 position:fixed/sticky 视觉与滚动性能。",
-              "默认 offsetTop=0 时底部固定同时带 --top/--bottom 类的风险已通过测试记录并保留源码原样；target 变更不重绑监听与混用 innerHeight 未改动。",
-              "target 选择器缺失抛错路径未在测试触发。"
+              "底部固定公式混用 window.innerHeight 与 targetRect.bottom，非视口容器内的实际位置精度未验证。",
+              "顶部判定优先于底部，纯底部固定仍需显式关闭 offsetTop；占位宽高无 ResizeObserver，仅随 scroll/resize 更新。"
             ]
           }
         }
@@ -6671,18 +6698,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/color-picker.jsx:1-374",
-                "components/css/color-picker.css:1-184"
+                "components/react/color-picker.jsx:1-381",
+                "components/css/color-picker.css:1-183"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；ColorPicker 覆盖 7 条（React 4 + Vue 3）：默认/命名导出与 parseColor 规则、面板与预设、输入校验/错误状态/格式切换/清除/allowClear/disabled、键盘色相/透明度/饱和度与鼠标拖动、value 同步与 Escape/外点关闭、Vue emits/attrs/modelValue 监听。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；ColorPicker 覆盖 E4b 7 条（React 4 + Vue 3）及回归「ColorPicker rejects bare hex words, scopes error ids, restores focus on Escape, and watches format on both platforms」1 条（两端同时验证）：默认/命名导出与 parseColor 规则、面板与预设、输入校验/唯一错误 id 关联/格式切换/清除/allowClear/disabled、键盘色相/透明度/饱和度与鼠标拖动、value 同步、Escape 还焦点与外点关闭、format prop 同步、Vue emits/attrs/modelValue 监听。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6694,7 +6722,7 @@
             },
             "gaps": [
               "未在真实浏览器验证弹层定位、触摸/指针拖动、颜色渐变视觉与读屏对 slider/application 的朗读。",
-              "多实例错误 id 重复、预设原样回调、format 仅初始生效、Vue mousedown 需 buttons=1 等源码行为仅记录。",
+              "预设原样回调、Vue mousedown 需 buttons=1 等源码行为仅记录。",
               "未验证 rgb() 输出与 hex 8 位在真实渲染中的色差与透明度表现。"
             ]
           }
@@ -6709,18 +6737,19 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/color-picker.vue:1-357",
-                "components/css/color-picker.css:1-184"
+                "components/vue/color-picker.vue:1-368",
+                "components/css/color-picker.css:1-183"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
             "handwrittenExamples": {
               "status": "run-passing",
               "testFiles": [
-                "tests/batch-e4b-interaction.test.jsx"
+                "tests/batch-e4b-interaction.test.jsx",
+                "tests/batch-phase3-e3-e4-regression.test.jsx"
               ],
-              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-              "scope": "E4b 全批 46 条用例；Vue ColorPicker 覆盖 3 条：打开面板/预设/输入/清除 emit 与 attrs；无效输入校验/格式切换/allowClear/disabled/Escape 外点；键盘与鼠标滑块（含 buttons 检查与 mousemove 过滤）及 modelValue 同步。"
+              "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+              "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Vue ColorPicker 覆盖 E4b 3 条及回归「ColorPicker rejects bare hex words, scopes error ids, restores focus on Escape, and watches format on both platforms」1 条（两端同时验证）：打开面板/预设/输入/清除 emit 与 attrs、无效输入校验/唯一错误 id 关联/格式切换/allowClear/disabled、键盘与鼠标滑块（buttons 检查）、modelValue 同步、Escape 还焦点、format prop 同步。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -6732,7 +6761,7 @@
             },
             "gaps": [
               "未在真实浏览器验证弹层定位、触摸拖动、读屏对 slider/application 朗读与颜色视觉。",
-              "多实例错误 id 重复、预设原样 emit、format 仅初始生效、Vue mousedown 需 buttons=1 等现状仅记录。",
+              "预设原样 emit、Vue mousedown 需 buttons=1 等源码行为仅记录。",
               "未验证 8 位 hex/rgba 输出在真实渲染中的透明度与色差。"
             ]
           }
@@ -12431,7 +12460,7 @@
     },
     {
       "path": "components/react/affix.jsx",
-      "sha256": "f962898b97967a28026084ee1594850684431cc2bfaf6b1983dcaae2a99fa348",
+      "sha256": "e0e6af52abff3e28caed618d57f4614ebdc22ecf53b93b978df5d9442b331112",
       "url": "/ai/source/components/react/affix.jsx.txt"
     },
     {
@@ -12446,7 +12475,7 @@
     },
     {
       "path": "components/react/anchor.jsx",
-      "sha256": "46f90c276c0e79f2684386328f6d60e47b5d50b14691692854050796b8039427",
+      "sha256": "0ee71355b23ee330ec45a2010292a8d6ed11f8ce67c880f4071c9af679028874",
       "url": "/ai/source/components/react/anchor.jsx.txt"
     },
     {
@@ -12456,7 +12485,7 @@
     },
     {
       "path": "components/react/autocomplete.jsx",
-      "sha256": "7d92403bc1461df6300f6b7c46f1aa8febddc4e51f96dbb81067ec840990528c",
+      "sha256": "8a6be9d2fcfad5f9a22dc3a16c90358ef66dd81129655eedd52d8fb42e4ef7c8",
       "url": "/ai/source/components/react/autocomplete.jsx.txt"
     },
     {
@@ -12476,7 +12505,7 @@
     },
     {
       "path": "components/react/breadcrumb.jsx",
-      "sha256": "41eec9dabdde69b3fd59cecba6d697d2e202276aa0e6c9b1a4f69b7e42b31efd",
+      "sha256": "a1a0da7a27e7183496891d2e81894d80604a9a90463a8f1a44bbc15518654e0c",
       "url": "/ai/source/components/react/breadcrumb.jsx.txt"
     },
     {
@@ -12531,7 +12560,7 @@
     },
     {
       "path": "components/react/color-picker.jsx",
-      "sha256": "68050965a189933a6ea81f3fafd1c95d7adfa60e534d38b671ec80051053be58",
+      "sha256": "324d9981181c22be36db7b5e024705aa4c98c2b3a0a88c90fad5f18b2268a002",
       "url": "/ai/source/components/react/color-picker.jsx.txt"
     },
     {
@@ -12571,7 +12600,7 @@
     },
     {
       "path": "components/react/drawer.jsx",
-      "sha256": "d8d80dc4328b927988c4dedfd533024c407af28a53ea58597c93a576d74982c9",
+      "sha256": "0a67c6f6be75de045b6964d9017e554caa67ecb84f4c62a8ff944ca084436126",
       "url": "/ai/source/components/react/drawer.jsx.txt"
     },
     {
@@ -12586,7 +12615,7 @@
     },
     {
       "path": "components/react/form.jsx",
-      "sha256": "d6a4ae48d9b7c40a1ec83ee04b32fc360073f74a9e50113943f1ee8d0b1c7ad8",
+      "sha256": "e2fc72170b0f92fe8b7004245dd09bebbc002df3a4ed08a276c1e9e4799d2181",
       "url": "/ai/source/components/react/form.jsx.txt"
     },
     {
@@ -12596,7 +12625,7 @@
     },
     {
       "path": "components/react/hairline-card.jsx",
-      "sha256": "466d4c05f88dd5b87e549f200107f481f7101d12a5bae6afb174ad3fc1eb2720",
+      "sha256": "e5b4e9cedabc745ba9bc16de399ab857c1631615f729acd014ff8ba818122791",
       "url": "/ai/source/components/react/hairline-card.jsx.txt"
     },
     {
@@ -12631,7 +12660,7 @@
     },
     {
       "path": "components/react/link.jsx",
-      "sha256": "f9d150a48f7507f893550028e0c6617c36c4f6cd61c7b4d19e29f7e6259ca3a9",
+      "sha256": "c25ff9eb4c9fd30384d410453b346d395cb31ffc768aea1a1594cd5a47b2f8bf",
       "url": "/ai/source/components/react/link.jsx.txt"
     },
     {
@@ -12676,7 +12705,7 @@
     },
     {
       "path": "components/react/pagination.jsx",
-      "sha256": "b2d4025cbc04cfa9ce9d0dc193b804fa2786fb880e160e08718c3f693eecc8bd",
+      "sha256": "4e8d7b4cbe64a1ea873cc5f044bb716b417c2f024e540b908eb2e5fce5065d5f",
       "url": "/ai/source/components/react/pagination.jsx.txt"
     },
     {
@@ -12696,7 +12725,7 @@
     },
     {
       "path": "components/react/pull-quote.jsx",
-      "sha256": "bdc4ed0d85b7ce8db43acf6c012a5999ce299477dd1fdcdb524c0c361a6d99d9",
+      "sha256": "2da4a0b9e2916d8c1aeb29fc49ed8f6db1bac1c511213827b0ed6ca2ecbcb645",
       "url": "/ai/source/components/react/pull-quote.jsx.txt"
     },
     {
@@ -12726,12 +12755,12 @@
     },
     {
       "path": "components/react/section-label.jsx",
-      "sha256": "2271083ca9ff215654f22c385e0a176546d47f7afa69c247314d6fe464ba33cb",
+      "sha256": "8e684250fa9225980f6ff082ad3f7e530abdaf596d84558ac23f2b703d0aa1dd",
       "url": "/ai/source/components/react/section-label.jsx.txt"
     },
     {
       "path": "components/react/segmented.jsx",
-      "sha256": "8507e43f08d37b5097fbc610dc7d22e545de917d1fe8259cf6bbc55fde3fe09f",
+      "sha256": "6660f203d5f945a7be457e82c9d5b5564445fa5855873e69e03724ce82f0c0ec",
       "url": "/ai/source/components/react/segmented.jsx.txt"
     },
     {
@@ -12766,12 +12795,12 @@
     },
     {
       "path": "components/react/statistic.jsx",
-      "sha256": "d187c02dcbb7c99bed1de87dd794d173478cb75eaca66718642f5f573a638b89",
+      "sha256": "e62b235f3f54268df06ca44f36f5ae2caf058b3db7e05514a8da43aac9b1d8ac",
       "url": "/ai/source/components/react/statistic.jsx.txt"
     },
     {
       "path": "components/react/steps.jsx",
-      "sha256": "121b4f5eac34a1aab99a149b904d47cc83735062d75e54f6250f7903d11837f4",
+      "sha256": "5a487764ce4aaea8496d873b0263f26bac700c9b77fb8b8dbd24cf1fcb4f5c75",
       "url": "/ai/source/components/react/steps.jsx.txt"
     },
     {
@@ -12841,7 +12870,7 @@
     },
     {
       "path": "components/react/transfer.jsx",
-      "sha256": "c3153b283988b88fac1541ad971326e43be8d02f6db5cc88bc40dc6dd6eb8f55",
+      "sha256": "ff5b08a4bec196a70c8124d0ce12b787543c59949be5b9decdce41911789e3e1",
       "url": "/ai/source/components/react/transfer.jsx.txt"
     },
     {
@@ -12851,27 +12880,27 @@
     },
     {
       "path": "components/react/tree.jsx",
-      "sha256": "d3ccf0b97156e151728097b19136129b36fe627659284fb15ef7ad699fea87f4",
+      "sha256": "1647afc68d4c58dfa1f55a0258f5653aa5e4c551eedd2628d8d3ca31430f788f",
       "url": "/ai/source/components/react/tree.jsx.txt"
     },
     {
       "path": "components/react/typography.jsx",
-      "sha256": "d4a09167ca6c88f8e90b5ad2813a208be379e1c3206c36638254d4e989e8b34d",
+      "sha256": "8137e5ddd2446be65f6225fb775d8e724c5e0ec2af928c46a4ad07f024ba7b9b",
       "url": "/ai/source/components/react/typography.jsx.txt"
     },
     {
       "path": "components/react/upload.jsx",
-      "sha256": "ce7ec43cafa1d5ac853a3f1126aab057c3c77b206f261dd53baaae3568a66822",
+      "sha256": "7925a8678f1829cb9edf35f28c1574595d6e7d1bf996a5a34dbc50cc1e96d476",
       "url": "/ai/source/components/react/upload.jsx.txt"
     },
     {
       "path": "components/react/watermark.jsx",
-      "sha256": "024e63a559c0f25c79c0ad9b272c14fcc3c876c372e956cc57c2d60a2637acad",
+      "sha256": "e008fa14ebd927315cd4d6d77859c94c16b3d9bdeb071a7492d94e9d7250eff9",
       "url": "/ai/source/components/react/watermark.jsx.txt"
     },
     {
       "path": "components/registry.json",
-      "sha256": "c5034df135a93341a0cbf11f352e028123fe0d3ac70fd6d4c2f27724e925ebb9",
+      "sha256": "6f45a8a859642d5718cb2125c1b0803e9e5e2c257f68841a51c0f301eac73f41",
       "url": "/ai/source/components/registry.json.txt"
     },
     {
@@ -12881,7 +12910,7 @@
     },
     {
       "path": "components/vue/affix.vue",
-      "sha256": "c5ab9030dc96ef58b4904388bf2f53832ebce2c5d394a4b36f00aea6677eff44",
+      "sha256": "aa2092686b6952e622f1fd1057da16e25169401d307dd9c7d7669c5c363be214",
       "url": "/ai/source/components/vue/affix.vue.txt"
     },
     {
@@ -12896,7 +12925,7 @@
     },
     {
       "path": "components/vue/anchor.vue",
-      "sha256": "8331aabac2a8d19fc3df4441410359ac5a1f2a60e51640261e1914383c61fe56",
+      "sha256": "722e290cc579589747974c88875e40257c3cc37c70ec8dbcd5cc0b6935651aca",
       "url": "/ai/source/components/vue/anchor.vue.txt"
     },
     {
@@ -12906,7 +12935,7 @@
     },
     {
       "path": "components/vue/autocomplete.vue",
-      "sha256": "b8ea59af5b9a9f5745bf0707b652e03f17aefdfeb00fb40b99db582799cb59ad",
+      "sha256": "d0f63648d6878d59cd0647bbd4ca070a639b2b8224ca00fd1d4e60103b08da23",
       "url": "/ai/source/components/vue/autocomplete.vue.txt"
     },
     {
@@ -12926,12 +12955,12 @@
     },
     {
       "path": "components/vue/breadcrumb-item.vue",
-      "sha256": "b941bc1309228a3f9b03c1f80d21f1a9363228ec82f459e3e04691bca9a49542",
+      "sha256": "7e6af5c29eb0493fc7655b169b7162418c021210e4bb5edf592de67a397eb6b9",
       "url": "/ai/source/components/vue/breadcrumb-item.vue.txt"
     },
     {
       "path": "components/vue/breadcrumb.vue",
-      "sha256": "5ec10cfd37485e911a48d1d6558ad03495d84fdeeb87b50c60edeb4670131273",
+      "sha256": "7adb0deb66ebba7009179e317d94df55a372d18c79a3cdb278fcbf5ac73be54a",
       "url": "/ai/source/components/vue/breadcrumb.vue.txt"
     },
     {
@@ -12986,7 +13015,7 @@
     },
     {
       "path": "components/vue/color-picker.vue",
-      "sha256": "240d8df84ad4efd7dbb2db0605db665e3b334f4528aaf0ed15ca12c56fb891e7",
+      "sha256": "fa0e253bd92063fe2457caeb6adf83cd8df91f896acba676d28a42031da4da42",
       "url": "/ai/source/components/vue/color-picker.vue.txt"
     },
     {
@@ -13011,12 +13040,12 @@
     },
     {
       "path": "components/vue/descriptions-item.vue",
-      "sha256": "0a71357d5d7298297d94dfbd0667480afa5535c4727132aa3f21be6a2f5dbc46",
+      "sha256": "b3b5a6ee33aca615fdfe2da896116ade6846e0d94ccd03afef9ea8b6b0c01123",
       "url": "/ai/source/components/vue/descriptions-item.vue.txt"
     },
     {
       "path": "components/vue/descriptions.vue",
-      "sha256": "824da67bed8af87ff26cf68a5e916bdecaad0e9d0852e53b53b4f9efb4a08fd1",
+      "sha256": "d8346c4f574fdb92c0adbcbc45eddae9bfb4070771c53b59930fc3241c054112",
       "url": "/ai/source/components/vue/descriptions.vue.txt"
     },
     {
@@ -13031,7 +13060,7 @@
     },
     {
       "path": "components/vue/drawer.vue",
-      "sha256": "62ca6a65d0791b032a0372da7646265d2a484681b0dab2fbfe19960891b21f05",
+      "sha256": "74a268b4414ce34a228b7585aaadecc2d5d2642136180501ef902b39247ccd7f",
       "url": "/ai/source/components/vue/drawer.vue.txt"
     },
     {
@@ -13046,7 +13075,7 @@
     },
     {
       "path": "components/vue/form.vue",
-      "sha256": "600f124bcf641f797f209682d576a1b6b3088199309b81029e57dbb438235051",
+      "sha256": "4cc9c07a85a6f465a0aa2bcbf9020ebb2c4e85f2cfb26acc127e78e877be1d3d",
       "url": "/ai/source/components/vue/form.vue.txt"
     },
     {
@@ -13056,7 +13085,7 @@
     },
     {
       "path": "components/vue/hairline-card.vue",
-      "sha256": "b125466434c71559c08cd5160ecc7e299d9cb406bf824e42629e8ad796b05d8b",
+      "sha256": "d5d3e4eab67120e6bc92af3201cb1fbff5666adfbce3d43530fcb94ad94074d2",
       "url": "/ai/source/components/vue/hairline-card.vue.txt"
     },
     {
@@ -13111,7 +13140,7 @@
     },
     {
       "path": "components/vue/link.vue",
-      "sha256": "47e50d740238f330000e26bc7eae92e71cc1d41d1513afac82e4c08be2e1f752",
+      "sha256": "c66ac5b17d6121e3363bdb4d999739d4a5a9b7bd0b4de7b8b4c362ed80d8d6de",
       "url": "/ai/source/components/vue/link.vue.txt"
     },
     {
@@ -13166,7 +13195,7 @@
     },
     {
       "path": "components/vue/pagination.vue",
-      "sha256": "69fc3888018ea9a4aaf0e8fcd879bf834a39042562942f03b5ac8dc15c84a15f",
+      "sha256": "6f2f6b9c8ebdb36b1d9bdded83a8b99b7d403d3233e88e7ec2e1da2afac1b611",
       "url": "/ai/source/components/vue/pagination.vue.txt"
     },
     {
@@ -13186,7 +13215,7 @@
     },
     {
       "path": "components/vue/pull-quote.vue",
-      "sha256": "ad41d122d1db868a43304b39896f7746482e6209d0089909eefb512ddff4e467",
+      "sha256": "43672e4b29485635edc92afbad007c77cea4af917a47d898d39d9904336028db",
       "url": "/ai/source/components/vue/pull-quote.vue.txt"
     },
     {
@@ -13226,12 +13255,12 @@
     },
     {
       "path": "components/vue/section-label.vue",
-      "sha256": "8d8c720ec891cf2d322d493db3bce91878b4d7d22e4eebd16e76f19e0c81b344",
+      "sha256": "b72c013ce0b956591f8cc15761aeeba40610cadf74cfec4146b485e4b13ee7de",
       "url": "/ai/source/components/vue/section-label.vue.txt"
     },
     {
       "path": "components/vue/segmented.vue",
-      "sha256": "95ab09a2905431f394f404d23906839619fc59c1618624d1a4b3076051224e27",
+      "sha256": "802fb05f453f86b866220ab517609e02a1086eb2d5b20c3ab7a400873737c415",
       "url": "/ai/source/components/vue/segmented.vue.txt"
     },
     {
@@ -13266,7 +13295,7 @@
     },
     {
       "path": "components/vue/statistic.vue",
-      "sha256": "3c61e12f970b2be8529494506ab2ef3ef4f61ead2ea79407faaa6158b3ba4d7e",
+      "sha256": "1ec4de338f7b2e78f4ba5af12e8f0406d98acd90f6d30626e71674dc2b6b9b86",
       "url": "/ai/source/components/vue/statistic.vue.txt"
     },
     {
@@ -13351,12 +13380,12 @@
     },
     {
       "path": "components/vue/transfer.vue",
-      "sha256": "41f46be035c060d10fcd37b5274462e733b8067a345078c75aa3dd5274f37af0",
+      "sha256": "d823648021fc7770e658c97ad7bdfdf9446c9ecaf66db0cda1c89bf114628992",
       "url": "/ai/source/components/vue/transfer.vue.txt"
     },
     {
       "path": "components/vue/tree-node.vue",
-      "sha256": "60b0bd2c106f5786c3969c4cd25da19b41b32fc862db227564cd75e0eb75677d",
+      "sha256": "f37a678288064aa6fd20f8f69eff395899e636d60db11e144583df54df7be4d2",
       "url": "/ai/source/components/vue/tree-node.vue.txt"
     },
     {
@@ -13366,27 +13395,27 @@
     },
     {
       "path": "components/vue/tree.vue",
-      "sha256": "02e2da4c9ee583008a2365a9cc1674502ae9e53aed783c006a897226f6982bd7",
+      "sha256": "6db958eb58740ebc6e2f3517b2398a4354b5cec6f1635ae206b7066c9e66ca8f",
       "url": "/ai/source/components/vue/tree.vue.txt"
     },
     {
       "path": "components/vue/typography-link.vue",
-      "sha256": "90774442917b257628e83eb31dd313274de7ff002a7860418df43fa6ba866620",
+      "sha256": "6c6644893bfa5a480d41d1bb19f7f0e80fa81b07484cb97f29250529534abd44",
       "url": "/ai/source/components/vue/typography-link.vue.txt"
     },
     {
       "path": "components/vue/typography-paragraph.vue",
-      "sha256": "9434a469fe7e8a387d011085f5a26a435bfa7b71ad8122b371651d7d30addb8f",
+      "sha256": "c0b75c943067e822e67a0481169780a1c48c292698774995503117a229fff076",
       "url": "/ai/source/components/vue/typography-paragraph.vue.txt"
     },
     {
       "path": "components/vue/typography-text.vue",
-      "sha256": "a0a09558c329e0c924d5b94acdb0da014e280988e9f0cb21e3065f4dba54b635",
+      "sha256": "232c1d161de7482bd84ccc60f5854ae611694841c1b465df3864c7b6e1ee2f8b",
       "url": "/ai/source/components/vue/typography-text.vue.txt"
     },
     {
       "path": "components/vue/typography-title.vue",
-      "sha256": "07113d947e41bcc4081c8eff94315c08065321f9679297e3545f0953e7ab904d",
+      "sha256": "42bb6a8af1b3af38c4e52c61c36a1ada848ed00aca590a18223a85665eecb4a7",
       "url": "/ai/source/components/vue/typography-title.vue.txt"
     },
     {
@@ -13396,12 +13425,12 @@
     },
     {
       "path": "components/vue/upload.vue",
-      "sha256": "cec3cea1f7549029932d22fc539927f0eb548784a67af73390a4f8173c0f6cb7",
+      "sha256": "6e585e6467c840f35fef77b076b4db0297df3f113a6aab40aa2f0a36d0634d36",
       "url": "/ai/source/components/vue/upload.vue.txt"
     },
     {
       "path": "components/vue/watermark.vue",
-      "sha256": "747f1684202dfda0734c3299f944f37efab4d2852dc61011f1a631214ffef36a",
+      "sha256": "ac6641bf201891a89729ef2fea2b93a336b30e2bcb551146316b92ef57ac18be",
       "url": "/ai/source/components/vue/watermark.vue.txt"
     },
     {
@@ -13411,7 +13440,7 @@
     },
     {
       "path": "docs/manifest.json",
-      "sha256": "88d36abb5aee2100eb986c0852140d5f0dcf2ed3d69aaef34e0f0ab6cc8b67d0",
+      "sha256": "6c94e546f92a13058900c50e3c3c520ff9d2570fb67680ebe7311fb490995ae0",
       "url": "/ai/source/docs/manifest.json.txt"
     },
     {
@@ -13782,8 +13811,8 @@
   ],
   "verification": {
     "schemaVersion": 1,
-    "status": "phase2-e1-e2-code-verified-browser-unverified",
-    "scope": "2026-12-26 第二阶段 E1/E2 收口：修复 Alert/Textarea/Rate/Radio/RadioGroup/Dropdown 与 Avatar/Tag/Card/Divider/Badge/Empty/Skeleton/Spin/Message/Toast/Notification/Progress 的高优先级行为缺陷与双端一致性，同步契约、共享指纹、registry/manifest 描述与测试；48 文件 / 1139 项全量测试、静态门禁与生产构建通过；本批未做真实浏览器、读屏、触屏、reduced-motion 系统设置或 Flutter 复验。",
+    "status": "phase3-e3-e4-code-verified-browser-unverified",
+    "scope": "2026-12-26 第三阶段 E3/E4 收口：修复 TextLink/SectionLabel/HairlineCard/PullQuote、Vue Descriptions、AutoComplete/Typography/Statistic/Segmented/Watermark/Transfer、Tree/Form/Pagination/Drawer/Breadcrumb、Steps/Anchor/Upload/Affix/ColorPicker 等高优先级行为缺陷与双端一致性，同步契约、指纹、索引、registry/manifest 描述与测试；49 文件 / 1157 项全量测试、静态门禁与生产构建通过；本批未做真实浏览器、读屏、触屏、reduced-motion 系统设置或 Flutter 复验。",
     "handwrittenExamples": {
       "react": "15 same-source compiled examples",
       "vue": "15 compiled SFCs also used as raw copy source",
@@ -13852,12 +13881,12 @@
     },
     "currentRegression": {
       "command": "npx vitest run --reporter=dot",
-      "files": 48,
-      "tests": 1139,
+      "files": 49,
+      "tests": 1157,
       "exitCode": 0,
-      "durationSeconds": 1120.88,
-      "log": "research/validation/phase2-contract-fixes-20261226-tests.txt",
-      "scope": "2026-12-26 第二阶段最终全量测试：48 文件 / 1139 项全部通过；包含新增/更新的 E1a/E1b/E2a/E2b 回归、manual-batch-a 的 Notification 角色断言更新、AI 索引、文档页与首页测试；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
+      "durationSeconds": 1124.72,
+      "log": "research/validation/phase3-contract-fixes-20261226-tests.txt",
+      "scope": "2026-12-26 第三阶段最终全量测试：49 文件 / 1157 项全部通过；包含新增 tests/batch-phase3-e3-e4-regression.test.jsx（18 项跨批回归）与更新的 E3a/E3b/E4a/E4b 批测试断言，以及 AI 索引、文档页与首页测试；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
     },
     "currentAiDirectedRegression": {
       "status": "not-run-this-round",
@@ -13870,10 +13899,9 @@
       "additionalStaticPublicHtml": 1,
       "localResourceRefs": 271,
       "exitCode": 0,
-      "durationSeconds": 51.47,
-      "log": "research/validation/phase2-contract-fixes-20261226-build.txt",
-      "record": "research/validation/phase2-contract-fixes-20261226.json",
-      "note": "2026-12-26 第二阶段构建：Vite 663 modules / 51.47s，产物校验 13 入口 / 271 本地资源引用通过，showcase/dist 原子替换；旧 .dist-prev 已清理。"
+      "log": "research/validation/phase3-contract-fixes-20261226-build.txt",
+      "record": "research/validation/phase3-contract-fixes-20261226.json",
+      "note": "2026-12-26 第三阶段构建：Vite 663 modules，产物校验 13 入口 / 271 本地资源引用通过，showcase/dist 原子替换；旧 .dist-prev 已清理。"
     },
     "deviceEvidence": {
       "status": "current-visual-refresh-blocked",
@@ -14352,13 +14380,14 @@
       ]
     },
     "contractVerificationScope": "Per-entry verification is the earlier source-review snapshot; 2026-12-26 P0 fixes update Select/Input/Checkbox/Tooltip/Progress entries and tests. Composition evidence remains bounded and does not upgrade every prop, variant, platform or environment.",
-    "countingRule": "2026-12-26 本轮全量测试为 48 文件 / 1134 项（1096.23s，exit 0）；历史 190 / 188 / 174 等快照仅作历史，不与本轮相加。",
+    "countingRule": "2026-12-26 第三阶段全量测试为 49 文件 / 1157 项（1124.72s，exit 0）；历史 1139 / 1134 等快照仅作历史，不与本轮相加。",
     "publicationEvidence": {
       "record": "research/validation/visual-refresh/round-20261211-1107-http-before-metadata.json",
       "checks": 241,
       "note": "仅原本地preview运行源构建后字节/类型检查；元数据复建与最终HTTP另列1107证据，非页面执行或外部部署。"
     },
     "notValidated": [
+      "第三阶段 E3/E4 修复（TextLink/SectionLabel/HairlineCard/PullQuote、Vue Descriptions、AutoComplete/Typography/Statistic/Segmented/Watermark/Transfer、Tree/Form/Pagination/Drawer/Breadcrumb、Steps/Anchor/Upload/Affix/ColorPicker）的真实浏览器视觉/交互、屏幕阅读器、触屏与 reduced-motion 复验",
       "本批 P0 修复（Select/Input/Checkbox/Tooltip/Progress）的真实浏览器视觉、屏幕阅读器、触屏与跨浏览器复验",
       "Vue SSR hydration 下 useId 生成 id 的稳定性",
       "Tooltip 四方向 placement 的视口溢出/自动翻转（实现无碰撞检测）",
@@ -15076,33 +15105,25 @@
     },
     "currentTargetedRegression": {
       "batches": {
-        "command": "npx vitest run tests/batch-e1a-forms.test.jsx tests/batch-e1b-controls.test.jsx tests/batch-e2a-display.test.jsx tests/batch-e2b-feedback.test.jsx --reporter=dot",
-        "files": 4,
-        "tests": 141,
-        "e1a": 39,
-        "e1b": 30,
-        "e2a": 36,
-        "e2b": 36,
+        "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-e3b-data-display.test.jsx tests/batch-e4a-navigation-data.test.jsx tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx --reporter=dot",
+        "files": 5,
+        "tests": 188,
+        "e3a": 35,
+        "e3b": 39,
+        "e4a": 50,
+        "e4b": 46,
+        "regression": 18,
         "exitCode": 0,
-        "durationSeconds": 151.27,
-        "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
+        "durationSeconds": 168.97,
+        "log": "research/validation/phase3-contract-fixes-20261226-targeted.txt"
       },
       "indexDocs": {
         "command": "npx vitest run tests/ai-index.test.js tests/core-docs.test.jsx tests/home.test.jsx --reporter=dot",
         "files": 3,
         "tests": 38,
         "exitCode": 0,
-        "durationSeconds": 163.53,
-        "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt"
-      },
-      "manualBatchA": {
-        "command": "npx vitest run tests/manual-batch-a.test.jsx --reporter=dot",
-        "files": 1,
-        "tests": 64,
-        "exitCode": 0,
-        "durationSeconds": 27.63,
-        "log": "research/validation/phase2-contract-fixes-20261226-targeted.txt",
-        "note": "首轮全量发现该文件 3 项仍在断言旧版 Notification 全类型 role=alert；更新为 info/status+polite 与 error/danger/alert+assertive 后单项复测 64/64 通过，随后全量 1139/1139 通过。"
+        "log": "research/validation/phase3-contract-fixes-20261226-targeted.txt",
+        "note": "契约与索引刷新后复跑 AI 索引、文档页与首页测试 38/38 通过。"
       }
     }
   }

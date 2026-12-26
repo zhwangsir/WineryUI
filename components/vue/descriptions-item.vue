@@ -16,6 +16,7 @@
 </template>
 <script setup>
 import { inject, computed, isVNode } from "vue";
+import "../css/descriptions.css";
 
 defineOptions({ inheritAttrs: false });
 

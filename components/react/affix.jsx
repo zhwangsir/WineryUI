@@ -16,6 +16,7 @@ export function Affix({
   ...rest
 }) {
   const [affixed, setAffixed] = useState(false);
+  const [fixedSide, setFixedSide] = useState(null);
   const [fixedStyle, setFixedStyle] = useState({});
   const [placeholderStyle, setPlaceholderStyle] = useState({});
   const wrapperRef = useRef(null);
@@ -26,10 +27,11 @@ export function Affix({
   onChangeRef.current = onChange;
 
   const resolveTarget = useCallback(() => {
-    if (typeof target === "function") return target();
-    if (typeof target === "string") return document.querySelector(target);
-    if (target) return target;
-    return window;
+    let resolved = null;
+    if (typeof target === "function") resolved = target();
+    else if (typeof target === "string") resolved = document.querySelector(target);
+    else if (target) resolved = target;
+    return resolved || window;
   }, [target]);
 
   const update = useCallback(() => {
@@ -45,19 +47,20 @@ export function Affix({
       ? { top: 0, bottom: window.innerHeight }
       : targetElement.getBoundingClientRect();
 
-    let nextAffixed = false;
+    let nextSide = null;
     let nextStyle = {};
     if (offsetTop !== null && offsetTop !== undefined && wrapperRect.top - targetRect.top <= offsetTop) {
-      nextAffixed = true;
+      nextSide = "top";
       nextStyle = { top: targetRect.top + offsetTop, left: wrapperRect.left, width: wrapperRect.width };
     } else if (offsetBottom !== null && offsetBottom !== undefined && wrapperRect.bottom >= targetRect.bottom - offsetBottom) {
-      nextAffixed = true;
+      nextSide = "bottom";
       nextStyle = {
         bottom: window.innerHeight - (targetRect.bottom - offsetBottom),
         left: wrapperRect.left,
         width: wrapperRect.width,
       };
     }
+    const nextAffixed = nextSide !== null;
 
     const wasAffixed = affixedRef.current;
     if (nextAffixed !== wasAffixed) {
@@ -68,6 +71,7 @@ export function Affix({
 
     if (nextAffixed) {
       setFixedStyle(nextStyle);
+      setFixedSide(nextSide);
       const width = `${content.offsetWidth}px`;
       const height = `${content.offsetHeight}px`;
       setPlaceholderStyle((previous) =>
@@ -75,6 +79,7 @@ export function Affix({
       );
     } else if (wasAffixed) {
       setFixedStyle({});
+      setFixedSide(null);
       setPlaceholderStyle({});
     }
   }, [offsetTop, offsetBottom, resolveTarget]);
@@ -108,8 +113,8 @@ export function Affix({
         className={[
           "wui-affix__content",
           affixed ? "wui-affix--fixed" : "",
-          affixed && offsetTop !== null && offsetTop !== undefined ? "wui-affix--top" : "",
-          affixed && offsetBottom !== null && offsetBottom !== undefined ? "wui-affix--bottom" : "",
+          affixed && fixedSide === "top" ? "wui-affix--top" : "",
+          affixed && fixedSide === "bottom" ? "wui-affix--bottom" : "",
         ].filter(Boolean).join(" ")}
         style={affixed ? fixedStyle : undefined}
       >

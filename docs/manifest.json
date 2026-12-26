@@ -152,7 +152,7 @@
       "name": "link",
       "title": "TextLink",
       "category": "通用",
-      "description": "React 下划线文字链接：12px 大写标签排版，仅含 accent 强调色开关；默认导出与命名导出并存，...rest 透传到根 a。",
+      "description": "React 下划线文字链接：12px 大写标签排版，支持 accent 强调色、size（small/large）尺寸、underline 常显下划线、disabled 禁用与 className 合并；默认导出与命名导出并存，其余原生 a 属性与事件经 ...rest 透传到根 a。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -162,10 +162,40 @@
           "description": "为 true 时追加 wui-link--accent，文字改用 --winery-accent。"
         },
         {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\"",
+          "description": "非 \"default\" 时追加 wui-link--<size>；CSS 定义 --small / --large 分别改用 --winery-text-caption-size / --winery-text-body-size。"
+        },
+        {
+          "name": "underline",
+          "type": "boolean",
+          "default": "false",
+          "description": "为 true 时追加 wui-link--underline（CSS text-decoration: underline）。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "为 true 时追加 wui-link--disabled（CSS opacity 0.5 / cursor not-allowed），移除 href、输出 aria-disabled=\"true\"、tabIndex=-1，并在 click 中 event.preventDefault() 且不调用传入 onClick。"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "default": "undefined",
+          "description": "传给根 <a> 的 href；disabled 为 true 时被置为 undefined，不渲染 href。"
+        },
+        {
           "name": "\"aria-label\"（解构为 ariaLabel）",
           "type": "string",
           "default": "undefined",
           "description": "显式传到根 <a> 的 aria-label；图标链接必须提供。"
+        },
+        {
+          "name": "tabIndex",
+          "type": "number",
+          "default": "undefined",
+          "description": "未禁用时透传到根 <a>；disabled 为 true 时强制为 -1。"
         },
         {
           "name": "children",
@@ -174,17 +204,23 @@
           "description": "链接文本；CSS text-transform: uppercase 会将英文大写。"
         },
         {
+          "name": "className",
+          "type": "string",
+          "default": "undefined",
+          "description": "追加到 wui-link 与修饰类之后，与基础类合并且保留 wui-link。"
+        },
+        {
           "name": "...rest",
           "type": "原生 a 属性与事件",
           "default": "—",
-          "description": "展开在 className 与 aria-label 之后：href/target/rel/id/data-*/onClick 等透传；若含 className 会覆盖基础类 wui-link。"
+          "description": "展开在 className/href/aria-label/aria-disabled/tabIndex/onClick 之前：target/rel/id/data-*/其它原生事件透传；因展开顺序在前，rest 中的同名属性不会覆盖这些显式属性（className/href/aria-label/tabIndex/onClick 已从 rest 解构）。"
         }
       ],
       "events": [
         {
-          "name": "原生 click 等（经 ...rest）",
+          "name": "onClick（显式接线）与其它原生事件（经 ...rest）",
           "params": "(event: React.MouseEvent<HTMLAnchorElement>) => void",
-          "description": "组件不声明回调；传入的 onClick 等原生事件随 rest 透传到根 <a>。"
+          "description": "onClick 由组件显式接收并包裹：未禁用时调用传入 onClick(event)；disabled 为 true 时 event.preventDefault() 并提前返回，不调用 onClick。其余原生事件（如 onMouseEnter）随 ...rest 透传到根 <a>。"
         }
       ],
       "slots": [
@@ -232,11 +268,11 @@
         },
         {
           "name": "--winery-text-body-size",
-          "description": "link.css 预留的 .wui-link--large 字号（组件未接线）"
+          "description": ".wui-link--large 字号（size=\"large\" 接线）"
         },
         {
           "name": "--winery-text-caption-size",
-          "description": "link.css 预留的 .wui-link--small 字号（组件未接线）"
+          "description": ".wui-link--small 字号（size=\"small\" 接线）"
         }
       ],
       "usage": "<TextLink href=\"/stories\">View All Stories</TextLink>\n<TextLink accent href=\"/archive\">Archive 2026</TextLink>",
@@ -252,9 +288,27 @@
       "name": "section-label",
       "title": "SectionLabel",
       "category": "通用",
-      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；仅接收 children，不接收任何额外属性。",
+      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；支持 size（small/large）、tone（primary/secondary）、className 合并与 ...rest 透传到根 span。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\"",
+          "description": "非 \"default\" 时追加 wui-section-label--<size>；CSS 定义 --small / --large 分别使用 --winery-text-caption-size / --winery-text-body-size。"
+        },
+        {
+          "name": "tone",
+          "type": "string",
+          "default": "undefined",
+          "description": "truthy 时追加 wui-section-label--<tone>；CSS 定义 --primary（--winery-accent）与 --secondary（--winery-text-secondary）。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "undefined",
+          "description": "追加到基础类与修饰类之后，保留 wui-section-label。"
+        },
         {
           "name": "children",
           "type": "ReactNode",
@@ -262,17 +316,17 @@
           "description": "标签文本或内联节点；CSS 将英文转为大写。"
         },
         {
-          "name": "（无 ...rest）",
-          "type": "—",
+          "name": "...rest",
+          "type": "原生 span 属性与事件",
           "default": "—",
-          "description": "未解构的 className、style、id、data-*、onClick 等全部丢弃，不落到根节点。"
+          "description": "展开在 className 之前：id/style/data-*/原生事件等透传到根 span；className 已显式解构并合并，不会被 rest 覆盖。"
         }
       ],
       "events": [
         {
-          "name": "（无组件回调）",
-          "params": "—",
-          "description": "不声明事件回调，也不透传原生事件；需要交互时由外层元素承担。"
+          "name": "原生事件（经 ...rest）",
+          "params": "(event: React.SyntheticEvent<HTMLSpanElement>) => void",
+          "description": "组件不声明回调；onClick 等原生事件随 ...rest 透传到根 span。"
         }
       ],
       "slots": [
@@ -304,7 +358,7 @@
         },
         {
           "name": "--winery-text-secondary",
-          "description": ".wui-section-label 文字颜色（预留 --secondary 也使用）"
+          "description": ".wui-section-label 文字颜色（tone=\"secondary\" 也使用）"
         },
         {
           "name": "--winery-layout-base-unit",
@@ -316,15 +370,15 @@
         },
         {
           "name": "--winery-text-body-size",
-          "description": "section-label.css 预留的 --large 字号（组件未接线）"
+          "description": ".wui-section-label--large 字号（size=\"large\" 接线）"
         },
         {
           "name": "--winery-text-caption-size",
-          "description": "section-label.css 预留的 --small 字号（组件未接线）"
+          "description": ".wui-section-label--small 字号（size=\"small\" 接线）"
         },
         {
           "name": "--winery-accent",
-          "description": "section-label.css 预留的 --primary 文字色（组件未接线）"
+          "description": ".wui-section-label--primary 文字色（tone=\"primary\" 接线）"
         }
       ],
       "usage": "<SectionLabel>Editorial / Issue 01</SectionLabel>",
@@ -396,7 +450,7 @@
       "name": "hairline-card",
       "title": "HairlineCard",
       "category": "数据展示",
-      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
+      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽，支持 size（small/large）、elevated、bordered 与 className 合并；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -424,6 +478,30 @@
           "description": "truthy 时渲染 <p className=\"wui-hairline-card__meta\">；源码未做类型检查，可传 ReactNode。"
         },
         {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\"",
+          "description": "非 \"default\" 时追加 wui-hairline-card--<size>；CSS 定义 --small / --large 内边距变体。"
+        },
+        {
+          "name": "elevated",
+          "type": "boolean",
+          "default": "false",
+          "description": "为 true 时追加 wui-hairline-card--elevated（CSS 使用硬编码 rgba(0, 0, 0, 0.1) 阴影）。"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "false",
+          "description": "为 true 时追加 wui-hairline-card--bordered（CSS 1px 实线 --winery-border 边框）。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "undefined",
+          "description": "追加到基础类与修饰类之后，与 wui-hairline-card 合并。"
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "default": "undefined",
@@ -433,7 +511,7 @@
           "name": "...rest",
           "type": "motion.article 属性与原生事件",
           "default": "—",
-          "description": "展开在 className/whileHover/transition 之后：data-*/onClick 透传；可覆盖 className、whileHover、transition。"
+          "description": "展开在 className/whileHover/transition 之前：data-*/onClick 等透传；同名属性不会覆盖 className、whileHover 与 transition。"
         }
       ],
       "events": [
@@ -452,7 +530,7 @@
       "cssVariables": [
         {
           "name": "--winery-border",
-          "description": ".wui-hairline-card 顶部 1px 发丝线默认色"
+          "description": ".wui-hairline-card 顶部 1px 发丝线默认色与 --bordered 边框色"
         },
         {
           "name": "--winery-layout-card-padding",
@@ -480,7 +558,7 @@
         },
         {
           "name": "--winery-layout-base-unit",
-          "description": "媒体下边距、标题/meta 间距、预留变体内边距基数"
+          "description": "媒体下边距、标题/meta 间距与 --small/--large 内边距基数（size 接线）"
         },
         {
           "name": "--winery-radius-image",
@@ -646,7 +724,7 @@
       "name": "pull-quote",
       "title": "PullQuote",
       "category": "数据展示",
-      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处。",
+      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处；支持 size（small/large）、bordered、centered、className 合并与 ...rest 透传。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -656,23 +734,47 @@
           "description": "truthy 时渲染 footer.wui-pull-quote__cite，文本为 \"— \" + cite。"
         },
         {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\"",
+          "description": "非 \"default\" 时追加 wui-pull-quote--<size>；CSS 定义 --small / --large 字号修饰类。"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "false",
+          "description": "为 true 时追加 wui-pull-quote--bordered（CSS 左侧 3px --winery-accent 边线）。"
+        },
+        {
+          "name": "centered",
+          "type": "boolean",
+          "default": "false",
+          "description": "为 true 时追加 wui-pull-quote--centered（CSS text-align: center）。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "undefined",
+          "description": "追加到基础类与修饰类之后，与 wui-pull-quote 合并。"
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "default": "undefined",
           "description": "渲染在 <p className=\"wui-pull-quote__body\"> 内。"
         },
         {
-          "name": "（无 ...rest）",
-          "type": "—",
+          "name": "...rest",
+          "type": "原生 blockquote 属性与事件",
           "default": "—",
-          "description": "未解构的 className、style、data-*、onClick 等全部丢弃。"
+          "description": "展开在 className 之前：id/style/data-*/onClick 等透传到根 blockquote；不会覆盖 className。"
         }
       ],
       "events": [
         {
-          "name": "（无组件回调）",
-          "params": "—",
-          "description": "无事件回调，也不透传原生事件。"
+          "name": "原生事件（经 ...rest）",
+          "params": "(event: React.SyntheticEvent<HTMLQuoteElement>) => void",
+          "description": "无组件回调；onClick 等原生事件经 ...rest 透传到根 blockquote。"
         }
       ],
       "slots": [
@@ -688,7 +790,7 @@
         },
         {
           "name": "--winery-text",
-          "description": "左侧竖线颜色与 body 文字色"
+          "description": "左侧竖线颜色（--bordered 时改用 --winery-accent）与 body 文字色"
         },
         {
           "name": "--winery-font-display",
@@ -696,7 +798,7 @@
         },
         {
           "name": "--winery-accent",
-          "description": ".wui-pull-quote__mark 引号颜色（预留 --bordered 边线色）"
+          "description": ".wui-pull-quote__mark 引号颜色与 --bordered 边线色（bordered 接线）"
         },
         {
           "name": "--winery-text-heading-size",
@@ -728,11 +830,11 @@
         },
         {
           "name": "--winery-text-body-size",
-          "description": "pull-quote.css 预留的 --large 字号（组件未接线）"
+          "description": ".wui-pull-quote--large 字号（size=\"large\" 接线）"
         },
         {
           "name": "--winery-text-caption-size",
-          "description": "pull-quote.css 预留的 --small 字号（组件未接线）"
+          "description": ".wui-pull-quote--small 字号（size=\"small\" 接线）"
         }
       ],
       "usage": "<PullQuote cite=\"WineryUI Philosophy\">风格不是画出来的，是约束出来的。</PullQuote>",
@@ -3361,7 +3463,7 @@
       "name": "autocomplete",
       "title": "AutoComplete",
       "category": "数据录入",
-      "description": "自动完成：受控/非受控文本输入框 + 过滤下拉列表，支持选项字符串归一化、过滤函数、键盘高亮导航、loading/空状态与外点关闭；命名导出与默认导出并存。",
+      "description": "自动完成：受控/非受控文本输入框 + 过滤下拉列表，支持选项字符串归一化、过滤函数、键盘高亮导航、loading/空状态、外点关闭与 onOpenChange 展开状态回调；命名导出与默认导出并存。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -3395,6 +3497,12 @@
           "description": "选中可选项时调用，第二参数为归一化后的 option 对象。"
         },
         {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "default": "undefined",
+          "description": "setOpen(next) 在 next !== 当前 isOpen 时调用；通过 isOpenRef 读取最新 isOpen 去重，重复请求同一状态不触发；受控与非受控均回调。"
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "default": "undefined",
@@ -3422,7 +3530,7 @@
           "name": "open",
           "type": "boolean | undefined",
           "default": "undefined",
-          "description": "受控展开态：open !== undefined 时内部 focus/input/ArrowDown/select/Esc 均不会改写 props.open，且没有 onOpenChange 回调。"
+          "description": "受控展开态：open !== undefined 时内部 focus/input/ArrowDown/select/Esc 不会直接改写 props.open，而是通过 onOpenChange(next) 通知请求值；需要父级回写 open。"
         },
         {
           "name": "defaultOpen",
@@ -3458,7 +3566,7 @@
           "name": "onBlur",
           "type": "(event: React.FocusEvent<HTMLInputElement>) => void",
           "default": "undefined",
-          "description": "内部调用后启动 150ms setTimeout 关闭下拉并清空 activeIndex。"
+          "description": "内部调用后启动 150ms setTimeout 关闭下拉并清空 activeIndex；若关闭前为展开态会经 setOpen 触发 onOpenChange(false)。"
         },
         {
           "name": "...rest",
@@ -3486,12 +3594,12 @@
         {
           "name": "onBlur",
           "params": "(event: React.FocusEvent<HTMLInputElement>) => void",
-          "description": "失焦时触发，150ms 后关闭下拉（内部定时器在卸载时清理）。"
+          "description": "失焦时触发，150ms 后关闭下拉（若此前展开会触发 onOpenChange(false)；内部定时器在卸载时清理）。"
         },
         {
-          "name": "（无 onOpenChange）",
-          "params": "—",
-          "description": "源码不存在展开状态变化回调；受控 open 场景无法感知打开请求。"
+          "name": "onOpenChange",
+          "params": "(open: boolean) => void",
+          "description": "setOpen(next) 仅在 next !== 当前 isOpen 时调用；focus/input/ArrowDown/Escape/选中/失焦关闭触发打开或关闭请求，同值去重。"
         }
       ],
       "slots": [
@@ -3971,7 +4079,7 @@
           "name": "gap",
           "type": "[number, number]",
           "default": "[120, 100]",
-          "description": "Canvas 宽高附加量与重复间距；源码直接取 gap[0]/gap[1]，缺项会产生 NaN。"
+          "description": "Canvas 宽高附加量与重复间距；normalizeGap 对非数组或缺项/非有限数逐项回退默认 [120, 100]（gap=[40] → [40, 100]）。"
         },
         {
           "name": "onRemove",
@@ -4047,7 +4155,7 @@
           "name": "TypographyTitle.level",
           "type": "number",
           "default": "1",
-          "description": "根标签拼接为 h${level}；CSS 仅定义 1–5 的字号/行高，传 6 等会生成 h6 且无对应水平样式类规则。"
+          "description": "Number(level) 后截断并 clamp 到 1–5（非有限数回退 1），根标签为 h${safeLevel}；CSS 定义 1–5 的字号/行高。"
         },
         {
           "name": "TypographyTitle.type",
@@ -4119,13 +4227,13 @@
           "name": "TypographyLink.target",
           "type": "string",
           "default": "undefined",
-          "description": "写入 a.target；等于 \"_blank\" 时 rel 强制为 \"noopener noreferrer\"，否则 rel 为 undefined。"
+          "description": "写入 a.target；等于 \"_blank\" 时 rel 合并追加 \"noopener noreferrer\"，否则只保留调用方 rel。"
         },
         {
           "name": "TypographyLink.rel",
           "type": "string",
-          "default": "未声明（且被覆盖）",
-          "description": "源码未解构 rel，但在 ...rest 之后显式传 rel={rel}，因此调用方传入的 rel 会被覆盖或清空。"
+          "default": "undefined",
+          "description": "调用方 rel；与 target=\"_blank\" 追加的 \"noopener noreferrer\" 按空白切分合并去重（保留先出现顺序），全部为空时输出 undefined。"
         },
         {
           "name": "（四个子组件通用）className / style",
@@ -4137,7 +4245,7 @@
           "name": "...rest",
           "type": "原生语义元素属性",
           "default": "—",
-          "description": "展开到各自根元素（Title hN、Text 语义标签、Paragraph p、Link a）；Link 的 rel 例外会被覆盖。"
+          "description": "展开到各自根元素（Title hN、Text 语义标签、Paragraph p、Link a）；Link 的 href/target/rel 由显式 prop 渲染并覆盖 rest 中同名键（rel 与 target 合并）。"
         }
       ],
       "events": [
@@ -4278,7 +4386,7 @@
           "name": "title",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "真值时渲染 div.wui-statistic__title。"
+          "description": "经 hasContent 判断：undefined/null/false/空串不渲染，0 会渲染为 div.wui-statistic__title。"
         },
         {
           "name": "value",
@@ -4290,19 +4398,19 @@
           "name": "precision",
           "type": "number",
           "default": "undefined",
-          "description": "为 undefined/null 时保留原始小数；否则对 number 使用 toFixed(precision)。对非 number 无影响。"
+          "description": "为 undefined/null 时保留原始小数；否则 Number(precision) 截断并 clamp 0–20（非有限数取 0）后对 number 使用 toFixed(digits)。对非 number 无影响。"
         },
         {
           "name": "prefix",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "真值时渲染 span.wui-statistic__prefix。"
+          "description": "经 hasContent 判断：0 会渲染，undefined/null/false/空串不渲染；渲染为 span.wui-statistic__prefix。"
         },
         {
           "name": "suffix",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "真值时渲染 span.wui-statistic__suffix。"
+          "description": "经 hasContent 判断：0 会渲染，undefined/null/false/空串不渲染；渲染为 span.wui-statistic__suffix。"
         },
         {
           "name": "valueStyle",
@@ -4562,7 +4670,7 @@
           "name": "disabled",
           "type": "boolean",
           "default": "false",
-          "description": "所有按钮 disabled 并让 pick 空转；键盘处理仍会 preventDefault/尝试聚焦。"
+          "description": "所有按钮 disabled；pick 与 handleKeyDown 在全局 disabled 时直接 return（不 preventDefault、不聚焦、不触发 onChange）。"
         },
         {
           "name": "className",
@@ -4963,7 +5071,7 @@
       "name": "transfer",
       "title": "Transfer",
       "category": "数据录入",
-      "description": "穿梭框：双列表 + 搜索框 + 左右移动按钮，支持受控 targetKeys/defaultTargetKeys、禁用项、onChange(nextTargetKeys, direction, movedKeys) 与基础键盘/鼠标选择；命名导出与默认导出并存。",
+      "description": "穿梭框：双列表 + 搜索框 + 左右移动按钮，支持受控 targetKeys/defaultTargetKeys、禁用项与根 disabled 全量禁用、titles 缺项回退 Source/Target、onChange(nextTargetKeys, direction, movedKeys) 与基础键盘/鼠标选择；命名导出与默认导出并存。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -4994,13 +5102,13 @@
           "name": "titles",
           "type": "[ReactNode, ReactNode]",
           "default": "[\"Source\", \"Target\"]",
-          "description": "左/右列表标题；同时用于搜索框 aria-label（搜索+title）和 ul aria-label。"
+          "description": "左/右列表标题；缺项（undefined/null）回退 \"Source\"/\"Target\"，非数组按空数组处理；同时用于搜索框 aria-label（搜索+title）和 ul aria-label。"
         },
         {
           "name": "disabled",
           "type": "boolean",
           "default": "false",
-          "description": "禁用搜索输入、checkbox、移动按钮并阻止行点击切换选择；不会给行追加 item--disabled 类（该类仅依据 item.disabled）。"
+          "description": "禁用搜索输入、checkbox、移动按钮，阻止行点击切换选择，并为行追加 wui-transfer__item--disabled（与 item.disabled 合并为 item.disabled || disabled）。"
         },
         {
           "name": "className",
@@ -5105,7 +5213,7 @@
       "name": "tree",
       "title": "Tree",
       "category": "数据展示",
-      "description": "React 树形控件：层级展开、复选（含后代级联与半选态）与选择，支持三组键受控/非受控、roving tabindex 与方向键/Enter/空格导航；无 motion 依赖，命名与默认导出并存。",
+      "description": "React 树形控件：层级展开、复选（含可用后代级联与半选态）与选择，支持三组键受控/非受控（null 与 undefined 均按非受控处理）、roving tabindex 与方向键/Enter/空格导航；focus 只在节点自身为事件目标时更新；无 motion 依赖，命名与默认导出并存。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -5130,7 +5238,7 @@
           "name": "checkedKeys",
           "type": "Array",
           "default": "undefined",
-          "description": "传入（!== undefined）即受控；显示使用 checkedKeys ?? innerChecked。"
+          "description": "传入且不为 null/undefined 即受控（checkedControlled）；null 与 undefined 均按非受控处理，显示与写入都回退/更新 innerChecked。"
         },
         {
           "name": "defaultCheckedKeys",
@@ -5142,7 +5250,7 @@
           "name": "selectedKeys",
           "type": "Array",
           "default": "undefined",
-          "description": "传入（!== undefined）即受控；显示使用 selectedKeys ?? innerSelected。"
+          "description": "传入且不为 null/undefined 即受控；null 与 undefined 均按非受控处理，显示与写入都回退/更新 innerSelected。"
         },
         {
           "name": "defaultSelectedKeys",
@@ -5154,7 +5262,7 @@
           "name": "expandedKeys",
           "type": "Array",
           "default": "undefined",
-          "description": "传入（!== undefined）即受控；显示使用 expandedKeys ?? innerExpanded。"
+          "description": "传入且不为 null/undefined 即受控；null 与 undefined 均按非受控处理，显示与写入都回退/更新 innerExpanded。"
         },
         {
           "name": "defaultExpandedKeys",
@@ -5166,13 +5274,13 @@
           "name": "defaultExpandAll",
           "type": "boolean",
           "default": "false",
-          "description": "初始展开全部节点；treeData 引用变化且非受控时重新展开全部。"
+          "description": "初始展开全部节点；treeData 引用变化且 expandedKeys 非受控（undefined 或 null）时重新展开全部。"
         },
         {
           "name": "onCheck",
           "type": "(nextKeys, { node, checked }) => void",
           "default": "undefined",
-          "description": "勾选/取消父节点时 nextKeys 包含自身与全部后代（未过滤禁用后代）。"
+          "description": "勾选/取消父节点时 nextKeys 包含自身与全部可用后代（跳过 disabled 节点及其整个子树）。"
         },
         {
           "name": "onSelect",
@@ -5227,7 +5335,7 @@
         {
           "name": "onCheck",
           "params": "(nextKeys: Array, info: { node, checked: boolean }) => void",
-          "description": "勾选自身并级联全部后代；取消同理；uncontrolled 时更新内部 checkedKeys。"
+          "description": "勾选自身并级联全部可用后代（disabled 节点及其子树保持原状态）；取消同理；非受控（含 null/undefined）时更新内部 checkedKeys。"
         },
         {
           "name": "onSelect",
@@ -5523,7 +5631,7 @@
       "name": "form",
       "title": "Form",
       "category": "数据录入",
-      "description": "React 表单布局与受控校验配方：Form（默认与命名导出）+ FormItem（命名导出），支持 vertical/horizontal/inline、onValidate 返回布尔或字段错误对象、FormItem 自动关联 label/错误/aria 且支持元素克隆或函数子节点；内置 motion 提交按钮。",
+      "description": "React 表单布局与受控校验配方：Form（默认与命名导出）+ FormItem（命名导出），支持 vertical/horizontal/inline、onValidate 返回布尔或字段错误对象、FormItem 自动关联 label/错误/aria（aria-describedby 按空白 token 去重）且支持元素克隆或函数子节点；内置 motion 提交按钮。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -5614,7 +5722,7 @@
           "name": "FormItem.aria-describedby",
           "type": "string",
           "default": "undefined",
-          "description": "与错误 id 合并注入控件（元素子节点再合并子节点自身 aria-describedby）。"
+          "description": "外部描述 id 列表；与错误 id、子元素自身 aria-describedby 通过 mergeDescribedBy 按空白 token 去重合并后注入控件。"
         },
         {
           "name": "FormItem....rest",
@@ -6271,7 +6379,7 @@
       "name": "drawer",
       "title": "Drawer",
       "category": "反馈",
-      "description": "React 抽屉：受控 open + onClose，四方向滑入，含遮罩、可选标题/关闭按钮/页脚、body 滚动锁（模块级计数）、焦点陷阱与关闭后焦点还原；非 Portal，直接渲染在组件位置。",
+      "description": "React 抽屉：受控 open + onClose，四方向滑入，含遮罩、可选标题/关闭按钮/页脚、body 滚动锁（模块级计数）、焦点陷阱与关闭后焦点还原；rest 在面板显式 role/aria-modal/aria-labelledby/aria-label/tabIndex 之前展开，这些属性不可被外部覆盖；非 Portal，直接渲染在组件位置。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -6362,7 +6470,7 @@
           "name": "...rest",
           "type": "面板 div 原生属性",
           "default": "—",
-          "description": "最后展开到面板 motion.div，可覆盖 role/aria-*/tabIndex 等。"
+          "description": "在面板 motion.div 开头展开；role/aria-modal/aria-labelledby/aria-label/tabIndex 随后显式设置不可覆盖；id/data-*/其他原生属性透传。"
         }
       ],
       "events": [
@@ -6645,7 +6753,7 @@
       "name": "pagination",
       "title": "Pagination",
       "category": "导航",
-      "description": "React 分页导航：页码窗口 + 省略号、上一页/下一页、可选每页条数选择与总数；current 受控/非受控、pageSize 受控/非受控；当前页按钮使用 motion 淡入，其余为原生按钮。",
+      "description": "React 分页导航：页码窗口 + 省略号、上一页/下一页、可选每页条数选择与总数；current 受控/非受控、pageSize 受控/非受控；disabled 守卫阻止程序化回调，同页或 pageSize 与页码均未变化时不重复触发 onChange；当前页按钮使用 motion 淡入，其余为原生按钮。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -6682,7 +6790,7 @@
           "name": "onChange",
           "type": "(nextPage, pageSize) => void",
           "default": "undefined",
-          "description": "翻页与切换每页条数都触发；点击当前页也会触发（同值）。"
+          "description": "翻页与切换每页条数都触发；disabled、同页（next===current）或 pageSize 与页码均未变化时不触发；受控时不更新内部状态。"
         },
         {
           "name": "showSizeChanger",
@@ -6706,7 +6814,7 @@
           "name": "disabled",
           "type": "boolean",
           "default": "false",
-          "description": "禁用上一页/下一页/所有页码/选择器。"
+          "description": "禁用上一页/下一页/所有页码/选择器，并在 goTo/changePageSize 内直接短路（不触发 onChange）。"
         },
         {
           "name": "size",
@@ -6737,7 +6845,7 @@
         {
           "name": "onChange",
           "params": "(nextPage: number, pageSize: number) => void",
-          "description": "goTo 与 changePageSize 都调用；受控时不更新内部 current/pageSize。"
+          "description": "goTo 与 changePageSize 都调用；disabled 时短路；next===current（翻页）或 pageSize 与页码均未变化时提前返回不触发；受控时不更新内部 current/pageSize。"
         }
       ],
       "slots": [
@@ -7105,7 +7213,7 @@
       "name": "breadcrumb",
       "title": "Breadcrumb",
       "category": "导航",
-      "description": "React 面包屑：Breadcrumb 与 BreadcrumbItem 两个命名导出（无默认导出）；支持根 separator 与条目 separator 覆盖、slash/arrow 命名变体修饰类、链接项与当前页 aria-current；条目自身不判断末项，末项分隔符靠 CSS :last-child 隐藏。",
+      "description": "React 面包屑：Breadcrumb 与 BreadcrumbItem 两个命名导出（无默认导出）；支持根 separator 与条目 separator 覆盖、slash/arrow 命名变体修饰类、链接项与当前页 aria-current；Breadcrumb 用 Children.toArray + cloneElement 给每个有效元素子节点注入 isLast（默认 true），仅最后一个无 href 条目输出 aria-current=\"page\"；末项分隔符靠 CSS :last-child 隐藏。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -7124,7 +7232,7 @@
           "name": "Breadcrumb.children",
           "type": "ReactNode",
           "default": "undefined",
-          "description": "通常为 BreadcrumbItem 列表，渲染在 ol.wui-breadcrumb__list。"
+          "description": "通常为 BreadcrumbItem 列表；Breadcrumb 用 Children.toArray 后对有效元素 cloneElement 注入 isLast（index === items.length - 1），渲染在 ol.wui-breadcrumb__list。"
         },
         {
           "name": "Breadcrumb[aria-label]",
@@ -7142,7 +7250,7 @@
           "name": "BreadcrumbItem.href",
           "type": "string",
           "default": "undefined",
-          "description": "truthy 时渲染 <a class=\"wui-breadcrumb__link\" href>；否则渲染 <span class=\"wui-breadcrumb__current\" aria-current=\"page\">。"
+          "description": "truthy 时渲染 <a class=\"wui-breadcrumb__link\" href>；否则渲染 <span class=\"wui-breadcrumb__current\" aria-current={isLast ? \"page\" : undefined}>。"
         },
         {
           "name": "BreadcrumbItem.separator",
@@ -7155,6 +7263,12 @@
           "type": "string",
           "default": "\"\"",
           "description": "追加到 li.wui-breadcrumb__item。"
+        },
+        {
+          "name": "BreadcrumbItem.isLast",
+          "type": "boolean",
+          "default": "true",
+          "description": "仅无 href 时影响 aria-current：true 输出 aria-current=\"page\"，false 不输出；在 Breadcrumb 内由父级 cloneElement 按子元素下标覆盖，独立使用默认 true。"
         },
         {
           "name": "BreadcrumbItem.children",
@@ -8136,7 +8250,7 @@
       "name": "steps",
       "title": "Steps",
       "category": "导航",
-      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status 时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
+      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status（或 status 为空字符串）时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
@@ -8191,7 +8305,7 @@
           "name": "Step: status",
           "type": "string",
           "default": "undefined",
-          "description": "非 null/undefined 时通过 status ?? derived 覆盖推导；status=\"\" 会保留为空类名 wui-step--。CSS 定义 finish / process / wait / error。"
+          "description": "真值为显式状态；空字符串/undefined/null 按假值回退 derived（status || derived），与 Vue 端一致。CSS 定义 finish / process / wait / error。"
         },
         {
           "name": "Step: className",
@@ -8585,7 +8699,7 @@
           "name": "disabled",
           "type": "boolean",
           "default": "false",
-          "description": "根加 wui-upload--disabled、dropzone tabIndex=-1 与 aria-disabled=\"true\"、input disabled；点击/键盘/drop 不添加文件。"
+          "description": "根加 wui-upload--disabled、dropzone tabIndex=-1 与 aria-disabled=\"true\"、input disabled；点击/键盘/drop/change 不添加文件，disabled 下 onChange 直接 return（不重置 input.value）。"
         },
         {
           "name": "onUpload",
@@ -8982,14 +9096,14 @@
       "name": "anchor",
       "title": "Anchor",
       "category": "导航",
-      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy 当前项高亮、指示器位置测量与平滑滚动；React 端同时提供命名导出与默认导出。",
+      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy（flattenItems 扫描顶层与一层子项）当前项高亮、指示器位置测量与平滑滚动；点击先 preventDefault；React 端同时提供命名导出与默认导出。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "items",
           "type": "Array<{ key: string; title: ReactNode; href?: string; children?: Array<{ key: string; title: ReactNode; href?: string }> }>",
           "default": "[]",
-          "description": "顶层与子项 key 用于 ref 映射与 activeKey；重复 key 会相互覆盖 ref。"
+          "description": "顶层与子项 key 用于 ref 映射与 activeKey；重复 key 会相互覆盖 ref；children 仅展开一层参与渲染与 scrollspy。"
         },
         {
           "name": "direction",
@@ -9025,7 +9139,7 @@
           "name": "container",
           "type": "string | HTMLElement | (() => Window | HTMLElement) | null",
           "default": "undefined",
-          "description": "自定义滚动容器；function 直接调用、string 走 document.querySelector、对象直接用、空值回退 window。字符串未命中会返回 null 且未判空。"
+          "description": "自定义滚动容器；function 直接调用、string 走 document.querySelector、对象直接用、空值或未命中回退 window。"
         },
         {
           "name": "getCurrentAnchor",
@@ -9037,7 +9151,7 @@
           "name": "onClick",
           "type": "(item, event: React.MouseEvent<HTMLAnchorElement>) => void",
           "default": "undefined",
-          "description": "点击任意链接（含子链接）时先调用，再执行滚动与 activeKey 更新。"
+          "description": "点击任意链接（含子链接）时先 event.preventDefault()，再调用 onClick(item, event)，随后执行滚动与 activeKey 更新。"
         },
         {
           "name": "className",
@@ -9062,12 +9176,12 @@
         {
           "name": "onClick",
           "params": "(item, event: React.MouseEvent<HTMLAnchorElement>) => void",
-          "description": "组件自定义回调，参数为被点击的 item/child 对象与 React 合成事件；不阻止默认链接跳转。"
+          "description": "组件自定义回调，参数为被点击的 item/child 对象与 React 合成事件；组件在调用前已执行 event.preventDefault()，不会发生默认 hash 跳转。"
         },
         {
           "name": "scroll / resize（内部）",
           "params": "原生事件监听",
-          "description": "滚动容器（默认 window）上监听 scroll passive，window 上监听 resize，均用 requestAnimationFrame 合并；卸载时移除并取消未执行 rAF。"
+          "description": "滚动容器（默认 window，container 解析失败回退 window）上监听 scroll passive，window 上监听 resize，均用 requestAnimationFrame 合并；卸载时移除并取消未执行 rAF。"
         }
       ],
       "slots": [
@@ -9317,14 +9431,14 @@
       "name": "affix",
       "title": "Affix",
       "category": "布局",
-      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)。React 端命名与默认导出并存。",
+      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)，--top/--bottom 类按实际命中侧互斥输出。React 端命名与默认导出并存。",
       "designNotes": "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。",
       "props": [
         {
           "name": "offsetTop",
           "type": "number | null",
           "default": "0",
-          "description": "顶部固定阈值与 fixed top 偏移；默认 0；显式 null 可关闭顶部判定（React 同时检查 undefined）。"
+          "description": "顶部固定阈值与 fixed top 偏移；默认 0；显式 null 可关闭顶部判定（React 同时检查 null/undefined）；顶部判定优先于底部。"
         },
         {
           "name": "offsetBottom",
@@ -9336,7 +9450,7 @@
           "name": "target",
           "type": "string | HTMLElement | Window | (() => Window | HTMLElement) | null",
           "default": "null",
-          "description": "滚动监听与矩形参照目标；空值回退 window。选择器未命中会导致运行时错误。"
+          "description": "滚动监听与矩形参照目标；空值或选择器未命中回退 window。"
         },
         {
           "name": "onChange",
@@ -9431,7 +9545,7 @@
           "name": "format",
           "type": "string",
           "default": "\"hex\"",
-          "description": "初始化 activeFormat；仅 \"rgb\" 走 rgb 格式，其余按 hex 处理；挂载后修改 prop 不生效。"
+          "description": "初始化 activeFormat；挂载后 format prop 变化会通过 useEffect 同步 activeFormat；仅 \"rgb\" 走 rgb 格式，其余按 hex 处理。"
         },
         {
           "name": "className",
@@ -9455,7 +9569,7 @@
         {
           "name": "onClick / onKeyDown / onMouseDown（内部）",
           "params": "原生/合成事件",
-          "description": "触发按钮点击切换面板；滑块/饱和度区按键调整；document mousedown 点击外部关闭、Escape 关闭（不恢复触发按钮焦点）。"
+          "description": "触发按钮点击切换面板；滑块/饱和度区按键调整；document mousedown 点击外部关闭，Escape 关闭并把焦点还给触发按钮（triggerRef.current?.focus()）。"
         }
       ],
       "slots": [

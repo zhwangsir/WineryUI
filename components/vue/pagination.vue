@@ -55,17 +55,21 @@ const pages = computed(() => {
 });
 
 function goTo(page) {
+  if (props.disabled) return;
   const next = Math.min(Math.max(page, 1), totalPages.value);
+  if (next === current.value) return;
   if (props.modelValue === undefined) innerCurrent.value = next;
   emit("update:modelValue", next);
   emit("change", next, pageSize.value);
 }
 
 function changePageSize(nextSize) {
+  if (props.disabled) return;
   const next = Math.max(1, nextSize);
-  if (props.pageSize === undefined) innerPageSize.value = next;
   const nextTotalPages = Math.max(1, Math.ceil(props.total / next));
   const nextPage = Math.min(current.value, nextTotalPages);
+  if (next === pageSize.value && nextPage === current.value) return;
+  if (props.pageSize === undefined) innerPageSize.value = next;
   if (props.modelValue === undefined) innerCurrent.value = nextPage;
   emit("update:pageSize", next);
   emit("update:modelValue", nextPage);

@@ -1,11 +1,11 @@
 <template>
   <nav
+    v-bind="$attrs"
     ref="containerRef"
     :class="['wui-anchor', 'wui-anchor--' + direction, affix ? 'wui-anchor--affix' : '', className]"
     :style="affix ? { ...style, top: offsetTop + 'px' } : style"
     role="navigation"
     aria-label="页面锚点导航"
-    v-bind="$attrs"
   >
     <div class="wui-anchor__indicator" :style="indicatorStyle" aria-hidden="true" />
     <div v-for="item in items" :key="item.key" class="wui-anchor__entry">
@@ -63,6 +63,15 @@ function resolveTargetId(item) {
   return item.href?.replace(/^#/, "") || item.key;
 }
 
+function flattenItems(items) {
+  const list = [];
+  for (const item of items || []) {
+    list.push(item);
+    if (item.children && item.children.length) list.push(...item.children);
+  }
+  return list;
+}
+
 function getScrollContainer() {
   const container = props.container;
   if (typeof container === "function") return container();
@@ -85,11 +94,11 @@ function updateIndicator(key) {
 function computeActiveKey() {
   const custom = props.getCurrentAnchor?.();
   if (custom !== undefined && custom !== null) return custom;
-  const scrollContainer = getScrollContainer();
+  const scrollContainer = getScrollContainer() || window;
   const scrollTop = scrollContainer === window ? window.scrollY : scrollContainer.scrollTop;
   const containerTop = scrollContainer === window ? 0 : scrollContainer.getBoundingClientRect().top;
   let current = props.items[0]?.key ?? "";
-  for (const item of props.items) {
+  for (const item of flattenItems(props.items)) {
     const element = document.getElementById(resolveTargetId(item));
     if (!element) continue;
     const elementTop = element.getBoundingClientRect().top - containerTop;
@@ -115,6 +124,7 @@ function linkClass(key) {
 }
 
 function handleClick(event, item) {
+  event.preventDefault();
   emit("click", item, event);
   const element = document.getElementById(resolveTargetId(item));
   if (element) {
@@ -127,7 +137,7 @@ function handleClick(event, item) {
 }
 
 onMounted(() => {
-  const scrollContainer = getScrollContainer();
+  const scrollContainer = getScrollContainer() || window;
   const target = scrollContainer === window ? window : scrollContainer;
   target.addEventListener("scroll", scheduleSync, { passive: true });
   window.addEventListener("resize", scheduleSync);
@@ -135,7 +145,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  const scrollContainer = getScrollContainer();
+  const scrollContainer = getScrollContainer() || window;
   const target = scrollContainer === window ? window : scrollContainer;
   target.removeEventListener("scroll", scheduleSync);
   window.removeEventListener("resize", scheduleSync);
@@ -145,7 +155,14 @@ onBeforeUnmount(() => {
   }
 });
 
+function containsKey(items, key) {
+  return (items || []).some(
+    (item) => item.key === key || (item.children || []).some((child) => child.key === key)
+  );
+}
+
 watch(() => props.items, (items) => {
-  activeKey.value = items[0]?.key ?? "";
+  if (!containsKey(items, activeKey.value)) activeKey.value = items[0]?.key ?? "";
+  nextTick(() => updateIndicator(activeKey.value));
 }, { deep: true });
 </script>

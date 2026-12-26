@@ -4,6 +4,17 @@ import "../css/form.css";
 
 const FormContext = createContext(null);
 
+function mergeDescribedBy(...values) {
+  const ids = [];
+  for (const value of values) {
+    if (!value) continue;
+    for (const id of String(value).split(/\s+/)) {
+      if (id && !ids.includes(id)) ids.push(id);
+    }
+  }
+  return ids.join(" ") || undefined;
+}
+
 /**
  * WineryUI · Form — editorial「Form Layout」配方。
  * 支持受控校验、布局、提交；FormItem 自动关联 label / 错误提示与控件的 aria 属性。
@@ -112,7 +123,7 @@ export function FormItem({
   const value = ctx?.values?.[name] ?? "";
   const fieldError = ctx?.errors?.[name] ?? error ?? null;
   const showError = !!fieldError && (error !== undefined || !!ctx?.submitted || !!ctx?.touched?.[name]);
-  const describedBy = [externalDescription, showError ? errorId : null].filter(Boolean).join(" ") || undefined;
+  const describedBy = mergeDescribedBy(externalDescription, showError ? errorId : null);
 
   const handleChange = (event) => {
     ctx?.handleChange(name, event?.target?.value ?? event);
@@ -128,10 +139,7 @@ export function FormItem({
         required: children.props.required ?? (required || undefined),
         "aria-required": children.props["aria-required"] ?? (required || undefined),
         "aria-invalid": showError || children.props["aria-invalid"],
-        "aria-describedby": [
-          children.props["aria-describedby"],
-          describedBy,
-        ].filter(Boolean).join(" ") || undefined,
+        "aria-describedby": mergeDescribedBy(children.props["aria-describedby"], describedBy),
         onChange: (event) => {
           children.props.onChange?.(event);
           handleChange(event);

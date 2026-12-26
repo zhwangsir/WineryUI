@@ -2,15 +2,15 @@
   "$schema": "../contract-schema.json",
   "schemaVersion": 1,
   "platform": "vue",
-  "reviewedAt": "2026-12-21T01:20:00+08:00",
-  "reviewedRevision": "E4a 批源码复核；身份以 reviewedSourceHashes 为准",
+  "reviewedAt": "2026-12-26T22:30:00+08:00",
+  "reviewedRevision": "E4a 批第三阶段源码修复复核：Tree 过滤 disabled 后代级联/空值键按非受控/focus 仅自身目标；Form aria-describedby token 去重；Pagination disabled 守卫与同页/同配置去重；Drawer 保护 role/aria/tabindex；Breadcrumb 仅末项无 href 输出 aria-current；身份以 reviewedSourceHashes 为准",
   "entries": [
     {
       "id": "component.tree",
       "kind": "component",
       "name": "Tree",
       "title": "Tree",
-      "description": "Vue 3 树形控件 SFC（tree.vue + tree-node.vue）：通过 provide/inject 共享导航控制器，支持层级展开、复选级联与半选、选择、三组键受控/非受控、roving tabindex 与键盘导航；emit 为 check/select/expand；无 motion。",
+      "description": "Vue 3 树形控件 SFC（tree.vue + tree-node.vue）：通过 provide/inject 共享导航控制器，支持层级展开、复选级联（跳过 disabled 节点及其子树）与半选、选择、三组键受控/非受控（null 与 undefined 均按非受控处理）、roving tabindex 与键盘导航；emit 为 check/select/expand；无 motion。",
       "sourceFiles": [
         "components/vue/tree.vue",
         "components/vue/tree-node.vue",
@@ -26,15 +26,14 @@
       "avoidWhen": [
         "需要自定义节点插槽/图标时不要使用：tree-node 固定渲染 node.title、checkbox 与 ▶/▼ 文本，没有节点插槽。",
         "不要把 tree-node.vue 当作受控独立组件使用：没有 nav 时点击/键盘不会改变任何状态（源码注释已声明）。",
-        "需要 disabled 后代在父节点勾选时保持原状时不要依赖：handleCheck 级联全部后代，未过滤 disabled。",
-        "不要用 checkedKeys/selectedKeys/expandedKeys 传 null 表示非受控：显示用 ?? 回退内部值但写入判断 === undefined，会卡在内部值。",
+        "不要把 checkedKeys/selectedKeys/expandedKeys 设为 null 表示受控空集：null 与 undefined 均按非受控处理（isControlled 判断 !== undefined && !== null）；受控空集请传 []。",
         "需要 v-model 语法糖用于树键时不要使用：组件没有 modelValue/update:* emits，只有受控数组 props。"
       ],
       "requiredContext": [
         "默认导出 SFC：import Tree from '../components/vue/tree.vue'；内部引入 ./tree-node.vue 与 ../css/tree.css。",
         "应用入口加载 tokens/dist/wineryui.css；根 div 使用 v-bind=\"$attrs\"、:class=\"rootClass\"（合并 className）与 :style=\"style\"。",
         "defineOptions({ inheritAttrs: false, name: \"WuiTree\" })；tree-node 同样 inheritAttrs:false、name WuiTreeNode。",
-        "事件监听用 onCheck/onSelect/onExpand 或模板 @check/@select/@expand；载荷与 React 对齐但通过 emit 传递。"
+        "事件监听用 onCheck/onSelect/onExpand 或模板 @check/@select/@expand；载荷与 React 对齐但通过 emit 传递；checkedKeys/selectedKeys/expandedKeys 传 null 或 undefined 都按非受控处理。"
       ],
       "imports": [
         {
@@ -106,6 +105,12 @@
           "exportName": "Vue Tree supports controlled keys, keyboard roving focus, and standalone tree-node",
           "minimal": false,
           "scenario": "受控键、键盘 roving focus 与独立 tree-node 无 nav 边界"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Tree excludes disabled descendants from cascade and treats null keys as uncontrolled",
+          "minimal": false,
+          "scenario": "父节点勾选跳过 disabled 后代及其子树；checkedKeys={null} 按非受控处理并更新内部勾选状态（React + Vue）"
         }
       ],
       "props": [
@@ -131,7 +136,7 @@
           "name": "checkedKeys",
           "type": "Array",
           "default": "undefined",
-          "notes": "传入（props.checkedKeys !== undefined）即受控；显示 computed 使用 ?? innerChecked。"
+          "notes": "传入且不为 null/undefined 即受控（isControlled）；null 与 undefined 均按非受控处理，显示与写入都回退/更新 innerChecked。"
         },
         {
           "name": "defaultCheckedKeys",
@@ -143,7 +148,7 @@
           "name": "selectedKeys",
           "type": "Array",
           "default": "undefined",
-          "notes": "受控选择键。"
+          "notes": "传入且不为 null/undefined 即受控；null 与 undefined 均按非受控处理，显示与写入都回退/更新 innerSelected。"
         },
         {
           "name": "defaultSelectedKeys",
@@ -155,7 +160,7 @@
           "name": "expandedKeys",
           "type": "Array",
           "default": "undefined",
-          "notes": "受控展开键。"
+          "notes": "传入且不为 null/undefined 即受控；null 与 undefined 均按非受控处理，显示与写入都回退/更新 innerExpanded。"
         },
         {
           "name": "defaultExpandedKeys",
@@ -167,7 +172,7 @@
           "name": "defaultExpandAll",
           "type": "Boolean",
           "default": "false",
-          "notes": "初始化展开全部；watch treeData 变化且非受控时重新展开全部。"
+          "notes": "初始化展开全部；watch treeData 变化且 expandedKeys 非受控（undefined 或 null）时重新展开全部。"
         },
         {
           "name": "disabled",
@@ -204,7 +209,7 @@
         {
           "name": "check",
           "signature": "(nextKeys: Array, info: { node, checked: boolean }) => void",
-          "notes": "emit(\"check\", next, { node, checked })；级联自身与全部后代。"
+          "notes": "emit(\"check\", next, { node, checked })；级联自身与全部可用后代（跳过 disabled 节点及其子树）。"
         },
         {
           "name": "select",
@@ -219,7 +224,7 @@
         {
           "name": "tree-node 原生事件",
           "signature": "focus / keydown / click / change",
-          "notes": "tree-node 内部监听并调用注入的 nav；对外可透传 $attrs 监听器到节点（inheritAttrs:false + v-bind=\"$attrs\"）。"
+          "notes": "tree-node 内部监听并调用注入的 nav（onFocus 仅在 event.target === event.currentTarget 时 setFocusedKey）；对外可透传 $attrs 监听器到节点（inheritAttrs:false + v-bind=\"$attrs\"）。"
         }
       ],
       "slots": [
@@ -229,17 +234,17 @@
         }
       ],
       "stateContract": [
-        "tree.vue 持有 innerChecked/innerSelected/innerExpanded/focusedKey 与 nodeRefs Map；三组 computed 键使用 props.xxx ?? innerXxx。",
+        "tree.vue 持有 innerChecked/innerSelected/innerExpanded/focusedKey 与 nodeRefs Map；三组 computed 键通过 isControlled(keys)（keys !== undefined && keys !== null）决定受控，否则 fallback innerXxx；写入判断 !isControlled(props.xxx)。",
         "provide(\"wui-tree-nav\", { activeKey, halfCheckedKeys, handleCheck, handleSelect, handleExpand, handleKeyDown, focusNode, registerNode, setFocusedKey })；tree-node 通过 inject 使用。",
-        "半选计算 computeHalfCheckedKeys 与 React 同构；tree-node 用 onMounted/watch(isIndeterminate) 写 checkboxRef.indeterminate。",
-        "roving tabindex：tree-node tabindex = nav.activeKey === node.key ? 0 : -1；激活键为 focusedKey（仍在可见节点中）否则首个可见节点；Vue 原生 @focus 不冒泡，子节点聚焦能正确更新 activeKey。",
-        "defaultExpandAll 的 watch(treeData) 仅在 expandedKeys === undefined 时重置 innerExpanded。",
+        "半选计算 computeHalfCheckedKeys 与 React 同构（使用全部后代含 disabled）；tree-node 用 onMounted/watch(isIndeterminate) 写 checkboxRef.indeterminate。",
+        "roving tabindex：tree-node tabindex = nav.activeKey === node.key ? 0 : -1；激活键为 focusedKey（仍在可见节点中）否则首个可见节点；tree-node onFocus 仅在 event.target === event.currentTarget 时调用 setFocusedKey，onKeyDown 同样要求 target === currentTarget。",
+        "defaultExpandAll 的 watch(treeData) 仅在 !isControlled(props.expandedKeys) 时重置 innerExpanded。",
         "tree-node 无 nav（inject 默认 null）时：渲染静态树，点击/键盘不改变状态也不抛错。"
       ],
       "composition": [
         "tree-node 是递归内部组件，通常不应在业务中直接使用；其 props 与 tree.vue 同名键/复选框参数保持一致。",
         "样式与 React 完全共享 tree.css；无 motion，展开/收起为即时 DOM 切换（无过渡动画）。",
-        "与 React 差异：Vue 支持 $attrs 与 style prop；无 React 的子节点 focus 冒泡导致 tabindex 回落问题。"
+        "与 React 差异：Vue 支持 $attrs 与 style prop；其余 ARIA/键盘/级联/受控语义保持一致。"
       ],
       "tokens": [
         {
@@ -294,31 +299,32 @@
       ],
       "prohibited": [
         "不要传 renderNode / 节点插槽期望自定义节点；未实现。",
-        "不要把 checkedKeys/selectedKeys/expandedKeys 设为 null 当作非受控。",
+        "不要把 checkedKeys/selectedKeys/expandedKeys 设为 null 表示受控空集：null 与 undefined 一样按非受控处理；需要受控空集请传 []。",
         "不要在 tree-node 单独使用时期望状态变化。",
-        "不要依赖 disabled 后代不参与父级级联勾选：实现未过滤。"
+        "不要期望半选态跳过 disabled 后代：computeHalfCheckedKeys 仍按全部后代计算半选，只有勾选级联跳过 disabled 节点及其子树。"
       ],
       "adaptation": [
-        "Vue 3.5 SFC 默认导出；与 React 版对齐 ARIA/键盘/级联逻辑，但通过 provide/inject 与 emit 实现。",
+        "Vue 3.5 SFC 默认导出；与 React 版对齐 ARIA/键盘/级联（含跳过 disabled 后代、null 键按非受控）与 focus target===currentTarget 处理，通过 provide/inject 与 emit 实现。",
         "模板中使用 kebab-case props（tree-data、checked-keys、default-expanded-keys 等）与 @check/@select/@expand。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/tree.vue:1-279",
+            "components/vue/tree.vue:1-293",
             "components/vue/tree-node.vue:1-124",
-            "components/css/tree.css:1-88"
+            "components/css/tree.css:1-87"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4a-navigation-data.test.jsx"
+            "tests/batch-e4a-navigation-data.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-          "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4a 导航与数据批 50 条用例中 Tree 6 条（React 4 + Vue 2），以及 batch-phase3-e3-e4-regression.test.jsx 中 Tree 回归 1 条（disabled 后代级联跳过与 null 键按非受控）；修复后运行该命令通过。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -330,8 +336,8 @@
         },
         "gaps": [
           "未验证真实浏览器中复选框 indeterminate 属性同步与虚拟滚动性能。",
-          "disabled 后代级联勾选与 React 版同样未过滤，仅记录不改源码。",
-          "独立 tree-node 仅验证无 nav 不抛错与不改变状态。"
+          "独立 tree-node 仅验证无 nav 不抛错与不改变状态。",
+          "半选态仍按全部后代计算（含 disabled），已在 prohibited 标注。"
         ]
       }
     },
@@ -340,7 +346,7 @@
       "kind": "component",
       "name": "Form",
       "title": "Form",
-      "description": "Vue 3 表单布局与校验配方：默认导出 Form SFC（script setup），同一文件命名导出 FormItem 组件与 FORM_CONTEXT Symbol；validate 返回布尔或字段错误对象，emit submit/change/invalid，默认插槽暴露状态与处理函数；FormItem 通过默认作用域插槽提供控件属性；无 motion 提交按钮。",
+      "description": "Vue 3 表单布局与校验配方：默认导出 Form SFC（script setup），同一文件命名导出 FormItem 组件与 FORM_CONTEXT Symbol；validate 返回布尔或字段错误对象，emit submit/change/invalid，默认插槽暴露状态与处理函数；FormItem 通过默认作用域插槽提供控件属性并用 cloneVNode 注入 id/required/aria-*（aria-describedby 按空白 token 去重）；无 motion 提交按钮。",
       "sourceFiles": [
         "components/vue/form.vue",
         "components/css/form.css",
@@ -355,7 +361,6 @@
       "avoidWhen": [
         "需要自定义提交按钮文案或隐藏提交按钮时不要使用：固定渲染 button.wui-form__submit「提交」。",
         "需要 FormItem 像 React 一样自动为插槽控件绑定 onChange/onBlur 时不要使用：Vue 版只注入 aria/id 属性，必须由调用方绑定 slotProps.onChange/onBlur。",
-        "不要在 FormItem 中同时绑定 slotProps['aria-describedby'] 并期望单一 id：cloneVNode 会再次拼接同一 errorId，测试实测得到 \"id id\" 重复字符串。",
         "需要初始值/重置/字段级异步校验/嵌套表单时未实现。",
         "需要 onValidate prop 时改用 validate；Vue 没有 onValidate 命名。"
       ],
@@ -363,7 +368,7 @@
         "默认导入 Form：import Form from '../components/vue/form.vue'；命名导入 { FormItem, FORM_CONTEXT } 从同一 .vue 模块导出（普通 script 块 named exports + script setup）。",
         "应用入口加载 tokens/dist/wineryui.css；组件自动引入 ../css/form.css。",
         "Form 模板 inheritAttrs:false 且 v-bind=\"$attrs\" 在 form 上；attrs 可传 class/id/data-*/aria-*，class 与组件类合并。",
-        "FormItem 为 defineComponent 渲染函数组件，未设置 inheritAttrs:false，未声明 attrs 会回退到根 div.wui-form__item（class/data-testid 可透传）。"
+        "FormItem 为 defineComponent 渲染函数组件，未设置 inheritAttrs:false，未声明 attrs 会回退到根 div.wui-form__item（class/data-testid 可透传）；插槽返回的 vnode 通过 cloneVNode 注入 id/required/aria-required/aria-invalid/aria-describedby（不注入事件）。"
       ],
       "imports": [
         {
@@ -414,13 +419,19 @@
           "path": "tests/batch-e4a-navigation-data.test.jsx",
           "exportName": "Vue FormItem exposes scoped slot props and renders own error prop with required marker",
           "minimal": false,
-          "scenario": "FormItem 作用域插槽与 error prop"
+          "scenario": "FormItem 作用域插槽与 error prop（cloneVNode 注入 id/required/aria-*）"
         },
         {
           "path": "tests/batch-e4a-navigation-data.test.jsx",
           "exportName": "Vue Form exposes slot state, emits change and submit without validation, and sets novalidate",
           "minimal": false,
           "scenario": "无 validate 时提交、状态插槽与 novalidate"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Form dedupes aria-describedby tokens on React and Vue",
+          "minimal": false,
+          "scenario": "FormItem 与插槽控件重复 aria-describedby token 按空白去重（React + Vue）"
         }
       ],
       "props": [
@@ -502,7 +513,7 @@
         },
         {
           "name": "default (FormItem)",
-          "notes": "作用域插槽 { value, error, id, required, aria-invalid, aria-describedby, onChange, onBlur }；返回的 vnode 会被 cloneVNode 注入 id/required/aria-required/aria-invalid/aria-describedby（重复拼 issue）。"
+          "notes": "作用域插槽 { value, error, id, required, aria-invalid, aria-describedby, onChange, onBlur }；返回的 vnode 会被 cloneVNode 注入 id/required/aria-required/aria-invalid/aria-describedby，其中 aria-describedby 通过 mergeDescribedBy 按空白 token 去重（不注入 onChange/onBlur）。"
         }
       ],
       "stateContract": [
@@ -511,7 +522,7 @@
         "handleChange(name,value)：写 values[name]，touched[name]=true，emit change；若 submitted 重新校验。handleBlur 只标记 touched 并在 submitted 时重校验。",
         "handleSubmit：applyValidation · submitted=true；valid → emit submit(values 拷贝)，否则 emit invalid(errors 拷贝)。",
         "FormItem showError = !!fieldError && (props.error !== undefined || submitted || touched[name])；fieldError = form.errors[name] ?? props.error ?? null（上下文错误优先于 error prop）。",
-        "FormItem 使用 useId 生成 controlId `wui-form-item-${useId()}` 与 errorId `${controlId}-error`；aria-describedby 合并插槽 vnode 原值与 describedBy——若插槽已绑定 slotProps['aria-describedby'] 会重复同一 id（实测）。"
+        "FormItem 使用 useId 生成 controlId `wui-form-item-${useId()}` 与 errorId `${controlId}-error`；插槽返回 vnode 经 cloneVNode 注入 id/required/aria-required/aria-invalid/aria-describedby；aria-describedby 通过 mergeDescribedBy 合并 vnode 原值与 describedBy 并按空白 token 去重，不会重复同一 id。"
       ],
       "composition": [
         "与输入类组件组合；需在插槽控件上显式绑定 slotProps.onChange/onBlur（及 value）以接通校验。",
@@ -588,29 +599,29 @@
       "prohibited": [
         "不要传 onValidate prop 期望校验：Vue 版识别的是 validate；onValidate 会通过 $attrs 落到 form 成为无效属性。",
         "不要依赖 FormItem 自动把 slotProps.onChange/onBlur 合并到插槽控件：必须手动绑定。",
-        "不要同时把 slotProps['aria-describedby'] 与 cloneVNode 注入并存期待去重；当前会重复拼接。",
         "不要传 initialValues/resetFields/submitText 等未实现 props。"
       ],
       "adaptation": [
-        "Vue 3.5 SFC（两个 script 块）+ defineComponent FormItem；与 React 差异包括 validate 命名、emits 三事件、默认作用域插槽、仅单默认插槽、无 motion 按钮、$attrs 透传 form。",
+        "Vue 3.5 SFC（两个 script 块）+ defineComponent FormItem；与 React 差异包括 validate 命名、emits 三事件、默认作用域插槽、无 motion 按钮、$attrs 透传 form；FormItem 与 React 对齐 cloneVNode 注入与 aria-describedby token 去重。",
         "模板用法示例：<WuiForm :validate=\"validate\" @submit=\"onSubmit\" @invalid=\"onInvalid\"><WuiFormItem v-slot=\"slot\" label=\"名称\" name=\"name\"><input :value=\"slot.value\" @change=\"slot.onChange\" /></WuiFormItem></WuiForm>。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/form.vue:1-155",
-            "components/css/form.css:1-107"
+            "components/vue/form.vue:1-165",
+            "components/css/form.css:1-106"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4a-navigation-data.test.jsx"
+            "tests/batch-e4a-navigation-data.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-          "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4a 导航与数据批 50 条用例中 Form 6 条（React 3 + Vue 3），以及 batch-phase3-e3-e4-regression.test.jsx 中 Form 回归 1 条（React/Vue aria-describedby token 去重）；修复后运行该命令通过。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -621,7 +632,6 @@
           "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
         },
         "gaps": [
-          "FormItem aria-describedby 重复拼接已由测试观测（id id），未改源码。",
           "未验证真实浏览器中表单原生校验关闭、Enter 提交与错误播报。",
           "FORM_CONTEXT 仅验证为 Symbol 导出。"
         ]
@@ -1523,7 +1533,7 @@
       "kind": "component",
       "name": "Drawer",
       "title": "Drawer",
-      "description": "Vue 3 抽屉 SFC：open 受控，emits update:open 与 close（关闭按钮/遮罩/Escape 均触发 requestClose）；含遮罩、标题、可选关闭按钮、footer prop 或 #footer 插槽、body 滚动锁（模块级计数）、焦点陷阱与关闭还原；非 Portal，两个 Transition 兄弟根节点。",
+      "description": "Vue 3 抽屉 SFC：open 受控，emits update:open 与 close（关闭按钮/遮罩/Escape 均触发 requestClose）；含遮罩、标题、可选关闭按钮、footer prop 或 #footer 插槽、body 滚动锁（模块级计数）、焦点陷阱与关闭还原；$attrs 在面板显式 role/aria-modal/aria-labelledby/aria-label/tabindex 之前展开，这些属性不可被外部覆盖；非 Portal，两个 Transition 兄弟根节点。",
       "sourceFiles": [
         "components/vue/drawer.vue",
         "components/css/drawer.css",
@@ -1539,12 +1549,13 @@
         "需要 Portal 到 body 或完全隔离父级层叠上下文时不要使用：组件以片段直接渲染在当前位置。",
         "不要期望传入 onClose prop 生效：Vue 端通过 emits close/update:open；onClose 只会作为 attr 落到面板节点。",
         "不要假设 footer prop 支持任意 VNode 渲染：类型声明 [String,Object,Array]，复杂 footer 请用 #footer 插槽。",
-        "drawer.css 遮罩背景 rgba(28, 28, 28, 0.4) 为硬编码，不是令牌。"
+        "drawer.css 遮罩背景 rgba(28, 28, 28, 0.4) 为硬编码，不是令牌。",
+        "不要通过 $attrs 传 role/aria-modal/aria-labelledby/aria-label/tabindex 期望覆盖：v-bind=\"$attrs\" 在面板开头展开，这些属性随后显式设置，同名值会被覆盖。"
       ],
       "requiredContext": [
         "默认导入 SFC：import Drawer from '../components/vue/drawer.vue'；自动引入 ../css/drawer.css。",
         "应用入口加载 tokens/dist/wineryui.css；模板包含两个根节点（遮罩与面板各一个 Transition），defineOptions({ inheritAttrs:false })。",
-        "v-bind=\"$attrs\" 位于面板 div 最后，可覆盖 role/aria-modal/aria-labelledby/aria-label/tabindex/id/data-*；attrs style 与组件 style 合并（实测）。",
+        "v-bind=\"$attrs\" 位于面板 div 开头（ref/:class/:style/role/aria-modal/:aria-labelledby/:aria-label/tabindex 之前），可透传 id/data-*/class/style 等，但 role/aria-modal/aria-labelledby/aria-label/tabindex 不可覆盖；attrs style 与组件 style 合并（实测）。",
         "关闭请求：requestClose() 依次 emit(\"update:open\", false) 与 emit(\"close\")；调用方决定是否更新 open。"
       ],
       "imports": [
@@ -1603,6 +1614,12 @@
           "exportName": "Vue Drawer focuses first tabbable, traps Tab, restores body scroll, and standalone closed",
           "minimal": false,
           "scenario": "焦点陷阱、Tab 循环与滚动锁释放"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Drawer protects role/aria/tabindex from rest overrides on both platforms",
+          "minimal": false,
+          "scenario": "rest/$attrs 传入 role/aria-modal/aria-label/tabIndex 时面板仍保持 role=dialog、aria-modal=true、tabIndex=-1 且 data-* 透传（React + Vue）"
         }
       ],
       "props": [
@@ -1676,7 +1693,7 @@
           "name": "$attrs",
           "type": "div 原生属性/监听器",
           "default": "—",
-          "notes": "inheritAttrs:false + v-bind=\"$attrs\" 在面板最后；style 与 panelStyle 合并；可覆盖 role/aria-*/tabindex。"
+          "notes": "inheritAttrs:false + v-bind=\"$attrs\" 在面板开头；style 与 panelStyle 合并；id/data-* 透传；role/aria-modal/aria-labelledby/aria-label/tabindex 随后显式设置不可覆盖。"
         }
       ],
       "events": [
@@ -1707,7 +1724,8 @@
         "清理时若焦点仍在面板内或 body，且先前焦点仍连接/可用/不在面板内则还原焦点。",
         "Tab 陷阱与 React 相同：无可用项 preventDefault 聚焦面板；首项 Shift+Tab 或末项 Tab 循环；中间项不拦截。",
         "Transition：遮罩 name=\"wui-drawer-overlay\"；面板 :name=`wui-drawer-${placement}`；CSS 定义四方向与遮罩 enter/leave 及 reduced-motion 禁用。",
-        "onBeforeUnmount 调用 releaseScrollLock?.()（与 watcher cleanup 的 releaseScroll 均有防重入保护）。"
+        "onBeforeUnmount 调用 releaseScrollLock?.()（与 watcher cleanup 的 releaseScroll 均有防重入保护）。",
+        "面板属性顺序：v-bind=\"$attrs\" 在前，ref/:class/:style/role=\"dialog\"/aria-modal=\"true\"/:aria-labelledby/:aria-label/tabindex=\"-1\" 在后，因此 attrs 不能覆盖 role/aria-modal/aria-labelledby/aria-label/tabindex。"
       ],
       "composition": [
         "面板固定定位，z-index 遮罩 60 / 面板 61；多个实例共享模块级 body 滚动锁计数。",
@@ -1805,28 +1823,30 @@
         "不要传 defaultOpen/onClose prop 并期望关闭回调：请监听 @close 与 @update:open。",
         "不要在可控场景依赖 open=false 仍保留 DOM；v-if 立即卸载（离开过渡期间可能短暂保留）。",
         "不要用 #default 当 footer 插槽名；页脚插槽名为 footer。",
-        "不要在非 Portal 场景依赖 fixed 不受父级 transform 影响。"
+        "不要在非 Portal 场景依赖 fixed 不受父级 transform 影响。",
+        "不要依赖 $attrs 覆盖 role/aria-modal/aria-label/tabindex：会被随后显式属性覆盖。"
       ],
       "adaptation": [
-        "Vue 3.5 SFC 默认导出；与 React 行为对齐焦点陷阱/滚动锁/Escape/遮罩关闭，但通过 emits 与 slots 表达。",
+        "Vue 3.5 SFC 默认导出；与 React 行为对齐焦点陷阱/滚动锁/Escape/遮罩关闭，且 $attrs 与 React rest 一样不可覆盖 role/aria-modal/aria-labelledby/aria-label/tabindex，但通过 emits 与 slots 表达。",
         "模板用法：<WuiDrawer v-model:open=\"open\" title=\"标题\" @close=\"onClose\"><template #footer>…</template></WuiDrawer>。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/drawer.vue:1-211",
-            "components/css/drawer.css:1-174"
+            "components/vue/drawer.vue:1-210",
+            "components/css/drawer.css:1-173"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4a-navigation-data.test.jsx"
+            "tests/batch-e4a-navigation-data.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-          "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4a 导航与数据批 50 条用例中 Drawer 6 条（React 3 + Vue 3），以及 batch-phase3-e3-e4-regression.test.jsx 中 Drawer 回归 1 条（rest/$attrs 不可覆盖 role/aria-modal/aria-label/tabIndex）；修复后运行该命令通过。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1848,7 +1868,7 @@
       "kind": "component",
       "name": "Pagination",
       "title": "Pagination",
-      "description": "Vue 3 分页导航 SFC：页码窗口+省略号、上一页/下一页、可选每页条数 select 与总数；v-model:modelValue / v-model:page-size 或 defaultValue/defaultPageSize；emits update:modelValue、update:pageSize、change；无 motion。",
+      "description": "Vue 3 分页导航 SFC：页码窗口+省略号、上一页/下一页、可选每页条数 select 与总数；v-model:modelValue / v-model:page-size 或 defaultValue/defaultPageSize；emits update:modelValue、update:pageSize、change；disabled 守卫与同页/同配置去重；无 motion。",
       "sourceFiles": [
         "components/vue/pagination.vue",
         "components/css/pagination.css",
@@ -1863,7 +1883,7 @@
         "需要跳页输入、简约模式或自定义前后按钮内容时未实现。",
         "不要在受控 modelValue 下期望点击后自身高亮变化：受控时不写 inner，必须由父级更新。",
         "不要在受控 pageSize 下漏更新，否则 select 值会回弹且页码夹取基于旧值。",
-        "不要依赖 disabled 阻止程序化 goTo/changePageSize：函数内无 disabled 守卫，仅按钮/select disabled。"
+        "不要期望点击当前页或选择相同 pageSize 触发事件：goTo 在 next===current 时提前返回，changePageSize 在 next===pageSize 且 nextPage===current 时提前返回。"
       ],
       "requiredContext": [
         "默认导入 SFC：import Pagination from '../components/vue/pagination.vue'；自动引入 ../css/pagination.css。",
@@ -1919,7 +1939,7 @@
           "path": "tests/batch-e4a-navigation-data.test.jsx",
           "exportName": "Vue Pagination controlled modelValue/pageSize clamp and disabled blocks events",
           "minimal": false,
-          "scenario": "受控 modelValue/pageSize、越界夹取与 disabled"
+          "scenario": "受控 modelValue/pageSize、越界夹取、点击当前页不重复触发与 disabled 阻止事件"
         }
       ],
       "props": [
@@ -1975,7 +1995,7 @@
           "name": "disabled",
           "type": "Boolean",
           "default": "false",
-          "notes": "禁用按钮与选择器。"
+          "notes": "禁用按钮与选择器，并在 goTo/changePageSize 内直接短路（不触发事件）。"
         },
         {
           "name": "size",
@@ -2006,17 +2026,17 @@
         {
           "name": "update:modelValue",
           "signature": "(nextPage: number) => void",
-          "notes": "goTo 与 changePageSize 后发出；即使同页也发。"
+          "notes": "goTo 与 changePageSize 后发出；disabled 时短路；同页（next===current）时提前返回不发出。"
         },
         {
           "name": "update:pageSize",
           "signature": "(nextSize: number) => void",
-          "notes": "changePageSize 发出；即使 pageSize 受控也发意图。"
+          "notes": "changePageSize 发出；若 next===pageSize 且 nextPage===current 则提前返回不发出；即使 pageSize 受控也发意图。"
         },
         {
           "name": "change",
           "signature": "(nextPage: number, pageSize: number) => void",
-          "notes": "goTo(next, pageSize) 与 changePageSize 后均发出。"
+          "notes": "goTo(next, pageSize) 与 changePageSize 后均发出；disabled 或同页/同配置时短路不发出。"
         }
       ],
       "slots": [
@@ -2028,8 +2048,8 @@
       "stateContract": [
         "pageSize = computed(max(1, props.pageSize ?? innerPageSize))；totalPages=max(1, ceil(total/pageSize))；current=clamp(modelValue ?? innerCurrent,1,totalPages)。",
         "pages computed 与 React buildPages 同构（pagerCount 7，边缘/中间窗口与省略号）。",
-        "goTo(page)：夹取；若非受控写 innerCurrent；emit update:modelValue 与 change(next,pageSize)。",
-        "changePageSize(nextSize)：next=max(1,nextSize)；若非受控写 innerPageSize；nextTotalPages 重算；nextPage=min(current,nextTotalPages)；若非受控写 innerCurrent；依次 emit update:pageSize、update:modelValue、change(nextPage,next)。",
+        "goTo(page)：disabled 时 return；夹取；next===current 时 return；非受控写 innerCurrent；emit update:modelValue 与 change(next,pageSize)。",
+        "changePageSize(nextSize)：disabled 时 return；next=max(1,nextSize)；nextTotalPages 重算；nextPage=min(current,nextTotalPages)；若 next===pageSize 且 nextPage===current 则 return；非受控写 innerPageSize/innerCurrent；依次 emit update:pageSize、update:modelValue、change(nextPage,next)。",
         "无 motion：所有页码为原生 button；当前页 class wui-pagination__current + aria-current=\"page\"。"
       ],
       "composition": [
@@ -2124,15 +2144,15 @@
         "不要用 null 表示非受控 pageSize/current。"
       ],
       "adaptation": [
-        "Vue 3.5 SFC 默认导出；与 React 差异：modelValue/defaultValue/pageSize 事件、无 motion、$attrs 最后展开、update 事件双发。",
+        "Vue 3.5 SFC 默认导出；与 React 差异：modelValue/defaultValue/pageSize 事件、无 motion、$attrs 最后展开、update 事件双发；与 React 对齐 disabled 守卫与同页/同配置去重。",
         "模板用法：<WuiPagination v-model=\"page\" v-model:page-size=\"size\" :total=\"95\" show-size-changer show-total />。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/pagination.vue:1-141",
-            "components/css/pagination.css:1-123"
+            "components/vue/pagination.vue:1-144",
+            "components/css/pagination.css:1-122"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -2142,7 +2162,7 @@
             "tests/batch-e4a-navigation-data.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-          "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+          "scope": "E4a 导航与数据批 50 条用例中 Pagination 5 条（React 3 + Vue 2），覆盖受控/非受控翻页、每页条数切换、点击当前页不重复触发与 disabled 阻止事件；无跨批回归用例；修复后运行该命令通过。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -2154,7 +2174,8 @@
         },
         "gaps": [
           "未覆盖超多页/边缘页码所有组合；已覆盖 total=95 初始页、翻页与切换 pageSize。",
-          "未验证真实浏览器布局换行与 a11y 朗读。"
+          "未验证真实浏览器布局换行与 a11y 朗读。",
+          "Pagination 本轮修改无独立跨批回归用例，仅由 E4a 批内测试覆盖。"
         ]
       }
     },
@@ -2163,7 +2184,7 @@
       "kind": "component",
       "name": "Breadcrumb",
       "title": "Breadcrumb",
-      "description": "Vue 3 面包屑双 SFC：breadcrumb.vue（默认导出）提供分隔符上下文与 nav/ol，breadcrumb-item.vue（默认导出）渲染链接或当前页与分隔符；支持 separator 命名变体 slash/arrow、条目覆盖、className 与 $attrs 透传；末项分隔符靠 CSS :last-child 隐藏；无默认导出外的命名导出。",
+      "description": "Vue 3 面包屑双 SFC：breadcrumb.vue（默认导出）提供分隔符上下文、wui-breadcrumb-items 注册队列与 nav/ol，breadcrumb-item.vue（默认导出）渲染链接或当前页与分隔符；支持 separator 命名变体 slash/arrow、条目覆盖、className 与 $attrs 透传；仅注册顺序末项的无 href 条目输出 aria-current=\"page\"；末项分隔符靠 CSS :last-child 隐藏；无默认导出外的命名导出。",
       "sourceFiles": [
         "components/vue/breadcrumb.vue",
         "components/vue/breadcrumb-item.vue",
@@ -2178,14 +2199,14 @@
       "avoidWhen": [
         "需要从一个文件同时导入 Breadcrumb 与 Item 时不要使用：Vue 端 Items 在独立文件 breadcrumb-item.vue，breadcrumb.vue 仅默认导出根组件。",
         "不要期望末项不输出分隔符 DOM：每个条目只要 glyph 非空就渲染 separator（含末项），仅 CSS :last-child 隐藏。",
-        "不要给无 href 的非末项期望不带 aria-current：任何无 href 条目都带 aria-current=\"page\"。",
+        "不要给无 href 的非末项期望带 aria-current：只有注册队列中的末项（isLastItem）输出 aria-current=\"page\"，非末项无 href 仅渲染 .wui-breadcrumb__current 且不带 aria-current。",
         "需要自动路由匹配或折叠中间项时未实现。"
       ],
       "requiredContext": [
         "默认导入两个 SFC：import Breadcrumb from '../components/vue/breadcrumb.vue'; import BreadcrumbItem from '../components/vue/breadcrumb-item.vue'；根组件自动引入 ../css/breadcrumb.css。",
-        "应用入口加载 tokens/dist/wineryui.css；根组件 provide(\"wui-breadcrumb-separator\", () => rootSeparator.value)，条目 inject 默认 () => \"/\"。",
+        "应用入口加载 tokens/dist/wineryui.css；根组件 provide(\"wui-breadcrumb-separator\", () => rootSeparator.value) 与 provide(\"wui-breadcrumb-items\", { registerItem, unregisterItem, isLastItem })；条目 inject 分隔符（默认 () => \"/\"）与 items 上下文（默认 null）。",
         "根组件 aria-label 从 attrs 读取（默认「面包屑导航」）；模板 v-bind=\"$attrs\" 后显式 :class 与 :aria-label。",
-        "条目 inheritAttrs:false 且 v-bind=\"$attrs\" 在 li 上。"
+        "条目 inheritAttrs:false 且 v-bind=\"$attrs\" 在 li 上；条目 setup 时 registerItem() 取 itemId，onBeforeUnmount 调用 unregisterItem(itemId)，isLast 由 computed(() => itemsContext ? isLastItem(itemId) : true) 得出。"
       ],
       "imports": [
         {
@@ -2244,6 +2265,12 @@
           "exportName": "Vue BreadcrumbItem supports standalone fallback, empty/custom separators, and default root aria",
           "minimal": false,
           "scenario": "独立 Item 默认分隔符、空/自定义分隔符与根默认 aria"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Breadcrumb only marks the last linkless item as aria-current on both platforms",
+          "minimal": false,
+          "scenario": "非末项无 href 不输出 aria-current，仅末项输出 aria-current=\"page\"（React cloneElement 注入 isLast / Vue provide 注册队列判断末项）"
         }
       ],
       "props": [
@@ -2269,7 +2296,7 @@
           "name": "BreadcrumbItem.href",
           "type": "String",
           "default": "\"\"",
-          "notes": "truthy 渲染 a.wui-breadcrumb__link；否则 span.wui-breadcrumb__current aria-current=\"page\"。"
+          "notes": "truthy 渲染 a.wui-breadcrumb__link；否则渲染 span.wui-breadcrumb__current，仅末项（或独立使用）输出 aria-current=\"page\"。"
         },
         {
           "name": "BreadcrumbItem.separator",
@@ -2308,11 +2335,12 @@
         }
       ],
       "stateContract": [
-        "无内部可变状态；根组件 computed variant/rootSeparator，provide 一个返回 rootSeparator.value 的 getter 以保持响应式。",
+        "根组件持有 itemIds ref 与自增 nextItemId；provide(\"wui-breadcrumb-items\", { registerItem, unregisterItem, isLastItem })；条目 setup 时 registerItem() 取 id，onBeforeUnmount 调用 unregisterItem(id)，isLast = computed(() => itemsContext ? isLastItem(itemId) : true)。",
+        "根组件 computed variant/rootSeparator，provide 一个返回 rootSeparator.value 的 getter 以保持响应式。",
         "variant 仅识别 \"slash\" 与 \"arrow\"；其他字符串（含空串）不追加修饰类，字形按原值。",
         "条目 glyph 非空时始终渲染 separator（含末项），末项由 CSS :last-child 隐藏；空字符串 glyph 不渲染。",
-        "无 href 的条目始终 aria-current=\"page\"（不判断是否末项）。",
-        "独立使用 BreadcrumbItem（无根 provider）时 inject 默认 ()=> \"/\"，分隔符回退 \"/\"。"
+        "无 href 的条目渲染 span.wui-breadcrumb__current，仅当 isLast 为真时输出 aria-current=\"page\"（在根内为注册顺序末项；非末项无 href 不输出 aria-current）。",
+        "独立使用 BreadcrumbItem（无根 provider）时 inject 分隔符默认 ()=> \"/\"、items 上下文默认 null，isLast=true，无 href 时仍输出 aria-current=\"page\"。"
       ],
       "composition": [
         "与 React 共用 breadcrumb.css；分隔符 slash/arrow 同样输出隐藏文本 + CSS ::before 伪元素。",
@@ -2373,30 +2401,31 @@
       ],
       "prohibited": [
         "不要从 breadcrumb.vue 具名导入 BreadcrumbItem：Vue 端条目是独立 SFC。",
-        "不要假设无 href 的非末项不带 aria-current=\"page\"。",
+        "不要假设无 href 的非末项带 aria-current=\"page\"：仅最后注册的条目输出 aria-current，其他无 href 项只有 .wui-breadcrumb__current。",
         "不要假设根 separator=\"\" 会回退默认 \"/\"：会使条目 glyph 为空不渲染分隔符。"
       ],
       "adaptation": [
-        "Vue 3.5 SFC 默认导出（根 + 条目两个文件）；与 React 差异：provide/inject 分隔符、aria-label 从 attrs 读取、className prop + $attrs 合并透传。",
+        "Vue 3.5 SFC 默认导出（根 + 条目两个文件）；与 React 差异：provide/inject 分隔符与 wui-breadcrumb-items 注册队列（registerItem/unregisterItem/isLastItem）判断末项、aria-label 从 attrs 读取、className prop + $attrs 合并透传；React 则通过 Children.cloneElement 注入 isLast。",
         "模板用法：<WuiBreadcrumb separator=\"arrow\" aria-label=\"位置\"><WuiBreadcrumbItem href=\"/\">首页</WuiBreadcrumbItem>…</WuiBreadcrumb>。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/breadcrumb.vue:1-40",
-            "components/vue/breadcrumb-item.vue:1-25",
-            "components/css/breadcrumb.css:1-53"
+            "components/vue/breadcrumb.vue:1-59",
+            "components/vue/breadcrumb-item.vue:1-30",
+            "components/css/breadcrumb.css:1-52"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4a-navigation-data.test.jsx"
+            "tests/batch-e4a-navigation-data.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx",
-          "scope": "E4a 导航与数据批 50 条用例（React + Vue）；本轮运行 npx vitest run tests/batch-e4a-navigation-data.test.jsx 全部通过。"
+          "command": "npx vitest run tests/batch-e4a-navigation-data.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4a 导航与数据批 50 条用例中 Breadcrumb 4 条（React 2 + Vue 2），以及 batch-phase3-e3-e4-regression.test.jsx 中 Breadcrumb 回归 1 条（仅末项无 href 输出 aria-current）；修复后运行该命令通过。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -2407,8 +2436,8 @@
           "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
         },
         "gaps": [
-          "末项分隔符 DOM 与 CSS 隐藏行为与 React 相同，已在 prohibited 标注。",
-          "未验证真实浏览器伪元素隐藏与动态列表 :last-child。"
+          "末项分隔符仍在 DOM 中（仅 CSS 隐藏），已在 prohibited 中标注；未改源码。",
+          "未验证真实浏览器伪元素隐藏与 :last-child 在动态列表中的表现。"
         ]
       }
     },
@@ -2732,10 +2761,10 @@
     }
   ],
   "reviewedSourceHashes": {
-    "components/vue/tree.vue": "02e2da4c9ee583008a2365a9cc1674502ae9e53aed783c006a897226f6982bd7",
-    "components/vue/tree-node.vue": "60b0bd2c106f5786c3969c4cd25da19b41b32fc862db227564cd75e0eb75677d",
+    "components/vue/tree.vue": "6db958eb58740ebc6e2f3517b2398a4354b5cec6f1635ae206b7066c9e66ca8f",
+    "components/vue/tree-node.vue": "f37a678288064aa6fd20f8f69eff395899e636d60db11e144583df54df7be4d2",
     "components/css/tree.css": "27e7a7bfe2278920267f3c1387cb8ed57ca12d2c90060959a4c00034e390a1f2",
-    "components/vue/form.vue": "600f124bcf641f797f209682d576a1b6b3088199309b81029e57dbb438235051",
+    "components/vue/form.vue": "4cc9c07a85a6f465a0aa2bcbf9020ebb2c4e85f2cfb26acc127e78e877be1d3d",
     "components/css/form.css": "80e4513fb575aa93b9dad391f45a47bdabf987d409c806a21fa31720bc564f88",
     "components/vue/table.vue": "7cef96b5bafe9c51af18063154d56b3b2f7fb68a1b1859ee5d60b5a5b43f79e3",
     "components/css/table.css": "5b609d07c5f8fa4629154c6f7f8df307fdd6fced81553df03948f27b911a271f",
@@ -2743,12 +2772,12 @@
     "components/css/carousel.css": "78ee66f0b844453ba1533b09b59fdfe031a4ce79511440990de688188ad5f0a3",
     "components/vue/collapse.vue": "01c05a61175dff33152689ebcfec4a093081719b622e015487e0db7f13f54f06",
     "components/css/collapse.css": "c1bcba6d3944f09963df99258f9ca236c830bbbfa73f4da740a1a7e363b53781",
-    "components/vue/drawer.vue": "62ca6a65d0791b032a0372da7646265d2a484681b0dab2fbfe19960891b21f05",
+    "components/vue/drawer.vue": "74a268b4414ce34a228b7585aaadecc2d5d2642136180501ef902b39247ccd7f",
     "components/css/drawer.css": "35cf1b6de7497b9462fe03b2d750477802fe7adb696257827b9cda75d7e44990",
-    "components/vue/pagination.vue": "69fc3888018ea9a4aaf0e8fcd879bf834a39042562942f03b5ac8dc15c84a15f",
+    "components/vue/pagination.vue": "6f2f6b9c8ebdb36b1d9bdded83a8b99b7d403d3233e88e7ec2e1da2afac1b611",
     "components/css/pagination.css": "8ebca62894bf87ad685ba80e506ef9a65449f1ad396c7f43e5060abb7528810a",
-    "components/vue/breadcrumb.vue": "5ec10cfd37485e911a48d1d6558ad03495d84fdeeb87b50c60edeb4670131273",
-    "components/vue/breadcrumb-item.vue": "b941bc1309228a3f9b03c1f80d21f1a9363228ec82f459e3e04691bca9a49542",
+    "components/vue/breadcrumb.vue": "7adb0deb66ebba7009179e317d94df55a372d18c79a3cdb278fcbf5ac73be54a",
+    "components/vue/breadcrumb-item.vue": "7e6af5c29eb0493fc7655b169b7162418c021210e4bb5edf592de67a397eb6b9",
     "components/css/breadcrumb.css": "00f714204557eb6e0c07dcc684595cf1c21a821c27fe13fe36522b0070737386",
     "components/vue/menu.vue": "61317193a1ecbf3b4596f52bf8fe5635174f3f695ae8ddc8a829fb6d9acdee51",
     "components/vue/menu-item.vue": "67a5984ab7bf4dc53050150bb9e5a7d8ecfaadb3d366489fe4f510714c338d60",

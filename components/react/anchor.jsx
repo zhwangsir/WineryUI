@@ -10,6 +10,15 @@ function resolveTargetId(item) {
   return item.href?.replace(/^#/, "") || item.key;
 }
 
+function flattenItems(items) {
+  const list = [];
+  for (const item of items || []) {
+    list.push(item);
+    if (item.children?.length) list.push(...item.children);
+  }
+  return list;
+}
+
 export function Anchor({
   items = [],
   direction = "vertical",
@@ -55,11 +64,11 @@ export function Anchor({
   const computeActiveKey = useCallback(() => {
     const custom = getCurrentAnchor?.();
     if (custom !== undefined && custom !== null) return custom;
-    const scrollContainer = getScrollContainer();
+    const scrollContainer = getScrollContainer() || window;
     const scrollTop = scrollContainer === window ? window.scrollY : scrollContainer.scrollTop;
     const containerTop = scrollContainer === window ? 0 : scrollContainer.getBoundingClientRect().top;
     let current = itemsRef.current[0]?.key ?? "";
-    for (const item of itemsRef.current) {
+    for (const item of flattenItems(itemsRef.current)) {
       const element = document.getElementById(resolveTargetId(item));
       if (!element) continue;
       const elementTop = element.getBoundingClientRect().top - containerTop;
@@ -82,7 +91,7 @@ export function Anchor({
 
   useEffect(() => {
     scheduleSync();
-    const scrollContainer = getScrollContainer();
+    const scrollContainer = getScrollContainer() || window;
     const target = scrollContainer === window ? window : scrollContainer;
     target.addEventListener("scroll", scheduleSync, { passive: true });
     window.addEventListener("resize", scheduleSync);
@@ -97,6 +106,7 @@ export function Anchor({
   }, [scheduleSync, getScrollContainer]);
 
   const handleClick = (event, item) => {
+    event.preventDefault();
     onClick?.(item, event);
     const element = document.getElementById(resolveTargetId(item));
     if (element) {

@@ -59,16 +59,20 @@ export function Pagination({
   const pages = useMemo(() => buildPages(current, totalPages), [current, totalPages]);
 
   const goTo = (page) => {
+    if (disabled) return;
     const next = Math.min(Math.max(page, 1), totalPages);
+    if (next === current) return;
     if (controlledCurrent === undefined) setInnerCurrent(next);
     onChange?.(next, pageSize);
   };
 
   const changePageSize = (nextSize) => {
+    if (disabled) return;
     const next = Math.max(1, nextSize);
-    if (controlledPageSize === undefined) setInnerPageSize(next);
     const nextTotalPages = Math.max(1, Math.ceil(total / next));
     const nextPage = Math.min(current, nextTotalPages);
+    if (next === pageSize && nextPage === current) return;
+    if (controlledPageSize === undefined) setInnerPageSize(next);
     if (controlledCurrent === undefined) setInnerCurrent(nextPage);
     onChange?.(nextPage, next);
   };

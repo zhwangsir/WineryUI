@@ -1005,12 +1005,12 @@ describe("Typography (React + Vue)", () => {
     expect(linkRoot).toHaveClass("wui-typography-link", "lnk");
     expect(linkRoot).toHaveAttribute("href", "https://example.com");
     expect(linkRoot).toHaveAttribute("target", "_blank");
-    expect(linkRoot).toHaveAttribute("rel", "noopener noreferrer");
+    expect(linkRoot).toHaveAttribute("rel", "custom noopener noreferrer");
     expect(linkRoot).toHaveAttribute("data-testid", "lnk");
 
     const plainLink = render(<TypographyLink href="/x" rel="custom">x</TypographyLink>);
     const plainLinkRoot = plainLink.container.firstElementChild;
-    expect(plainLinkRoot).not.toHaveAttribute("rel");
+    expect(plainLinkRoot).toHaveAttribute("rel", "custom");
     expect(plainLinkRoot).not.toHaveAttribute("target");
   });
 

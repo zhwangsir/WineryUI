@@ -119,7 +119,7 @@ function pick(option) {
 }
 
 function handleKeyDown(event, index) {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (props.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (!enabledIndexes.value.length) return;
   const position = enabledIndexes.value.indexOf(index);
   let next;

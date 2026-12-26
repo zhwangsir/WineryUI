@@ -73,7 +73,7 @@ const props = defineProps({
   id: String,
 });
 
-const emit = defineEmits(["update:modelValue", "change", "select"]);
+const emit = defineEmits(["update:modelValue", "change", "select", "update:open", "openChange"]);
 
 const containerRef = ref(null);
 const inputRef = ref(null);
@@ -127,8 +127,11 @@ function setValue(val) {
 }
 
 function setOpen(val) {
+  if (val === isOpen.value) return;
   if (props.open === undefined) innerOpen.value = val;
   if (!val) activeIndex.value = -1;
+  emit("update:open", val);
+  emit("openChange", val);
 }
 
 function selectOption(option) {

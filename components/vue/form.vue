@@ -25,6 +25,17 @@ import { cloneVNode, defineComponent, h, inject, useId } from "vue";
 
 export const FORM_CONTEXT = Symbol("wui-form");
 
+function mergeDescribedBy(...values) {
+  const ids = [];
+  for (const value of values) {
+    if (!value) continue;
+    for (const id of String(value).split(/\s+/)) {
+      if (id && !ids.includes(id)) ids.push(id);
+    }
+  }
+  return ids.join(" ") || undefined;
+}
+
 /**
  * WineryUI · FormItem — 与 React FormItem 对齐：label / name / required / error，
  * 控件通过作用域插槽接收 value、事件回调与 aria 关联。
@@ -67,7 +78,7 @@ export const FormItem = defineComponent({
                   required: vnode.props?.required ?? (props.required || undefined),
                   "aria-required": vnode.props?.["aria-required"] ?? (props.required || undefined),
                   "aria-invalid": showError || vnode.props?.["aria-invalid"],
-                  "aria-describedby": [vnode.props?.["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined,
+                  "aria-describedby": mergeDescribedBy(vnode.props?.["aria-describedby"], describedBy),
                 })
               : vnode
           )

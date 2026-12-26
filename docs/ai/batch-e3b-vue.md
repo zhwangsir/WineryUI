@@ -13,12 +13,12 @@
 
 - 需要在 Vue 模板中实现输入建议/联想（WuiAutoComplete + v-model）。
 - 需要 defaultValue 非受控起步、filterOption 布尔/函数过滤、键盘 ↑↓/Home/End/Enter/Esc 操作。
-- 需要把 data-*、aria-label、name 等 attrs 透传到 input，同时用 open 受控展开态。
+- 需要把 data-*、aria-label、name 等 attrs 透传到 input，同时用 open 受控展开态并通过 update:open/openChange 监听展开状态变化请求。
 
 ### 何时不用
 
 - 需要固定选项选择时改用 Select 组件；AutoComplete 允许任意输入文本。
-- 希望 open 受控时还能收到用户请求打开的更新事件时不要依赖：源码 defineEmits 仅 update:modelValue/change/select，没有 update:open/onOpenChange。
+- 希望 open 受控时组件自动切换展开态时不要依赖：受控 open 下组件只派发 update:open 与 openChange 请求值，不修改 props.open，需父级回写；与当前状态相同的重复请求会被去重不再派发。
 - 希望把普通 class 属性应用到根 div 时注意：inheritAttrs:false 且 v-bind="$attrs" 在 input 上，class 属性落到 input 并与 wui-autocomplete__input 合并；根 div 只接收 className/style。
 - 需要自定义选项渲染或虚拟滚动时不要使用：选项只做文本插值，全量渲染。
 - 需要失焦立即关闭时不要依赖：blur 后延迟 150ms 才关闭。
@@ -30,6 +30,7 @@
 - props.options 默认 []；modelValue 默认 undefined（未传即非受控，使用 defaultValue）；open 默认 undefined（三态）；style/className 声明为 props 并作用于根 div。
 - v-bind="$attrs" 绑定在 <input> 上：class、data-*、aria-*、原生监听落 input；id 是声明 prop 单独落 input。
 - aria：input role=combobox、aria-haspopup=listbox、aria-autocomplete=list、aria-controls=listboxId、aria-activedescendant；listbox id 由 useId 生成；listbox 固定 role=listbox、aria-label=placeholder。
+- defineEmits(["update:modelValue", "change", "select", "update:open", "openChange"])；setOpen(val) 仅在 val !== 当前 isOpen 时派发 update:open 与 openChange（受控与非受控均派发）。
 
 ### 真实导入与路径基准
 
@@ -46,6 +47,7 @@
 
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue AutoComplete renders combobox, emits update:modelValue/change/select and selects via option mousedown","minimal":true,"scenario":"最小可用：WuiAutoComplete options=[\"Apple\", { value: \"banana\", label: \"Banana\" }] 聚焦/输入/点选"}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue AutoComplete puts attrs on input, keeps controlled open closed, and renders loading/empty states","minimal":false,"scenario":"attrs/class 落 input、style/className 落根、受控 open 不回写、disabled/loading/空状态"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"AutoComplete reports open changes on both platforms","minimal":false,"scenario":"Vue focus 触发 update:open 与 openChange 收到 true、Escape 收到 false；React onOpenChange 同用例覆盖，重复同值不重复派发"}
 
 ### 属性与默认值
 
@@ -56,7 +58,7 @@
 - {"name":"disabled","type":"Boolean","default":"false","notes":"传 input.disabled。"}
 - {"name":"loading","type":"Boolean","default":"false","notes":"为 true 时 listbox 渲染 li.wui-autocomplete__empty「加载中…」，优先于 options。"}
 - {"name":"filterOption","type":"[Boolean, Function]","default":"true","notes":"true 按 label/value 小写包含；false 全显；函数入参 (inputValue, option)。"}
-- {"name":"open","type":"Boolean","default":"undefined","notes":"受控展开态；source 定义为 { type: Boolean, default: undefined } 以保留未传时的非受控行为；无 update:open 事件。"}
+- {"name":"open","type":"Boolean","default":"undefined","notes":"受控展开态；source 定义为 { type: Boolean, default: undefined } 以保留未传时的非受控行为；受控时不自行改写 props.open，仅通过 update:open/openChange 请求父级回写。"}
 - {"name":"defaultOpen","type":"Boolean","default":"false","notes":"非受控初始展开态。"}
 - {"name":"className","type":"String","default":"\"\"","notes":"与 wui-autocomplete 拼接后落根 div。"}
 - {"name":"style","type":"Object","default":"() => ({})","notes":"作为 prop 绑定根 div :style；不落 input。"}
@@ -68,7 +70,8 @@
 - {"name":"update:modelValue","signature":"(value: string) => void","notes":"输入与选中时触发；用于 v-model。"}
 - {"name":"change","signature":"(value: string) => void","notes":"输入与选中均触发，参数为字符串值。"}
 - {"name":"select","signature":"(value: string, option: Option) => void","notes":"选中启用项时触发。"}
-- {"name":"（无 update:open）","signature":"—","notes":"源码 defineEmits 未包含 open 状态变化事件。"}
+- {"name":"update:open","signature":"(open: boolean) => void","notes":"setOpen(val) 在 val !== 当前 isOpen 时派发；用于 open 受控双向绑定（:open + @update:open），受控与非受控均触发。"}
+- {"name":"openChange","signature":"(open: boolean) => void","notes":"与 update:open 同步派发，仅展开状态值实际变化时触发（重复同值经 isOpen 比较去重）。"}
 
 ### 插槽
 
@@ -77,11 +80,11 @@
 ### 状态契约
 
 - isControlled = computed(modelValue !== undefined)；currentValue = isControlled ? props.modelValue : innerValue。
-- isOpen = computed(open !== undefined ? open : innerOpen)；open 可为 false 受控保持关闭。setOpen 仅在 props.open === undefined 时写 innerOpen，关闭时同时 activeIndex = -1。
+- isOpen = computed(open !== undefined ? open : innerOpen)；open 可为 false 受控保持关闭。setOpen(val) 先与 isOpen.value 比较，相同直接 return 去重；不同则仅在 props.open === undefined 时写 innerOpen、关闭时同时 activeIndex = -1，并派发 update:open 与 openChange（受控时同样派发但不改 props.open）。
 - setValue 非受控写 innerValue，并 emit update:modelValue 与 change；selectOption 额外 emit select(value, option)，随后清定时器、关闭、重置 activeIndex 并 inputRef.focus()。
 - watch(isOpen, immediate) 控制 document mousedown 监听：打开时监听外部点击关闭，关闭时移除；onBeforeUnmount 移除监听并 clearTimeout。
 - 键盘与过滤逻辑与 React 对齐：ArrowUp/Down 展开或在 enabledIndexes 中循环（跳过 disabled）；Home/End；Enter 选中或关闭；Escape 关闭；defaultPrevented 时忽略。
-- 失焦启动 150ms 定时器延迟关闭；输入事件读取 event.target.value 并 emit 更新。
+- 失焦启动 150ms 定时器延迟关闭（关闭经 setOpen(false) 派发 update:open/openChange，若此前为展开态）；输入事件读取 event.target.value 并 emit 更新。
 
 ### 组合约束
 
@@ -119,7 +122,7 @@
 
 ### 禁止做法
 
-- 不要依赖 open 受控被内部改写或期待 update:open 事件；源码不存在。
+- 不要依赖 open 受控被内部自动改写；组件通过 update:open/openChange 派发变化请求，需父级回写 open，重复同值不重复派发。
 - 不要把普通 class 属性当作根容器类：class 会落到 input；需要根节点扩展用 className prop 或外层包裹。
 - 不要在受控 modelValue 下期待输入显示自动变化；必须父级回写。
 - 不要在 loading 时期待自定义加载内容或选项可选择；固定「加载中…」li。
@@ -128,7 +131,7 @@
 ### 跨平台及环境适配
 
 - Vue 3.5 SFC 默认导出；无 motion 依赖；继承 attrs 关闭并手动绑定到 input。
-- 与 React 差异：事件模型改为 emits（update:modelValue/change/select）；无 onFocus/onBlur prop（用 attrs 传原生监听）；class 属性落 input；open 声明 default undefined 保持三态；样式/类名通过 className/style props 与 $attrs 分流。
+- 与 React 差异：事件模型改为 emits（update:modelValue/change/select/update:open/openChange），React onOpenChange 对应 Vue update:open 与 openChange，受控 open 下同样只派发变化请求；无 onFocus/onBlur prop（用 attrs 传原生监听）；class 属性落 input；open 声明 default undefined 保持三态；样式/类名通过 className/style props 与 $attrs 分流。
 
 ### 验证事实与缺口
 
@@ -137,18 +140,19 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/autocomplete.vue:1-258",
-      "components/css/autocomplete.css:1-102"
+      "components/vue/autocomplete.vue:1-260",
+      "components/css/autocomplete.css:1-101"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3b-data-display.test.jsx"
+      "tests/batch-e3b-data-display.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-    "scope": "E3b 全批 39 条用例；Vue AutoComplete 覆盖 2 条：基础渲染/过滤/带事件选中、attrs 落 input 与受控 open/loading/空状态。"
+    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3b 批 39 条用例；Vue AutoComplete 覆盖 2 条：基础渲染/过滤/带事件选中、attrs 落 input 与受控 open/loading/空状态；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 update:open/openChange 与 React onOpenChange 的打开/关闭派发与去重。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -159,9 +163,9 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "受控 open 无回调通道，保持源码原样记录。",
     "未用真实浏览器验证 input 上 class 属性合并与失焦 150ms 定时行为。",
-    "未验证 composition 输入法事件（源码未处理）。"
+    "未验证 composition 输入法事件（源码未处理）。",
+    "受控 open 下 update:open/openChange 只验证了事件值与次数，父级回写 open 后 listbox hidden 切换的真实浏览器时序未验证。"
   ]
 }
 ```
@@ -482,10 +486,10 @@
 
 ### 何时不用
 
-- 无 Canvas 2D 上下文环境（SSR/缺 canvas 的 jsdom）不要直接使用：源码未判空 ctx 会直接调用 translate 报错。
+- 无 Canvas 2D 上下文环境（SSR/缺 canvas 的 jsdom）时不要期待水印渲染：getContext("2d") 返回 null 会清空 dataUrl 并跳过绘制，不抛错。
 - 需要 content 与 image 叠加时不要使用：image 存在时忽略文本。
 - 需要移除后自动恢复水印时不要依赖：remove 只是事件通知，不自动重建。
-- 需要 gap 非二元数组时不要使用：totalW/totalH 计算会得到 NaN。
+- 不要依赖非二元数组或非有限数 gap 原样生效：normalizeGap 逐项回退默认 [120, 100]（computed normalizedGap）。
 
 ### 所需上下文
 
@@ -494,6 +498,7 @@
 - emits 声明 ["remove"]；没有 onRemove prop。
 - 依赖 document.createElement('canvas').getContext('2d')、window.Image（图片模式）、canvas.toDataURL 与 MutationObserver。
 - onMounted 同步生成水印并始终安装 MutationObserver（即使无监听器）；onBeforeUnmount 置 active=false 并 disconnect。
+- normalizedGap 为 computed(() => normalizeGap(props.gap))；getContext("2d") 为 null 时置空 dataUrl 并提前返回。
 
 ### 真实导入与路径基准
 
@@ -510,6 +515,7 @@
 
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Watermark renders overlay on mount, forwards attrs, renders slot and emits remove","minimal":true,"scenario":"最小可用：WuiWatermark content=\"Vue 水印\" @remove=onRemove 包裹 slot-content"}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Watermark handles empty content, image load success and image error fallback","minimal":false,"scenario":"空 content 不创建 canvas、图片加载成功渲染 overlay、失败清空降级"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"Watermark guards a missing 2d context and normalizes malformed gap on both platforms","minimal":false,"scenario":"Vue/React getContext(\"2d\") 返回 null 时不抛错且不渲染 overlay；gap=[40] 归一为 [40, 100]，canvas 尺寸为 width+40 / height+100"}
 
 ### 属性与默认值
 
@@ -522,7 +528,7 @@
 - {"name":"fontColor","type":"String","default":"\"rgba(0,0,0,0.15)\"","notes":"文本填充色（硬编码默认值）。"}
 - {"name":"fontFamily","type":"String","default":"undefined","notes":"缺省读取容器计算样式 --winery-font-body，再回退 sans-serif。"}
 - {"name":"zIndex","type":"Number","default":"10","notes":"覆盖层内联 z-index。"}
-- {"name":"gap","type":"Array","default":"() => [120, 100]","notes":"直接取 gap[0]/gap[1]；缺项产生 NaN。"}
+- {"name":"gap","type":"Array","default":"() => [120, 100]","notes":"经 computed normalizedGap 归一：非数组或缺项/非有限数逐项回退默认 [120, 100]；Canvas 总宽=width+gap[0]、总高=height+gap[1]。"}
 - {"name":"className","type":"String","default":"\"\"","notes":"与 wui-watermark 拼接后落根 div。"}
 - {"name":"style","type":"Object","default":"() => ({})","notes":"绑定根 div :style。"}
 - {"name":"$attrs","type":"原生 div 属性与监听","default":"未提供","notes":"inheritAttrs:false；模板 v-bind=\"$attrs\" 落根 div；class 与 :class 合并，onRemove 等事件监听也在 attrs 上。"}
@@ -538,7 +544,8 @@
 ### 状态契约
 
 - contentKey computed：数组 join("\n")，否则 String(content ?? "")。
-- generateWatermark：contentKey 与 image 都为空则 dataUrl=""；文本模式创建 canvas（totalW=width+gap[0]，totalH=height+gap[1]）、translate 到中心、按 rotate 旋转、读取容器 --winery-font-body 组装 ctx.font、逐行 fillText 居中、toDataURL 写入 dataUrl；图片模式 new window.Image()，onload drawImage 后 toDataURL，onerror 置空。
+- normalizedGap computed：normalizeGap(props.gap) 对缺项/非有限数逐项回退 DEFAULT_GAP [120, 100]。
+- generateWatermark：contentKey 与 image 都为空则 dataUrl=""；创建 canvas（totalW=width+gap[0]，totalH=height+gap[1]）；若 getContext("2d") 返回 null 则 dataUrl="" 并 return；文本模式 translate 到中心、按 rotate 旋转、读取容器 --winery-font-body 组装 ctx.font、逐行 fillText 居中、toDataURL 写入 dataUrl；图片模式 new window.Image()，onload drawImage 后 toDataURL，onerror 置空。
 - onMounted 调用 generateWatermark 与 setupObserver；MutationObserver 观察容器 childList+subtree，removedNodes 包含 overlayRef 时 emit("remove")。
 - watch 监听 contentKey/image/width/height/rotate/fontSize/fontColor/fontFamily/gap[0]/gap[1] 触发 generateWatermark；active 标志在 onBeforeUnmount 置 false 并 disconnect observer，避免过期图片回调写入。
 - overlay 仅在 dataUrl 真值时渲染，内联样式 { zIndex, backgroundImage: url(dataUrl) }，aria-hidden="true"。
@@ -560,8 +567,8 @@
 
 ### 禁止做法
 
-- 不要在无 Canvas 2D 上下文环境直接使用；源码未判空 ctx。
-- 不要传非二元/非数字 gap；Canvas 尺寸会 NaN。
+- 不要在缺失 Canvas 2D 上下文时期待水印渲染：getContext("2d") 为空会静默清空 dataUrl，无 overlay。
+- 不要依赖非二元数组/非有限数 gap 原样生效；normalizeGap 逐项回退默认 [120, 100]。
 - 不要同时传 content 与 image 并期待叠加；image 优先。
 - 不要依赖 remove 事件自动恢复水印；需要自行重新挂载或处理。
 - 不要在图片加载失败时期待占位；失败即无 overlay。
@@ -569,7 +576,7 @@
 ### 跨平台及环境适配
 
 - Vue 3.5 SFC 默认导出；需要 DOM Canvas 2D、window.Image、MutationObserver。
-- 与 React 差异：onRemove prop → emits remove；children → 默认插槽；inheritAttrs:false + $attrs 根 div；生成时机为 onMounted + watch（React 为 useEffect + ref）；observer 始终安装。
+- 与 React 差异：onRemove prop → emits remove；children → 默认插槽；inheritAttrs:false + $attrs 根 div；生成时机为 onMounted + watch（React 为 useEffect + ref）；observer 始终安装；normalizedGap 为 computed。
 
 ### 验证事实与缺口
 
@@ -578,18 +585,19 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/watermark.vue:1-132",
-      "components/css/watermark.css:1-12"
+      "components/vue/watermark.vue:1-145",
+      "components/css/watermark.css:1-11"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3b-data-display.test.jsx"
+      "tests/batch-e3b-data-display.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-    "scope": "E3b 全批 39 条用例；Vue Watermark 覆盖 2 条：挂载绘制/插槽/attrs/remove 事件、空内容与图片成功/失败降级。"
+    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3b 批 39 条用例；Vue Watermark 覆盖 2 条：挂载绘制/插槽/attrs/remove 事件、空内容与图片成功/失败降级；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 getContext(\"2d\") 为 null 的守卫与 gap=[40] 归一为 [40,100]。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -618,25 +626,25 @@
 
 - 需要在 Vue 模板中使用 WuiTypographyTitle/Text/Paragraph/Link 实现语义化排印。
 - 需要 type（secondary/success/warning/danger）、disabled、mark、code 等修饰以及 Text/Paragraph 的语义标签切换。
-- 需要 Link 在 target="_blank" 时自动获得 rel="noopener noreferrer"。
+- 需要 Link 在 target="_blank" 时自动补充 rel="noopener noreferrer"，并与传入 rel 合并去重。
 
 ### 何时不用
 
-- 独立导入 typography-title/text/paragraph/link.vue 时不要依赖自动样式：这 4 个 SFC 均未 import ../css/typography.css，只有 typography.vue 引入；需宿主加载共享 CSS 或同时引入 typography.vue。
+- 需要自定义 Link 的 rel 时注意：target="_blank" 会追加 noopener noreferrer 并与传入 rel 按空白切分去重合并；非 _blank 时保留调用方 rel。
 - 不要在 Vue 中从 typography.vue 导入子组件：它只导出包装容器 SFC；子组件是独立文件默认导出。
 - 需要 strong/underline/delete 专属样式类时不要依赖：源码仅切换语义标签，不生成对应修饰类。
 - 同时传多个修饰时注意 Text 与 Paragraph 优先级不同：Text 为 code > mark > underline > delete > strong；Paragraph 内层为 strong > underline > delete > code > mark。
-- 需要标题 level 仅 1–5 时不要依赖校验：动态 :is 拼 h${level} 任意值都会生成对应未知标签。
+- 不要向 Title 传非数字 level 并期待可预测标签：Number(level) 后截断并 clamp 到 1–5，非有限数回退 1（如 9→h5、0→h1、NaN→h1）。
 - 需要 form 标签时不要用 Typography 替代 Label。
 
 ### 所需上下文
 
-- 应用入口必须加载 tokens/dist/wineryui.css；typography.vue 自动 import ../css/typography.css，其余 4 个子组件 SFC 不引入 CSS。
+- 应用入口必须加载 tokens/dist/wineryui.css；typography.vue 与 4 个子组件 SFC（typography-title/text/paragraph/link.vue）均自动 import ../css/typography.css。
 - 5 个 SFC 均为默认导出，且都 defineOptions({ inheritAttrs: false }) 并通过 v-bind="$attrs" 把非 prop 属性透传到根/语义元素；className 与 class attrs 合并，style 为声明 prop（typography.vue 未声明 style prop，style 经 $attrs 透传）。
-- typography-title.vue：props level Number default 1、type String、className String、style Object；动态标签 h${level}。
+- typography-title.vue：props level Number default 1、type String、className String、style Object；safeLevel = Number.isFinite(Number(level)) ? Math.min(5, Math.max(1, Math.trunc(Number(level)))) : 1，动态标签 h${safeLevel}。
 - typography-text.vue：props type String、disabled/mark/code/underline/delete/strong Boolean、className、style；tag computed 优先级 code>mark>underline>delete>strong>span。
 - typography-paragraph.vue：同名布尔 props；根 p；内层按 strong>underline>delete>code>mark 包裹；类只含 type/disabled/mark/code。
-- typography-link.vue：props href/target/className/style；rel computed：target === "_blank" ? "noopener noreferrer" : undefined。
+- typography-link.vue：props href/target/rel/className/style；mergedRel computed 合并 rel 与 target="_blank" 时的 "noopener noreferrer" 并按空白 token 去重，空结果为 undefined。
 
 ### 真实导入与路径基准
 
@@ -650,7 +658,7 @@
 ### 依赖
 
 - {"name":"vue","declaredVersion":"3.5.47","role":"SFC <script setup>、computed 与动态 component :is"}
-- {"path":"components/css/typography.css","moduleSpecifier":"../css/typography.css","relativeTo":"components/vue","role":"仅 typography.vue 自动加载的共享样式；4 个子组件未 import，需宿主加载"}
+- {"path":"components/css/typography.css","moduleSpecifier":"../css/typography.css","relativeTo":"components/vue","role":"全部 5 个 SFC 均自动加载的共享样式"}
 - {"path":"tokens/dist/wineryui.css","role":"宿主必须加载的 --winery-* 变量定义"}
 
 ### 同源最小示例与状态例
@@ -658,11 +666,12 @@
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Typography wrapper and TypographyTitle render slots, attrs and heading classes","minimal":true,"scenario":"最小可用：WuiTypography 包裹 WuiTypographyTitle level=3"}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue TypographyText resolves semantic tags by priority and merges className/attrs","minimal":false,"scenario":"Text 语义标签优先级、type/disabled/mark/code 类与 className/class 合并"}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue TypographyParagraph and TypographyLink render semantic wrappers, rel and attrs","minimal":false,"scenario":"Paragraph 内层包裹、Link _blank rel、attrs/style/class 合并"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"Typography clamps Title level and merges Link rel on both platforms","minimal":false,"scenario":"Vue Title level=9 钳制为 h5、level=0 钳制为 h1；Link target=_blank 且 rel=\"nofollow\" 合并为 \"nofollow noopener noreferrer\"，非 _blank 保留 rel=\"nofollow\"；React 同用例覆盖"}
 
 ### 属性与默认值
 
 - {"name":"Typography.className","type":"String","default":"\"\"","notes":"包装 div.wui-typography；未声明 style prop，style 通过 $attrs 绑定到根 div。"}
-- {"name":"TypographyTitle.level","type":"Number","default":"1","notes":"动态组件 :is 拼 h${level}；无范围校验，CSS 仅 1–5 样式。"}
+- {"name":"TypographyTitle.level","type":"Number","default":"1","notes":"Number(level) 后截断并 clamp 到 1–5（非有限数回退 1），动态组件 :is 拼 h${safeLevel}；CSS 仅定义 1–5 样式。"}
 - {"name":"TypographyTitle.type","type":"String","default":"undefined","notes":"追加 --${type} 修饰类；CSS 支持 secondary/success/warning/danger。"}
 - {"name":"TypographyTitle.className / style","type":"String / Object","default":"\"\" / () => ({})","notes":"className 与基础类和 class attrs 合并；style 绑定 :style。"}
 - {"name":"TypographyText.type","type":"String","default":"undefined","notes":"追加 --${type} 类。"}
@@ -671,7 +680,8 @@
 - {"name":"TypographyText.code","type":"Boolean","default":"false","notes":"最高优先级 code 标签并追加 --code 类。"}
 - {"name":"TypographyText.underline / delete / strong","type":"Boolean","default":"false","notes":"生成 u/del/strong 标签，无对应修饰类；优先级 underline > delete > strong。"}
 - {"name":"TypographyParagraph.type / disabled / mark / code / underline / delete / strong","type":"同名 props","default":"false / undefined","notes":"根 p；内层按 strong>underline>delete>code>mark 包裹；类只含 type/disabled/mark/code。"}
-- {"name":"TypographyLink.href / target","type":"String","default":"undefined","notes":"绑定 a.href/a.target；target=_blank 时 rel 计算为 noopener noreferrer，否则 undefined。"}
+- {"name":"TypographyLink.href / target","type":"String","default":"undefined","notes":"绑定 a.href/a.target；target=_blank 时 mergedRel 合并追加 noopener noreferrer，否则只保留传入 rel。"}
+- {"name":"TypographyLink.rel","type":"String","default":"undefined","notes":"调用方 rel；mergedRel 按空白切分与 target=\"_blank\" 追加的 \"noopener noreferrer\" 去重合并（保留先出现顺序），空结果输出 undefined。"}
 - {"name":"TypographyLink.className / style","type":"String / Object","default":"\"\" / () => ({})","notes":"与 wui-typography-link 拼接；attrs class/style 合并/绑定。"}
 - {"name":"$attrs","type":"原生元素属性","default":"未提供","notes":"所有 SFC inheritAttrs:false 且 v-bind=\"$attrs\"；id/data-*/aria-*/class 合并到根元素，style 在声明为 prop 的组件中由 prop 控制。"}
 
@@ -687,15 +697,15 @@
 ### 状态契约
 
 - typography.vue 仅渲染 div.wui-typography + 默认插槽，无状态；className prop 与 $attrs class 合并。
-- typography-title.vue 使用动态组件 :is 拼 h${level}；类为基础类 + --${level} + type 修饰类 + className + attrs class。
+- typography-title.vue 使用动态组件 :is 拼 h${safeLevel}；safeLevel 经 Number 转换、截断并 clamp 1–5（非有限数回退 1）；类为基础类 + --${safeLevel} + type 修饰类 + className + attrs class。
 - typography-text.vue 的 tag computed 优先级 code > mark > underline > delete > strong > span；类仅追加 type/disabled/mark/code + className。
 - typography-paragraph.vue 根 p 内层使用 v-if/v-else-if 链 strong > underline > delete > code > mark > 默认 slot；类规则与 Text 相同；默认插槽在多个分支中重复渲染同一内容。
-- typography-link.vue rel computed 仅 target==="_blank" 时为 noopener noreferrer；属性渲染顺序上 :rel 位于 v-bind="$attrs" 之后。
-- 4 个子 SFC 无状态且不自动加载 CSS；样式由宿主或 typography.vue 提供。
+- typography-link.vue mergedRel computed：tokens = [rel, target==="_blank" ? "noopener noreferrer" : ""] 按空白切分去重后 join；空结果输出 undefined；属性渲染顺序上 :rel 位于 v-bind="$attrs" 之后。
+- 4 个子 SFC 无状态，且均自动 import ../css/typography.css（可独立使用，无需宿主额外引入）。
 
 ### 组合约束
 
-- 用 WuiTypography 包裹 WuiTypographyTitle/Paragraph/Text/Link 以获得 .wui-typography 字体族/文字色上下文并加载共享 CSS。
+- 用 WuiTypography 包裹 WuiTypographyTitle/Paragraph/Text/Link 以获得 .wui-typography 字体族/文字色上下文；5 个 SFC 均会自动加载共享 CSS。
 - 与 React 边界：Vue 端没有 Typography 命名空间对象，也没有 typography.vue 内导出的子组件；子组件分别从独立 .vue 文件导入。
 - Paragraph 默认下边距 2×base-unit；标题 margin 0；type 仅 secondary/success/warning/danger 在 CSS 有样式。
 
@@ -731,21 +741,21 @@
 ### 允许定制
 
 - 通过 props（type/disabled/mark/code/underline/delete/strong/level）与 className/style/attrs 定制；未定义 --wui-typography-* 局部变量。
-- 独立使用子组件时务必由应用入口加载 typography.css（或同时引入 typography.vue）；组件本身不提供样式注入。
+- 每个 SFC 均自动 import ../css/typography.css；应用入口仍需加载 tokens/dist/wineryui.css 提供 --winery-* 令牌。
 
 ### 禁止做法
 
-- 不要在只导入 typography-title/text/paragraph/link.vue 时假设样式已加载：它们不 import typography.css。
+- 不要在未加载 tokens/dist/wineryui.css 时期待组件样式完整：各 SFC 已自动 import typography.css，但 --winery-* 令牌需宿主加载。
 - 不要把 className 与 class attrs 混为一谈为重复类：Vue 会合并 class；但样式 prop 在子组件存在时请优先使用 :style。
 - 不要同时依赖 Text 与 Paragraph 对同一组布尔修饰的标签一致：优先级不同。
 - 不要期望 underline/delete/strong 生成修饰类；源码仅切换标签。
-- 不要依赖 level 范围校验或 Link 非 _blank 的 rel 附加；源码未实现。
+- 不要依赖 Title level 原样拼成 hN 或 rel 原样输出：Title 会截断并 clamp 1–5，Link 在 target="_blank" 时会合并追加 noopener noreferrer 并去重。
 - 不要期待 typography.vue 导出 Title/Text/Paragraph/Link 子组件；需分别导入。
 
 ### 跨平台及环境适配
 
 - Vue 3.5 SFC 默认导出；每个组件独立文件；无第三方运行时依赖。
-- 与 React 差异：拆为 5 个 SFC（无 Typography 命名空间对象）；4 个子组件不自动加载 CSS；全部 inheritAttrs:false + $attrs；className/style props 与 attrs class 合并；Paragraph 使用默认插槽重复渲染语义包裹。
+- 与 React 差异：拆为 5 个 SFC（无 Typography 命名空间对象）；4 个子组件现在均自动 import ../css/typography.css；全部 inheritAttrs:false + $attrs；className/style props 与 attrs class 合并；Paragraph 使用默认插槽重复渲染语义包裹；Link 新增 rel prop 并合并去重。
 
 ### 验证事实与缺口
 
@@ -754,22 +764,23 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/typography.vue:1-13",
-      "components/vue/typography-title.vue:1-21",
+      "components/vue/typography.vue:1-12",
+      "components/vue/typography-title.vue:1-28",
       "components/vue/typography-text.vue:1-44",
       "components/vue/typography-paragraph.vue:1-40",
-      "components/vue/typography-link.vue:1-20",
-      "components/css/typography.css:1-72"
+      "components/vue/typography-link.vue:1-28",
+      "components/css/typography.css:1-71"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3b-data-display.test.jsx"
+      "tests/batch-e3b-data-display.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-    "scope": "E3b 全批 39 条用例；Vue Typography 覆盖 3 条：包装容器与 Title、Text 标签优先级与类合并、Paragraph 内层包裹与 Link rel/attrs。"
+    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3b 批 39 条用例；Vue Typography 覆盖 3 条：包装容器与 Title、Text 标签优先级与类合并、Paragraph 内层包裹与 Link rel/attrs；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 Title level clamp（9→h5、0→h1）与 Link rel 合并去重（含 rel prop）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -780,8 +791,8 @@
     "notes": "未执行真实浏览器排印/换行/读屏验收；仅在 jsdom 中验证标签、类与属性。"
   },
   "gaps": [
-    "4 个子组件未 import typography.css；测试仅验证 DOM 类名，未验证独立导入时的样式缺失表现。",
-    "未验证 Link 上通过 $attrs 传 rel 与组件显式 :rel 的合并顺序（测试未传自定义 rel）。",
+    "未在真实浏览器验证 4 个子组件独立导入时 typography.css 的实际样式加载效果（测试仅验证 DOM 类名与模块导入）。",
+    "未在真实浏览器验证 Link 合并 rel（含重复 token 去重）在真实导航/安全策略下的行为。",
     "Typography.vue 的 style 通过 $attrs 落根（测试已验证 color 生效），未验证复杂 style 对象合并。"
   ]
 }
@@ -812,8 +823,8 @@
 
 - 应用入口必须加载 tokens/dist/wineryui.css；SFC 自动 import ../css/statistic.css。
 - 默认导出 SFC；defineOptions({ inheritAttrs: false })，v-bind="$attrs" 落根 div。
-- props：title [String,Object]、value [Number,String]、precision Number、prefix [String,Object]、suffix [String,Object]、valueStyle Object default {}、loading Boolean default false、formatter Function、groupSeparator String default ","、className String、style Object。
-- title/prefix/suffix 容器在 prop 真值或对应 $slots 存在时渲染；prop 为 VNode（isVNode 判断）时以 component :is 渲染，否则文本插值；插槽覆盖 prop。
+- props：title [String,Number,Object]、value [Number,String]、precision Number、prefix [String,Number,Object]、suffix [String,Number,Object]、valueStyle Object default {}、loading Boolean default false、formatter Function、groupSeparator String default ","、className String、style Object。
+- title/prefix/suffix 容器在 hasContent(prop)（非 undefined/null/false/空串，0 视为有内容）或对应 $slots 存在时渲染；prop 为 VNode（isVNode 判断）时以 component :is 渲染，否则文本插值；插槽覆盖 prop。
 - 根 div aria-busy="loading || undefined"；value span 应用 :style="valueStyle"。
 
 ### 真实导入与路径基准
@@ -831,14 +842,15 @@
 
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Statistic renders title/prefix/value/suffix, valueStyle, loading and root attrs","minimal":true,"scenario":"最小可用：WuiStatistic title=\"总额\" value=1234.5 precision=2 prefix=\"¥\" suffix=\"元\""}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Statistic supports title/prefix/suffix slots, VNode title prop, formatter and empty values","minimal":false,"scenario":"命名插槽、VNode title、formatter 原始值与字符串/空值"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"Statistic renders zero title/prefix/suffix and clamps precision on both platforms","minimal":false,"scenario":"Vue/React title/prefix/suffix=0 均渲染为 0；value=1.6 precision=-2 clamp 到 0 位输出 2"}
 
 ### 属性与默认值
 
-- {"name":"title","type":"[String, Object]","default":"undefined","notes":"字符串或 VNode；真值渲染 title 容器；也可由 title 插槽覆盖。"}
+- {"name":"title","type":"[String, Number, Object]","default":"undefined","notes":"字符串、数字或 VNode；hasContent 判断（0 渲染，undefined/null/false/空串不渲染）；也可由 title 插槽覆盖。"}
 - {"name":"value","type":"[Number, String]","default":"undefined","notes":"待展示值；null/undefined/空串渲染空串，0 正常显示。"}
-- {"name":"precision","type":"Number","default":"undefined","notes":"undefined/null 保留原始小数；否则对 number toFixed。"}
-- {"name":"prefix","type":"[String, Object]","default":"undefined","notes":"字符串或 VNode；支持 prefix 插槽。"}
-- {"name":"suffix","type":"[String, Object]","default":"undefined","notes":"字符串或 VNode；支持 suffix 插槽。"}
+- {"name":"precision","type":"Number","default":"undefined","notes":"undefined/null 保留原始小数；否则 Number(precision) 截断并 clamp 0–20（非有限数取 0）后对 number toFixed(digits)。"}
+- {"name":"prefix","type":"[String, Number, Object]","default":"undefined","notes":"字符串、数字或 VNode；hasContent 判断（0 渲染，undefined/null/false/空串不渲染）；支持 prefix 插槽。"}
+- {"name":"suffix","type":"[String, Number, Object]","default":"undefined","notes":"字符串、数字或 VNode；hasContent 判断（0 渲染，undefined/null/false/空串不渲染）；支持 suffix 插槽。"}
 - {"name":"valueStyle","type":"Object","default":"() => ({})","notes":"仅绑定 value span 的 style。"}
 - {"name":"loading","type":"Boolean","default":"false","notes":"追加 wui-statistic--loading 并 aria-busy=true；仍渲染数值。"}
 - {"name":"formatter","type":"Function","default":"undefined","notes":"提供时直接 formatter(value)，绕过格式化计算；结果经模板插值显示。"}
@@ -859,9 +871,9 @@
 
 ### 状态契约
 
-- formattedValue computed：value 为 null/undefined/空串 -> 空串；非 number -> String(value)；number 且 precision 有值 -> toFixed(precision)，否则 String(value)；groupSeparator truthy 时仅对整数部分插入千分位。
+- formattedValue computed：value 为 null/undefined/空串 -> 空串；非 number -> String(value)；number 且 precision 有值（非 undefined/null）时 digits = Number.isFinite(Number(precision)) ? Math.min(20, Math.max(0, Math.trunc(Number(precision)))) : 0 并 toFixed(digits)，否则 String(value)；groupSeparator truthy 时仅对整数部分插入千分位。
 - displayValue computed：props.formatter ? props.formatter(props.value) : formattedValue.value。
-- 模板渲染：title 容器条件 title || $slots.title；内部优先插槽，其次 isVNode(title) 用 component :is 渲染，否则文本插值；prefix/suffix 同理。
+- 模板渲染：title 容器条件 hasContent(title) || $slots.title（0 视为有内容）；内部优先插槽，其次 isVNode(title) 用 component :is 渲染，否则文本插值；prefix/suffix 同理（hasContent 判断含 0）。
 - 根 div 类包含 wui-statistic、loading 时的 wui-statistic--loading、className 与 attrs class；aria-busy 仅在 loading 为真时输出 "true"。
 
 ### 组合约束
@@ -892,12 +904,12 @@
 - 不要在 loading 时期待骨架/隐藏数值；仅视觉 opacity + aria-busy。
 - 不要依赖 formatter 与 precision/groupSeparator 叠加；formatter 绕过格式化。
 - 不要把 formatter 返回的 VNode 当作可渲染节点；插值会转为字符串。
-- 不要用空串/0 作为 title/prefix/suffix 并期待节点存在（无对应插槽时）。
+- 不要用空串/false/null/undefined 作为 title/prefix/suffix 并期待节点存在（无对应插槽时）；0 属于有内容会正常渲染。
 
 ### 跨平台及环境适配
 
 - Vue 3.5 SFC 默认导出；无第三方运行时依赖。
-- 与 React 差异：命名插槽与 VNode props、isVNode 渲染、$attrs 透传根 div、class attrs 合并根；无 children 支持。
+- 与 React 差异：命名插槽与 VNode/字符串/数字 props（title/prefix/suffix 类型 [String, Number, Object]）、isVNode 渲染、$attrs 透传根 div、class attrs 合并根；无 children 支持。
 
 ### 验证事实与缺口
 
@@ -906,18 +918,19 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/statistic.vue:1-73",
-      "components/css/statistic.css:1-35"
+      "components/vue/statistic.vue:1-79",
+      "components/css/statistic.css:1-34"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3b-data-display.test.jsx"
+      "tests/batch-e3b-data-display.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-    "scope": "E3b 全批 39 条用例；Vue Statistic 覆盖 2 条：格式化/valueStyle/loading/attrs、命名插槽与 VNode title/formatter/字符串值。"
+    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3b 批 39 条用例；Vue Statistic 覆盖 2 条：格式化/valueStyle/loading/attrs、命名插槽与 VNode title/formatter/字符串值；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖零值 title/prefix/suffix 渲染与 precision=-2 clamp 到 0 位。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -952,7 +965,7 @@
 
 - 需要内容面板切换与懒加载时不要使用：改用 Tabs。
 - options 传字符串数组时不要使用：源码按 option.value/label/disabled 字段访问，不做归一化。
-- 需要全局 disabled 时键盘完全不 preventDefault/不尝试聚焦时注意：handleKeyDown 未检查 disabled，只由 pick 空转阻止回调。
+- 全局 disabled 时组件不处理键盘导航：handleKeyDown 在 props.disabled 为真时直接 return（不 preventDefault、不移动焦点、不 emit），pick 同样拒绝选择。
 - 受控模式下不要依赖键盘操作后 DOM 立即切换选中；需父级更新 modelValue。
 - 需要精确首屏指示器位置时注意 thumb 依赖 offsetLeft/offsetWidth（无布局环境为 0）。
 
@@ -963,6 +976,7 @@
 - options 对象数组 [{ label, value, icon?, disabled? }]；modelValue 类型 [String,Number] 默认 undefined；emit update:modelValue 与 change。
 - 根 div role=radiogroup；始终渲染 div.wui-segmented__thumb（aria-hidden=true）。
 - thumb 位置由 offsetLeft/offsetWidth 计算；onMounted 与 watch([currentValue, optionsSignature]) nextTick 后更新，window resize 与 ResizeObserver（存在时）监听。
+- handleKeyDown 在 props.disabled、event.defaultPrevented 或 alt/ctrl/meta 时直接 return；无启用项也直接返回。
 
 ### 真实导入与路径基准
 
@@ -979,6 +993,7 @@
 
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Segmented renders classes/attrs, emits update:modelValue and change, and falls back from disabled values","minimal":true,"scenario":"最小可用：WuiSegmented options + v-model 或 defaultValue"}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Segmented keyboard navigation, disabled guard and empty options behave like React","minimal":false,"scenario":"方向键跳过禁用项、Home 键、空选项与全局 disabled"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"Segmented ignores keyboard navigation when globally disabled on both platforms","minimal":false,"scenario":"Vue 全局 disabled 下对按钮派发 ArrowRight 与 End 不触发 update:modelValue/change；React onChange 同用例覆盖"}
 
 ### 属性与默认值
 
@@ -987,7 +1002,7 @@
 - {"name":"defaultValue","type":"[String, Number]","default":"undefined","notes":"非受控初始值；同样受回退规则约束。"}
 - {"name":"size","type":"String","default":"\"default\"","notes":"非 default 追加 wui-segmented--${size}；CSS 仅 small/large。"}
 - {"name":"block","type":"Boolean","default":"false","notes":"追加 wui-segmented--block。"}
-- {"name":"disabled","type":"Boolean","default":"false","notes":"全部按钮 disabled 并让 pick 空转；键盘处理器未检查 disabled。"}
+- {"name":"disabled","type":"Boolean","default":"false","notes":"全部按钮 disabled；pick 与 handleKeyDown 在全局 disabled 时直接 return（不 preventDefault、不聚焦、不 emit）。"}
 - {"name":"className","type":"String","default":"\"\"","notes":"与基础/block/size 类拼接后落根 div。"}
 - {"name":"style","type":"Object","default":"() => ({})","notes":"绑定根 div :style。"}
 - {"name":"$attrs","type":"原生 div 属性","default":"未提供","notes":"inheritAttrs:false，根 div v-bind=\"$attrs\"；class 与 rootClass 合并。"}
@@ -1006,7 +1021,7 @@
 - currentValue computed：isControlled = props.modelValue !== undefined；requestedValue = (isControlled ? modelValue : innerValue) ?? fallbackValue；currentValue 仅保留启用项命中的值，否则回落首个启用项；无启用项为 undefined。
 - activeIndex / entryIndex 计算与 React 相同：选中的启用项优先，其次首个启用项，否则 -1；按钮 tabindex 仅 entryIndex 为 0。
 - pick(option) 忽略不存在/禁用或 props.disabled 的项；非受控写 innerValue；emit update:modelValue 与 change。
-- handleKeyDown 忽略 defaultPrevented/alt/ctrl/meta；ArrowRight/Down 循环下一个启用项、ArrowLeft/Up 上一个、Home/End 首尾；preventDefault 后 pick(options[next]) 并在 nextTick 聚焦 itemRefs[next]。
+- handleKeyDown 在 props.disabled、event.defaultPrevented 或 alt/ctrl/meta 时直接 return；无启用项也 return；ArrowRight/Down 循环下一个启用项、ArrowLeft/Up 上一个、Home/End 首尾；preventDefault 后 pick(options[next]) 并在 nextTick 聚焦 itemRefs[next]。
 - updateThumb 基于 item.offsetWidth/offsetLeft 设置内联 width/transform/opacity；onMounted 调用，watch([currentValue, optionsSignature]) 在 nextTick 后调用；optionsSignature 仅包含 value+label，disabled/icon 变化本身不触发重算。
 - onBeforeUnmount 移除 window resize 监听并 disconnect ResizeObserver（若创建）。
 
@@ -1045,7 +1060,7 @@
 
 - 不要传字符串数组作为 options；字段访问会失效。
 - 不要在受控 modelValue 下期待键盘/点击自动切换高亮；需父级回写。
-- 不要在全局 disabled 下期待键盘处理完全无 preventDefault/聚焦副作用。
+- 不要在全局 disabled 下期待键盘导航选中或 preventDefault/聚焦副作用；handleKeyDown 与 pick 在 disabled 时直接 return。
 - 不要传任意 size 期待样式：CSS 仅 small/large。
 - 不要在 SSR/无布局环境依赖 thumb 精确初始尺寸。
 
@@ -1061,18 +1076,19 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/segmented.vue:1-171",
-      "components/css/segmented.css:1-82"
+      "components/vue/segmented.vue:1-170",
+      "components/css/segmented.css:1-81"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3b-data-display.test.jsx"
+      "tests/batch-e3b-data-display.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-    "scope": "E3b 全批 39 条用例；Vue Segmented 覆盖 2 条：类/attrs/事件/禁用值回退、键盘导航/全局禁用/空选项。"
+    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3b 批 39 条用例；Vue Segmented 覆盖 2 条：类/attrs/事件/禁用值回退、键盘导航/全局禁用/空选项；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖全局 disabled 时键盘不触发 update:modelValue/change 与 React onChange。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -1085,7 +1101,7 @@
   "gaps": [
     "thumb 在 jsdom 中 offset 恒为 0，真实滑动位置与过渡未验证。",
     "optionsSignature 未包含 disabled/icon 导致 thumb 重算边界的观察未单测覆盖。",
-    "全局 disabled 下键盘 preventDefault/聚焦副作用未在真实浏览器验证。"
+    "全局 disabled 下键盘不触发 update:modelValue/change 已在 jsdom 验证；真实浏览器中 preventDefault/焦点副作用未验证。"
   ]
 }
 ```
@@ -1108,7 +1124,7 @@
 - 少量选项时不要使用：改用 checkbox 组。
 - 需要自定义行渲染、selectAll、全选/反选或虚拟滚动时不要使用：模板固定渲染 checkbox + title，无 slot/renderItem。
 - 需要搜索变化自动清理已选项或仅移动可见项时注意：选中集合跨搜索保留，移动包含隐藏已选项。
-- 需要 titles 缺项兜底或 dataSource 重复 key 去重时不要依赖：均未校验。
+- 需要 titles 校验或 dataSource 重复 key 去重时不要依赖：titles 缺项（undefined/null）回退 "Source"/"Target"，非数组按 [] 处理；重复 key 未校验。
 - 同时传 targetKeys 与 modelValue 时注意：源码优先 targetKeys，modelValue 被忽略。
 
 ### 所需上下文
@@ -1119,6 +1135,7 @@
 - defineEmits(["update:targetKeys", "update:modelValue", "change"])；commit 同时触发三者。
 - 受控解析：controlledKeys = targetKeys !== undefined ? targetKeys : modelValue；currentTargetKeys = controlledKeys !== undefined ? controlledKeys : innerTargetKeys。
 - dataSource 项 { key, title, disabled? }；key 需唯一；搜索按 title 小写包含过滤显示列表。
+- titles 默认 ["Source", "Target"]；safeTitles computed 对非数组回退 []，leftTitle/rightTitle computed 分别取 safeTitles[0] ?? "Source" 与 safeTitles[1] ?? "Target"。
 
 ### 真实导入与路径基准
 
@@ -1136,6 +1153,7 @@
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Transfer moves items and emits targetKeys/modelValue/change with resolved layout classes","minimal":true,"scenario":"最小可用：WuiTransfer dataSource + defaultTargetKeys=['2'] + titles=['源','目标'] 选中并右移"}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Transfer supports search, controlled targetKeys and modelValue alias without self-updating","minimal":false,"scenario":"搜索过滤、受控 targetKeys 不回写、modelValue 别名与空状态"}
 - {"path":"tests/batch-e3b-data-display.test.jsx","exportName":"Vue Transfer toggles checkboxes, respects disabled items and renders empty/disabled state","minimal":false,"scenario":"checkbox 切换、单项/全局禁用、默认 titles 与空数据占位"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"Transfer falls back missing titles and marks all rows disabled under root disabled","minimal":false,"scenario":"Vue/React 传 titles=[\"左侧\"] 时右侧回退 \"Target\"；根 disabled 时行追加 wui-transfer__item--disabled"}
 
 ### 属性与默认值
 
@@ -1143,8 +1161,8 @@
 - {"name":"targetKeys","type":"Array","default":"undefined","notes":"受控目标 key 列表；优先级高于 modelValue；传入时不写 innerTargetKeys。"}
 - {"name":"modelValue","type":"Array","default":"undefined","notes":"v-model 兼容别名；未传 targetKeys 时作为受控通道。"}
 - {"name":"defaultTargetKeys","type":"Array","default":"() => []","notes":"非受控初始目标 key 列表。"}
-- {"name":"titles","type":"Array","default":"() => [\"Source\", \"Target\"]","notes":"两侧标题及搜索 aria-label 前缀；缺项时渲染 undefined/空。"}
-- {"name":"disabled","type":"Boolean","default":"false","notes":"禁用搜索/checkbox/移动按钮与行点击切换；不给行追加 disabled 修饰类。"}
+- {"name":"titles","type":"Array","default":"() => [\"Source\", \"Target\"]","notes":"两侧标题及搜索 aria-label 前缀；leftTitle/rightTitle 为 computed，缺项（undefined/null）回退 \"Source\"/\"Target\"，非数组按空数组处理。"}
+- {"name":"disabled","type":"Boolean","default":"false","notes":"禁用搜索/checkbox/移动按钮与行点击切换，并为行追加 wui-transfer__item--disabled（item.disabled || disabled）。"}
 - {"name":"className","type":"String","default":"\"\"","notes":"与 wui-transfer 拼接后落根 div；与 class attrs 合并。"}
 - {"name":"style","type":"Object","default":"() => ({})","notes":"绑定根 div :style。"}
 - {"name":"$attrs","type":"原生 div 属性","default":"未提供","notes":"inheritAttrs:false，根 div v-bind=\"$attrs\"。"}
@@ -1162,8 +1180,9 @@
 ### 状态契约
 
 - controlledKeys = targetKeys !== undefined ? targetKeys : modelValue；currentTargetKeys = controlledKeys !== undefined ? controlledKeys : innerTargetKeys。
+- titles 归一：safeTitles computed = Array.isArray(props.titles) ? props.titles : []；leftTitle = safeTitles[0] ?? "Source"；rightTitle = safeTitles[1] ?? "Target"（空字符串保留，仅 undefined/null 回退）。
 - sourceItems/targetItems 按 currentTargetKeys.includes(key) 从 dataSource 过滤；filteredSource/filteredTarget 再按 title 小写包含搜索词过滤。
-- leftSelected/rightSelected 为内部 ref 数组；行点击 onRowClick 遇到 event.target instanceof HTMLInputElement 返回；item.disabled 或 props.disabled 时返回；checkbox 使用 @click.stop 与 @change toggle。
+- leftSelected/rightSelected 为内部 ref 数组；行点击 onRowClick 遇到 event.target instanceof HTMLInputElement 返回；item.disabled 或 props.disabled 时返回；行类在 item.disabled || disabled 时追加 wui-transfer__item--disabled；checkbox 使用 @click.stop 与 @change toggle。
 - handleMoveRight：moved = leftSelected.filter(!includes)；空则 return；commit([...currentTargetKeys,...moved], "right", moved)；清空 leftSelected。handleMoveLeft 同理过滤移除并清空 rightSelected。
 - commit：若 controlledKeys 为 undefined 写 innerTargetKeys；随后 emit update:targetKeys、update:modelValue、change(next, direction, moved)。
 - 模板部分布局元素使用 className 静态属性（非 class）；客户端 Vue patch 将其作为 DOM property 写入实际 class，测试已验证 wui-transfer__list/__header/__items/__empty 等类生效。
@@ -1201,14 +1220,14 @@
 - 不要传默认插槽/行插槽期待自定义渲染；模板未使用 slot。
 - 不要同时传 targetKeys 与 modelValue 并期待 modelValue 生效；targetKeys 优先。
 - 不要传字符串数组作为 dataSource 项或重复 key。
-- 不要期待全局 disabled 给行添加 wui-transfer__item--disabled 类；并记住搜索/按钮/checkbox 均被禁用。
+- 不要期望根 disabled 只禁用按钮：行会追加 wui-transfer__item--disabled，搜索/按钮/checkbox 均被禁用。
 - 不要在受控模式下期待点击移动立即更新两侧 DOM；需父级回写 targetKeys/modelValue。
 - 不要依赖模板 className 静态属性的 SSR 输出；仅客户端 DOM patch 实测生效，SSR 字符串渲染未验证。
 
 ### 跨平台及环境适配
 
 - Vue 3.5 SFC 默认导出；无第三方依赖。
-- 与 React 差异：onChange → update:targetKeys + update:modelValue + change；受控通道增加 modelValue 别名且 targetKeys 优先；inheritAttrs:false + $attrs 落根；checkbox 加 @click.stop；模板部分节点写 className 静态属性（客户端映射为 class）。
+- 与 React 差异：onChange → update:targetKeys + update:modelValue + change；受控通道增加 modelValue 别名且 targetKeys 优先；inheritAttrs:false + $attrs 落根；checkbox 加 @click.stop；模板部分节点写 className 静态属性（客户端映射为 class）；leftTitle/rightTitle 为 computed 且缺项回退与 React 一致。
 
 ### 验证事实与缺口
 
@@ -1217,18 +1236,19 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/transfer.vue:1-190",
-      "components/css/transfer.css:1-133"
+      "components/vue/transfer.vue:1-193",
+      "components/css/transfer.css:1-132"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3b-data-display.test.jsx"
+      "tests/batch-e3b-data-display.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx",
-    "scope": "E3b 全批 39 条用例；Vue Transfer 覆盖 3 条：默认切分/移动事件/类名解析、搜索与受控 targetKeys/modelValue 别名、checkbox 切换/禁用/空状态。"
+    "command": "npx vitest run tests/batch-e3b-data-display.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3b 批 39 条用例；Vue Transfer 覆盖 3 条：默认切分/移动事件/类名解析、搜索与受控 targetKeys/modelValue 别名、checkbox 切换/禁用/空状态；回归文件 18 条跨批用例中 1 条本条回归（双端）覆盖 titles 缺项回退 \"Target\" 与根 disabled 行禁用类。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

@@ -34,7 +34,7 @@ WineryUI 是个人 UI 组件库与前端风格库：tokens · components · show
 | E4 | 17 个复杂交互组件 | 96 项 |
 
 - 新增契约包 `batch-e1a/e1b/e2a/e2b/e3a/e3b/e4a/e4b-{react,vue}.json`，选型索引 `legacy-awaiting-contract` 清零。
-- 源码问题记录在 `research/LEGACY-CONTRACT-AUDIT-E1..E4.md`；2026-12-26 已修复第一批 P0（Input onKeyDown、Checkbox onChange/disabled/size/indeterminate、React/Vue Select disabled 与 Vue id/焦点、React Tooltip 事件/ARIA/Escape/placement、React/Vue Progress 边界/ARIA/透传）与第二批 E1/E2 高优先级缺陷（Alert/Textarea/Rate/Radio/RadioGroup/Dropdown；Avatar/Tag/Card/Divider/Badge/Empty/Skeleton/Spin/Message/Toast/Notification/Progress），其余 E1/E2 P2 与 E3/E4 问题仍按审计记录追踪。
+- 源码问题记录在 `research/LEGACY-CONTRACT-AUDIT-E1..E4.md`；2026-12-26 已修复第一批 P0（Input onKeyDown、Checkbox onChange/disabled/size/indeterminate、React/Vue Select disabled 与 Vue id/焦点、React Tooltip 事件/ARIA/Escape/placement、React/Vue Progress 边界/ARIA/透传）、第二批 E1/E2 高优先级缺陷（Alert/Textarea/Rate/Radio/RadioGroup/Dropdown；Avatar/Tag/Card/Divider/Badge/Empty/Skeleton/Spin/Message/Toast/Notification/Progress）与第三批 E3/E4 高优先级缺陷（TextLink/SectionLabel/HairlineCard/PullQuote、Vue Descriptions、AutoComplete/Typography/Statistic/Segmented/Watermark/Transfer；Tree/Form/Pagination/Drawer/Breadcrumb、Steps/Anchor/Upload/Affix/ColorPicker），其余 E1/E2/E3/E4 P2 与遗留项仍按审计记录追踪。
 
 ### 图表层（新增，4 组件三端）
 
@@ -63,11 +63,11 @@ WineryUI 是个人 UI 组件库与前端风格库：tokens · components · show
 
 ### 验证结果
 
-- 全量测试：1139/1139 通过（48 个文件，vitest 1120.88s，2026-12-26，第二阶段 E1/E2 修复与元数据同步后）
-- 分步验收（2026-12-21 基线，2026-12-24 修复后复跑，2026-12-26 第一阶段 P0 与第二阶段 E1/E2 修复后全量复跑）：全量测试 + 静态门禁（AI 索引 / 选型索引 / DESIGN.md / 规则审计 / 组件令牌 / 令牌门禁 / evals）+ 生产构建与产物校验全部通过；因 NAS SMB 慢与单次命令时限，未在单次 `npm run check` 会话内完成。本轮证据记录在 `research/validation/p0-contract-fixes-20261226.json` 与 `research/validation/phase2-contract-fixes-20261226.json`
-- 原子构建：Vite 663 modules / 51.47s，13 入口页 / 271 本地资源引用，产物校验通过；`showcase/dist` 已替换（2026-12-26 第二阶段，旧 `.dist-prev` 已清理）
+- 全量测试：1157/1157 通过（49 个文件，vitest 1124.72s，2026-12-26，第三阶段 E3/E4 修复与元数据同步后；含新增 `tests/batch-phase3-e3-e4-regression.test.jsx` 18 项）
+- 分步验收（2026-12-21 基线，2026-12-24 修复后复跑，2026-12-26 第一阶段 P0、第二阶段 E1/E2 与第三阶段 E3/E4 修复后全量复跑）：全量测试 + 静态门禁（AI 索引 / 选型索引 / DESIGN.md / 规则审计 / 组件令牌 / 令牌门禁 / evals）+ 生产构建与产物校验全部通过；因 NAS SMB 慢与单次命令时限，未在单次 `npm run check` 会话内完成。本轮证据记录在 `research/validation/p0-contract-fixes-20261226.json`、`research/validation/phase2-contract-fixes-20261226.json` 与 `research/validation/phase3-contract-fixes-20261226.json`
+- 原子构建：Vite 663 modules / 51.12s，13 入口页 / 271 本地资源引用，产物校验通过；`showcase/dist` 已替换（2026-12-26 第三阶段，旧 `.dist-prev` 已清理）
 - evals：198 条契约 0 error / 0 warning；离线规则审计 12 条 0 未通过；令牌门禁通过（185 处历史登记不变）；组件令牌元数据 alert/divider/skeleton 已随 CSS 重建
-- 浏览器复验：动效页第 05 节七条全部工作，0 控制台错误；Tone UI 密度/圆角/玻璃在默认/compact/spacious 实测计算样式正确、0 控制台错误（2026-12-16）；图表层 4 项视觉回归问题（窄屏轴文字过小、LineChart 右端提示框越界、BarChart 横向提示框压柱端、DonutChart 提示框遮中心/越界）已修复，并经 1280/390/320 真实 Chromium 复验通过（2026-12-24、2026-12-26），0 控制台错误、0 失败请求，详见 `research/CHART-LAYER-20261221.md` 第 7 节。2026-12-26 P0 控件修复（Select / Input / Checkbox / Tooltip / Progress）与第二阶段 E1/E2 修复本轮仅做 jsdom 行为测试、静态门禁与构建验证，未做真实浏览器/读屏/触屏复验
+- 浏览器复验：动效页第 05 节七条全部工作，0 控制台错误；Tone UI 密度/圆角/玻璃在默认/compact/spacious 实测计算样式正确、0 控制台错误（2026-12-16）；图表层 4 项视觉回归问题（窄屏轴文字过小、LineChart 右端提示框越界、BarChart 横向提示框压柱端、DonutChart 提示框遮中心/越界）已修复，并经 1280/390/320 真实 Chromium 复验通过（2026-12-24、2026-12-26），0 控制台错误、0 失败请求，详见 `research/CHART-LAYER-20261221.md` 第 7 节。2026-12-26 第一阶段 P0、第二阶段 E1/E2 与第三阶段 E3/E4 修复仅做 jsdom 行为测试、静态门禁与构建验证，未做真实浏览器/读屏/触屏复验
 
 ## 三、文件清单
 
@@ -101,7 +101,7 @@ selection-seeds.json   88 条 override + 8 个分类兜底
 verification.json      验证状态
 \`\`\`
 
-### tests/（48 个文件，1139 项）
+### tests/（49 个文件，1157 项）
 \`\`\`
 validate-tokens.test.js      15 项（门禁行为）
 a2ui.test.js                 30 项
@@ -112,6 +112,7 @@ batch-c-motion.test.js       8 项
 batch-d-layout.test.jsx      31 项
 batch-charts-a.test.jsx      40 项
 batch-charts-b.test.jsx      46 项
+batch-phase3-e3-e4-regression.test.jsx 18 项
 ai-index.test.js             8 项
 design-system.test.js        7 项
 ... 其余 37 个文件
@@ -182,7 +183,7 @@ validation/                  历史验证快照
 ## 五、常用命令
 
 \`\`\`sh
-npm test                                    # 全量测试（48 个文件 / 1134 项）
+npm test                                    # 全量测试（49 个文件 / 1157 项）
 npm run check                               # test + 门禁 + 构建
 npm run build                               # 原子构建
 npm run preview                             # 5199 预览
@@ -198,7 +199,7 @@ node scripts/build-selection-index.mjs --check  # 选型索引校验
 - 注册表 `meta.ai.status` 与 `docs/manifest.json` 的 `reviewStatus` 已统一为 `contract-reviewed`（88/88）；manifest API/事件/设计变量改为读取当前 React 契约，旧版 JSX 用法保留为迁移参考（`entrySource: legacy` 17 项、`generated-from-source` 66 项）
 - 存量 185 处硬编码未改（改它们会动视觉，需新增令牌并重跑主题复验）；存量组件多数未接 `--winery-layout-density-*`
 - MCP 未做真实客户端端到端实测；读屏、触屏、Flutter 与多尺寸视觉回归覆盖有限
-- 已提交并推送 GitHub 公开仓库 `zhwangsir/WineryUI`（`main`）；图表修复基线提交 `ece2008`，文档状态同步见其后提交，工作区干净
+- 已提交并推送 GitHub 公开仓库 `zhwangsir/WineryUI`（`main`）；图表修复基线提交 `ece2008`，第一阶段与第二阶段收口提交 `46e3408`、`6e623e3`，第三阶段 E3/E4 修复随本次提交同步；工作区干净
 
 ## 七、接手后第一步
 

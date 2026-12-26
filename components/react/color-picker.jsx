@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import "../css/color-picker.css";
 
 /**
@@ -11,7 +11,7 @@ const DEFAULT_PRESETS = [
   "#5cdbd3", "#40a9ff", "#597ef7", "#9254de", "#f759ab", "#ffffff", "#000000",
 ];
 
-const HEX_PATTERN = /^#?([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+const HEX_PATTERN = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const RGB_PATTERN = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([0-9]*\.?[0-9]+)\s*)?\)$/i;
 
 function hsvToRgb(h, s, v) {
@@ -107,6 +107,8 @@ export function ColorPicker({
   const [invalid, setInvalid] = useState(false);
   const [activeFormat, setActiveFormat] = useState(format);
   const rootRef = useRef(null);
+  const triggerRef = useRef(null);
+  const errorId = `wui-color-picker-input-error-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const formatRef = useRef(activeFormat);
   formatRef.current = activeFormat;
 
@@ -115,6 +117,10 @@ export function ColorPicker({
     () => (activeFormat === "rgb" ? formatRgb(rgb, alpha) : formatHex(rgb, alpha)),
     [rgb, alpha, activeFormat]
   );
+
+  useEffect(() => {
+    setActiveFormat(format);
+  }, [format]);
 
   useEffect(() => {
     const parsed = parseColor(value);
@@ -131,6 +137,7 @@ export function ColorPicker({
     const handleKeyDown = (event) => {
       if (event.key !== "Escape") return;
       setOpen(false);
+      triggerRef.current?.focus();
     };
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -264,6 +271,7 @@ export function ColorPicker({
   return (
     <div {...rest} ref={rootRef} className={["wui-color-picker", className].filter(Boolean).join(" ")}>
       <button
+        ref={triggerRef}
         type="button"
         className={["wui-color-picker__trigger", disabled ? "wui-color-picker__trigger--disabled" : ""].filter(Boolean).join(" ")}
         onClick={() => !disabled && setOpen((state) => !state)}
@@ -334,10 +342,10 @@ export function ColorPicker({
               placeholder={activeFormat === "rgb" ? "rgb(0, 0, 0)" : "#000000"}
               aria-label="颜色值"
               aria-invalid={invalid || undefined}
-              aria-errormessage={invalid ? "wui-color-picker__input-error" : undefined}
+              aria-errormessage={invalid ? errorId : undefined}
             />
             {invalid ? (
-              <p id="wui-color-picker__input-error" className="wui-color-picker__input-error">
+              <p id={errorId} className="wui-color-picker__input-error">
                 颜色格式无效
               </p>
             ) : null}

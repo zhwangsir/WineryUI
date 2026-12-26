@@ -41,6 +41,7 @@ export function Upload({
   const inputRef = useRef(null);
 
   const addFiles = (list) => {
+    if (!list) return;
     const accepted = Array.from(list).filter((file) => matchesAccept(file, accept));
     if (!accepted.length) return;
     setFiles((previous) => (multiple ? [...previous, ...accepted] : accepted));
@@ -75,7 +76,7 @@ export function Upload({
           event.preventDefault();
           setDragging(false);
           if (disabled) return;
-          addFiles(event.dataTransfer.files);
+          addFiles(event.dataTransfer?.files);
         }}
         onClick={openPicker}
         onKeyDown={(event) => {
@@ -93,7 +94,7 @@ export function Upload({
         accept={accept}
         multiple={multiple}
         disabled={disabled}
-        onChange={(event) => { if (!disabled) addFiles(event.target.files); event.target.value = ""; }}
+        onChange={(event) => { if (disabled) return; addFiles(event.target.files); event.target.value = ""; }}
         style={{ display: "none" }}
       />
       {files.length > 0 ? (

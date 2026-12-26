@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "../css/watermark.css";
 
+const DEFAULT_GAP = [120, 100];
+
+function normalizeGap(gap) {
+  const x = Array.isArray(gap) && Number.isFinite(gap[0]) ? gap[0] : DEFAULT_GAP[0];
+  const y = Array.isArray(gap) && Number.isFinite(gap[1]) ? gap[1] : DEFAULT_GAP[1];
+  return [x, y];
+}
+
 /**
  * WineryUI · Watermark — 水印：Canvas 生成重复纹理覆盖层。
  * 对标 antd Watermark。
@@ -30,6 +38,7 @@ export function Watermark({
   const containerRef = useRef(null);
   const onRemoveRef = useRef(onRemove);
   onRemoveRef.current = onRemove;
+  const [gapX, gapY] = normalizeGap(gap);
 
   const contentKey = useMemo(
     () => (Array.isArray(content) ? content.join("\n") : String(content ?? "")),
@@ -43,11 +52,15 @@ export function Watermark({
     }
     let active = true;
     const canvas = document.createElement("canvas");
-    const totalW = width + gap[0];
-    const totalH = height + gap[1];
+    const totalW = width + gapX;
+    const totalH = height + gapY;
     canvas.width = totalW;
     canvas.height = totalH;
     const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      setDataUrl("");
+      return undefined;
+    }
     ctx.translate(totalW / 2, totalH / 2);
     ctx.rotate((rotate * Math.PI) / 180);
 
@@ -82,7 +95,7 @@ export function Watermark({
     return () => {
       active = false;
     };
-  }, [contentKey, image, width, height, rotate, fontSize, fontColor, fontFamily, gap[0], gap[1]]);
+  }, [contentKey, image, width, height, rotate, fontSize, fontColor, fontFamily, gapX, gapY]);
 
   useEffect(() => {
     if (!onRemoveRef.current || !containerRef.current) return undefined;

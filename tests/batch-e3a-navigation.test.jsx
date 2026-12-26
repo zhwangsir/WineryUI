@@ -128,9 +128,9 @@ describe("TextLink (React + Vue)", () => {
     expect(link).toHaveAttribute("href", "/docs");
     expect(link).toHaveAttribute("aria-label", "文档入口");
     expect(link).toHaveAttribute("data-testid", "lnk");
-    // ...rest spread 在 className 之后，传入 className 会整体覆盖基础类
-    expect(link.className).toBe("custom-link");
-    expect(link).not.toHaveClass("wui-link");
+    // className 与基础类合并，不再被 ...rest 覆盖
+    expect(link.className).toBe("wui-link custom-link");
+    expect(link).toHaveClass("wui-link", "custom-link");
     expect(link.textContent).toBe("Docs");
     fireEvent.click(link);
     expect(onClick).toHaveBeenCalledTimes(1);
@@ -184,7 +184,7 @@ describe("TextLink (React + Vue)", () => {
 });
 
 describe("SectionLabel (React + Vue)", () => {
-  it("React SectionLabel drops undeclared props and renders only base span", () => {
+  it("React SectionLabel merges className and forwards rest props", () => {
     expect(ReactSectionLabel).toBe(ReactSectionLabelNamed);
     const { container } = render(
       <ReactSectionLabel className="custom" data-testid="sl">
@@ -193,8 +193,8 @@ describe("SectionLabel (React + Vue)", () => {
     );
     const root = container.firstElementChild;
     expect(root.tagName).toBe("SPAN");
-    expect(root.className).toBe("wui-section-label");
-    expect(root).not.toHaveAttribute("data-testid");
+    expect(root).toHaveClass("wui-section-label", "custom");
+    expect(root).toHaveAttribute("data-testid", "sl");
     expect(root.textContent).toBe("Section");
   });
 
@@ -216,7 +216,7 @@ describe("SectionLabel (React + Vue)", () => {
 });
 
 describe("HairlineCard (React + Vue)", () => {
-  it("React HairlineCard renders media/title/meta and non-declared className overrides base class", () => {
+  it("React HairlineCard renders media/title/meta and merges className with base class", () => {
     expect(ReactHairlineCard).toBe(ReactHairlineCardNamed);
     const { container } = render(
       <ReactHairlineCard
@@ -232,8 +232,8 @@ describe("HairlineCard (React + Vue)", () => {
     );
     const root = container.firstElementChild;
     expect(root.tagName).toBe("ARTICLE");
-    expect(root.className).toBe("custom-card");
-    expect(root).not.toHaveClass("wui-hairline-card");
+    expect(root.className).toBe("wui-hairline-card custom-card");
+    expect(root).toHaveClass("wui-hairline-card", "custom-card");
     expect(root).toHaveAttribute("data-testid", "hc");
     const media = root.querySelector(".wui-hairline-card__media");
     expect(media).not.toBeNull();
@@ -298,7 +298,7 @@ describe("HairlineCard (React + Vue)", () => {
 });
 
 describe("PullQuote (React + Vue)", () => {
-  it("React PullQuote renders mark, body and cite footer while ignoring extra props", () => {
+  it("React PullQuote renders mark, body and cite footer while forwarding rest props", () => {
     expect(ReactPullQuote).toBe(ReactPullQuoteNamed);
     const { container } = render(
       <ReactPullQuote cite="作者" className="ignored" data-testid="pq">
@@ -307,8 +307,8 @@ describe("PullQuote (React + Vue)", () => {
     );
     const root = container.firstElementChild;
     expect(root.tagName).toBe("BLOCKQUOTE");
-    expect(root.className).toBe("wui-pull-quote");
-    expect(root).not.toHaveAttribute("data-testid");
+    expect(root.className).toBe("wui-pull-quote ignored");
+    expect(root).toHaveAttribute("data-testid", "pq");
     const mark = root.querySelector(".wui-pull-quote__mark");
     expect(mark).toHaveAttribute("aria-hidden", "true");
     expect(mark.textContent).toBe("\u201C");
@@ -471,10 +471,8 @@ describe("Descriptions (React + Vue)", () => {
     expect(root).toHaveClass("wui-descriptions", "extra-desc");
     expect(root).toHaveAttribute("data-testid", "vdesc");
     expect(root.querySelector(".wui-descriptions__title").textContent).toBe("详情");
-    // Vue 在 header 渲染时总是输出 .wui-descriptions__extra 容器（即使没有 extra）
-    const extraDiv = root.querySelector(".wui-descriptions__extra");
-    expect(extraDiv).not.toBeNull();
-    expect(extraDiv.textContent).toBe("");
+    // 未提供 extra / #extra 时不输出空容器
+    expect(root.querySelector(".wui-descriptions__extra")).toBeNull();
     const rows = root.querySelectorAll("tbody tr");
     expect(rows).toHaveLength(1);
     expect(rows[0].querySelectorAll("th[scope='row']")).toHaveLength(2);

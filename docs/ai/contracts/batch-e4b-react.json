@@ -2,15 +2,15 @@
   "$schema": "../contract-schema.json",
   "schemaVersion": 1,
   "platform": "react",
-  "reviewedAt": "2026-12-21T01:15:00+08:00",
-  "reviewedRevision": "E4b 批源码复核；身份以 reviewedSourceHashes 为准",
+  "reviewedAt": "2026-12-26T22:30:00+08:00",
+  "reviewedRevision": "E4b 批第三阶段修复复核（2026-12-26）：对齐 React steps/upload/anchor/affix/color-picker 源码修复后的真实 API、回归示例与 reviewedSourceHashes；身份以 reviewedSourceHashes 为准",
   "entries": [
     {
       "id": "component.steps",
       "kind": "component",
       "name": "Steps",
       "title": "Steps / Step",
-      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status 时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
+      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status（或 status 为空字符串）时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
       "sourceFiles": [
         "components/react/steps.jsx",
         "components/css/steps.css",
@@ -25,7 +25,7 @@
         "需要默认导入 Steps/Step 时不要使用：steps.jsx 无 export default。",
         "需要点击步骤跳转或可点击步骤头时不要依赖本组件：没有 onClick 步骤切换或键盘交互实现。",
         "需要动态在 Step 中显示复杂标题/描述节点时要注意：title/description 只是按真值渲染进 div，React 支持 ReactNode，但空字符串/false 时不渲染节点。",
-        "React 端不要传 status=\"\" 期望回退到自动推导：status 用 ?? 合并，空字符串会生成无样式类 wui-step-- 并让 indicator 为空；Vue 端对空字符串则回退自动推导。"
+        "需要把空字符串 status 当作显式状态时不要使用：resolved = status || derived，status=\"\" 会回退自动推导（与 Vue 端一致）；显式等待请传 \"wait\"。"
       ],
       "requiredContext": [
         "使用命名导出 import { Steps, Step } from '../components/react/steps.jsx'；无默认导出。",
@@ -84,6 +84,12 @@
           "exportName": "React Step recomputes index when a step is inserted before it",
           "minimal": false,
           "scenario": "在 DOM 中向前插入 .wui-step 节点后由 MutationObserver 重新测量序号"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Steps falls back to derived status when status is empty on both platforms",
+          "minimal": false,
+          "scenario": "回归：status=\"\" 在 React 与 Vue 均回退为按 current 推导的 finish/process/wait，不生成空类名 wui-step--"
         }
       ],
       "props": [
@@ -139,7 +145,7 @@
           "name": "Step: status",
           "type": "string",
           "default": "undefined",
-          "notes": "非 null/undefined 时通过 status ?? derived 覆盖推导；status=\"\" 会保留为空类名 wui-step--。CSS 定义 finish / process / wait / error。"
+          "notes": "真值为显式状态；空字符串/undefined/null 按假值回退 derived（status || derived），与 Vue 端一致。CSS 定义 finish / process / wait / error。"
         },
         {
           "name": "Step: className",
@@ -180,7 +186,7 @@
       "stateContract": [
         "Steps 无内部 state；current/direction/size 直接决定类名并把 current 放入 Context。",
         "Step 内部 index 初始 -1，useLayoutEffect 中同步测量一次；若父节点支持 MutationObserver，则监听 childList 变化重新测量（不监听 current 变化，因为 index 只取决于 DOM 位置）。",
-        "推导公式：index < 0 → wait；index < current → finish；index === current → process；其余 wait；resolved = status ?? derived。",
+        "推导公式：index < 0 → wait；index < current → finish；index === current → process；其余 wait；resolved = status || derived（空字符串回退自动推导）。",
         "indicator 文本：resolved === finish → \"✓\"；error → \"×\"；否则 index >= 0 时显示 index + 1，未测量前为空字符串；indicator 固定 aria-hidden=\"true\"。",
         "根节点 aria-current 仅在 resolved === \"process\" 时为 \"step\"，其余不输出该属性。",
         "MutationObserver 在 Step 卸载时 disconnect；若运行环境没有 MutationObserver，则插入/删除兄弟节点后序号保持旧值。"
@@ -248,31 +254,32 @@
       ],
       "prohibited": [
         "不要使用默认导入 import Steps from '../components/react/steps.jsx'；没有默认导出。",
-        "不要给 Step 传 status=\"\" 期望自动推导；React 端会输出无样式类 wui-step-- 且 indicator 为空。",
+        "不要给 Step 传 status=\"\" 期望显式空状态；空字符串按假值回退自动推导，需要显式等待请传 \"wait\"。",
         "不要依赖 Steps/Step 提供步骤跳转、禁用步骤或键盘切换能力；源码没有这些交互。",
         "不要把 index 当作 React key 之外的数据源持久读取；序号来自 DOM 顺序而非 props，重新排序/条件渲染会改变状态推导。"
       ],
       "adaptation": [
         "仅 React Web；无 motion 或第三方 UI 依赖。",
-        "Vue 端拆为 components/vue/steps.vue 与 components/vue/step.vue 两个 SFC，默认导出，provide/inject 传递 getter current；status 空字符串在 Vue 端回退自动推导。",
+        "Vue 端拆为 components/vue/steps.vue 与 components/vue/step.vue 两个 SFC，默认导出，provide/inject 传递 getter current；两端 status 空字符串均回退自动推导（React 本轮由 ?? 改为 ||）。",
         "Vue 端仅 onMounted 测量一次并监听 MutationObserver，onBeforeUnmount 断开；React 端在 useLayoutEffect 中测量并清理。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/steps.jsx:1-79",
-            "components/css/steps.css:1-59"
+            "components/react/steps.jsx:1-78",
+            "components/css/steps.css:1-58"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4b-interaction.test.jsx"
+            "tests/batch-e4b-interaction.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-          "scope": "E4b 全批 46 条用例；Steps 覆盖 5 条（React 3 + Vue 2）：仅命名导出、序号推导与角色/ARIA、status 覆盖与 rest、MutationObserver 插入重测、Vue 响应式 current 与插槽。"
+          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Steps 覆盖 E4b 5 条（React 3 + Vue 2）及回归「Steps falls back to derived status when status is empty on both platforms」1 条（两端同时验证）：仅命名导出、序号推导与角色/ARIA、status 覆盖与 rest、MutationObserver 插入重测、Vue 响应式 current 与插槽、status 空串回退。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -284,8 +291,7 @@
         },
         "gaps": [
           "未在真实浏览器验证流程步骤的视觉间距、长标题换行与窄屏溢出。",
-          "MutationObserver 缺失环境下序号不更新，属于源码现状。",
-          "React status=\"\" 边界与 Vue 行为不一致，保持源码原样记录。"
+          "MutationObserver 缺失环境下序号不更新，属于源码现状。"
         ]
       }
     },
@@ -551,7 +557,7 @@
       "avoidWhen": [
         "需要默认导入 Upload 时不要使用：upload.jsx 只有命名导出 export function Upload。",
         "需要受控文件列表、进度条、上传失败重试、拖拽目录、大小限制提示或 error 提示时不要使用：组件无这些能力，列表只存在内部 state。",
-        "需要 disabled 时仍通过 input 选择文件触发 onChange 的场景不要假设会被拦截：原生 input 已 disabled，但组件未暴露 setFiles 等受控通道。",
+        "不要在 disabled 状态下依赖 input change 重置 value 或触发 onUpload：onChange 直接 return，input.value 保持原样。",
         "需要拖拽区完全不是按钮语义时不要使用：源码固定 role=\"button\"、tabIndex 与 aria-disabled。"
       ],
       "requiredContext": [
@@ -560,7 +566,8 @@
         "组件内部维护 files 与 dragging 两个 state；没有 value/defaultValue/onChange 受控协议。",
         "accept 匹配规则：以 . 开头按文件 name 小写后缀匹配；以 /* 结尾按 MIME 前缀匹配（rule.slice(0, -1)）；其余要求 file.type 小写完全相等；多个规则逗号分隔并去除空白。",
         "文件大小显示 formatFileSize：非有限数或负数返回空字符串；<1024 显示 N B；否则逐级 KB/MB/GB/TB 并保留一位小数（Math.round(value * 10) / 10）。",
-        "拖拽区根节点 role=\"button\"，tabIndex 为 disabled ? -1 : 0，aria-disabled 仅 disabled 时输出；点击或 Enter/Space 触发隐藏 input.click()（disabled 时 openPicker 直接返回）。"
+        "拖拽区根节点 role=\"button\"，tabIndex 为 disabled ? -1 : 0，aria-disabled 仅 disabled 时输出；点击或 Enter/Space 触发隐藏 input.click()（disabled 时 openPicker 直接返回）。",
+        "onDrop 使用 event.dataTransfer?.files；addFiles(list) 对空 list 直接 return。hidden input 的 onChange 在 disabled 时直接 return（不重置 value、不触发 onUpload），否则 addFiles(event.target.files) 后重置 event.target.value = \"\"。"
       ],
       "imports": [
         {
@@ -618,6 +625,12 @@
           "exportName": "React Upload keyboard Enter/Space opens picker and custom children replace hint",
           "minimal": false,
           "scenario": "Enter/Space preventDefault 并触发 input.click；children 替换默认 hint span"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Upload tolerates missing dataTransfer and keeps disabled input reset consistent",
+          "minimal": false,
+          "scenario": "回归：drop 事件 dataTransfer 为 null 不报错且不触发 onUpload；disabled 时 input change 直接 return，不重置 input.value（React 与 Vue）。"
         }
       ],
       "props": [
@@ -637,7 +650,7 @@
           "name": "disabled",
           "type": "boolean",
           "default": "false",
-          "notes": "根加 wui-upload--disabled、dropzone tabIndex=-1 与 aria-disabled=\"true\"、input disabled；点击/键盘/drop 不添加文件。"
+          "notes": "根加 wui-upload--disabled、dropzone tabIndex=-1 与 aria-disabled=\"true\"、input disabled；点击/键盘/drop/change 不添加文件，disabled 下 onChange 直接 return（不重置 input.value）。"
         },
         {
           "name": "onUpload",
@@ -701,10 +714,10 @@
       ],
       "stateContract": [
         "内部 state：files 初始 []、dragging 初始 false；没有受控 value 或外部重置 API。",
-        "addFiles(list)：先 Array.from(list) 按 accept 过滤为 accepted；accepted 为空直接 return（不清空已有列表、不调用 onUpload）；multiple 为 true 追加到已有列表，否则替换；随后调用 onUpload?.(accepted)。",
+        "addFiles(list)：list 为空/falsy 直接 return；否则 Array.from(list) 按 accept 过滤为 accepted；accepted 为空直接 return（不清空已有列表、不调用 onUpload）；multiple 为 true 追加到已有列表，否则替换；随后调用 onUpload?.(accepted)。",
         "removeFile(file)：以引用相等 item !== file 过滤列表并调用 onRemove?.(file)；重复添加同名文件会产生不同对象，移除只影响被点击对象。",
-        "拖拽：onDragOver 总是 preventDefault，未 disabled 时 setDragging(true)；onDragLeave setDragging(false)；onDrop preventDefault、setDragging(false)，disabled 时直接返回，否则 addFiles(event.dataTransfer.files)。",
-        "隐藏 input 的 onChange：未 disabled 时 addFiles(event.target.files)，随后总是把 event.target.value 置为 \"\"（即使 disabled 也会重置）。",
+        "拖拽：onDragOver 总是 preventDefault，未 disabled 时 setDragging(true)；onDragLeave setDragging(false)；onDrop preventDefault、setDragging(false)，disabled 时直接返回，否则 addFiles(event.dataTransfer?.files)（dataTransfer 缺失为 undefined，addFiles 直接 return）。",
+        "隐藏 input 的 onChange：disabled 时直接 return（不读取文件、不重置 value）；未 disabled 时 addFiles(event.target.files)，随后把 event.target.value 置为 \"\"。",
         "文件列表仅在 files.length > 0 时渲染 ul.wui-upload__list；列表项 key 为 file.name + \"-\" + index；file.size 非 undefined/null 时渲染大小 span。"
       ],
       "composition": [
@@ -779,13 +792,13 @@
         "不要使用默认导入 import Upload from '../components/react/upload.jsx'；本文件只有命名导出。",
         "不要给 Upload 传 value、defaultValue 或 files 并期望控制内部列表；源码没有这些 props。",
         "不要假设上传失败或被拒绝的文件会显示错误信息；不匹配 accept 的文件被静默忽略且不触发 onUpload。",
-        "不要在 disabled 状态下依赖 input onChange 不执行任何操作：React 版仍会把 event.target.value 重置为空（Vue 版在 disabled 时提前返回，不重置）。",
+        "不要在 disabled 状态下依赖 input onChange 重置 value 或触发 onUpload：React 版 onChange 在 disabled 时直接 return（与 Vue 版一致）。",
         "不要在 children 中传 0/空字符串并期望显示自定义内容；children || hint 会回退到默认 hint。"
       ],
       "adaptation": [
         "仅 React Web；无 motion 或上传库依赖。",
         "Vue 端 components/vue/upload.vue 默认导出 SFC，提供 upload/remove emits；accept 默认值为空字符串（模板会渲染 accept=\"\" 属性），React 未传 accept 时不渲染该属性。",
-        "Vue 默认 hint 直接作为 <slot>{{ hint }}</slot> 文本渲染在 dropzone 内，没有 React 的 .wui-upload__hint 包装 span；Vue disabled 的 onChange/onDrop 在读取文件前直接 return，不重置 input.value。",
+        "Vue 默认 hint 直接作为 <slot>{{ hint }}</slot> 文本渲染在 dropzone 内，没有 React 的 .wui-upload__hint 包装 span；Vue 的 onChange/onDrop 在 disabled 时直接 return，不重置 input.value（React 修复后一致）；两端 drop 均对 dataTransfer 缺失做空值保护。",
         "Vue 通过 v-bind=\"$attrs\" 将 class/style/id/data-* 透传到根 div，并额外支持 className prop。"
       ],
       "verification": {
@@ -793,17 +806,18 @@
           "status": "reviewed",
           "locators": [
             "components/react/upload.jsx:1-122",
-            "components/css/upload.css:1-88"
+            "components/css/upload.css:1-87"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4b-interaction.test.jsx"
+            "tests/batch-e4b-interaction.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-          "scope": "E4b 全批 46 条用例；Upload 覆盖 6 条（React 4 + Vue 2）：无默认导出、默认结构/样式、accept 规则与追加替换、大小格式化、移除引用、disabled/拖拽/键盘、children 替换，以及 Vue emits/插槽/attrs。"
+          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Upload 覆盖 E4b 6 条（React 4 + Vue 2）及回归「Upload tolerates missing dataTransfer and keeps disabled input reset consistent」1 条（两端同时验证）：无默认导出、默认结构、accept 规则与追加/替换、大小格式化、移除引用、disabled/拖拽/键盘、children 替换、dataTransfer 缺失保护与 disabled input value 不重置、Vue emits/插槽/attrs。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -816,7 +830,7 @@
         "gaps": [
           "未验证真实浏览器选择文件对话框、拖拽 FileList 与触摸设备行为。",
           "未验证真实上传网络请求与进度（源码无此功能）。",
-          "Vue 默认 hint 无 .wui-upload__hint 包装、disabled onChange 不重置 value 等差异保持源码原样记录。"
+          "Vue 默认 hint 无 .wui-upload__hint 包装、accept 默认空串导致模板渲染 accept=\"\" 等平台差异保持源码原样记录。"
         ]
       }
     },
@@ -1251,7 +1265,7 @@
       "kind": "component",
       "name": "Anchor",
       "title": "Anchor",
-      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy 当前项高亮、指示器位置测量与平滑滚动；React 端同时提供命名导出与默认导出。",
+      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy（flattenItems 扫描顶层与一层子项）当前项高亮、指示器位置测量与平滑滚动；点击先 preventDefault；React 端同时提供命名导出与默认导出。",
       "sourceFiles": [
         "components/react/anchor.jsx",
         "components/css/anchor.css",
@@ -1263,17 +1277,18 @@
         "需要 items 二级子链接、横向目录或 affix 吸顶/offsetTop 定位。"
       ],
       "avoidWhen": [
-        "需要超过两级的锚点层级时不要使用：item.children 仅渲染一层，computeActiveKey 也只遍历顶层 items。",
-        "需要滚动高亮能自动命中子链接时不要依赖 scrollspy：scrollspy 计算只把顶层 item.key 作为候选，子链接只能在点击时成为 activeKey。",
-        "container 传 CSS 选择器时若可能匹配不到元素不要使用：源码未判空，会在读取 scrollTop/绑定监听时抛错。",
-        "需要自定义每项点击阻止默认 hash 跳转时注意：handleClick 不调用 preventDefault，浏览器仍会跟随 href 的 hash 跳转（可能与 smooth scroll 冲突）。"
+        "需要超过两级的锚点层级时不要使用：item.children 仅渲染一层，flattenItems 也只展开一层子项。",
+        "需要浏览器默认 hash 跳转或自定义跳转时注意：handleClick 总是先 event.preventDefault() 再调用 onClick 并使用 scrollIntoView，URL hash 不会变化。",
+        "不要把 container 选择器未命中当作错误：getScrollContainer 返回 null 时回退 window。",
+        "需要滚动高亮严格只匹配父项时注意：flattenItems 依次遍历父项与子项，多个条件命中时后遍历的子项会覆盖父项。"
       ],
       "requiredContext": [
         "React 使用命名导出 { Anchor } 或默认导出（两者为同一组件）；应用入口加载 tokens/dist/wineryui.css，组件自动引入 ../css/anchor.css。",
         "items 每项结构：{ key, title, href?, children? }；链接地址 = item.href || `#${item.key}`；目标元素 id 由 resolveTargetId 取 href 去掉开头 # 或回退 item.key。",
         "根节点 <nav {...rest} className=\"wui-anchor wui-anchor--<direction> [wui-anchor--affix]\" role=\"navigation\" aria-label=\"页面锚点导航\">；rest 展开后再写 role/aria-label/className，因此 rest 中同名项被覆盖（className prop 追加到末尾）。",
         "affix=true 时根加 wui-anchor--affix，并用内联 style 合并 { ...style, top: offsetTop + \"px\" }；非 affix 时仅透传 style。",
-        "指示器 <div className=\"wui-anchor__indicator\" style={indicatorStyle} aria-hidden=\"true\" /> 位于 nav 内；activeKey 初始为 items[0]?.key ?? \"\"。"
+        "指示器 <div className=\"wui-anchor__indicator\" style={indicatorStyle} aria-hidden=\"true\" /> 位于 nav 内；activeKey 初始为 items[0]?.key ?? \"\"。",
+        "getScrollContainer 在 container 为 function/string/对象时解析，空值或解析未命中（如 querySelector 返回 null）回退 window；computeActiveKey 通过 flattenItems 遍历顶层与一层 children。"
       ],
       "imports": [
         {
@@ -1338,6 +1353,12 @@
           "exportName": "React Anchor affix applies top style and horizontal direction uses left/width indicator",
           "minimal": false,
           "scenario": "affix + offsetTop + 横向 indicator 测量"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Anchor prevents default, falls back when container misses, scans nested items, and keeps role/aria on Vue",
+          "minimal": false,
+          "scenario": "回归：点击先 preventDefault、container 选择器未命中回退 window、flattenItems 扫描嵌套子项参与高亮、外部 role/aria-label 不覆盖默认值（两端断言）。"
         }
       ],
       "props": [
@@ -1345,7 +1366,7 @@
           "name": "items",
           "type": "Array<{ key: string; title: ReactNode; href?: string; children?: Array<{ key: string; title: ReactNode; href?: string }> }>",
           "default": "[]",
-          "notes": "顶层与子项 key 用于 ref 映射与 activeKey；重复 key 会相互覆盖 ref。"
+          "notes": "顶层与子项 key 用于 ref 映射与 activeKey；重复 key 会相互覆盖 ref；children 仅展开一层参与渲染与 scrollspy。"
         },
         {
           "name": "direction",
@@ -1381,7 +1402,7 @@
           "name": "container",
           "type": "string | HTMLElement | (() => Window | HTMLElement) | null",
           "default": "undefined",
-          "notes": "自定义滚动容器；function 直接调用、string 走 document.querySelector、对象直接用、空值回退 window。字符串未命中会返回 null 且未判空。"
+          "notes": "自定义滚动容器；function 直接调用、string 走 document.querySelector、对象直接用、空值或未命中回退 window。"
         },
         {
           "name": "getCurrentAnchor",
@@ -1393,7 +1414,7 @@
           "name": "onClick",
           "type": "(item, event: React.MouseEvent<HTMLAnchorElement>) => void",
           "default": "undefined",
-          "notes": "点击任意链接（含子链接）时先调用，再执行滚动与 activeKey 更新。"
+          "notes": "点击任意链接（含子链接）时先 event.preventDefault()，再调用 onClick(item, event)，随后执行滚动与 activeKey 更新。"
         },
         {
           "name": "className",
@@ -1418,12 +1439,12 @@
         {
           "name": "onClick",
           "signature": "(item, event: React.MouseEvent<HTMLAnchorElement>) => void",
-          "notes": "组件自定义回调，参数为被点击的 item/child 对象与 React 合成事件；不阻止默认链接跳转。"
+          "notes": "组件自定义回调，参数为被点击的 item/child 对象与 React 合成事件；组件在调用前已执行 event.preventDefault()，不会发生默认 hash 跳转。"
         },
         {
           "name": "scroll / resize（内部）",
           "signature": "原生事件监听",
-          "notes": "滚动容器（默认 window）上监听 scroll passive，window 上监听 resize，均用 requestAnimationFrame 合并；卸载时移除并取消未执行 rAF。"
+          "notes": "滚动容器（默认 window，container 解析失败回退 window）上监听 scroll passive，window 上监听 resize，均用 requestAnimationFrame 合并；卸载时移除并取消未执行 rAF。"
         }
       ],
       "slots": [
@@ -1435,14 +1456,14 @@
       "stateContract": [
         "activeKey 初始 items[0]?.key ?? \"\"；indicatorStyle 初始 {}，首次 rAF sync 后根据当前激活链接测量设置。",
         "sync 调度：挂载即 scheduleSync，并在滚动容器 scroll、window resize 时通过 requestAnimationFrame 节流；sync 计算 next = computeActiveKey()，仅当值变化时更新 state，并调用 updateIndicator(next)。",
-        "computeActiveKey：若 getCurrentAnchor() 返回非 null/undefined 则直接使用；否则取 container 的 scrollTop（window 用 window.scrollY）、containerTop（window 为 0，否则 getBoundingClientRect().top），遍历顶层 items，对 document.getElementById(resolveTargetId(item)) 存在项比较 elementTop - targetOffset <= scrollTop + bounds，命中则 current = item.key；没有命中时回退 items[0]?.key ?? \"\"。不遍历 children。",
+        "computeActiveKey：若 getCurrentAnchor() 返回非 null/undefined 则直接使用；否则 scrollContainer = getScrollContainer() || window，scrollTop 取 window.scrollY 或 scrollContainer.scrollTop、containerTop 取 0 或 scrollContainer.getBoundingClientRect().top，遍历 flattenItems(itemsRef.current)（顶层及一层 children），对 document.getElementById(resolveTargetId(item)) 存在项比较 elementTop - targetOffset <= scrollTop + bounds，命中则 current = item.key；没有命中时回退 items[0]?.key ?? \"\"。",
         "updateIndicator(key)：linkRefs.current[key] 与根 nav 的 getBoundingClientRect 计算；vertical 设 { top, height }（数值，React 渲染为 px），horizontal 设 { left, width }。链接缺失或 ref 不存在时不做变更。",
-        "handleClick(event, item)：先 onClick?.(item, event)，再按 resolveTargetId 查找目标；存在目标时设置 target.style.scrollMarginTop = `${targetOffset}px` 并调用 target.scrollIntoView({ behavior: \"smooth\", block: \"start\" })；随后 setActiveKey(item.key) 并 updateIndicator(item.key)。",
+        "handleClick(event, item)：先 event.preventDefault()，再 onClick?.(item, event)，再按 resolveTargetId 查找目标；存在目标时设置 target.style.scrollMarginTop = `${targetOffset}px` 并调用 target.scrollIntoView({ behavior: \"smooth\", block: \"start\" })；随后 setActiveKey(item.key) 并 updateIndicator(item.key)。",
         "渲染链接时 activeKey 匹配的链接追加 wui-anchor__link--active 并输出 aria-current=\"location\"；其余无 aria-current。"
       ],
       "composition": [
         "典型布局为左侧 sticky 目录（affix=true）加右侧滚动内容区，目标节点需自行提供与 key/href 对应的 id。",
-        "由于 scrollspy 只检查顶层 item，带 children 的目录建议把父级 key 对应到章节标题 id；子链接点击可高亮，但滚动回父级区域后高亮会回到父 item。",
+        "flattenItems 会扫描顶层与一层 children，父项与子项均参与 scrollspy；多个目标命中时后遍历的子项覆盖父项，带 children 的目录建议为每项提供独立目标 id。",
         "CSS 依赖 .wui-anchor--horizontal 把指示器改为底部 2px 横线并关闭垂直左边框；direction 传其他值不会触发布局切换。",
         "指示器使用 transform?否，使用 top/left/height/width + --winery-motion-surface-* 过渡；prefers-reduced-motion 下 transition: none。"
       ],
@@ -1494,35 +1515,36 @@
         "affix 的吸顶位置直接由内联 top 控制，会覆盖 CSS 中 .wui-anchor--affix 的 sticky top 变量值。"
       ],
       "prohibited": [
-        "不要在 items 中期望三级以上目录或自定义链接渲染函数；源码只遍历一层 children。",
-        "不要依赖滚动自动激活子链接；computeActiveKey 只遍历顶层 items，子链接需点击激活。",
-        "不要把 container 传为不存在的 CSS 选择器；解析结果为 null 时源码会抛错。",
-        "不要期望 onClick 中 preventDefault 能由组件替你完成；组件完全不调用 preventDefault，hash 跳转可能与 smooth scroll 同时发生。",
+        "不要在 items 中期望三级以上目录或自定义链接渲染函数；源码只渲染/遍历一层 children。",
+        "不要把 container 选择器未命中当作错误：解析失败会静默回退 window。",
+        "不要依赖浏览器默认 hash 跳转：handleClick 总是调用 preventDefault；如需自定义跳转请在 onClick 中自行处理。",
+        "不要期望 items 变化自动校正 activeKey：React 仅在首次 state 初始化与滚动/点击时更新 activeKey。",
         "不要在每项用重复 key；linkRefs 以 key 为字典键，后渲染项会覆盖先前 ref，导致指示器测量到错误链接。"
       ],
       "adaptation": [
         "仅 React Web；无第三方滚动库，使用 requestAnimationFrame + scroll/resize 监听。",
         "Vue 端 components/vue/anchor.vue 默认导出，事件为 click（emit(item, event)）；CSS 样式相同但指示器 style 使用带 px 的字符串。",
-        "Vue 模板 v-bind=\"$attrs\" 位于 role/aria-label 之后，因此外部传入的 role/aria-label 等 attrs 可覆盖默认值；React rest 位于显式 role/aria-label 之前会被覆盖。",
-        "Vue 使用 watch(() => props.items, ..., { deep: true }) 在 items 任何变化时把 activeKey 重置为新 items[0]?.key ?? \"\"；React 不会因 items prop 变化主动重置 activeKey（仅首次 state 初始化与后续滚动/点击更新）。",
+        "Vue 模板 v-bind=\"$attrs\" 已移到 role/aria-label 之前，外部传入的 role/aria-label 会被默认值覆盖（与 React rest 先展开、显式 role/aria-label 覆盖一致）；style 仍由 attrs 读取并与 affix top 合并。",
+        "Vue 使用 watch(() => props.items, ..., { deep: true })：仅当当前 activeKey 不在新 items（含一层子项，containsKey）中时才回退新 items[0]?.key ?? \"\" 并在 nextTick 更新指示器；React 不会因 items prop 变化主动校正 activeKey。",
         "Vue scroll 计算直接读取 props.items（响应式），React 通过 itemsRef.current 读取最新 items。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/anchor.jsx:1-158",
-            "components/css/anchor.css:1-80"
+            "components/react/anchor.jsx:1-167",
+            "components/css/anchor.css:1-79"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4b-interaction.test.jsx"
+            "tests/batch-e4b-interaction.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-          "scope": "E4b 全批 46 条用例；Anchor 覆盖 6 条（React 4 + Vue 2）：默认/命名导出一致、nav 结构/子链接/rest 与 className、点击回调/滚动偏移/激活态、container 滚动计算与 getCurrentAnchor、横向/纵向指示器与 affix top、Vue emits/attrs 与 items watch 重置。"
+          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Anchor 覆盖 E4b 6 条（React 4 + Vue 2）及回归「Anchor prevents default, falls back when container misses, scans nested items, and keeps role/aria on Vue」1 条（两端同时验证）：默认/命名导出一致、nav 结构/子链接/rest 与 className、点击 preventDefault/回调/滚动偏移/激活态、container 缺失回退 window、flattenItems 嵌套子项滚动高亮、getCurrentAnchor、横向/纵向指示器与 affix top、Vue emits/attrs 不可覆盖 role/aria-label 与 items watch 保留仍存在的激活项。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1533,9 +1555,9 @@
           "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
         },
         "gaps": [
-          "未在真实浏览器验证 sticky 吸顶、smooth scroll 与 scroll-margin-top 视觉行为及 URL hash 变化。",
-          "container 选择器未匹配时抛错、子链接不参与 scrollspy、Vue items deep watch 重置 activeKey 等源码行为仅记录未改动。",
-          "未验证 bounds/targetOffset 在复杂布局与缩放下的实际高亮时机。"
+          "未在真实浏览器验证 sticky 吸顶、smooth scroll 与 scroll-margin-top 视觉行为；点击已 preventDefault，URL hash 不更新。",
+          "未验证 bounds/targetOffset 在复杂布局与缩放下的实际高亮时机。",
+          "flattenItems 只展开一层子项，三层及以上嵌套既不渲染也不参与 scrollspy，属于源码现状。"
         ]
       }
     },
@@ -1882,7 +1904,7 @@
       "kind": "component",
       "name": "Affix",
       "title": "Affix",
-      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)。React 端命名与默认导出并存。",
+      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)，--top/--bottom 类按实际命中侧互斥输出。React 端命名与默认导出并存。",
       "sourceFiles": [
         "components/react/affix.jsx",
         "components/css/affix.css",
@@ -1894,18 +1916,18 @@
         "需要在顶部 offsetTop 与底部 offsetBottom 两种固定方向之间选择。"
       ],
       "avoidWhen": [
-        "不要只传 offsetBottom 而忽略默认 offsetTop=0：affixed 时只要 offsetTop 非 null 就会同时加 wui-affix--top 类，再叠加 offsetBottom 会同时带有 --top 与 --bottom 两个类（CSS 同时设置 top:0 与 bottom:0），可能拉伸固定内容；需要纯底部固定时显式传 offsetTop={null}（Vue 传 :offset-top=\"null\"）。",
-        "需要 target 传 CSS 选择器时若不能保证选择器存在则不要使用：resolveTarget 返回 null 后会在 addEventListener / getBoundingClientRect 处抛错。",
+        "需要纯底部固定时注意显式传 offsetTop={null}：判定先检查 offsetTop，默认 0 时若顶部条件先命中会优先进入顶部固定，不再检查 offsetBottom。",
+        "不要把 target 选择器未命中当作错误：resolveTarget 在 querySelector 返回 null 等情况下回退 window。",
         "需要容器内部滚动且底部固定精度时注意：offsetBottom 固定计算使用 window.innerHeight 与 targetRect.bottom 混合，滚动容器不是视口时 bottom 值可能不符合预期。",
         "需要内容尺寸变化时自动重新测量占位宽高时不要使用：没有 ResizeObserver，只在 scroll/resize 触发的 rAF 更新中读取 offsetWidth/offsetHeight。"
       ],
       "requiredContext": [
         "React 使用命名导出 { Affix } 或默认导出（同一组件）；应用入口加载 tokens/dist/wineryui.css，组件自动引入 ../css/affix.css。",
-        "结构：外层 div.wui-affix（ref=wrapperRef，...rest）> 可选 div.wui-affix__placeholder[aria-hidden=true]（仅 affixed 时）+ div.wui-affix__content（affixed 时加 wui-affix--fixed 及按非 null offset 添加的 --top/--bottom 类，并应用 fixedStyle）。",
-        "resolveTarget：function 调用；string 用 document.querySelector；对象直接用；空值回退 window。",
-        "判定顺序：先检查 offsetTop 非 null/undefined 且 wrapperRect.top - targetRect.top <= offsetTop（顶部固定，style top = targetRect.top + offsetTop、left、width）；否则检查 offsetBottom 非 null/undefined 且 wrapperRect.bottom >= targetRect.bottom - offsetBottom（底部固定，style bottom = window.innerHeight - (targetRect.bottom - offsetBottom)、left、width）。",
+        "结构：外层 div.wui-affix（ref=wrapperRef，...rest）> 可选 div.wui-affix__placeholder[aria-hidden=true]（仅 affixed 时）+ div.wui-affix__content（affixed 时加 wui-affix--fixed，并按 fixedSide 仅追加 --top 或 --bottom 之一，应用 fixedStyle）。",
+        "resolveTarget：function 调用；string 用 document.querySelector；对象直接用；空值或解析结果为 null 时回退 window（return resolved || window）。",
+        "判定顺序：先检查 offsetTop 非 null/undefined 且 wrapperRect.top - targetRect.top <= offsetTop（顶部固定，nextSide=\"top\"，style top = targetRect.top + offsetTop、left、width）；否则检查 offsetBottom 非 null/undefined 且 wrapperRect.bottom >= targetRect.bottom - offsetBottom（底部固定，nextSide=\"bottom\"，style bottom = window.innerHeight - (targetRect.bottom - offsetBottom)、left、width）。",
         "targetRect：window 时为 { top: 0, bottom: window.innerHeight }，否则为 targetElement.getBoundingClientRect()。",
-        "affixed 时 placeholder style 宽高取 content.offsetWidth/offsetHeight 拼接 px；unfix 后清空 fixedStyle 与 placeholderStyle 并卸载 placeholder。"
+        "affixed 时 placeholder style 宽高取 content.offsetWidth/offsetHeight 拼接 px；unfix 后清空 fixedStyle、fixedSide 与 placeholderStyle 并卸载 placeholder。"
       ],
       "imports": [
         {
@@ -1958,6 +1980,12 @@
           "exportName": "React Affix supports offsetBottom, null offsetTop, custom target, and listener cleanup",
           "minimal": false,
           "scenario": "offsetTop={null} + offsetBottom + target 元素、底部固定样式与卸载移除监听"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "Affix marks only the active side and handles missing or changed target on both platforms",
+          "minimal": false,
+          "scenario": "回归：仅添加实际命中的一侧类（--top 或 --bottom 互斥）、缺失选择器回退 window，Vue target 变更后解绑旧监听并绑定新目标重新计算（两端同时验证）。"
         }
       ],
       "props": [
@@ -1965,7 +1993,7 @@
           "name": "offsetTop",
           "type": "number | null",
           "default": "0",
-          "notes": "顶部固定阈值与 fixed top 偏移；默认 0；显式 null 可关闭顶部判定（React 同时检查 undefined）。"
+          "notes": "顶部固定阈值与 fixed top 偏移；默认 0；显式 null 可关闭顶部判定（React 同时检查 null/undefined）；顶部判定优先于底部。"
         },
         {
           "name": "offsetBottom",
@@ -1977,7 +2005,7 @@
           "name": "target",
           "type": "string | HTMLElement | Window | (() => Window | HTMLElement) | null",
           "default": "null",
-          "notes": "滚动监听与矩形参照目标；空值回退 window。选择器未命中会导致运行时错误。"
+          "notes": "滚动监听与矩形参照目标；空值或选择器未命中回退 window。"
         },
         {
           "name": "onChange",
@@ -2023,17 +2051,17 @@
         }
       ],
       "stateContract": [
-        "内部 state：affixed（初始 false）、fixedStyle（初始 {}）、placeholderStyle（初始 {}）；affixedRef 同步记录当前布尔值用于变更比较。",
-        "update：读取 wrapper/content ref 与解析目标；按先 top 后 bottom 顺序判定。top 满足时 nextStyle = { top: targetRect.top + offsetTop, left: wrapperRect.left, width: wrapperRect.width }；bottom 满足时 nextStyle = { bottom: window.innerHeight - (targetRect.bottom - offsetBottom), left, width }（React 数值由 React 转 px）。",
+        "内部 state：affixed（初始 false）、fixedSide（初始 null）、fixedStyle（初始 {}）、placeholderStyle（初始 {}）；affixedRef 同步记录当前布尔值用于变更比较。",
+        "update：读取 wrapper/content ref 与解析目标；按先 top 后 bottom 顺序判定并记录 nextSide。top 满足时 nextStyle = { top: targetRect.top + offsetTop, left: wrapperRect.left, width: wrapperRect.width }；bottom 满足时 nextStyle = { bottom: window.innerHeight - (targetRect.bottom - offsetBottom), left, width }（React 数值由 React 转 px）。",
         "当 nextAffixed !== wasAffixed 时 setAffixed 并调用 onChangeRef.current?.(nextAffixed)；React 用 onChangeRef 持有最新回调，effect 回调不会因 onChange 变化重绑监听。",
-        "nextAffixed 为 true 时更新 fixedStyle 并按 content.offsetWidth/offsetHeight 生成 placeholderStyle（仅宽高变化时更新）；由 true 变 false 时清空 fixedStyle 与 placeholderStyle。",
+        "nextAffixed 为 true 时更新 fixedStyle 与 fixedSide（nextSide），并按 content.offsetWidth/offsetHeight 生成 placeholderStyle（仅宽高变化时更新）；由 true 变 false 时清空 fixedStyle、fixedSide 与 placeholderStyle。",
         "fixedStyle 的宽度取 wrapperRect.width 而非 content 宽度；placeholder 宽度取 content.offsetWidth；两者来源不同。",
-        "类名条件独立判断：affixed 时若 offsetTop 非 null/undefined 加 wui-affix--top，若 offsetBottom 非 null/undefined 加 wui-affix--bottom；两者可同时存在（见 avoidWhen）。"
+        "类名互斥：affixed 且 fixedSide === \"top\" 只加 wui-affix--top；affixed 且 fixedSide === \"bottom\" 只加 wui-affix--bottom；不再按 offset prop 是否非空独立添加。"
       ],
       "composition": [
         "常见于长页面侧栏目录/操作条；内容 fixed 后占位元素保持文档流高度避免下方内容跳动。",
         "target 可传滚动容器元素实现容器内固定；底部固定需留意 window.innerHeight 混用。",
-        "CSS 的 .wui-affix--top / --bottom 分别写 top:0 / bottom:0，而实际位置由内联 fixedStyle 的 top/bottom 覆盖；同时出现两类时未设置的边缘会落回 0 造成拉伸风险。"
+        "CSS 的 .wui-affix--top / --bottom 分别写 top:0 / bottom:0，实际位置由内联 fixedStyle 的 top/bottom 覆盖；源码按 fixedSide 互斥输出一侧类名，不会同时出现 --top 与 --bottom。"
       ],
       "tokens": [],
       "customization": [
@@ -2042,8 +2070,8 @@
         "固定方向与位置只能由这两个 offset 控制，没有 offsetTop 与 offsetBottom 之外的方向配置。"
       ],
       "prohibited": [
-        "不要只传 offsetBottom 而保留默认 offsetTop=0；如需纯底部固定请显式 offsetTop={null}（Vue 同理），否则会同时出现 wui-affix--top 与 wui-affix--bottom 类。",
-        "不要传未匹配到元素的 target CSS 选择器；源码无空值保护会直接抛错。",
+        "不要只传 offsetBottom 而忽略默认 offsetTop=0：判定先检查 offsetTop，可能优先进入顶部固定；纯底部固定请显式传 offsetTop={null}（Vue 同理）。",
+        "不要把 target 选择器未命中当作错误：resolveTarget 会回退 window；如需确认目标请自行校验。",
         "不要期望内容尺寸变化或字体加载后占位自动更新；只有 scroll/resize 触发更新时才重新读取 offsetWidth/offsetHeight。",
         "不要在 target 为非视口滚动容器时依赖 bottom 固定位置的精确性；公式使用 window.innerHeight 而非 targetRect 高度。",
         "不要期望 onChange 每次滚动都触发；仅在 affixed 布尔值变化时调用。"
@@ -2051,26 +2079,27 @@
       "adaptation": [
         "仅 React Web；无第三方依赖，使用 requestAnimationFrame 节流。",
         "Vue 端 components/vue/affix.vue 默认导出，事件为 change(affixed)；fixedStyle/placeholderStyle 使用带 px 字符串（React 使用数值由 React 渲染 px）。",
-        "Vue 端 offsetTop 类型为 Number 默认 0，判定条件为 `offsetTop !== null`（未额外判 undefined）；因此默认 offsetBottom 场景下 affixed 时同时拥有 --top 与 --bottom 类。",
-        "Vue 监听只在 onMounted 绑定一次，props.target 在挂载后变化不会重新绑定 scroll 监听（update 中会按新 target 计算，但 scroll 监听仍在旧 target 上）；React effect 依赖 resolveTarget/scheduleUpdate，target/offset 变化会重绑监听。",
-        "Vue 端 offsetBottom 判定为 `offsetBottom !== null`，React 还检查 undefined。"
+        "Vue 端 offsetTop 类型为 Number 默认 0，判定只检查 !== null（React 还检查 undefined）；两端均使用 fixedSide 保证 --top/--bottom 互斥输出。",
+        "Vue 端使用 bindListeners/unbindListeners 与 watch(() => props.target) 在 target 变化时解绑旧监听、绑定新监听并 scheduleUpdate；React effect 依赖 resolveTarget/scheduleUpdate，target/offset 变化会重绑监听。",
+        "Vue 端 offsetBottom 判定为 offsetBottom !== null；两端 resolveTarget 空值或选择器未命中均回退 window。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/affix.jsx:1-123",
-            "components/css/affix.css:1-30"
+            "components/react/affix.jsx:1-127",
+            "components/css/affix.css:1-29"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4b-interaction.test.jsx"
+            "tests/batch-e4b-interaction.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-          "scope": "E4b 全批 46 条用例；Affix 覆盖 4 条（React 2 + Vue 2）：默认/命名导出、顶部固定与占位、滚动解除与 onChange 切换、offsetTop null + offsetBottom 固定、自定义 target 与卸载移除监听、Vue px 样式/attrs 与底部固定双类。"
+          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；Affix 覆盖 E4b 4 条（React 2 + Vue 2）及回归「Affix marks only the active side and handles missing or changed target on both platforms」1 条（两端同时验证）：默认/命名导出、顶部固定与占位、滚动解除与 onChange 切换、offsetTop null + offsetBottom、自定义 target 与监听清理、Vue px 样式/attrs、--top/--bottom 互斥与 target 缺失/变更重绑。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -2082,8 +2111,8 @@
         },
         "gaps": [
           "未在真实浏览器验证 position:fixed 视觉、sticky 与滚动性能。",
-          "offsetBottom 仅传时默认 offsetTop=0 导致同时带 --top/--bottom 类的拉伸风险已在契约标注并保留源码原样；Vue 测试已验证双类行为。",
-          "target 选择器缺失抛错、Vue 挂载后 target 变更不重绑监听、底部固定混用 innerHeight 等未改动源码。"
+          "底部固定公式混用 window.innerHeight 与 targetRect.bottom，非视口滚动容器内的实际位置精度未验证。",
+          "顶部判定优先于底部，纯底部固定仍需显式关闭 offsetTop；占位宽高无 ResizeObserver，仅随 scroll/resize 更新。"
         ]
       }
     },
@@ -2104,18 +2133,18 @@
         "需要键盘调整色相/透明度/饱和度明度，或使用 React 端 parseColor 复用颜色解析。"
       ],
       "avoidWhen": [
-        "需要 HSL、颜色名称、4 位 hex、alpha 百分比输入、取色器吸管或色板拖拽超出滑动条边界时不要使用：解析仅支持 3/6/8 位 hex（# 可选）与 rgb()/rgba()。",
+        "需要 HSL、颜色名称、4 位 hex、无 # 的十六进制（如 ff0000）、alpha 百分比输入、取色器吸管或拖拽超出滑动条边界时不要使用：parseColor 仅支持带 # 前缀的 3/6/8 位 hex 与 rgb()/rgba()。",
         "需要严格受控显示值（选择后由父级回写）时注意：触发按钮文本直接取 value prop/modelValue，而色块与滑块状态来自内部 hsv/alpha；不更新 prop 时文本与色块/滑块可不一致。",
-        "需要同时放置多个 ColorPicker 并保证错误提示 id 唯一时不要使用：错误 <p> 固定 id=\"wui-color-picker__input-error\"，多实例会产生重复 id。",
+        "需要固定错误提示 id 或自定义错误文案时不要使用：错误 id 由 useId 生成（wui-color-picker-input-error-<id>），文案固定「颜色格式无效」。",
         "需要触摸拖动或拖拽到元素外持续更新时不要使用：滑块只监听自身 mousedown/mousemove 且无 touch/pointer capture 逻辑。"
       ],
       "requiredContext": [
         "React 命名导出 { ColorPicker, parseColor } 且默认导出 ColorPicker；Vue 端 components/vue/color-picker.vue 默认导出且不导出 parseColor。",
         "应用入口加载 tokens/dist/wineryui.css；组件自动引入 ../css/color-picker.css。",
         "React onChange(text: string | null)；Vue emits update:modelValue 与 change（均为 text | null）。没有 defaultOpen/onOpenChange 等面板控制回调。",
-        "parseColor(input)：非字符串/空串返回 null；HEX_PATTERN 匹配 # 可选的 3/6/8 位十六进制（可选 # 导致 \"bad\" 等 3 位词也会被当成颜色）；8 位第 7-8 位作为 alpha / 255；RGB_PATTERN 匹配 rgb/rgba，通道 >255 返回 null，alpha 缺省 1 并 clamp 到 [0,1]。",
-        "format 仅初始化为 activeFormat（\"hex\" 或 \"rgb\"），后续修改 format prop 不会同步已挂载实例的 activeFormat；format=\"rgb\" 时滑块/输入输出 rgb()/rgba() 字符串，否则 #rrggbb 或带 alpha 的 #rrggbbaa。",
-        "触发按钮固定 aria-haspopup=\"dialog\" aria-label=\"颜色选择器\" aria-expanded；面板 role=\"dialog\" aria-label=\"颜色选择器\"；颜色文本输入 aria-label=\"颜色值\"，无效时 aria-invalid=\"true\" 与 aria-errormessage=\"wui-color-picker__input-error\"。"
+        "parseColor(input)：非字符串/空串返回 null；HEX_PATTERN 要求 # 前缀并匹配 3/6/8 位十六进制（\"bad\"、\"ff0000\" 均无效，\"#f00\" 有效）；8 位第 7-8 位作为 alpha / 255；RGB_PATTERN 匹配 rgb/rgba，通道 >255 返回 null，alpha 缺省 1 并 clamp 到 [0,1]。",
+        "format 初始化为 activeFormat（\"hex\" 或 \"rgb\"），并通过 useEffect([format]) 在 format prop 变更时同步 activeFormat；\"rgb\" 时滑块/输入输出 rgb()/rgba() 字符串，否则输出 #rrggbb 或带 alpha 的 #rrggbbaa。",
+        "触发按钮固定 aria-haspopup=\"dialog\" aria-label=\"颜色选择器\" aria-expanded；面板 role=\"dialog\" aria-label=\"颜色选择器\"；颜色文本输入 aria-label=\"颜色值\"，无效时 aria-invalid=\"true\" 且 aria-errormessage={errorId}，错误 p 的 id 同为 errorId；errorId = `wui-color-picker-input-error-${useId().replace(/[^a-zA-Z0-9_-]/g, \"\")}`，多实例唯一。"
       ],
       "imports": [
         {
@@ -2180,6 +2209,12 @@
           "exportName": "React ColorPicker closes on Escape/outside mousedown and forwards rest props",
           "minimal": false,
           "scenario": "value 变化同步滑块、Escape 外点关闭与根节点 rest"
+        },
+        {
+          "path": "tests/batch-phase3-e3-e4-regression.test.jsx",
+          "exportName": "ColorPicker rejects bare hex words, scopes error ids, restores focus on Escape, and watches format on both platforms",
+          "minimal": false,
+          "scenario": "回归：parseColor 拒绝 bad/ff0000 且接受 #f00；多实例错误 id 唯一并关联 aria-errormessage；Escape 关闭并恢复触发按钮焦点；format prop 变化同步 activeFormat（React 与 Vue）。"
         }
       ],
       "props": [
@@ -2217,7 +2252,7 @@
           "name": "format",
           "type": "string",
           "default": "\"hex\"",
-          "notes": "初始化 activeFormat；仅 \"rgb\" 走 rgb 格式，其余按 hex 处理；挂载后修改 prop 不生效。"
+          "notes": "初始化 activeFormat；挂载后 format prop 变化会通过 useEffect 同步 activeFormat；仅 \"rgb\" 走 rgb 格式，其余按 hex 处理。"
         },
         {
           "name": "className",
@@ -2241,7 +2276,7 @@
         {
           "name": "onClick / onKeyDown / onMouseDown（内部）",
           "signature": "原生/合成事件",
-          "notes": "触发按钮点击切换面板；滑块/饱和度区按键调整；document mousedown 点击外部关闭、Escape 关闭（不恢复触发按钮焦点）。"
+          "notes": "触发按钮点击切换面板；滑块/饱和度区按键调整；document mousedown 点击外部关闭，Escape 关闭并把焦点还给触发按钮（triggerRef.current?.focus()）。"
         }
       ],
       "slots": [
@@ -2251,17 +2286,18 @@
         }
       ],
       "stateContract": [
-        "内部 state：open、hsv（初始 [0,1,1] 白色）、alpha（1）、inputValue（\"\"）、invalid（false）、activeFormat（初始 format）；React 用 formatRef 保存 activeFormat 供回调读取最新值。",
+        "内部 state：open、hsv（初始 [0,1,1] 白色）、alpha（1）、inputValue（\"\"）、invalid（false）、activeFormat（初始 format）；React 用 formatRef 保存 activeFormat 供回调读取最新值，triggerRef 指向触发按钮，errorId 由 useId 生成（wui-color-picker-input-error-<id>）。",
         "value 同步：React useEffect 依赖 [value]；Vue watch(() => props.modelValue, ..., { immediate: true })；parseColor 成功则更新 hsv 为 rgbToHsv 并设置 alpha，失败/空值直接 return 保留旧内部颜色。",
+        "format 同步：useEffect(() => setActiveFormat(format), [format])，format prop 变更后 currentText 与输入框/占位随之切换。",
         "currentText 由 hsvToRgb + alpha 按 activeFormat 格式化（hex：alpha<1 追加两位 hex alpha；rgb：alpha<1 输出 rgba 并 alpha.toFixed(2) 数值化）；触发按钮文本却直接取 value/modelValue，色块背景使用 currentText。",
         "emitColor/applyHsv：更新 hsv 与 alpha 后按 activeFormat 输出文本回调/emit；hsvToRgb 将 h>=360 视同红色；滑块位置：sb thumb left=s*100%、top=(1-v)*100%、背景为 hsvToRgb(h,1,1) 十六进制；hue thumb left=(h/360)*100%；alpha thumb left=alpha*100%，alpha 条通过内联 style 自定义属性 `--wui-color-picker-alpha-color` 传给 CSS。",
         "ratioFromEvent：使用 event.currentTarget.getBoundingClientRect()；宽或高为 0 时对应 x/y 取 0；坐标 clamp 到 [0,1]。",
         "指针交互：React onMouseDown 直接 apply（不检查 buttons），onMouseMove 仅 event.buttons === 1 时 apply；Vue 的 onSbDown/onHueDown/onAlphaDown 调用对应 Move 函数，均要求 event.buttons === 1（mousedown 也要求 buttons=1）。",
         "键盘：色相 ArrowRight/Up +step、Left/Down -step（shiftKey 时 10）、Home 0、End 360；透明度步长 0.01（shift 0.1）、Home 0、End 1；饱和度/明度区 ArrowRight/Left 调 s ±step、ArrowUp/Down 调 v ±step（shift 0.1），全部 preventDefault 并 applyHsv。",
-        "输入框：本地 inputValue 非空时覆盖显示；合法变更 setHsv/setAlpha 并按 activeFormat 输出回调；非法设置 invalid=true、显示错误文案「颜色格式无效」，不输出回调；blur 清空 inputValue 与 invalid，不保留非法文本。",
+        "输入框：本地 inputValue 非空时覆盖显示；合法变更 setHsv/setAlpha 并按 activeFormat 输出回调；非法设置 invalid=true、通过同一个 errorId 关联 aria-errormessage 与错误文案「颜色格式无效」，不输出回调；blur 清空 inputValue 与 invalid，不保留非法文本。",
         "预设：parseColor(color) 失败静默忽略；成功设置 hsv/alpha 并原样输出 color（不按 activeFormat 转换）；selected 类比较 value === color。",
         "格式切换：翻转 activeFormat 并用当前 hsv/alpha 输出新格式文本；清除：重置 hsv=[0,1,1]、alpha=1、inputValue=\"\"、invalid=false，输出 null 并关闭面板。",
-        "外部关闭：React useEffect 仅在 open 时挂 document mousedown/keydown；Vue onMounted 常挂并在 onBeforeUnmount 移除；Escape 关闭面板，不调用 focus 回触发按钮。"
+        "外部关闭：React useEffect 仅在 open 时挂 document mousedown/keydown；Vue onMounted 常挂并在 onBeforeUnmount 移除；Escape 关闭面板并恢复触发按钮焦点（triggerRef.focus），点击外部只关闭不还焦点。"
       ],
       "composition": [
         "适合主题色/标签色配置表单；与 Form、Card、Popover 类浮层组合时注意面板 position:absolute 且 z-index:100 与裁剪。",
@@ -2336,17 +2372,17 @@
         }
       ],
       "customization": [
-        "通过 presets、allowClear、disabled、format（仅初始）、className 与 ...rest 定制；不能自定义滑块结构或颜色解析器。",
+        "通过 presets、allowClear、disabled、format（初始及 prop 变更同步）、className 与 ...rest 定制；不能自定义滑块结构或颜色解析器。",
         "CSS 中饱和度区、色相条、透明度条使用硬编码 px/百分比尺寸（面板 width:280px、sb 高 160px、slider 高 12px 等）与渐变硬编码颜色；局部变量仅 `--wui-color-picker-alpha-color`。",
         "prefers-reduced-motion 下 thumb transition: none（基础样式本身未声明 transition）。",
         "输出 alpha 使用两位十六进制（#rrggbbaa）或 rgba 且 alpha 四舍五入到 2 位小数；不提供可配置输出精度。"
       ],
       "prohibited": [
-        "不要使用 4 位 hex（如 #ffff）或 3 位带 alpha 以外的猜测格式；parseColor 仅支持 3/6/8 位 hex 与 rgb()/rgba()。",
+        "不要期望 4 位 hex、颜色名称或无 # 的十六进制合法；parseColor 仅支持带 # 的 3/6/8 位 hex 与 rgb()/rgba()（\"bad\"、\"ff0000\" 均返回 null）。",
         "不要期望预设在 rgb 格式下输出 rgb() 字符串：handlePresetClick 原样回调预设颜色字符串。",
-        "不要期望修改 format prop 能实时切换已挂载实例的输出格式：只有初始值生效，需通过面板按钮切换。",
+        "不要依赖固定错误提示 id 或自己拼接 wui-color-picker__input-error：实际 id 为 useId 生成的 wui-color-picker-input-error-<id>，断言语义请读取 aria-errormessage 关联值。",
         "不要期望触发按钮文本随内部选择实时更新：文本读取 value/modelValue，色块/滑块读取内部 currentText；未回写受控值时二者可不一致。",
-        "不要依赖多实例错误提示 id 唯一；源码固定使用 id=\"wui-color-picker__input-error\"。",
+        "不要期望 Escape 只关闭面板而不移动焦点：Escape 会把焦点还给触发按钮；点击外部关闭则不改焦点。",
         "不要在 Vue 端 mousedown 未带 buttons:1 的合成事件上期望滑块响应：Vue mousedown 处理复用 Move 逻辑并检查 event.buttons === 1。"
       ],
       "adaptation": [
@@ -2355,24 +2391,26 @@
         "React onChange 单回调接收文本或 null；Vue 端同时 emit update:modelValue 与 change 两个事件（同参数）。",
         "Vue 端 watch modelValue 带 immediate:true，挂载即同步内部 hsv/alpha；React 在挂载后 useEffect 同步，但触发文本均读取 prop，不受时序影响。",
         "Vue 滑块 mousedown 也要求 event.buttons===1（React mousedown 不检查按钮状态）；两者 mousemove 都要求 buttons===1。",
-        "Vue 模板中 alpha 条自定义属性通过内联 style 对象设置同名 `--wui-color-picker-alpha-color`，与 React 一致。"
+        "Vue 模板中 alpha 条自定义属性通过内联 style 对象设置同名 `--wui-color-picker-alpha-color`，与 React 一致。",
+        "React 与 Vue 均使用 useId 生成唯一错误 id（wui-color-picker-input-error-<id>）、Escape 关闭后恢复触发按钮焦点、format prop 变更同步 activeFormat；parseColor 在两端均要求 # 前缀。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/react/color-picker.jsx:1-374",
-            "components/css/color-picker.css:1-184"
+            "components/react/color-picker.jsx:1-381",
+            "components/css/color-picker.css:1-183"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
         "handwrittenExamples": {
           "status": "run-passing",
           "testFiles": [
-            "tests/batch-e4b-interaction.test.jsx"
+            "tests/batch-e4b-interaction.test.jsx",
+            "tests/batch-phase3-e3-e4-regression.test.jsx"
           ],
-          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx",
-          "scope": "E4b 全批 46 条用例；ColorPicker 覆盖 7 条（React 4 + Vue 3）：默认/命名导出与 parseColor 规则、面板与预设、输入校验/错误状态/格式切换/清除/allowClear/disabled、键盘色相/透明度/饱和度与鼠标拖动、value 同步与 Escape/外点关闭、Vue emits/attrs/modelValue 监听。"
+          "command": "npx vitest run tests/batch-e4b-interaction.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+          "scope": "E4b 批 46 条 + 回归文件 18 条跨批用例；ColorPicker 覆盖 E4b 7 条（React 4 + Vue 3）及回归「ColorPicker rejects bare hex words, scopes error ids, restores focus on Escape, and watches format on both platforms」1 条（两端同时验证）：默认/命名导出与 parseColor 规则、面板与预设、输入校验/唯一错误 id 关联/格式切换/清除/allowClear/disabled、键盘色相/透明度/饱和度与鼠标拖动、value 同步、Escape 还焦点与外点关闭、format prop 同步、Vue emits/attrs/modelValue 监听。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -2384,7 +2422,7 @@
         },
         "gaps": [
           "未在真实浏览器验证弹层定位、触摸/指针拖动、颜色渐变视觉与读屏对 slider/application 的朗读。",
-          "多实例错误 id 重复、预设原样回调、format 仅初始生效、Vue mousedown 需 buttons=1 等源码行为仅记录。",
+          "预设原样回调、Vue mousedown 需 buttons=1 等源码行为仅记录。",
           "未验证 rgb() 输出与 hex 8 位在真实渲染中的色差与透明度表现。"
         ]
       }
@@ -2392,21 +2430,21 @@
   ],
   "reviewedSourceHashes": {
     "tokens/dist/wineryui.css": "af6e7939548d6536b961f0b10e5acd0e42987e882ed4b7857e73e56b21f14744",
-    "components/react/steps.jsx": "121b4f5eac34a1aab99a149b904d47cc83735062d75e54f6250f7903d11837f4",
+    "components/react/steps.jsx": "5a487764ce4aaea8496d873b0263f26bac700c9b77fb8b8dbd24cf1fcb4f5c75",
     "components/css/steps.css": "6d43518b590f42329e07411cb2ae74d2e3bf236a38484b3038778b412b2a362d",
     "components/react/timeline.jsx": "a9fe12c7209497aa4c9ccf1633733b4daacea0a0eeea1209576d8c1cc1a051e9",
     "components/css/timeline.css": "a9230745327c90978832a14f885b281ea2f84e6c3b6e24326a014a966e72fa14",
-    "components/react/upload.jsx": "ce7ec43cafa1d5ac853a3f1126aab057c3c77b206f261dd53baaae3568a66822",
+    "components/react/upload.jsx": "7925a8678f1829cb9edf35f28c1574595d6e7d1bf996a5a34dbc50cc1e96d476",
     "components/css/upload.css": "ca21e82c2f9b1db46861bc102bda7476abb1b6df90892e2cbc60ad8ed6ffe69e",
     "components/react/date-picker.jsx": "cef21d3c49a5bb59b21ff2fffbc7bdaf22e3811f09087b386f906cf29b62e249",
     "components/css/date-picker.css": "228dacc830308e2d8153edc6d5ebb82a1638d44674194ae821d2494d9ea614c0",
-    "components/react/anchor.jsx": "46f90c276c0e79f2684386328f6d60e47b5d50b14691692854050796b8039427",
+    "components/react/anchor.jsx": "0ee71355b23ee330ec45a2010292a8d6ed11f8ce67c880f4071c9af679028874",
     "components/css/anchor.css": "6d38191acc2a422f1d23649978cb918cb58927a4326d3d7f86a4923607fef26f",
     "components/react/cascader.jsx": "08c3883fec670ce2d814c20bb94628aefce5509a51036c78fb66ed039c297e2e",
     "components/css/cascader.css": "3951c8c7a131f9e3d2f119583864ec38214f74abe1246dfa67d34643565563fe",
-    "components/react/affix.jsx": "f962898b97967a28026084ee1594850684431cc2bfaf6b1983dcaae2a99fa348",
+    "components/react/affix.jsx": "e0e6af52abff3e28caed618d57f4614ebdc22ecf53b93b978df5d9442b331112",
     "components/css/affix.css": "2b3cb0ac6005492f2bf4a3631a0e617ea514441f931686751f936fb4fd7197ee",
-    "components/react/color-picker.jsx": "68050965a189933a6ea81f3fafd1c95d7adfa60e534d38b671ec80051053be58",
+    "components/react/color-picker.jsx": "324d9981181c22be36db7b5e024705aa4c98c2b3a0a88c90fad5f18b2268a002",
     "components/css/color-picker.css": "afc335c4a0c5241c4cd444908a596469c601428992efa48e62301db4ebbb242b"
   }
 }

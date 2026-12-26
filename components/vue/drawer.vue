@@ -177,6 +177,7 @@ onBeforeUnmount(() => {
   <Transition :name="`wui-drawer-${placement}`">
     <div
       v-if="open"
+      v-bind="$attrs"
       ref="panelRef"
       :class="panelClass"
       :style="panelStyle"
@@ -185,7 +186,6 @@ onBeforeUnmount(() => {
       :aria-labelledby="title ? titleId : undefined"
       :aria-label="title ? undefined : '抽屉'"
       tabindex="-1"
-      v-bind="$attrs"
     >
       <div class="wui-drawer__header">
         <span v-if="title" :id="titleId" class="wui-drawer__title">{{ title }}</span>

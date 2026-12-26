@@ -10,6 +10,7 @@
 </template>
 <script setup>
 import { computed } from "vue";
+import "../css/typography.css";
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps({

@@ -81,6 +81,20 @@ function collectDescendantKeys(node) {
   return keys;
 }
 
+// 勾选级联只作用于可用后代：disabled 节点及其子树保持原状态。
+function collectEnabledDescendantKeys(node) {
+  const keys = [];
+  const walk = (nodes) => {
+    for (const child of nodes) {
+      if (child.disabled) continue;
+      keys.push(child.key);
+      if (child.children && child.children.length) walk(child.children);
+    }
+  };
+  if (node.children && node.children.length) walk(node.children);
+  return keys;
+}
+
 // 半选（indeterminate）节点：后代被部分勾选，或某个子节点本身处于半选状态。
 function computeHalfCheckedKeys(treeData, checkedKeys) {
   const half = new Set();
@@ -123,9 +137,10 @@ const innerExpanded = ref(
 const focusedKey = ref(null);
 const nodeRefs = new Map();
 
-const checkedKeys = computed(() => props.checkedKeys ?? innerChecked.value);
-const selectedKeys = computed(() => props.selectedKeys ?? innerSelected.value);
-const expandedKeys = computed(() => props.expandedKeys ?? innerExpanded.value);
+const isControlled = (keys) => keys !== undefined && keys !== null;
+const checkedKeys = computed(() => (isControlled(props.checkedKeys) ? props.checkedKeys : innerChecked.value));
+const selectedKeys = computed(() => (isControlled(props.selectedKeys) ? props.selectedKeys : innerSelected.value));
+const expandedKeys = computed(() => (isControlled(props.expandedKeys) ? props.expandedKeys : innerExpanded.value));
 
 const visibleNodes = computed(() => flattenVisible(props.treeData, expandedKeys.value));
 const parentMap = computed(() => buildParentMap(props.treeData));
@@ -148,8 +163,8 @@ const rootClass = computed(() =>
 function handleCheck(node) {
   if (props.disabled || node.disabled) return;
   const isChecked = checkedKeys.value.includes(node.key);
-  // 勾选/取消父节点级联到所有后代；disabled 的后代保持原状态，用户无法操作它们。
-  const targets = [node.key, ...collectDescendantKeys(node)];
+  // 勾选/取消父节点级联到可用后代；disabled 的后代保持原状态，用户无法操作它们。
+  const targets = [node.key, ...collectEnabledDescendantKeys(node)];
   const next = [...checkedKeys.value];
   for (const key of targets) {
     const index = next.indexOf(key);
@@ -159,7 +174,7 @@ function handleCheck(node) {
       next.push(key);
     }
   }
-  if (props.checkedKeys === undefined) innerChecked.value = next;
+  if (!isControlled(props.checkedKeys)) innerChecked.value = next;
   emit("check", next, { node, checked: !isChecked });
 }
 
@@ -169,7 +184,7 @@ function handleSelect(node) {
   const next = isSelected
     ? selectedKeys.value.filter((key) => key !== node.key)
     : [...selectedKeys.value, node.key];
-  if (props.selectedKeys === undefined) innerSelected.value = next;
+  if (!isControlled(props.selectedKeys)) innerSelected.value = next;
   emit("select", next, { node, selected: !isSelected });
 }
 
@@ -179,7 +194,7 @@ function handleExpand(node) {
   const next = isExpanded
     ? expandedKeys.value.filter((key) => key !== node.key)
     : [...expandedKeys.value, node.key];
-  if (props.expandedKeys === undefined) innerExpanded.value = next;
+  if (!isControlled(props.expandedKeys)) innerExpanded.value = next;
   emit("expand", next);
 }
 
@@ -270,7 +285,7 @@ provide("wui-tree-nav", {
 watch(
   () => props.treeData,
   (treeData) => {
-    if (props.expandedKeys === undefined && props.defaultExpandAll) {
+    if (!isControlled(props.expandedKeys) && props.defaultExpandAll) {
       innerExpanded.value = collectKeys(treeData);
     }
   }

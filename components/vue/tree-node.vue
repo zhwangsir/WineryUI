@@ -97,7 +97,8 @@ function register(element) {
   nav?.registerNode(props.node.key, element);
 }
 
-function onFocus() {
+function onFocus(event) {
+  if (event && event.target !== event.currentTarget) return;
   nav?.setFocusedKey(props.node.key);
 }
 

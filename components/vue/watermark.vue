@@ -16,6 +16,14 @@ import "../css/watermark.css";
 
 defineOptions({ inheritAttrs: false });
 
+const DEFAULT_GAP = [120, 100];
+
+function normalizeGap(gap) {
+  const x = Array.isArray(gap) && Number.isFinite(gap[0]) ? gap[0] : DEFAULT_GAP[0];
+  const y = Array.isArray(gap) && Number.isFinite(gap[1]) ? gap[1] : DEFAULT_GAP[1];
+  return [x, y];
+}
+
 const props = defineProps({
   content: { type: [String, Array], default: "" },
   image: String,
@@ -43,6 +51,7 @@ let active = true;
 const contentKey = computed(() =>
   Array.isArray(props.content) ? props.content.join("\n") : String(props.content ?? "")
 );
+const normalizedGap = computed(() => normalizeGap(props.gap));
 
 function generateWatermark() {
   if (!contentKey.value && !props.image) {
@@ -50,11 +59,16 @@ function generateWatermark() {
     return;
   }
   const canvas = document.createElement("canvas");
-  const totalW = props.width + props.gap[0];
-  const totalH = props.height + props.gap[1];
+  const [gapX, gapY] = normalizedGap.value;
+  const totalW = props.width + gapX;
+  const totalH = props.height + gapY;
   canvas.width = totalW;
   canvas.height = totalH;
   const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    dataUrl.value = "";
+    return;
+  }
   ctx.translate(totalW / 2, totalH / 2);
   ctx.rotate((props.rotate * Math.PI) / 180);
 
@@ -123,8 +137,8 @@ watch(
     props.fontSize,
     props.fontColor,
     props.fontFamily,
-    props.gap[0],
-    props.gap[1],
+    normalizedGap.value[0],
+    normalizedGap.value[1],
   ],
   () => generateWatermark()
 );

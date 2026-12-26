@@ -6,8 +6,8 @@
       :class="[
         'wui-affix__content',
         affixed ? 'wui-affix--fixed' : '',
-        affixed && offsetTop !== null ? 'wui-affix--top' : '',
-        affixed && offsetBottom !== null ? 'wui-affix--bottom' : ''
+        affixed && fixedSide === 'top' ? 'wui-affix--top' : '',
+        affixed && fixedSide === 'bottom' ? 'wui-affix--bottom' : ''
       ]"
       :style="affixed ? fixedStyle : undefined"
     >
@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import "../css/affix.css";
 
 defineOptions({ inheritAttrs: false });
@@ -32,6 +32,7 @@ const props = defineProps({
 const emit = defineEmits(["change"]);
 
 const affixed = ref(false);
+const fixedSide = ref(null);
 const fixedStyle = ref({});
 const placeholderStyle = ref({});
 const wrapperRef = ref(null);
@@ -40,10 +41,11 @@ let frame = 0;
 
 function resolveTarget() {
   const target = props.target;
-  if (typeof target === "function") return target();
-  if (typeof target === "string") return document.querySelector(target);
-  if (target) return target;
-  return window;
+  let resolved = null;
+  if (typeof target === "function") resolved = target();
+  else if (typeof target === "string") resolved = document.querySelector(target);
+  else if (target) resolved = target;
+  return resolved || window;
 }
 
 function update() {
@@ -59,19 +61,20 @@ function update() {
     ? { top: 0, bottom: window.innerHeight }
     : targetElement.getBoundingClientRect();
 
-  let nextAffixed = false;
+  let nextSide = null;
   let nextStyle = {};
   if (props.offsetTop !== null && wrapperRect.top - targetRect.top <= props.offsetTop) {
-    nextAffixed = true;
+    nextSide = "top";
     nextStyle = { top: targetRect.top + props.offsetTop + "px", left: wrapperRect.left + "px", width: wrapperRect.width + "px" };
   } else if (props.offsetBottom !== null && wrapperRect.bottom >= targetRect.bottom - props.offsetBottom) {
-    nextAffixed = true;
+    nextSide = "bottom";
     nextStyle = {
       bottom: window.innerHeight - (targetRect.bottom - props.offsetBottom) + "px",
       left: wrapperRect.left + "px",
       width: wrapperRect.width + "px",
     };
   }
+  const nextAffixed = nextSide !== null;
 
   const wasAffixed = affixed.value;
   if (nextAffixed !== wasAffixed) {
@@ -81,6 +84,7 @@ function update() {
 
   if (nextAffixed) {
     fixedStyle.value = nextStyle;
+    fixedSide.value = nextSide;
     const width = content.offsetWidth + "px";
     const height = content.offsetHeight + "px";
     if (placeholderStyle.value.width !== width || placeholderStyle.value.height !== height) {
@@ -88,6 +92,7 @@ function update() {
     }
   } else if (wasAffixed) {
     fixedStyle.value = {};
+    fixedSide.value = null;
     placeholderStyle.value = {};
   }
 }
@@ -97,22 +102,37 @@ function scheduleUpdate() {
   frame = requestAnimationFrame(update);
 }
 
-onMounted(() => {
+let scrollTarget = null;
+
+function bindListeners() {
   const targetElement = resolveTarget();
-  const scrollTarget = targetElement === window ? window : targetElement;
+  scrollTarget = targetElement === window ? window : targetElement;
   scrollTarget.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
+}
+
+function unbindListeners() {
+  if (scrollTarget) scrollTarget.removeEventListener("scroll", scheduleUpdate);
+  scrollTarget = null;
+  window.removeEventListener("resize", scheduleUpdate);
+}
+
+onMounted(() => {
+  bindListeners();
   scheduleUpdate();
 });
 
 onBeforeUnmount(() => {
-  const targetElement = resolveTarget();
-  const scrollTarget = targetElement === window ? window : targetElement;
-  scrollTarget.removeEventListener("scroll", scheduleUpdate);
-  window.removeEventListener("resize", scheduleUpdate);
+  unbindListeners();
   if (frame) {
     cancelAnimationFrame(frame);
     frame = 0;
   }
+});
+
+watch(() => props.target, () => {
+  unbindListeners();
+  bindListeners();
+  scheduleUpdate();
 });
 </script>

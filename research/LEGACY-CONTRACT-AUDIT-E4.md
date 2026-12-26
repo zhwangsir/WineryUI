@@ -2,6 +2,7 @@
 
 > 2026-12-21 · 范围：tree、form、table、carousel、collapse、drawer、pagination、breadcrumb、menu（E4a）；steps、timeline、upload、date-picker、anchor、cascader、affix、color-picker（E4b）。
 > 纪律：只复核契约与补测试，**未修改任何组件源码或样式**。
+> 2026-12-26 第三阶段补充：修复本记录中的部分高优先级缺陷并同步契约、指纹与测试，清单见第 5 节；仍未改动任何 CSS。
 
 ## 1. 状态变化
 
@@ -13,14 +14,14 @@
 ## 2. 关键事实（防止 AI 误用）
 
 - **DatePicker 双端回调签名不同**：React `onChange(date, formatted)` / `onChange(dates, formatted[])`，Vue `update:modelValue`/`change` 只传单参数；`format` 只支持 `YYYY`/`MM`/`DD`。
-- **Affix 纯底部固定需显式 `offsetTop={null}`**：默认 `offsetTop=0` 会让底固定元素同时带 `--top` 与 `--bottom` 类。
-- **Tree 级联勾选包含 disabled 后代**：与源码注释不一致，受控键传 `null` 与 `undefined` 语义不一致。
+- **Affix 仅输出实际固定侧类**：组件用 `fixedSide` 只加 `--top` 或 `--bottom`（2026-12-26 修复）；默认 `offsetTop=0` 仍参与顶部判断，纯底部固定仍建议 `offsetTop={null}`。
+- **Tree 级联勾选跳过 disabled 后代及其子树**（2026-12-26 修复）；受控键传 `null` 与 `undefined` 统一按非受控处理。
 - **Carousel 切换存在 DOM 延迟**：React `AnimatePresence mode="wait"` / Vue `Transition mode="out-in"`，指示器与回调先于新幻灯片 DOM 更新。
 - **Menu 子菜单 ul 始终渲染**：仅靠 CSS `display:none` 隐藏；无 outside-click 或 hover 关闭。
-- **ColorPicker `parseColor` 的 hex 正则 `#` 可选**：`"bad"` 会被解析为合法 `#bbaadd`，三字母词不是无效输入。
-- **Drawer 不是 Portal**：直接渲染在当前位置；面板 `...rest` 最后展开，可覆盖 `role/aria-*/tabIndex`。
+- **ColorPicker `parseColor` 的 hex 正则要求 `#`**（2026-12-26 修复）：`"bad"`、`"ff0000"` 均无效，`"#f00"` 有效；错误提示 id 由 `useId` 生成（`wui-color-picker-input-error-<id>`）。
+- **Drawer 不是 Portal**：直接渲染在当前位置；面板 rest 位于 `role/aria-*/tabIndex` 之前，不可覆盖这些属性（2026-12-26 修复）。
 
-## 3. 发现的真实源码问题（仅记录，未改源码）
+## 3. 发现的真实源码问题（2026-12-21 复核记录；已修复项见第 5 节）
 
 1. **Tree**：React 子节点 `onFocus` 冒泡到祖先 `treeitem`，`focusedKey` 被重写为父节点，子节点 `tabIndex` 仍为 -1；双端 `handleCheck` 级联勾选未过滤 disabled 后代；`checkedKeys/selectedKeys/expandedKeys` 传 `null` 时显示回退内部值但写入判断用 `=== undefined`，受控语义不一致。
 2. **Form**：Vue FormItem 插槽 `slotProps['aria-describedby']` 经 `cloneVNode` 再追加同一 errorId，得到重复 `"id id"`；React 函数子节点自行绑定同一值时同样重复。
@@ -41,3 +42,26 @@
 ## 4. 验证边界
 
 jsdom 行为测试 + 静态契约/指纹/审计校验；未做真实浏览器视觉、弹层定位、滚动吸顶、触摸、读屏、`prefers-reduced-motion` 或 Flutter 实测。
+
+## 5. 2026-12-26 第三阶段修复
+
+> 范围：E4 批高优先级行为缺陷与双端一致性；React/Vue 源码、契约与测试同步，CSS 未改动。
+
+已修复并补回归：
+- **Tree（React/Vue）**：子节点 focus 仅在 `event.target === event.currentTarget` 时更新焦点，避免冒泡覆盖为父节点；级联勾选通过 `collectEnabledDescendantKeys` 跳过 disabled 节点及整个子树；受控键 `null` 与 `undefined` 统一按非受控处理（读取回退 inner、写入更新 inner）；Vue tree-node 同步。
+- **Form（React/Vue）**：`mergeDescribedBy` 去重，避免 `aria-describedby` 重复 token。
+- **Pagination（React/Vue）**：回调与内部更新增加 disabled 守卫；`next === current` 不触发回调；`pageSize` 相同且页码相同不触发；事件载荷与受控夹取语义同步。
+- **Drawer（React/Vue）**：rest/$attrs 移到 `role/aria-modal/aria-labelledby/aria-label/tabIndex` 之前，这些属性不可被外部覆盖。
+- **Breadcrumb（React/Vue）**：React 通过 `Children.cloneElement` 注入 `isLast`（默认 true），仅末项无 href 输出 `aria-current`；Vue 通过 provide 注册队列（`wui-breadcrumb-items`，`registerItem/unregisterItem/isLastItem`）判断末项，仅末项 `aria-current="page"`，standalone 默认 `isLast=true`；保留 separator provide。
+- **Steps（React）**：`status || derived` 与 Vue 空串回退对齐，空字符串不再生成无样式状态类。
+- **Anchor（React/Vue）**：`flattenItems` 扫描子项参与 scrollspy；`getScrollContainer()` 为空回退 `window`；`handleClick` 先 `preventDefault`；Vue `watch(items, { deep: true })` 仅在当前 `activeKey` 不存在时回退首项并更新指示器；Vue `v-bind="$attrs"` 移到默认 `role/aria-label` 之前。
+- **Upload（React/Vue）**：`dataTransfer?.files` 空值保护与 `addFiles` null 守卫；React disabled 时 change 直接返回不再重置 value。
+- **Affix（React/Vue）**：`resolveTarget` 空回退 `window`；`fixedSide` 仅追加实际侧的 `--top`/`--bottom`；Vue 抽出 `bind/unbindListeners` 并 watch target 重绑监听。
+- **ColorPicker（React/Vue）**：`HEX_PATTERN` 要求 `#`（`bad`/`ff0000` 无效、`#f00` 有效）；`useId` 生成唯一错误 id 绑定 `aria-errormessage` 与错误 `p` 的 id；Escape 关闭并恢复触发按钮焦点；`format` prop 变更同步 `activeFormat`。
+
+验证与边界：
+- 新增 `tests/batch-phase3-e3-e4-regression.test.jsx`（18 项跨批回归），并更新 `tests/batch-e4a-navigation-data.test.jsx`（50 项）与 `tests/batch-e4b-interaction.test.jsx`（46 项）的断言/标题；5 个测试文件合计 188 项通过。
+- E4a/E4b 契约内容、locators、examples 与 `reviewedSourceHashes` 已随源码更新（Vue Steps 源码未改，仅校正过期的跨端说明、回归示例与 locators）；未做真实浏览器视觉、弹层定位、滚动吸顶、触摸、读屏、reduced-motion 或 Flutter 实测。
+
+未在第三阶段处理（仍按第 3 节记录追踪）：
+- Table 的 Vue col.render VNode 字符串化与 React data 变化重置策略、pageSize <= 0 夹取；Carousel DOM 延迟；Menu 的全部条目；Steps 排序/序号测量；Timeline 全部条目；Upload 的受控列表/进度/大小限制；DatePicker/RangePicker 全部条目；Anchor 重复 key 覆盖；Cascader 全部条目；Affix 的 ResizeObserver/offsetBottom 公式；ColorPicker 的预设按 format 转换、触发按钮与内部颜色不一致、React mousedown buttons 检查、无 touch/pointer capture、CSS thumb 基础声明；Drawer 遮罩硬编码与 Portal 问题仍按 CSS/既有设计保留。

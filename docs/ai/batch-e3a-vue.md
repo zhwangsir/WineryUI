@@ -12,18 +12,20 @@
 ### 何时选用
 
 - Vue 模板中需要下划线文字链接（正文跳转、辅助导航、文档引用）。
-- 需要通过 accent 布尔 prop 切换强调色，或传 href/class/style/id/data-* 等原生 attrs。
+- 需要通过 accent 切换强调色、通过 size/underline/disabled 控制形态，或传 href/class/className/style/id/data-* 等 attrs。
 
 ### 何时不用
 
-- 需要 small/large/underline/disabled 尺寸或形态变体时不要使用；link.css 预留类未接线。
+- 需要 small/large 之外的尺寸时不要依赖 size：组件会生成 wui-link--<size>，但 CSS 仅定义 --small / --large。
+- 需要在 disabled 时保留 href 或可聚焦语义时不要使用：disabled 会移除 href、输出 aria-disabled 与 tabindex=-1 并阻止 click emit。
 - 提交表单或主操作应使用 Button，而不是导航链接。
 
 ### 所需上下文
 
 - 默认导出 SFC：import WuiTextLink from '../components/vue/link.vue'；自动引入 ../css/link.css；宿主加载 tokens/dist/wineryui.css。
-- defineProps({ accent: Boolean, ariaLabel: String })：accent 缺省 false；模板 :aria-label="ariaLabel"。
-- 未设置 inheritAttrs:false，非 prop 属性（href/class/style/id/data-*/@click）自动落到根 <a class="wui-link"> 并与基础类合并。
+- defineProps({ accent: Boolean, size: { type: String, default: "default" }, underline: Boolean, disabled: Boolean, href: String, ariaLabel: String, className: { type: String, default: "" } })；defineEmits(["click"])。
+- 未设置 inheritAttrs:false，未声明为 props/emits 的属性（class/style/id/data-* 等）自动落到根 <a> 并与基础类合并；class attr 与 className prop 都追加到类列表。
+- disabled 为 true 时 :href 置 undefined（不渲染 href）、:aria-disabled="true"、:tabindex="-1"，handleClick 调用 event.preventDefault() 并提前返回（不 emit click）。
 - CSS 含 text-transform: uppercase；下划线为 ::after transform 动画，focus-visible 使用 2px 实线轮廓。
 
 ### 真实导入与路径基准
@@ -39,18 +41,24 @@
 
 ### 同源最小示例与状态例
 
-- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue TextLink renders slot with ariaLabel, accent class, and merged attrs","minimal":true,"scenario":"最小可用：<WuiTextLink href=\"/vue-docs\">Docs</WuiTextLink>"}
-- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React TextLink exports default === named, forwards attrs, and accent toggles class","minimal":false,"scenario":"同批 React 对比：React rest.className 会覆盖基础类"}
+- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue TextLink renders slot with ariaLabel, accent class, and merged attrs","minimal":true,"scenario":"最小可用：<WuiTextLink href=\"/vue-docs\">Docs</WuiTextLink>；ariaLabel、accent 类与 attrs（class/href/data-*）合并，click 回调触发一次"}
+- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React TextLink exports default === named, forwards attrs, and accent toggles class","minimal":false,"scenario":"同批 React 对比：React className 同样与基础类合并，onClick 经原生属性透传"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"TextLink wires size/underline/disabled and keeps base class on both platforms","minimal":false,"scenario":"跨批回归：Vue TextLink 的 size/underline/disabled 类、className 拼接与基础类保留、disabled 移除 href/aria-disabled/tabindex=-1/阻止 click emit"}
 
 ### 属性与默认值
 
 - {"name":"accent","type":"Boolean","default":"false","notes":"为 true 时通过 :class 追加 wui-link--accent。"}
-- {"name":"ariaLabel","type":"String","default":"undefined","notes":"绑定到根 <a> 的 aria-label；模板中写 aria-label 也可作为属性落到根 a。"}
-- {"name":"$attrs（href / class / style / id / data-* / onClick 等）","type":"原生 a 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 <a>；class 与基础类合并而非覆盖。"}
+- {"name":"size","type":"String","default":"\"default\"","notes":"非 \"default\" 时追加 wui-link--<size>；CSS 定义 --small / --large 分别使用 --winery-text-caption-size / --winery-text-body-size。"}
+- {"name":"underline","type":"Boolean","default":"false","notes":"为 true 时追加 wui-link--underline（CSS text-decoration: underline）。"}
+- {"name":"disabled","type":"Boolean","default":"false","notes":"为 true 时追加 wui-link--disabled（opacity 0.5 / cursor not-allowed），移除 href、输出 aria-disabled=\"true\"、tabindex=-1，并在 handleClick 中 preventDefault 且不 emit click。"}
+- {"name":"href","type":"String","default":"undefined","notes":"传给根 <a> 的 href；disabled 为 true 时绑定 undefined，不渲染 href。"}
+- {"name":"ariaLabel","type":"String","default":"undefined","notes":"绑定到根 <a> 的 aria-label；模板中直接写 aria-label attr 时按 attrs 透传处理。"}
+- {"name":"className","type":"String","default":"\"\"","notes":"追加到基础类与修饰类之后，与 wui-link 合并（class attr 也合并而不覆盖）。"}
+- {"name":"$attrs（class / style / id / data-* 等原生属性）","type":"原生 a 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 <a>；class 与基础类合并而非覆盖。"}
 
 ### 事件签名
 
-- {"name":"原生 click 等事件（经 $attrs）","signature":"(event: MouseEvent) => void","notes":"未声明 defineEmits；父级 @click / onClick 作为原生监听器透传到根 <a>。"}
+- {"name":"click（defineEmits 声明）","signature":"(event: MouseEvent) => void","notes":"根 a 的 click 由 handleClick 处理：未禁用时 emit(\"click\", event)；disabled 为 true 时 event.preventDefault() 并提前返回，不 emit，父级 @click 监听不触发。"}
 
 ### 插槽
 
@@ -58,13 +66,14 @@
 
 ### 状态契约
 
-- 无内部状态；accent 仅决定是否追加 wui-link--accent。
+- 无内部状态；accent/size/underline/disabled/className 决定类名列表：wui-link + 可选修饰类 + className。
+- disabled 为 true 时根 a 不输出 href、输出 aria-disabled="true" 且 tabindex=-1；handleClick preventDefault 并跳过 emit click。
 - 无 JS 动画；下划线由 CSS ::after scaleX 过渡驱动，prefers-reduced-motion 时取消 transition。
 
 ### 组合约束
 
 - 可嵌入段落、列表项或导航区。
-- link.css 预留 .wui-link--large / --small / --underline / --disabled 未接线，不能通过 props 启用。
+- link.css 的 .wui-link--large / --small / --underline / --disabled 已由 size / underline / disabled props 接线；--disabled 使用固定 opacity: 0.5 与 cursor: not-allowed。
 
 ### 设计令牌
 
@@ -77,24 +86,24 @@
 - {"name":"--winery-accent","usage":".wui-link--accent 文字色"}
 - {"name":"--winery-motion-underline-duration","usage":".wui-link::after 下划线过渡时长"}
 - {"name":"--winery-motion-underline-easing","usage":".wui-link::after 下划线缓动"}
-- {"name":"--winery-text-body-size","usage":"link.css 预留的 --large 字号（组件未接线）"}
-- {"name":"--winery-text-caption-size","usage":"link.css 预留的 --small 字号（组件未接线）"}
+- {"name":"--winery-text-body-size","usage":".wui-link--large 字号（size=\"large\" 接线）"}
+- {"name":"--winery-text-caption-size","usage":".wui-link--small 字号（size=\"small\" 接线）"}
 
 ### 允许定制
 
-- 通过 class/style attrs 扩展根节点样式，无需 className prop。
-- link.css 预留 large/small/underline/disabled 未接线；--disabled 的 opacity: 0.5 为硬编码。
+- 支持 accent / size（small|large）/ underline / disabled / href / ariaLabel / className props；class/style/id/data-* attrs 自动合并到根 a。
+- link.css 的 large/small/underline/disabled 已接线；--disabled 的 opacity: 0.5 为硬编码。
 - 组件未定义 --wui-link-* 局部变量。
 
 ### 禁止做法
 
-- 不要传 size/disabled 期望切换样式；当前仅支持 accent 与 ariaLabel。
+- 不要依赖 size 传入 small/large 之外的取值获得样式：组件会生成 wui-link--<size>，但 CSS 未定义对应选择器。
 - 不要在模板中把 TextLink 当无 href 按钮使用；无 href 时 <a> 不可键盘聚焦。
-- 不要假设 Vue 版像 React 版那样存在 rest.className 覆盖基础类的行为；Vue attrs 会合并 class。
+- 不要假设 class/className 会覆盖基础类：组件把 className prop 与 class attrs 合并到 wui-link 与修饰类。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；与 React 版差异：attrs 自动合并 class，prop 名为 ariaLabel，无 ...rest 覆盖问题。
+- Vue 3.5 SFC 默认导出；声明完整 props 与 defineEmits(["click"])，click 经 emit 触发，class/className 与 attrs 合并，prop 名为 ariaLabel。
 - 仓库为源码分发，请按真实相对路径导入，不要依赖不存在的 npm 包名。
 
 ### 验证事实与缺口
@@ -104,7 +113,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/link.vue:1-12",
+      "components/vue/link.vue:1-43",
       "components/css/link.css:1-62"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -112,10 +121,11 @@
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3a-navigation.test.jsx"
+      "tests/batch-e3a-navigation.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-    "scope": "E3a 批 35 条用例（React + Vue）；Vue TextLink 覆盖默认插槽、ariaLabel -> aria-label、accent 类、attrs 合并（class/href/data-*）与原生 click 回调。"
+    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3a 批 35 条用例 + 回归文件 TextLink 1 条（TextLink wires size/underline/disabled and keeps base class on both platforms）；Vue TextLink 覆盖默认插槽、ariaLabel -> aria-label、accent 类、attrs 合并（class/href/data-*）与 click 回调一次触发，以及 size/underline/disabled 类与 disabled 移除 href/aria-disabled/tabindex=-1/阻止 emit。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -126,8 +136,7 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "link.css 预留 large/small/underline/disabled 类未接线，保持源码原样。",
-    "未验证真实浏览器中下划线动画、focus-visible 与读屏。"
+    "未验证真实浏览器中下划线动画、focus-visible、读屏与 disabled 键盘/辅助技术行为。"
   ]
 }
 ```
@@ -142,18 +151,18 @@
 ### 何时选用
 
 - Vue 模板中需要标记章节/栏目分组标题，内容通过默认插槽传入。
-- 需要 class/style/id/data-* 合并到根 span 以扩展布局样式。
+- 需要用 size="small"/"large" 调整字号、tone="primary"/"secondary" 调整文字色，或传 class/style/id/data-* 扩展布局样式。
 
 ### 何时不用
 
+- 需要 small/large 或 primary/secondary 之外的变体时不要依赖 size/tone：组件会生成对应类名，但 CSS 未定义相应选择器。
 - 表单字段标签应使用表单 Label；页签文字使用 Tabs。
-- 需要尺寸或颜色变体 props 时不要使用：组件无 props，CSS 预留类未接线。
 
 ### 所需上下文
 
 - 默认导出 SFC：import WuiSectionLabel from '../components/vue/section-label.vue'；自动引入 ../css/section-label.css；宿主加载 tokens/dist/wineryui.css。
-- 无 defineProps 与 defineEmits；根节点 <span class="wui-section-label"><slot /></span>。
-- 未设置 inheritAttrs:false，外部 class/style/id/data-*/原生事件自动落到根 span 并与基础类合并。
+- defineProps({ size: { type: String, default: "default" }, tone: { type: String, default: undefined }, className: { type: String, default: "" } })；无 defineEmits。
+- 根节点 <span :class="[...]"><slot /></span>，类列表合并 wui-section-label、size 修饰类、tone 修饰类与 className；未设置 inheritAttrs:false，外部 class/style/id/data-*/原生事件自动落到根 span 并与类列表合并。
 
 ### 真实导入与路径基准
 
@@ -169,12 +178,15 @@
 ### 同源最小示例与状态例
 
 - {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue SectionLabel renders slot and merges fallthrough attrs onto span","minimal":true,"scenario":"最小可用：<WuiSectionLabel>章节</WuiSectionLabel>；class/style/data-* 合并到 span"}
-- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React SectionLabel drops undeclared props and renders only base span","minimal":false,"scenario":"同批 React 对比：额外 props 被丢弃"}
+- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React SectionLabel merges className and forwards rest props","minimal":false,"scenario":"同批 React 对比：className 与基础类合并并透传 rest"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms","minimal":false,"scenario":"跨批回归：Vue SectionLabel 的 size=\"small\"、tone=\"secondary\"、className 拼接与 data-x 透传"}
 
 ### 属性与默认值
 
-- {"name":"（无声明 props）","type":"—","default":"—","notes":"组件未声明任何 props；内容仅通过默认插槽传入。"}
-- {"name":"$attrs（class / style / id / data-* / onClick 等）","type":"原生 span 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 span。"}
+- {"name":"size","type":"String","default":"\"default\"","notes":"非 \"default\" 时追加 wui-section-label--<size>；CSS 定义 --small / --large 分别使用 --winery-text-caption-size / --winery-text-body-size。"}
+- {"name":"tone","type":"String","default":"undefined","notes":"truthy 时追加 wui-section-label--<tone>；CSS 定义 --primary（--winery-accent）与 --secondary（--winery-text-secondary）。"}
+- {"name":"className","type":"String","default":"\"\"","notes":"追加到基础类与修饰类之后，与 wui-section-label 合并。"}
+- {"name":"$attrs（class / style / id / data-* / onClick 等）","type":"原生 span 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 span；class 与基础类、修饰类、className 合并。"}
 
 ### 事件签名
 
@@ -186,13 +198,13 @@
 
 ### 状态契约
 
-- 无内部状态、无 props、无 JS 动画。
-- ::before 伪元素绘制 1px 横线（宽度 calc(var(--winery-layout-base-unit) * 3)）；文字为 12px 大写次要色（--winery-text-secondary）。
+- 无内部状态、无 JS 动画；类名由 size/tone/className 计算。
+- ::before 伪元素绘制 1px 横线（宽度 calc(var(--winery-layout-base-unit) * 3)）；默认文字为 12px 大写次要色（--winery-text-secondary），可由 size/tone 修饰类覆盖。
 
 ### 组合约束
 
 - 常置于列表、卡片或文章分区上方作为分组标题。
-- section-label.css 预留 .wui-section-label--large / --small / --primary / --secondary 未接线。
+- section-label.css 的 .wui-section-label--large / --small / --primary / --secondary 已由 size / tone props 接线；--secondary 与默认文字色相同。
 
 ### 设计令牌
 
@@ -201,27 +213,26 @@
 - {"name":"--winery-text-label-weight","usage":".wui-section-label 字重"}
 - {"name":"--winery-text-label-line-height","usage":".wui-section-label 行高"}
 - {"name":"--winery-text-label-tracking","usage":".wui-section-label 字距"}
-- {"name":"--winery-text-secondary","usage":".wui-section-label 文字颜色"}
+- {"name":"--winery-text-secondary","usage":".wui-section-label 文字颜色（tone=\"secondary\" 也使用）"}
 - {"name":"--winery-layout-base-unit","usage":"gap 与 ::before 横线宽度基数"}
 - {"name":"--winery-text","usage":".wui-section-label::before 横线颜色"}
-- {"name":"--winery-text-body-size","usage":"预留的 --large 字号（组件未接线）"}
-- {"name":"--winery-text-caption-size","usage":"预留的 --small 字号（组件未接线）"}
-- {"name":"--winery-accent","usage":"预留的 --primary 文字色（组件未接线）"}
+- {"name":"--winery-text-body-size","usage":".wui-section-label--large 字号（size=\"large\" 接线）"}
+- {"name":"--winery-text-caption-size","usage":".wui-section-label--small 字号（size=\"small\" 接线）"}
+- {"name":"--winery-accent","usage":".wui-section-label--primary 文字色（tone=\"primary\" 接线）"}
 
 ### 允许定制
 
-- 通过 class/style attrs 扩展样式；无 props 可配置。
-- CSS 预留 large/small/primary/secondary 未接线；组件未定义 --wui-section-label-* 局部变量。
+- 通过 size / tone / className 与 class/style attrs 扩展样式。
+- CSS 的 large/small/primary/secondary 已接线；组件未定义 --wui-section-label-* 局部变量。
 
 ### 禁止做法
 
-- 不要传自定义 props 期望组件消费；组件未声明 props，未知属性会作为 attrs 落到根 span。
-- 不要传 size/color 期望切换变体；CSS 预留类未接线。
+- 不要传 small/large 或 primary/secondary 之外的 size/tone 并期望样式生效：类名会生成但 CSS 无对应选择器。
 - 不要把表单字段标签或页签文字替换成 SectionLabel。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；与 React 版差异：Vue 透传并合并 attrs，React 丢弃未声明属性。
+- Vue 3.5 SFC 默认导出；与 React 版一样支持 size/tone/className，未声明 attrs 透传并合并到根 span。
 - 仓库为源码分发，按真实相对路径导入。
 
 ### 验证事实与缺口
@@ -231,7 +242,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/section-label.vue:1-8",
+      "components/vue/section-label.vue:1-23",
       "components/css/section-label.css:1-39"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -239,10 +250,11 @@
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3a-navigation.test.jsx"
+      "tests/batch-e3a-navigation.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-    "scope": "E3a 批 35 条用例（React + Vue）；Vue SectionLabel 覆盖默认插槽、根 span 基础类与 class/style/data-testid attrs 合并。"
+    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；Vue SectionLabel 覆盖默认插槽、根 span 基础类、class/style/data-testid attrs 合并，以及 size/tone/className 与 data-x 透传。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -253,7 +265,6 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "section-label.css 预留 large/small/primary/secondary 类未接线，保持源码原样。",
     "未验证真实浏览器排版与读屏语义。"
   ]
 }
@@ -270,18 +281,19 @@
 
 - Vue 模板中需要文章列表/图文条目卡片，展示封面图、标题、正文插槽与 meta 上下文字段。
 - 需要 CSS 悬停过渡（顶边线加深 + 图片放大）并尊重 prefers-reduced-motion。
+- 需要通过 size（small/large）、elevated、bordered、className 调整内边距、阴影、边框或附加类。
 
 ### 何时不用
 
 - 需要 React 版的悬停上浮 2px motion 动画时不要使用 Vue 版：Vue 只保留 CSS 过渡。
 - 需要承载表单或高密度数据时改用 Card 或业务组件。
-- 需要 size/elevated/bordered 变体时不要依赖 props：hairline-card.css 预留类未接线。
+- 需要 small/large 之外的尺寸变体时不要依赖 size：类名会生成但 CSS 只定义 small/large。
 
 ### 所需上下文
 
 - 默认导出 SFC：import WuiHairlineCard from '../components/vue/hairline-card.vue'；自动引入 ../css/hairline-card.css；宿主加载 tokens/dist/wineryui.css。
-- defineProps({ image: String, imageAlt: { type: String, default: "" }, title: String, meta: String })；未定义 emits。
-- 未设置 inheritAttrs:false，外部 class/style/id/data-*/原生事件自动合并到根 <article class="wui-hairline-card">。
+- defineProps({ image: String, imageAlt: { type: String, default: "" }, title: String, meta: String, size: { type: String, default: "default" }, elevated: Boolean, bordered: Boolean, className: { type: String, default: "" } })；未定义 emits。
+- 未设置 inheritAttrs:false，外部 class/style/id/data-*/原生事件自动合并到根 <article>；className prop 追加到类列表。
 - title/meta 通过插值渲染为文本（h3/p），不能作为 VNode/组件渲染；正文内容使用默认插槽。
 
 ### 真实导入与路径基准
@@ -298,7 +310,8 @@
 ### 同源最小示例与状态例
 
 - {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue HairlineCard renders article structure with slot, attrs merge, and no motion style","minimal":true,"scenario":"最小可用：<WuiHairlineCard title=\"标题\">正文</WuiHairlineCard>；带 image/meta 与 attrs 合并"}
-- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React HairlineCard renders media/title/meta and non-declared className overrides base class","minimal":false,"scenario":"同批 React 对比：motion.article 上浮与 rest.className 覆盖"}
+- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React HairlineCard renders media/title/meta and merges className with base class","minimal":false,"scenario":"同批 React 对比：motion.article 上浮与 className 与基础类合并"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms","minimal":false,"scenario":"跨批回归：Vue HairlineCard 的 size=\"large\"、elevated、bordered、className 拼接与 data-x 透传"}
 
 ### 属性与默认值
 
@@ -306,7 +319,11 @@
 - {"name":"imageAlt","type":"String","default":"\"\"","notes":"img 的 alt；image 为空时不渲染媒体区。"}
 - {"name":"title","type":"String","default":"undefined","notes":"truthy 时渲染 <h3 class=\"wui-hairline-card__title\">{{ title }}</h3>（文本插值）。"}
 - {"name":"meta","type":"String","default":"undefined","notes":"truthy 时渲染 <p class=\"wui-hairline-card__meta\">{{ meta }}</p>（文本插值，CSS uppercase）。"}
-- {"name":"$attrs（class / style / id / data-* / 原生事件）","type":"原生 article 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 article；class 与基础类合并。"}
+- {"name":"size","type":"String","default":"\"default\"","notes":"非 \"default\" 时追加 wui-hairline-card--<size>；CSS 定义 --small / --large 内边距变体。"}
+- {"name":"elevated","type":"Boolean","default":"false","notes":"为 true 时追加 wui-hairline-card--elevated（CSS 使用硬编码 rgba(0, 0, 0, 0.1) 阴影）。"}
+- {"name":"bordered","type":"Boolean","default":"false","notes":"为 true 时追加 wui-hairline-card--bordered（CSS 1px 实线 --winery-border 边框）。"}
+- {"name":"className","type":"String","default":"\"\"","notes":"追加到基础类与修饰类之后，与 wui-hairline-card 合并。"}
+- {"name":"$attrs（class / style / id / data-* / 原生事件）","type":"原生 article 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 article；class 与基础类、修饰类、className 合并。"}
 
 ### 事件签名
 
@@ -318,24 +335,24 @@
 
 ### 状态契约
 
-- 无内部状态、无 JS 动画；根 article 不带 motion 内联样式。
+- 无内部状态、无 JS 动画；根 article 不带 motion 内联样式；类名由 size/elevated/bordered/className 计算。
 - CSS 悬停：border-top-color 过渡到 --winery-border-strong；媒体 img transform scale(1.02)；prefers-reduced-motion 时禁用过渡与放大。
 
 ### 组合约束
 
 - 通常放在网格或列表中使用；可作为文章条目卡片。
-- hairline-card.css 预留 .wui-hairline-card--large / --small / --elevated / --bordered 未接线。
+- hairline-card.css 的 .wui-hairline-card--large / --small / --elevated / --bordered 已由 size / elevated / bordered props 接线。
 
 ### 设计令牌
 
-- {"name":"--winery-border","usage":".wui-hairline-card 顶部 1px 发丝线默认色（预留 --bordered 边框色）"}
+- {"name":"--winery-border","usage":".wui-hairline-card 顶部 1px 发丝线默认色与 --bordered 边框色"}
 - {"name":"--winery-layout-card-padding","usage":".wui-hairline-card 顶部内边距"}
 - {"name":"--winery-radius-card","usage":".wui-hairline-card 圆角"}
 - {"name":"--winery-shadow-none","usage":".wui-hairline-card 默认无阴影"}
 - {"name":"--winery-motion-underline-duration","usage":"顶部边线颜色过渡时长"}
 - {"name":"--winery-motion-underline-easing","usage":"顶部边线颜色过渡缓动"}
 - {"name":"--winery-border-strong","usage":"hover 时顶部边线颜色"}
-- {"name":"--winery-layout-base-unit","usage":"媒体下边距、标题/meta 间距、预留变体内边距基数"}
+- {"name":"--winery-layout-base-unit","usage":"媒体下边距、标题/meta 间距与 --small/--large 内边距基数（size 接线）"}
 - {"name":"--winery-radius-image","usage":"媒体 img 圆角"}
 - {"name":"--winery-motion-media-duration","usage":"媒体 img 放大过渡时长"}
 - {"name":"--winery-motion-media-easing","usage":"媒体 img 放大缓动"}
@@ -352,20 +369,20 @@
 
 ### 允许定制
 
-- 通过 class/style attrs 扩展根节点样式，class 与基础类合并。
-- hairline-card.css 预留 large/small/elevated/bordered 未接线；--elevated 使用硬编码 rgba(0, 0, 0, 0.1) 阴影。
+- 通过 class/style/className attrs 与 size/elevated/bordered props 调整样式；class 与基础类合并。
+- hairline-card.css 的 large/small/elevated/bordered 已接线；--elevated 使用硬编码 rgba(0, 0, 0, 0.1) 阴影。
 - 组件未定义 --wui-hairline-card-* 局部变量。
 
 ### 禁止做法
 
 - 不要期望 Vue 版有悬停上浮 2px 的 JS motion 动画；Vue 仅 CSS 过渡。
 - 不要向 title/meta 传 VNode 并期望渲染为组件；模板通过文本插值输出，复杂内容放默认插槽。
-- 不要传 size/elevated 等 props 期望生效；当前仅识别 image/imageAlt/title/meta。
+- 不要传 small/large 之外的 size 并期望样式生效：类名会生成但 CSS 无对应选择器。
 - 不要在需要承载表单、表格或高密度数据时使用本组件。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；与 React 版差异：无 motion/react 依赖与 useReducedMotion，无悬停上浮；attrs 合并 class。
+- Vue 3.5 SFC 默认导出；与 React 版差异：无 motion/react 依赖与 useReducedMotion，无悬停上浮；同样支持 size/elevated/bordered/className，attrs 合并 class。
 - 仓库为源码分发，按真实相对路径导入。
 
 ### 验证事实与缺口
@@ -375,7 +392,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/hairline-card.vue:1-24",
+      "components/vue/hairline-card.vue:1-36",
       "components/css/hairline-card.css:1-73"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -383,10 +400,11 @@
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3a-navigation.test.jsx"
+      "tests/batch-e3a-navigation.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-    "scope": "E3a 批 35 条用例（React + Vue）；Vue HairlineCard 覆盖默认插槽与 props 结构、imageAlt 默认空串、attrs 合并 class、无内联 motion 样式与可选取省略。"
+    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；Vue HairlineCard 覆盖默认插槽与 props 结构、imageAlt 默认空串、attrs 合并 class、无内联 motion 样式、可选区省略，以及 size/elevated/bordered/className 与 data-x 透传。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -397,8 +415,7 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "hairline-card.css 预留 large/small/elevated/bordered 类未接线；--elevated 硬编码 rgba 阴影。",
-    "未验证真实浏览器中的 CSS 悬停过渡与 reduced-motion 行为。"
+    "未验证真实浏览器中的 CSS 悬停过渡、reduced-motion 行为与 --elevated/--bordered 视觉效果。"
   ]
 }
 ```
@@ -413,19 +430,20 @@
 ### 何时选用
 
 - Vue 模板中需要编辑式引文强调，并可选出处（cite）。
-- 需要语义化 <blockquote> 与装饰性引号（aria-hidden）且透传 attrs。
+- 需要语义化 <blockquote> 与装饰性引号（aria-hidden），且透传 attrs。
+- 需要通过 size="small"/"large"、bordered、centered 调整修饰类，或用 className/data-* 扩展根节点。
 
 ### 何时不用
 
 - 普通正文段落不要使用 PullQuote。
-- 需要 large/small/bordered/centered 变体时不要依赖 props：CSS 预留类未接线。
+- 需要 small/large 之外的尺寸或自定义样式变体时不要依赖 size/bordered/centered：组件会生成修饰类，但 CSS 仅定义 small/large/bordered/centered。
 
 ### 所需上下文
 
 - 默认导出 SFC：import WuiPullQuote from '../components/vue/pull-quote.vue'；自动引入 ../css/pull-quote.css；宿主加载 tokens/dist/wineryui.css。
-- defineProps({ cite: String })；未定义 emits；默认插槽渲染在 <p class="wui-pull-quote__body"> 内。
-- cite truthy 时渲染 footer.wui-pull-quote__cite，内容为 — 加 cite 文本（插值转义）。
-- 装饰引号 span.wui-pull-quote__mark 固定 aria-hidden="true"；attrs 自动合并到根 blockquote。
+- defineProps({ cite: String, size: { type: String, default: "default" }, bordered: Boolean, centered: Boolean, className: { type: String, default: "" } })；未定义 emits；默认插槽渲染在 <p class="wui-pull-quote__body"> 内。
+- cite truthy 时渲染 footer.wui-pull-quote__cite，内容为 — 加 cite 文本（插值转义）；装饰引号 span.wui-pull-quote__mark 固定 aria-hidden="true"。
+- 未设置 inheritAttrs:false，外部 class/style/id/data-*/原生事件自动合并到根 blockquote；className prop 追加到类列表。
 
 ### 真实导入与路径基准
 
@@ -441,12 +459,17 @@
 ### 同源最小示例与状态例
 
 - {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue PullQuote renders slot, optional cite, and merged attrs","minimal":true,"scenario":"最小可用：<WuiPullQuote cite=\"来源\">Vue 引文</WuiPullQuote>"}
-- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React PullQuote renders mark, body and cite footer while ignoring extra props","minimal":false,"scenario":"同批 React 对比：额外 props 被丢弃"}
+- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"React PullQuote renders mark, body and cite footer while forwarding rest props","minimal":false,"scenario":"同批 React 对比：className 与基础类合并并透传 rest"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms","minimal":false,"scenario":"跨批回归：Vue PullQuote 的 size=\"small\"、bordered、centered、className 拼接与 data-x 透传"}
 
 ### 属性与默认值
 
 - {"name":"cite","type":"String","default":"undefined","notes":"truthy 时渲染 footer.wui-pull-quote__cite，内容以 — 开头加 cite 文本。"}
-- {"name":"$attrs（class / style / id / data-* / 原生事件）","type":"原生 blockquote 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 blockquote；class 与基础类合并。"}
+- {"name":"size","type":"String","default":"\"default\"","notes":"非 \"default\" 时追加 wui-pull-quote--<size>；CSS 定义 --small / --large 字号修饰类。"}
+- {"name":"bordered","type":"Boolean","default":"false","notes":"为 true 时追加 wui-pull-quote--bordered（CSS 左侧 3px --winery-accent 边线）。"}
+- {"name":"centered","type":"Boolean","default":"false","notes":"为 true 时追加 wui-pull-quote--centered（CSS text-align: center）。"}
+- {"name":"className","type":"String","default":"\"\"","notes":"追加到基础类与修饰类之后，与 wui-pull-quote 合并。"}
+- {"name":"$attrs（class / style / id / data-* / 原生事件）","type":"原生 blockquote 属性与监听器","default":"未提供","notes":"inheritAttrs 默认 true，自动合并到根 blockquote；class 与基础类、修饰类、className 合并。"}
 
 ### 事件签名
 
@@ -458,20 +481,20 @@
 
 ### 状态契约
 
-- 无内部状态、无事件、无 JS 动画。
-- CSS 固定：左 2px 竖线、展示字体族、斜体 body 标题字级、accent 引号（heading 字号 ×1.5）、cite 大写标签排版。
+- 无内部状态、无事件、无 JS 动画；类名由 size/bordered/centered/className 计算。
+- CSS 固定：左 2px 竖线、展示字体族、斜体 body 标题字级、accent 引号（heading 字号 ×1.5）、cite 大写标签排版；bordered 改用 3px accent 左边线，centered 设置 text-align: center，size 覆盖字号。
 
 ### 组合约束
 
 - 适合放在文章、文档或编辑式内容中引用关键句。
-- pull-quote.css 预留 .wui-pull-quote--large / --small / --bordered / --centered 未接线。
+- pull-quote.css 的 .wui-pull-quote--large / --small / --bordered / --centered 已由 size / bordered / centered props 接线；--bordered 使用 3px accent 边线。
 
 ### 设计令牌
 
 - {"name":"--winery-layout-base-unit","usage":"外边距、内边距、mark 与 cite 间距基数"}
-- {"name":"--winery-text","usage":"左侧竖线颜色与 body 文字色"}
+- {"name":"--winery-text","usage":"左侧竖线颜色（--bordered 时改用 --winery-accent）与 body 文字色"}
 - {"name":"--winery-font-display","usage":".wui-pull-quote 展示字体族"}
-- {"name":"--winery-accent","usage":".wui-pull-quote__mark 引号颜色（预留 --bordered 边线色）"}
+- {"name":"--winery-accent","usage":".wui-pull-quote__mark 引号颜色与 --bordered 边线色（bordered 接线）"}
 - {"name":"--winery-text-heading-size","usage":"mark 字号基数（×1.5）与 body 字号"}
 - {"name":"--winery-text-heading-weight","usage":".wui-pull-quote__body 字重"}
 - {"name":"--winery-text-heading-line-height","usage":".wui-pull-quote__body 行高"}
@@ -479,23 +502,23 @@
 - {"name":"--winery-text-label-size","usage":".wui-pull-quote__cite 字号"}
 - {"name":"--winery-text-label-tracking","usage":".wui-pull-quote__cite 字距"}
 - {"name":"--winery-text-secondary","usage":".wui-pull-quote__cite 文字色"}
-- {"name":"--winery-text-body-size","usage":"预留的 --large 字号（组件未接线）"}
-- {"name":"--winery-text-caption-size","usage":"预留的 --small 字号（组件未接线）"}
+- {"name":"--winery-text-body-size","usage":".wui-pull-quote--large 字号（size=\"large\" 接线）"}
+- {"name":"--winery-text-caption-size","usage":".wui-pull-quote--small 字号（size=\"small\" 接线）"}
 
 ### 允许定制
 
-- 通过 class/style attrs 扩展样式；仅 cite prop 为内容配置项。
-- CSS 预留 large/small/bordered/centered 未接线；组件未定义 --wui-pull-quote-* 局部变量。
+- 通过 size / bordered / centered / className 与 class/style attrs 扩展样式。
+- CSS 的 large/small/bordered/centered 已接线；组件未定义 --wui-pull-quote-* 局部变量。
 
 ### 禁止做法
 
-- 不要传 size/bordered props 期望切换样式；当前无对应 props。
+- 不要传 small/large 之外的 size 并期望样式生效：类名会生成但 CSS 无对应选择器。
 - 不要在默认插槽中放块级元素（如 <div>、多段 <p>）；body 已是单个 <p>。
-- 不要期望未知 props 被消费；它们会作为 attrs 落到 blockquote。
+- 不要期望未声明 props 被消费；它们会作为 attrs 落到 blockquote。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 SFC 默认导出；与 React 版差异：attrs 透传合并而非丢弃。
+- Vue 3.5 SFC 默认导出；与 React 版一样支持 size/bordered/centered/className，attrs 透传合并到 blockquote。
 - 仓库为源码分发，按真实相对路径导入。
 
 ### 验证事实与缺口
@@ -505,7 +528,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/pull-quote.vue:1-14",
+      "components/vue/pull-quote.vue:1-28",
       "components/css/pull-quote.css:1-52"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -513,10 +536,11 @@
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3a-navigation.test.jsx"
+      "tests/batch-e3a-navigation.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-    "scope": "E3a 批 35 条用例（React + Vue）；Vue PullQuote 覆盖默认插槽、装饰引号 aria-hidden、cite 可选 footer 与 attrs 合并。"
+    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3a 批 35 条用例 + 回归文件 1 条（SectionLabel, HairlineCard and PullQuote pass rest attrs and wire CSS modifiers on both platforms）；Vue PullQuote 覆盖默认插槽、装饰引号 aria-hidden、cite 可选 footer、attrs 合并，以及 size/bordered/centered/className 与 data-x 透传。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -527,8 +551,7 @@
     "notes": "未执行真实浏览器视觉回归、屏幕阅读器朗读、触屏、GPU 或 Flutter 验收；仅在 jsdom 中验证 DOM 与事件行为。"
   },
   "gaps": [
-    "pull-quote.css 预留 large/small/bordered/centered 类未接线，保持源码原样。",
-    "未验证真实浏览器字体回退、排版与读屏朗读。"
+    "未验证真实浏览器字体回退、排版、修饰类视觉效果与读屏朗读。"
   ]
 }
 ```
@@ -544,20 +567,20 @@
 
 - Vue 模板中只读展示键值详情字段（订单/用户详情等）。
 - 需要 bordered 网格、vertical 上下结构、small/middle/large 密度或按视口断点变化的列数。
-- 需要通过 items 数组（含 VNode label/children）或默认插槽 + WuiDescriptionsItem 声明条目，并在 #extra 插槽放操作区。
+- 需要通过 items 数组（含 VNode label/children）或默认插槽 + WuiDescriptionsItem 声明条目，并通过 title/extra props 或 #title/#extra 插槽提供头部内容。
 
 ### 何时不用
 
 - 需要可编辑字段时改用表单控件；需要排序/筛选的多列数据表改用 Table。
-- 需要 title 插槽时不要使用：组件只提供 extra 命名插槽，title 仅支持 String/Object prop。
 - 不要在 items 中传普通对象作为 label/children 并期望作为组件渲染：非 VNode 走文本插值。
 
 ### 所需上下文
 
 - 默认导出两个独立 SFC：descriptions.vue 与 descriptions-item.vue；descriptions.vue 不会自动注册/导入 DescriptionsItem，调用方需自行导入并在模板/渲染函数中使用。
-- descriptions.vue 自动引入 ../css/descriptions.css；descriptions-item.vue 不引入任何 CSS，单独使用时需由父级/入口确保 descriptions.css 已加载。
+- descriptions.vue 与 descriptions-item.vue 均自动引入 ../css/descriptions.css；DescriptionsItem 单独使用时样式随组件加载。
 - defineOptions({ inheritAttrs: false }) 后根 div v-bind="$attrs"：class/style/id/data-*/原生监听器透传，class 与 rootClass 合并；className prop 追加到 rootClass。
 - descriptions-item.vue 同样 inheritAttrs:false：$attrs 绑定到 vertical 的 td 或 horizontal 的 th（不绑定 content td）；通过 inject("wui-descriptions") 获取 { vertical, cols }，无 Provider 时默认 vertical=false、cols=3。
+- header 渲染条件为 title || $slots.title || extra || $slots.extra；.wui-descriptions__title 条件为 title || $slots.title 且支持 #title 插槽回退到 VNode/文本 prop；.wui-descriptions__extra 条件为 extra || $slots.extra 且支持 #extra 插槽回退到 VNode/文本 prop；缺失时不输出对应容器。
 - 断点常量：sm=576、md=768、lg=992、xl=1200、xxl=1600；缺 matchMedia 时退回 column.xs ?? 3；结果至少为 1。
 
 ### 真实导入与路径基准
@@ -574,14 +597,15 @@
 
 ### 同源最小示例与状态例
 
-- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue Descriptions renders items, VNode label/content, header extra slot, and empty extra block","minimal":true,"scenario":"最小可用：<WuiDescriptions title=\"详情\" :items=\"[{ label: '名称', children: 'Winery' }]\" />"}
+- {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue Descriptions renders items, VNode label/content, header extra slot, and empty extra block","minimal":true,"scenario":"最小可用：<WuiDescriptions title=\"详情\" :items=\"[{ label: '名称', children: 'Winery' }]\" />；无 extra 时不输出 .wui-descriptions__extra 容器，#extra 插槽提供时渲染内容"}
 - {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue Descriptions applies vertical/bordered/size classes and caps colSpan with responsive column","minimal":false,"scenario":"vertical + bordered + size=\"small\" + column={{ xs: 1, md: 2 }}，span 封顶与断点列数"}
 - {"path":"tests/batch-e3a-navigation.test.jsx","exportName":"Vue Descriptions children mode renders DescriptionsItem with injected layout and attrs on th or td","minimal":false,"scenario":"默认插槽 + WuiDescriptionsItem，含独立挂载默认 inject"}
+- {"path":"tests/batch-phase3-e3-e4-regression.test.jsx","exportName":"Vue Descriptions renders title slot and omits header/extra when absent","minimal":false,"scenario":"跨批回归：#title 插槽渲染自定义标题且无 extra 容器；title/extra 与插槽均缺失时不输出 header"}
 
 ### 属性与默认值
 
-- {"name":"title（descriptions.vue）","type":"[String, Object]","default":"undefined","notes":"truthy 时渲染 .wui-descriptions__title；Object 且 isVNode 时通过 component :is 渲染，否则文本插值。无 title 插槽。"}
-- {"name":"extra（descriptions.vue）","type":"[String, Object]","default":"undefined","notes":"渲染在 .wui-descriptions__extra 的 slot 回退内容中；#extra 插槽优先。"}
+- {"name":"title（descriptions.vue）","type":"[String, Object]","default":"undefined","notes":"truthy 或提供 #title 插槽时渲染 .wui-descriptions__title；#title 插槽优先，回退到 Object 且 isVNode 时的 component :is，否则文本插值。"}
+- {"name":"extra（descriptions.vue）","type":"[String, Object]","default":"undefined","notes":"truthy 或提供 #extra 插槽时渲染 .wui-descriptions__extra；#extra 插槽优先，回退到 VNode/文本；prop 与插槽均缺失时不输出 extra 容器。"}
 - {"name":"bordered（descriptions.vue）","type":"Boolean","default":"false","notes":"追加 wui-descriptions--bordered。"}
 - {"name":"column（descriptions.vue）","type":"[Number, Object]","default":"3","notes":"数字或 { xs, sm, md, lg, xl, xxl } 对象；对象按 matchMedia 断点由小到大覆盖。"}
 - {"name":"size（descriptions.vue）","type":"String","default":"\"default\"","notes":"非 default 时追加 wui-descriptions--<size>；CSS 定义 small / middle / large。"}
@@ -600,7 +624,8 @@
 ### 插槽
 
 - {"name":"default（descriptions.vue）","notes":"无 items 时作为 children 模式：slots.default() 过滤 isVNode 后按列数打包，每行用 <component :is=\"child\"> 渲染；通常放 WuiDescriptionsItem。"}
-- {"name":"extra（descriptions.vue）","notes":"覆盖 header 右侧 .wui-descriptions__extra 的 prop 回退内容。"}
+- {"name":"title（descriptions.vue）","notes":"覆盖 header 左侧 .wui-descriptions__title 的 prop 回退内容；与 title prop 任一存在即渲染 title 容器。"}
+- {"name":"extra（descriptions.vue）","notes":"覆盖 header 右侧 .wui-descriptions__extra 的 prop 回退内容；无 extra prop 且无此插槽时不输出 extra 容器。"}
 - {"name":"default（descriptions-item.vue）","notes":"条目内容，渲染在 .wui-descriptions__content 内。"}
 
 ### 状态契约
@@ -608,7 +633,7 @@
 - cols ref 初始 resolveColumn(props.column)；onMounted 调用 setupColumn 再解析并（对象 column 时）订阅 sm..xxl 的 matchMedia change；watch(() => props.column, setupColumn) 重新订阅；onBeforeUnmount 移除监听。
 - provide("wui-descriptions", { vertical, cols })：vertical 为 computed(layout === "vertical")，cols 为 ref；DescriptionsItem inject 后读 .value，缺省 computed(false)/computed(3)。
 - rows() 每次渲染重新取 props.items 或 slots.default()（注释说明避免 children 变化后渲染旧 vnode），并贪心按 span 打包：items 模式下 span = min(entry.span ?? 1, cols) 且以副本 { ...entry, span } 存入行；children 模式下 span = min(entry.span ?? entry.props?.span ?? 1, cols) 用于行打包，但行中保留原始 VNode，由 DescriptionsItem 自行封顶。
-- header 条件：title || extra || $slots.extra；只要渲染 header，.wui-descriptions__extra 容器总会输出（即使无 extra 内容、为空 div）。
+- header 条件：title || $slots.title || extra || $slots.extra；title 容器条件：title || $slots.title；extra 容器条件：extra || $slots.extra。三者均缺失时 header 不渲染；仅有 title 时只输出 title 容器，不输出空 extra 容器。
 - items 模式：vertical 渲染 td.wui-descriptions__cell（:colspan=entry.span）内含 label/content div；horizontal 渲染 th[scope=row] + td。label/children 为 VNode 时 <component :is>，否则文本插值。
 - children 模式：每行内直接渲染子 VNode（:key 为行内索引）；DescriptionsItem vertical 输出 td.wui-descriptions__cell（colspan=cappedSpan），horizontal 输出 th[scope=row] + td；th 仅 horizontal 接收 $attrs。
 - 类名：wui-descriptions + bordered?--bordered + vertical?--vertical + size!==default?--<size> + className。
@@ -635,7 +660,7 @@
 
 ### 允许定制
 
-- 通过 bordered / size / layout / column / className 与 class attrs 调整外观；DescriptionsItem 通过 class attrs 定制 th/td。
+- 通过 bordered / size / layout / column / className 与 class attrs 调整外观；DescriptionsItem 通过 class attrs 定制 th/td；title/extra 支持 props 或 #title/#extra 插槽。
 - CSS 未定义 default 尺寸类；仅 small / middle / large 有对应选择器。
 - 组件与 CSS 均未定义 --wui-descriptions-* 局部变量。
 
@@ -643,13 +668,12 @@
 
 - 不要把 items 的 children 写成普通对象或期望 HTML 字符串被解析为 HTML：非 VNode 走文本插值（转义输出）。
 - 不要依赖 DescriptionsItem 的 $attrs 落到 content td：horizontal 模式只绑定 th，vertical 绑定 td。
-- 不要在 header 中寻找 title 插槽；仅支持 extra 插槽与 title prop。
-- 不要期望 header 渲染时省略 .wui-descriptions__extra：Vue 版只要 title/extra/$slots.extra 任一存在就输出 header 并包含空 extra 容器（与 React 不同）。
-- 不要在 descriptions-item.vue 单独使用时假设样式已加载：它自身不 import descriptions.css。
+- 不要在 title/extra prop 与对应插槽均缺失时期望 header 或 .wui-descriptions__extra 被渲染：条件不满足时整个 header 与 extra 容器都不输出。
+- 不要期望非 VNode 对象作为 title/extra 被渲染为组件：仅 VNode（isVNode）走 component :is，否则文本插值。
 
 ### 跨平台及环境适配
 
-- Vue 3.5 两个 SFC 默认导出；与 React 版差异：provide/inject 传递 cols/vertical、rows() 每次渲染重算、extra 容器在 header 中总是存在、items 的 VNode 通过 component :is 渲染。
+- Vue 3.5 两个 SFC 默认导出；与 React 版差异：provide/inject 传递 cols/vertical、rows() 每次渲染重算、支持 #title 与 #extra 命名插槽并按条件输出容器，items 的 VNode 通过 component :is 渲染。
 - 仓库为源码分发，按真实相对路径导入并显式引入 descriptions-item.vue。
 
 ### 验证事实与缺口
@@ -659,8 +683,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/descriptions.vue:1-165",
-      "components/vue/descriptions-item.vue:1-31",
+      "components/vue/descriptions.vue:1-167",
+      "components/vue/descriptions-item.vue:1-32",
       "components/css/descriptions.css:1-85"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -668,10 +692,11 @@
   "handwrittenExamples": {
     "status": "run-passing",
     "testFiles": [
-      "tests/batch-e3a-navigation.test.jsx"
+      "tests/batch-e3a-navigation.test.jsx",
+      "tests/batch-phase3-e3-e4-regression.test.jsx"
     ],
-    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx",
-    "scope": "E3a 批 35 条用例（React + Vue）；Vue Descriptions 覆盖 items 水平表格与 VNode label/children、header extra 插槽与空 extra 容器、vertical/bordered/size 类、响应式列数与 span 封顶、默认插槽 + DescriptionsItem 的 inject 布局、th/td attrs 与独立默认 inject。"
+    "command": "npx vitest run tests/batch-e3a-navigation.test.jsx tests/batch-phase3-e3-e4-regression.test.jsx",
+    "scope": "E3a 批 35 条用例 + 回归文件 1 条（Vue Descriptions renders title slot and omits header/extra when absent）；Vue Descriptions 覆盖 items 水平表格与 VNode label/children、无 extra 时不输出 extra 容器、#extra 插槽、#title 插槽与无头部时省略 header、vertical/bordered/size 类、响应式列数与 span 封顶、默认插槽 + DescriptionsItem 的 inject 布局、th/td attrs 与独立默认 inject（DescriptionsItem 自动引入 descriptions.css）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -684,7 +709,7 @@
   "gaps": [
     "未验证真实浏览器中 table-layout: fixed 下的列宽分配与断点切换。",
     "未验证读屏对 th scope=row 与 vertical td 结构的朗读。",
-    "Vue header 中 extra 容器总是输出、DescriptionsItem 无独立 CSS 导入，均按源码记录未修改。"
+    "未验证真实浏览器中 #title/#extra 插槽头部布局与修饰类视觉效果。"
   ]
 }
 ```

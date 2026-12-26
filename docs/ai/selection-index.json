@@ -60,7 +60,7 @@
       "registryName": "text-link",
       "title": "TextLink",
       "category": "通用",
-      "description": "React 下划线文字链接：12px 大写标签排版，仅含 accent 强调色开关；默认导出与命名导出并存，...rest 透传到根 a。",
+      "description": "React 下划线文字链接：12px 大写标签排版，支持 accent 强调色、size（small/large）尺寸、underline 常显下划线、disabled 禁用与 className 合并；默认导出与命名导出并存，其余原生 a 属性与事件经 ...rest 透传到根 a。",
       "occasion": [
         "正文内跳转",
         "辅助导航",
@@ -78,16 +78,17 @@
       "contractStatus": "contract-reviewed",
       "useWhen": [
         "正文内跳转、辅助导航或文档引用需要低视觉重量的文字链接。",
-        "需要把 href、target、rel、id、data-* 或原生 onClick 透传到根 <a>。",
-        "需要以 accent 切换强调色（--winery-accent）。",
+        "需要把 target、rel、id、data-* 等原生属性或原生 onClick 透传到根 <a>，并用 className 追加类名而保留 wui-link。",
+        "需要以 accent 切换强调色（--winery-accent），或用 size=\"small\"/\"large\"、underline、disabled 开关修饰类与禁用行为。",
         "Vue 模板中需要下划线文字链接（正文跳转、辅助导航、文档引用）。",
-        "需要通过 accent 布尔 prop 切换强调色，或传 href/class/style/id/data-* 等原生 attrs。"
+        "需要通过 accent 切换强调色、通过 size/underline/disabled 控制形态，或传 href/class/className/style/id/data-* 等 attrs。"
       ],
       "avoidWhen": [
-        "需要 small/large/underline/disabled 等修饰形态时不要依赖 props：link.css 预留类未接线。",
-        "需要保留基础类的同时追加 className 时不要直接传 className：...rest 在 className 之后展开，传入 className 会整体替换 wui-link。",
+        "需要 small/large 之外的尺寸或自定义颜色时不要依赖 size/accent：组件会生成修饰类，但 CSS 仅定义 .wui-link--small / --large 与 --accent。",
+        "需要在无 href 时保持可键盘聚焦的交互元素时不要用 TextLink；无 href 的 <a> 不可键盘聚焦，动作按钮改用 Button。",
         "提交表单或主操作应使用 Button；链接用于导航语义而非动作按钮。",
-        "需要 small/large/underline/disabled 尺寸或形态变体时不要使用；link.css 预留类未接线。",
+        "需要 small/large 之外的尺寸时不要依赖 size：组件会生成 wui-link--<size>，但 CSS 仅定义 --small / --large。",
+        "需要在 disabled 时保留 href 或可聚焦语义时不要使用：disabled 会移除 href、输出 aria-disabled 与 tabindex=-1 并阻止 click emit。",
         "提交表单或主操作应使用 Button，而不是导航链接。"
       ],
       "platforms": {
@@ -101,7 +102,7 @@
       "registryName": "section-label",
       "title": "SectionLabel",
       "category": "通用",
-      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；仅接收 children，不接收任何额外属性。",
+      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；支持 size（small/large）、tone（primary/secondary）、className 合并与 ...rest 透传到根 span。",
       "occasion": [
         "章节标记",
         "栏目分组标题"
@@ -118,17 +119,16 @@
       "derived": false,
       "contractStatus": "contract-reviewed",
       "useWhen": [
-        "需要标记章节、栏目分组标题，且只需传入文本 children。",
+        "需要标记章节、栏目分组标题，并传入短文本 children。",
+        "需要以 size=\"small\"/\"large\" 调整字号、以 tone=\"primary\"/\"secondary\" 调整文字色，或追加 className/id/data-* 等属性。",
         "需要低视觉重量的栏目标签，避免堆叠全大写眉题时谨慎使用。",
         "Vue 模板中需要标记章节/栏目分组标题，内容通过默认插槽传入。",
-        "需要 class/style/id/data-* 合并到根 span 以扩展布局样式。"
+        "需要用 size=\"small\"/\"large\" 调整字号、tone=\"primary\"/\"secondary\" 调整文字色，或传 class/style/id/data-* 扩展布局样式。"
       ],
       "avoidWhen": [
-        "需要传 className、id、data-*、style 或事件时不要使用：组件未解构 ...rest，所有额外属性会被静默丢弃。",
+        "需要 small/large 或 primary/secondary 之外的变体时不要依赖 size/tone：组件会生成对应类名，但 CSS 未定义相应选择器。",
         "表单字段标签改用表单 Label；页签文字改用 Tabs。",
-        "需要尺寸或颜色变体时不要依赖 props：CSS 预留的 --large/--small/--primary/--secondary 均未接线。",
-        "表单字段标签应使用表单 Label；页签文字使用 Tabs。",
-        "需要尺寸或颜色变体 props 时不要使用：组件无 props，CSS 预留类未接线。"
+        "表单字段标签应使用表单 Label；页签文字使用 Tabs。"
       ],
       "platforms": {
         "react": "source-present",
@@ -141,7 +141,7 @@
       "registryName": "hairline-card",
       "title": "HairlineCard",
       "category": "数据展示",
-      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
+      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽，支持 size（small/large）、elevated、bordered 与 className 合并；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
       "occasion": [
         "图文条目",
         "文章列表"
@@ -160,16 +160,16 @@
       "useWhen": [
         "需要图文条目、文章列表卡片，展示封面图、标题、正文摘要与上下文字段（meta）。",
         "需要 hover 微交互（上浮 2px + 顶边线加深 + 图片缓慢放大）并尊重 prefers-reduced-motion。",
+        "需要通过 size（small/large）、elevated、bordered、className 调整内边距、阴影、边框或附加类。",
         "Vue 模板中需要文章列表/图文条目卡片，展示封面图、标题、正文插槽与 meta 上下文字段。",
         "需要 CSS 悬停过渡（顶边线加深 + 图片放大）并尊重 prefers-reduced-motion。"
       ],
       "avoidWhen": [
         "需要承载表单或高密度数据时改用 Card 或业务组件；本组件仅为轻量图文条目。",
-        "需要保留 wui-hairline-card 基础类同时追加自定义 className 时不要使用：...rest 在 className 之后展开，会整体替换基础类。",
-        "需要 size/elevated/bordered 等变体时不要依赖 props：hairline-card.css 预留类未接线。",
+        "需要 small/large 之外的尺寸或自定义 whileHover/transition 时不要依赖 props/rest：CSS 仅定义 small/large/elevated/bordered 修饰类，且 whileHover/transition 由组件固定设置、rest 展开在前无法覆盖。",
         "需要 React 版的悬停上浮 2px motion 动画时不要使用 Vue 版：Vue 只保留 CSS 过渡。",
         "需要承载表单或高密度数据时改用 Card 或业务组件。",
-        "需要 size/elevated/bordered 变体时不要依赖 props：hairline-card.css 预留类未接线。"
+        "需要 small/large 之外的尺寸变体时不要依赖 size：类名会生成但 CSS 只定义 small/large。"
       ],
       "platforms": {
         "react": "source-present",
@@ -373,7 +373,7 @@
       "registryName": "pull-quote",
       "title": "PullQuote",
       "category": "数据展示",
-      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处。",
+      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处；支持 size（small/large）、bordered、centered、className 合并与 ...rest 透传。",
       "occasion": [
         "引文强调",
         "编辑式排版"
@@ -390,15 +390,14 @@
       "useWhen": [
         "文章或编辑式排版中需要强调一段引文，并可选显示出处（cite）。",
         "需要语义化 <blockquote> 结构与装饰性引号（aria-hidden）。",
+        "需要通过 size=\"small\"/\"large\"、bordered、centered 调整修饰类，或用 className/data-* 扩展根节点。",
         "Vue 模板中需要编辑式引文强调，并可选出处（cite）。",
-        "需要语义化 <blockquote> 与装饰性引号（aria-hidden）且透传 attrs。"
+        "需要语义化 <blockquote> 与装饰性引号（aria-hidden），且透传 attrs。"
       ],
       "avoidWhen": [
         "普通正文段落不要使用 PullQuote；它使用标题字级、斜体与引文边线。",
-        "需要传 className、style、data-* 等额外属性时不要使用：组件未解构 ...rest，会被静默丢弃。",
-        "需要 large/small/bordered/centered 变体时不要依赖 props：pull-quote.css 预留类未接线。",
-        "普通正文段落不要使用 PullQuote。",
-        "需要 large/small/bordered/centered 变体时不要依赖 props：CSS 预留类未接线。"
+        "需要 small/large 之外的尺寸或自定义样式变体时不要依赖 size/bordered/centered：组件会生成修饰类，但 CSS 仅定义 small/large/bordered/centered。",
+        "普通正文段落不要使用 PullQuote。"
       ],
       "platforms": {
         "react": "source-present",
@@ -879,14 +878,13 @@
         "需要在表头上方显示 title 与 extra 操作区，或通过 items 数组/Descriptions.Item 声明条目。",
         "Vue 模板中只读展示键值详情字段（订单/用户详情等）。",
         "需要 bordered 网格、vertical 上下结构、small/middle/large 密度或按视口断点变化的列数。",
-        "需要通过 items 数组（含 VNode label/children）或默认插槽 + WuiDescriptionsItem 声明条目，并在 #extra 插槽放操作区。"
+        "需要通过 items 数组（含 VNode label/children）或默认插槽 + WuiDescriptionsItem 声明条目，并通过 title/extra props 或 #title/#extra 插槽提供头部内容。"
       ],
       "avoidWhen": [
         "需要可编辑字段时不要使用；请改用 Form 控件。",
         "需要点击排序/筛选/多列数据表时使用 Table；Descriptions 仅用于键值描述且 table-layout: fixed。",
         "需要给 DescriptionsItem 传 data-* 等额外属性时不要依赖：DescriptionsItem 未收集 ...rest，仅识别 label/span/children/className。",
         "需要可编辑字段时改用表单控件；需要排序/筛选的多列数据表改用 Table。",
-        "需要 title 插槽时不要使用：组件只提供 extra 命名插槽，title 仅支持 String/Object prop。",
         "不要在 items 中传普通对象作为 label/children 并期望作为组件渲染：非 VNode 走文本插值。"
       ],
       "platforms": {
@@ -1023,7 +1021,7 @@
       "registryName": "autocomplete",
       "title": "AutoComplete",
       "category": "数据录入",
-      "description": "自动完成：受控/非受控文本输入框 + 过滤下拉列表，支持选项字符串归一化、过滤函数、键盘高亮导航、loading/空状态与外点关闭；命名导出与默认导出并存。",
+      "description": "自动完成：受控/非受控文本输入框 + 过滤下拉列表，支持选项字符串归一化、过滤函数、键盘高亮导航、loading/空状态、外点关闭与 onOpenChange 展开状态回调；命名导出与默认导出并存。",
       "occasion": [
         "输入建议",
         "远程搜索"
@@ -1042,18 +1040,19 @@
         "需要 value 受控（父级提交）或 defaultValue 起步的非受控输入，并取得 onChange(next) 与 onSelect(value, option)。",
         "需要 combobox/listbox + aria-activedescendant 的可访问键盘交互（↑↓、Home/End、Enter、Esc）。",
         "需要把 name、data-*、aria-label 等原生属性透传到 input（除显式解构的 id/onFocus/onBlur 等）。",
+        "需要监听展开/收起状态变化时使用 onOpenChange(next)：仅状态值实际变化时回调，受控 open 下作为父级更新请求。",
         "需要在 Vue 模板中实现输入建议/联想（WuiAutoComplete + v-model）。",
         "需要 defaultValue 非受控起步、filterOption 布尔/函数过滤、键盘 ↑↓/Home/End/Enter/Esc 操作。",
-        "需要把 data-*、aria-label、name 等 attrs 透传到 input，同时用 open 受控展开态。"
+        "需要把 data-*、aria-label、name 等 attrs 透传到 input，同时用 open 受控展开态并通过 update:open/openChange 监听展开状态变化请求。"
       ],
       "avoidWhen": [
         "需要固定选项单选/多选时改用 Select；AutoComplete 只提供文本输入 + 联想。",
-        "希望使用 open 受控时还能收到「用户请求打开」的回调时不要依赖本组件：源码没有 onOpenChange，受控 open 时聚焦/输入/按键调用 setOpen 不会改变 props.open，也不会通知父级。",
+        "需要受控 open 自动切换时不要依赖：open 受控时组件只调用 onOpenChange 通知请求值，不会改写 props.open，需父级回写；与当前状态相同的重复请求会被去重不再回调。",
         "希望把 className/style 应用到 input 时不要使用：React 端 className/style 只作用于根 div，input 固定为 wui-autocomplete__input；如需样式请外层覆盖或用 style 在根节点。",
         "需要自定义选项渲染节点并在两端通用时不要依赖 label 为对象：Vue 模板以文本插值渲染 option.label ?? option.value。",
         "需要虚拟滚动或大量选项时不要使用：组件全量渲染 filteredOptions，无虚拟化。",
         "需要固定选项选择时改用 Select 组件；AutoComplete 允许任意输入文本。",
-        "希望 open 受控时还能收到用户请求打开的更新事件时不要依赖：源码 defineEmits 仅 update:modelValue/change/select，没有 update:open/onOpenChange。",
+        "希望 open 受控时组件自动切换展开态时不要依赖：受控 open 下组件只派发 update:open 与 openChange 请求值，不修改 props.open，需父级回写；与当前状态相同的重复请求会被去重不再派发。",
         "希望把普通 class 属性应用到根 div 时注意：inheritAttrs:false 且 v-bind=\"$attrs\" 在 input 上，class 属性落到 input 并与 wui-autocomplete__input 合并；根 div 只接收 className/style。",
         "需要自定义选项渲染或虚拟滚动时不要使用：选项只做文本插值，全量渲染。",
         "需要失焦立即关闭时不要依赖：blur 后延迟 150ms 才关闭。"
@@ -1179,14 +1178,14 @@
         "需要水印覆盖层 aria-hidden 且 pointer-events:none。"
       ],
       "avoidWhen": [
-        "服务端渲染（SSR）或没有 Canvas 2D 上下文的环境不要直接使用：源码未判断 getContext(\"2d\") 是否为空，会直接调用 translate/rotate 抛错。",
+        "没有 Canvas 2D 上下文（SSR 或缺 canvas 的 jsdom）时不要期待水印渲染：getContext(\"2d\") 为空会直接清空 dataUrl 并跳过绘制，不抛错但也不会生成 overlay。",
         "需要水印作为主要视觉元素或需要参与布局时不要使用：覆盖层 absolute inset 0 且 pointer-events none。",
         "需要 content 与 image 同时生效时不要假定二者叠加：源码优先处理 image，存在 image 时忽略文本 content。",
         "需要防止高权限用户从 DOM 删除水印时不要依赖：仅提供 onRemove 通知（React 且传入回调时启用观察），不会自动恢复。",
-        "无 Canvas 2D 上下文环境（SSR/缺 canvas 的 jsdom）不要直接使用：源码未判空 ctx 会直接调用 translate 报错。",
+        "无 Canvas 2D 上下文环境（SSR/缺 canvas 的 jsdom）时不要期待水印渲染：getContext(\"2d\") 返回 null 会清空 dataUrl 并跳过绘制，不抛错。",
         "需要 content 与 image 叠加时不要使用：image 存在时忽略文本。",
         "需要移除后自动恢复水印时不要依赖：remove 只是事件通知，不自动重建。",
-        "需要 gap 非二元数组时不要使用：totalW/totalH 计算会得到 NaN。"
+        "不要依赖非二元数组或非有限数 gap 原样生效：normalizeGap 逐项回退默认 [120, 100]（computed normalizedGap）。"
       ],
       "platforms": {
         "react": "source-present",
@@ -1216,22 +1215,21 @@
       "useWhen": [
         "需要语义化标题（h1–h5 样式，按 level 切换字号令牌）与 title 的 secondary/success/warning/danger 类型。",
         "需要正文 Text/Paragraph 的语义标签切换（span/code/mark/u/del/strong）与 type/disabled/mark/code 修饰。",
-        "需要 Link 自动为 target=\"_blank\" 补充 rel=\"noopener noreferrer\"。",
+        "需要 Link 在 target=\"_blank\" 时自动补充 rel=\"noopener noreferrer\"，并与调用方 rel 合并去重。",
         "需要在 Vue 模板中使用 WuiTypographyTitle/Text/Paragraph/Link 实现语义化排印。",
         "需要 type（secondary/success/warning/danger）、disabled、mark、code 等修饰以及 Text/Paragraph 的语义标签切换。",
-        "需要 Link 在 target=\"_blank\" 时自动获得 rel=\"noopener noreferrer\"。"
+        "需要 Link 在 target=\"_blank\" 时自动补充 rel=\"noopener noreferrer\"，并与传入 rel 合并去重。"
       ],
       "avoidWhen": [
         "需要 strong/underline/delete 专属 CSS 类时不要依赖：源码只加语义标签，不生成对应修饰类。",
         "需要同时启用多个语义修饰并精确控制优先级时注意：Text 与 Paragraph 的优先级不同（Text: code > mark > underline > delete > strong；Paragraph 内层: strong > underline > delete > code > mark）。",
-        "需要自定义 Link 的 rel 值时不要使用：源码在 ...rest 之后显式写 rel，会覆盖调用方传入的 rel，非 _blank 时该属性被置为 undefined。",
-        "需要 title level 仅限 1–5 时不要依赖校验：源码直接拼接 h${level}，任意值都会生成对应未知标签且 CSS 仅定义 1–5 样式。",
+        "需要 Link 的 rel 只包含调用方原值时注意：target=\"_blank\" 会追加 noopener noreferrer 并按空白切分去重（保留先出现的 token 顺序）；非 _blank 时保留调用方 rel，未传 rel 且非 _blank 时不输出 rel。",
+        "不要向 Title 传非数字 level 并期待可预测标签：Number(level) 后截断并 clamp 到 1–5，非有限数回退 1（如 9→h5、0→h1、NaN→h1）。",
         "需要表单标签样式时不要用 Typography 充当 Label。",
-        "独立导入 typography-title/text/paragraph/link.vue 时不要依赖自动样式：这 4 个 SFC 均未 import ../css/typography.css，只有 typography.vue 引入；需宿主加载共享 CSS 或同时引入 typography.vue。",
+        "需要自定义 Link 的 rel 时注意：target=\"_blank\" 会追加 noopener noreferrer 并与传入 rel 按空白切分去重合并；非 _blank 时保留调用方 rel。",
         "不要在 Vue 中从 typography.vue 导入子组件：它只导出包装容器 SFC；子组件是独立文件默认导出。",
         "需要 strong/underline/delete 专属样式类时不要依赖：源码仅切换语义标签，不生成对应修饰类。",
         "同时传多个修饰时注意 Text 与 Paragraph 优先级不同：Text 为 code > mark > underline > delete > strong；Paragraph 内层为 strong > underline > delete > code > mark。",
-        "需要标题 level 仅 1–5 时不要依赖校验：动态 :is 拼 h${level} 任意值都会生成对应未知标签。",
         "需要 form 标签时不要用 Typography 替代 Label。"
       ],
       "platforms": {
@@ -1352,12 +1350,12 @@
       "avoidWhen": [
         "需要内容区大面积切换/带面板懒加载时不要使用：改用 Tabs；Segmented 只返回值。",
         "options 传字符串数组时不要使用：源码按 option.value/option.label/option.disabled 访问对象字段，不做字符串归一化。",
-        "需要键盘导航在全局 disabled 时也完全无副作用时注意：handleKeyDown 未检查 disabled prop，仍会 preventDefault 并尝试聚焦；只是 pick 内部阻止回调。",
+        "全局 disabled 时组件不处理键盘导航：handleKeyDown 在 disabled 为真时直接 return（不 preventDefault、不移动焦点、不触发 onChange），pick 同样拒绝选择。",
         "需要受控模式下焦点与选中同步时注意：键盘处理会 pick(next) 后聚焦下一项，但受控 value 未更新时 tabindex/aria-checked 仍指向旧值。",
         "需要确保指示器不依赖布局测量时的 SSR/jsdom 精确像素：thumb 依赖 offsetLeft/offsetWidth（非布局环境为 0）。",
         "需要内容面板切换与懒加载时不要使用：改用 Tabs。",
         "options 传字符串数组时不要使用：源码按 option.value/label/disabled 字段访问，不做归一化。",
-        "需要全局 disabled 时键盘完全不 preventDefault/不尝试聚焦时注意：handleKeyDown 未检查 disabled，只由 pick 空转阻止回调。",
+        "全局 disabled 时组件不处理键盘导航：handleKeyDown 在 props.disabled 为真时直接 return（不 preventDefault、不移动焦点、不 emit），pick 同样拒绝选择。",
         "受控模式下不要依赖键盘操作后 DOM 立即切换选中；需父级更新 modelValue。",
         "需要精确首屏指示器位置时注意 thumb 依赖 offsetLeft/offsetWidth（无布局环境为 0）。"
       ],
@@ -1443,7 +1441,7 @@
       "registryName": "transfer",
       "title": "Transfer",
       "category": "数据录入",
-      "description": "穿梭框：双列表 + 搜索框 + 左右移动按钮，支持受控 targetKeys/defaultTargetKeys、禁用项、onChange(nextTargetKeys, direction, movedKeys) 与基础键盘/鼠标选择；命名导出与默认导出并存。",
+      "description": "穿梭框：双列表 + 搜索框 + 左右移动按钮，支持受控 targetKeys/defaultTargetKeys、禁用项与根 disabled 全量禁用、titles 缺项回退 Source/Target、onChange(nextTargetKeys, direction, movedKeys) 与基础键盘/鼠标选择；命名导出与默认导出并存。",
       "occasion": [
         "双列表穿梭",
         "批量分配"
@@ -1469,12 +1467,12 @@
         "选项很少时不要使用：少量二选/多选改用 checkbox 组更轻量。",
         "需要自定义行渲染、selectAll/跨页勾选或大规模虚拟滚动时不要使用：组件无 renderItem prop/slot、无全选按钮与虚拟化。",
         "需要搜索时选中项自动清理或移动按钮只移动可见项时注意：选中状态跨搜索保留，移动时包含被搜索隐藏的已选项。",
-        "需要 titles 长度校验时不要依赖：titles[0]/titles[1] 缺项会渲染空/undefined；dataSource 重复 key 未做去重校验。",
+        "需要 titles 长度校验时不要依赖：titles[0]/titles[1] 缺项（undefined/null）会回退到 \"Source\"/\"Target\"，非数组按 [] 处理；dataSource 重复 key 未做去重校验。",
         "需要 onChange 在无移动时也触发时不要依赖：选中为空或 moved 为空时直接 return。",
         "少量选项时不要使用：改用 checkbox 组。",
         "需要自定义行渲染、selectAll、全选/反选或虚拟滚动时不要使用：模板固定渲染 checkbox + title，无 slot/renderItem。",
         "需要搜索变化自动清理已选项或仅移动可见项时注意：选中集合跨搜索保留，移动包含隐藏已选项。",
-        "需要 titles 缺项兜底或 dataSource 重复 key 去重时不要依赖：均未校验。",
+        "需要 titles 校验或 dataSource 重复 key 去重时不要依赖：titles 缺项（undefined/null）回退 \"Source\"/\"Target\"，非数组按 [] 处理；重复 key 未校验。",
         "同时传 targetKeys 与 modelValue 时注意：源码优先 targetKeys，modelValue 被忽略。"
       ],
       "platforms": {
@@ -1488,7 +1486,7 @@
       "registryName": "tree",
       "title": "Tree",
       "category": "数据展示",
-      "description": "React 树形控件：层级展开、复选（含后代级联与半选态）与选择，支持三组键受控/非受控、roving tabindex 与方向键/Enter/空格导航；无 motion 依赖，命名与默认导出并存。",
+      "description": "React 树形控件：层级展开、复选（含可用后代级联与半选态）与选择，支持三组键受控/非受控（null 与 undefined 均按非受控处理）、roving tabindex 与方向键/Enter/空格导航；focus 只在节点自身为事件目标时更新；无 motion 依赖，命名与默认导出并存。",
       "occasion": [
         "层级数据浏览",
         "目录结构"
@@ -1514,14 +1512,12 @@
       ],
       "avoidWhen": [
         "需要自定义节点渲染（图标、render/插槽）时不要使用：节点只渲染 node.title 文本、可选 checkbox 与固定 ▶/▼ 字形，没有 renderNode/节点插槽。",
-        "需要在 React 中用键盘可靠地让子节点保持 roving tabindex=0 时不要直接依赖：子节点 focus 冒泡到祖先 treeitem 的 onFocus 会把 focusedKey 重写为父节点（实测子项 tabIndex 仍为 -1）。",
-        "需要 disabled 后代在父节点勾选时保持原状时不要依赖：handleCheck 对 [node.key, ...collectDescendantKeys(node)] 全部级联，未过滤后代 disabled，与源码注释不一致。",
-        "不要用 checkedKeys={null} / selectedKeys={null} / expandedKeys={null} 表示非受控：显示层用 ?? 回退到内部状态，但写入判断用 === undefined，会停在内部值且不再更新。",
+        "不要在受控模式下期望组件自行更新勾选/选择/展开状态：传入 checkedKeys/selectedKeys/expandedKeys（非 null/undefined）后只触发 onCheck/onSelect/onExpand，不写内部状态，需由父级更新。",
         "需要异步加载子节点（loadData）或拖拽时不要使用：未实现。",
+        "不要传非数组的 checkedKeys/selectedKeys/expandedKeys：组件直接调用 .includes 与数组展开，非数组会在渲染或交互时报错。",
         "需要自定义节点插槽/图标时不要使用：tree-node 固定渲染 node.title、checkbox 与 ▶/▼ 文本，没有节点插槽。",
         "不要把 tree-node.vue 当作受控独立组件使用：没有 nav 时点击/键盘不会改变任何状态（源码注释已声明）。",
-        "需要 disabled 后代在父节点勾选时保持原状时不要依赖：handleCheck 级联全部后代，未过滤 disabled。",
-        "不要用 checkedKeys/selectedKeys/expandedKeys 传 null 表示非受控：显示用 ?? 回退内部值但写入判断 === undefined，会卡在内部值。",
+        "不要把 checkedKeys/selectedKeys/expandedKeys 设为 null 表示受控空集：null 与 undefined 均按非受控处理（isControlled 判断 !== undefined && !== null）；受控空集请传 []。",
         "需要 v-model 语法糖用于树键时不要使用：组件没有 modelValue/update:* emits，只有受控数组 props。"
       ],
       "platforms": {
@@ -1577,7 +1573,7 @@
       "registryName": "form",
       "title": "Form",
       "category": "数据录入",
-      "description": "React 表单布局与受控校验配方：Form（默认与命名导出）+ FormItem（命名导出），支持 vertical/horizontal/inline、onValidate 返回布尔或字段错误对象、FormItem 自动关联 label/错误/aria 且支持元素克隆或函数子节点；内置 motion 提交按钮。",
+      "description": "React 表单布局与受控校验配方：Form（默认与命名导出）+ FormItem（命名导出），支持 vertical/horizontal/inline、onValidate 返回布尔或字段错误对象、FormItem 自动关联 label/错误/aria（aria-describedby 按空白 token 去重）且支持元素克隆或函数子节点；内置 motion 提交按钮。",
       "occasion": [
         "多字段录入",
         "校验与提交"
@@ -1609,7 +1605,6 @@
         "不要假设 Form 提供 onInvalid：React 版校验失败只不调用 onSubmit，不触发其他事件。",
         "需要自定义提交按钮文案或隐藏提交按钮时不要使用：固定渲染 button.wui-form__submit「提交」。",
         "需要 FormItem 像 React 一样自动为插槽控件绑定 onChange/onBlur 时不要使用：Vue 版只注入 aria/id 属性，必须由调用方绑定 slotProps.onChange/onBlur。",
-        "不要在 FormItem 中同时绑定 slotProps['aria-describedby'] 并期望单一 id：cloneVNode 会再次拼接同一 errorId，测试实测得到 \"id id\" 重复字符串。",
         "需要初始值/重置/字段级异步校验/嵌套表单时未实现。",
         "需要 onValidate prop 时改用 validate；Vue 没有 onValidate 命名。"
       ],
@@ -1755,7 +1750,7 @@
       "registryName": "drawer",
       "title": "Drawer",
       "category": "反馈",
-      "description": "React 抽屉：受控 open + onClose，四方向滑入，含遮罩、可选标题/关闭按钮/页脚、body 滚动锁（模块级计数）、焦点陷阱与关闭后焦点还原；非 Portal，直接渲染在组件位置。",
+      "description": "React 抽屉：受控 open + onClose，四方向滑入，含遮罩、可选标题/关闭按钮/页脚、body 滚动锁（模块级计数）、焦点陷阱与关闭后焦点还原；rest 在面板显式 role/aria-modal/aria-labelledby/aria-label/tabIndex 之前展开，这些属性不可被外部覆盖；非 Portal，直接渲染在组件位置。",
       "occasion": [
         "侧边详情",
         "长表单",
@@ -1782,13 +1777,14 @@
         "需要非受控 open/defaultOpen 时不要使用：源码只识别受控 open，组件不内部关闭。",
         "需要 Portal 挂载到 body 或避免父级 overflow/transform 影响时不要使用：组件直接以 Fragment 渲染在当前位置。",
         "需要在真实浏览器里完全依赖遮罩颜色令牌时注意：drawer.css 遮罩背景写死 rgba(28, 28, 28, 0.4)，不是 --winery-* 令牌。",
-        "不要通过 ...rest 传 style 期望覆盖面板尺寸变量：style 已被解构并与 width/height 合并，rest 中的其他属性可覆盖 role/aria-*/tabIndex。",
+        "不要通过 ...rest 覆盖 role/aria-modal/aria-labelledby/aria-label/tabIndex：rest 在面板 motion.div 开头展开，这些属性随后显式写入，rest 中的同名值会被覆盖；style 已被解构并与 width/height 合并，id/data-* 等其他原生属性可透传。",
         "不要假设传入 onClose 后组件会内部关闭：必须由调用方更新 open；AnimatePresence 在 open 变 false 时可能保留退场节点直到动画结束。",
         "需要非受控 open/defaultOpen 时不要使用：props.open 为 Boolean 默认 false，组件不内部修改打开状态（只 emit）。",
         "需要 Portal 到 body 或完全隔离父级层叠上下文时不要使用：组件以片段直接渲染在当前位置。",
         "不要期望传入 onClose prop 生效：Vue 端通过 emits close/update:open；onClose 只会作为 attr 落到面板节点。",
         "不要假设 footer prop 支持任意 VNode 渲染：类型声明 [String,Object,Array]，复杂 footer 请用 #footer 插槽。",
-        "drawer.css 遮罩背景 rgba(28, 28, 28, 0.4) 为硬编码，不是令牌。"
+        "drawer.css 遮罩背景 rgba(28, 28, 28, 0.4) 为硬编码，不是令牌。",
+        "不要通过 $attrs 传 role/aria-modal/aria-labelledby/aria-label/tabindex 期望覆盖：v-bind=\"$attrs\" 在面板开头展开，这些属性随后显式设置，同名值会被覆盖。"
       ],
       "platforms": {
         "react": "source-present",
@@ -1838,7 +1834,7 @@
       "registryName": "pagination",
       "title": "Pagination",
       "category": "导航",
-      "description": "React 分页导航：页码窗口 + 省略号、上一页/下一页、可选每页条数选择与总数；current 受控/非受控、pageSize 受控/非受控；当前页按钮使用 motion 淡入，其余为原生按钮。",
+      "description": "React 分页导航：页码窗口 + 省略号、上一页/下一页、可选每页条数选择与总数；current 受控/非受控、pageSize 受控/非受控；disabled 守卫阻止程序化回调，同页或 pageSize 与页码均未变化时不重复触发 onChange；当前页按钮使用 motion 淡入，其余为原生按钮。",
       "occasion": [
         "分页浏览",
         "长列表"
@@ -1863,12 +1859,12 @@
       "avoidWhen": [
         "需要每页条数选择但 options 不受控时注意：select 为受控 value={pageSize}，只显示 pageSizeOptions 中值；传入不匹配的 pageSize 会显示空选。",
         "不要在受控 current 下期望点击后自身高亮变化：受控时不写内部状态，必须由父级更新 current。",
-        "不要依赖禁用状态阻止程序化调用 goTo/changePageSize：函数本身无 disabled 守卫，只是按钮/选择器 disabled。",
+        "不要期望点击当前页或选择相同 pageSize 触发 onChange：goTo 在 next===current 时提前返回，changePageSize 在 next===pageSize 且 nextPage===current 时提前返回。",
         "需要跳页输入框、迷你模式或前后翻页文案定制时未实现。",
         "需要跳页输入、简约模式或自定义前后按钮内容时未实现。",
         "不要在受控 modelValue 下期望点击后自身高亮变化：受控时不写 inner，必须由父级更新。",
         "不要在受控 pageSize 下漏更新，否则 select 值会回弹且页码夹取基于旧值。",
-        "不要依赖 disabled 阻止程序化 goTo/changePageSize：函数内无 disabled 守卫，仅按钮/select disabled。"
+        "不要期望点击当前页或选择相同 pageSize 触发事件：goTo 在 next===current 时提前返回，changePageSize 在 next===pageSize 且 nextPage===current 时提前返回。"
       ],
       "platforms": {
         "react": "source-present",
@@ -1956,7 +1952,7 @@
       "registryName": "breadcrumb",
       "title": "Breadcrumb",
       "category": "导航",
-      "description": "React 面包屑：Breadcrumb 与 BreadcrumbItem 两个命名导出（无默认导出）；支持根 separator 与条目 separator 覆盖、slash/arrow 命名变体修饰类、链接项与当前页 aria-current；条目自身不判断末项，末项分隔符靠 CSS :last-child 隐藏。",
+      "description": "React 面包屑：Breadcrumb 与 BreadcrumbItem 两个命名导出（无默认导出）；支持根 separator 与条目 separator 覆盖、slash/arrow 命名变体修饰类、链接项与当前页 aria-current；Breadcrumb 用 Children.toArray + cloneElement 给每个有效元素子节点注入 isLast（默认 true），仅最后一个无 href 条目输出 aria-current=\"page\"；末项分隔符靠 CSS :last-child 隐藏。",
       "occasion": [
         "层级路径",
         "位置提示"
@@ -1971,7 +1967,7 @@
       "derived": false,
       "contractStatus": "contract-reviewed",
       "useWhen": [
-        "需要层级路径导航，最后一项通常用无 href 的 BreadcrumbItem 渲染为 aria-current=\"page\"。",
+        "需要层级路径导航，最后一项用无 href 的 BreadcrumbItem 时由 Breadcrumb 注入 isLast 并输出 aria-current=\"page\"。",
         "需要统一分隔符（separator）或使用 slash / arrow 命名变体（CSS 伪元素绘制字形）。",
         "需要把 id/data-*/style 等透传到 nav 或 li。",
         "Vue 3 中需要层级路径导航，配合 breadcrumb-item.vue 渲染链接项与当前页项。",
@@ -1983,9 +1979,10 @@
         "需要自动路由匹配、折叠/省略中间层级或 i18n 链接集成时不要使用：组件纯展示，无路由逻辑。",
         "不要依赖 DOM 中末项没有分隔符节点：每个条目都会渲染 .wui-breadcrumb__separator，末项仅由 CSS :last-child 隐藏；自定义样式/无障碍读取时需注意。",
         "需要条目自定义图标或下拉菜单时未实现。",
+        "不要在 Breadcrumb 外直接把 BreadcrumbItem 当非当前项使用却忽略 isLast：独立使用默认 isLast=true，无 href 时会输出 aria-current=\"page\"，需显式传 isLast={false}。",
         "需要从一个文件同时导入 Breadcrumb 与 Item 时不要使用：Vue 端 Items 在独立文件 breadcrumb-item.vue，breadcrumb.vue 仅默认导出根组件。",
         "不要期望末项不输出分隔符 DOM：每个条目只要 glyph 非空就渲染 separator（含末项），仅 CSS :last-child 隐藏。",
-        "不要给无 href 的非末项期望不带 aria-current：任何无 href 条目都带 aria-current=\"page\"。",
+        "不要给无 href 的非末项期望带 aria-current：只有注册队列中的末项（isLastItem）输出 aria-current=\"page\"，非末项无 href 仅渲染 .wui-breadcrumb__current 且不带 aria-current。",
         "需要自动路由匹配或折叠中间项时未实现。"
       ],
       "platforms": {
@@ -2229,7 +2226,7 @@
       "registryName": "steps",
       "title": "Steps",
       "category": "导航",
-      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status 时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
+      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status（或 status 为空字符串）时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
       "occasion": [
         "流程步骤",
         "向导"
@@ -2255,10 +2252,10 @@
         "需要默认导入 Steps/Step 时不要使用：steps.jsx 无 export default。",
         "需要点击步骤跳转或可点击步骤头时不要依赖本组件：没有 onClick 步骤切换或键盘交互实现。",
         "需要动态在 Step 中显示复杂标题/描述节点时要注意：title/description 只是按真值渲染进 div，React 支持 ReactNode，但空字符串/false 时不渲染节点。",
-        "React 端不要传 status=\"\" 期望回退到自动推导：status 用 ?? 合并，空字符串会生成无样式类 wui-step-- 并让 indicator 为空；Vue 端对空字符串则回退自动推导。",
+        "需要把空字符串 status 当作显式状态时不要使用：resolved = status || derived，status=\"\" 会回退自动推导（与 Vue 端一致）；显式等待请传 \"wait\"。",
         "需要默认组件名为 WuiSteps 之类包导出时不要依赖：仓库是源码分发，必须按相对路径导入 steps.vue / step.vue。",
         "需要点击步骤切换、禁用步骤或键盘导航时不要使用：组件没有这些交互能力。",
-        "React 端 status=\"\" 会覆盖成空类名，Vue 端 resolved() 用 `if (props.status) return props.status`，空字符串会回退自动推导；跨端迁移时不要假设空字符串行为一致。"
+        "需要把空字符串 status 当作显式状态时不要使用：两端 resolved 都在 status 为空字符串时回退自动推导（React 已由 ?? 改为 ||）；显式等待请传 \"wait\"。"
       ],
       "platforms": {
         "react": "source-present",
@@ -2378,12 +2375,12 @@
       "avoidWhen": [
         "需要默认导入 Upload 时不要使用：upload.jsx 只有命名导出 export function Upload。",
         "需要受控文件列表、进度条、上传失败重试、拖拽目录、大小限制提示或 error 提示时不要使用：组件无这些能力，列表只存在内部 state。",
-        "需要 disabled 时仍通过 input 选择文件触发 onChange 的场景不要假设会被拦截：原生 input 已 disabled，但组件未暴露 setFiles 等受控通道。",
+        "不要在 disabled 状态下依赖 input change 重置 value 或触发 onUpload：onChange 直接 return，input.value 保持原样。",
         "需要拖拽区完全不是按钮语义时不要使用：源码固定 role=\"button\"、tabIndex 与 aria-disabled。",
         "需要 v-model 受控文件列表、上传进度/失败重试、大小限制提示或目录上传时不要使用：files 仅为内部 ref，无 modelValue prop 或事件。",
         "需要默认 hint 有独立包装元素时不要使用：Vue 端 <slot>{{ hint }}</slot> 直接把 hint 文本放在 dropzone 内，没有 React 的 .wui-upload__hint span。",
         "需要 disabled 时 input change 仍重置 value 时注意：Vue 的 onChange 在 disabled 时直接 return，不执行 event.target.value=\"\"。",
-        "需要拖拽事件在 dataTransfer 缺失时保持健壮时不要使用：onDrop 直接读取 event.dataTransfer.files，无空值保护。"
+        "需要在 dataTransfer 缺失时得到错误提示时不要使用：drop 读取 event.dataTransfer?.files，缺失时静默忽略且不 emit upload。"
       ],
       "platforms": {
         "react": "source-present",
@@ -2439,7 +2436,7 @@
       "registryName": "anchor",
       "title": "Anchor",
       "category": "导航",
-      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy 当前项高亮、指示器位置测量与平滑滚动；React 端同时提供命名导出与默认导出。",
+      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy（flattenItems 扫描顶层与一层子项）当前项高亮、指示器位置测量与平滑滚动；点击先 preventDefault；React 端同时提供命名导出与默认导出。",
       "occasion": [
         "页内锚点导航",
         "长文档目录"
@@ -2462,14 +2459,13 @@
         "需要 affix 吸顶位置、自定义滚动容器 container 或 getCurrentAnchor 自定义当前项。"
       ],
       "avoidWhen": [
-        "需要超过两级的锚点层级时不要使用：item.children 仅渲染一层，computeActiveKey 也只遍历顶层 items。",
-        "需要滚动高亮能自动命中子链接时不要依赖 scrollspy：scrollspy 计算只把顶层 item.key 作为候选，子链接只能在点击时成为 activeKey。",
-        "container 传 CSS 选择器时若可能匹配不到元素不要使用：源码未判空，会在读取 scrollTop/绑定监听时抛错。",
-        "需要自定义每项点击阻止默认 hash 跳转时注意：handleClick 不调用 preventDefault，浏览器仍会跟随 href 的 hash 跳转（可能与 smooth scroll 冲突）。",
-        "需要超过两层目录或自动按子链接滚动高亮时不要使用：children 只渲染一层，computeActiveKey 只遍历顶层 props.items。",
-        "需要 items 变化后保留当前激活项时注意：Vue 端 watch(items, { deep: true }) 会在 items 任意变化时把 activeKey 重置为新 items[0]?.key ?? \"\"（React 无此重置）。",
-        "需要 attrs 中 role/aria-label 保持默认值不变时注意：Vue 模板 v-bind=\"$attrs\" 位于默认 role/aria-label 之后，外部同名 attrs 会覆盖默认值。",
-        "container 传不存在的选择器不要使用：getScrollContainer 返回 null 后 addEventListener/getBoundingClientRect 会抛错。"
+        "需要超过两级的锚点层级时不要使用：item.children 仅渲染一层，flattenItems 也只展开一层子项。",
+        "需要浏览器默认 hash 跳转或自定义跳转时注意：handleClick 总是先 event.preventDefault() 再调用 onClick 并使用 scrollIntoView，URL hash 不会变化。",
+        "不要把 container 选择器未命中当作错误：getScrollContainer 返回 null 时回退 window。",
+        "需要滚动高亮严格只匹配父项时注意：flattenItems 依次遍历父项与子项，多个条件命中时后遍历的子项会覆盖父项。",
+        "需要超过两层目录时不要使用：children 只渲染一层，flattenItems 也只展开一层子项。",
+        "需要 items 变化后自动跳到新首项时注意：watch(items, { deep: true }) 仅在当前 activeKey 不存在于新 items（含一层子项）时才回退为新首项并更新指示器；仍存在的 activeKey 会保留。",
+        "需要在 nav 上通过 attrs 覆盖 role/aria-label 时不要使用：v-bind=\"$attrs\" 已移到 role/aria-label 之前，模板默认 role=\"navigation\" 与 aria-label=\"页面锚点导航\" 覆盖同名 attrs。"
       ],
       "platforms": {
         "react": "source-present",
@@ -2525,7 +2521,7 @@
       "registryName": "affix",
       "title": "Affix",
       "category": "布局",
-      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)。React 端命名与默认导出并存。",
+      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)，--top/--bottom 类按实际命中侧互斥输出。React 端命名与默认导出并存。",
       "occasion": [
         "吸顶/吸底操作区",
         "长页面导航"
@@ -2548,13 +2544,12 @@
         "需要在固定状态变化时监听 change 事件。"
       ],
       "avoidWhen": [
-        "不要只传 offsetBottom 而忽略默认 offsetTop=0：affixed 时只要 offsetTop 非 null 就会同时加 wui-affix--top 类，再叠加 offsetBottom 会同时带有 --top 与 --bottom 两个类（CSS 同时设置 top:0 与 bottom:0），可能拉伸固定内容；需要纯底部固定时显式传 offsetTop={null}（Vue 传 :offset-top=\"null\"）。",
-        "需要 target 传 CSS 选择器时若不能保证选择器存在则不要使用：resolveTarget 返回 null 后会在 addEventListener / getBoundingClientRect 处抛错。",
+        "需要纯底部固定时注意显式传 offsetTop={null}：判定先检查 offsetTop，默认 0 时若顶部条件先命中会优先进入顶部固定，不再检查 offsetBottom。",
+        "不要把 target 选择器未命中当作错误：resolveTarget 在 querySelector 返回 null 等情况下回退 window。",
         "需要容器内部滚动且底部固定精度时注意：offsetBottom 固定计算使用 window.innerHeight 与 targetRect.bottom 混合，滚动容器不是视口时 bottom 值可能不符合预期。",
         "需要内容尺寸变化时自动重新测量占位宽高时不要使用：没有 ResizeObserver，只在 scroll/resize 触发的 rAF 更新中读取 offsetWidth/offsetHeight。",
-        "不要只传 offsetBottom 而保持默认 offsetTop=0：affixed 时类名条件 `offsetTop !== null` 成立，会同时加 wui-affix--top 与 wui-affix--bottom（CSS top:0 与 bottom:0 同时存在），可能拉伸内容；纯底部固定需显式 :offset-top=\"null\" 并留意类型校验告警。",
-        "需要 target CSS 选择器保证命中的场景才可使用；解析返回 null 后 onMounted 绑定监听或 update 读取矩形会抛错。",
-        "需要挂载后更换 target 并使 scroll 监听自动迁移时不要使用：监听只在 onMounted 绑定一次，target 变更不重绑（resize/update 会按新 target 计算但滚动事件仍来自旧 target）。",
+        "需要纯底部固定时显式传 :offset-top=\"null\"：判定先检查 offsetTop，默认 0 时若顶部条件先命中会优先进入顶部固定，不再检查 offsetBottom。",
+        "需要 prop target 未变化而外部变量变化时自动重绑监听时不要使用：watch 仅观察 props.target，仅在 target prop 变更时解绑旧监听并绑定新监听。",
         "需要内容尺寸变化时自动更新占位宽高时不要使用：无 ResizeObserver，只在 scroll/resize 触发的 update 中读取 offsetWidth/offsetHeight。"
       ],
       "platforms": {
@@ -2590,13 +2585,12 @@
         "需要键盘调整色相/透明度/饱和度明度与鼠标拖动滑块。"
       ],
       "avoidWhen": [
-        "需要 HSL、颜色名称、4 位 hex、alpha 百分比输入、取色器吸管或色板拖拽超出滑动条边界时不要使用：解析仅支持 3/6/8 位 hex（# 可选）与 rgb()/rgba()。",
+        "需要 HSL、颜色名称、4 位 hex、无 # 的十六进制（如 ff0000）、alpha 百分比输入、取色器吸管或拖拽超出滑动条边界时不要使用：parseColor 仅支持带 # 前缀的 3/6/8 位 hex 与 rgb()/rgba()。",
         "需要严格受控显示值（选择后由父级回写）时注意：触发按钮文本直接取 value prop/modelValue，而色块与滑块状态来自内部 hsv/alpha；不更新 prop 时文本与色块/滑块可不一致。",
-        "需要同时放置多个 ColorPicker 并保证错误提示 id 唯一时不要使用：错误 <p> 固定 id=\"wui-color-picker__input-error\"，多实例会产生重复 id。",
+        "需要固定错误提示 id 或自定义错误文案时不要使用：错误 id 由 useId 生成（wui-color-picker-input-error-<id>），文案固定「颜色格式无效」。",
         "需要触摸拖动或拖拽到元素外持续更新时不要使用：滑块只监听自身 mousedown/mousemove 且无 touch/pointer capture 逻辑。",
-        "需要 HSL/颜色名称/4 位 hex、吸管或 alpha 百分比输入时不要使用：parseColor 仅支持 3/6/8 位 hex（# 可选，因此 \"bad\" 等三字母词会被当作颜色）与 rgb()/rgba()。",
+        "需要 HSL/颜色名称/4 位 hex、无 # 的十六进制（如 ff0000）、吸管或 alpha 百分比输入时不要使用：parseColor 仅支持带 # 前缀的 3/6/8 位 hex 与 rgb()/rgba()（\"bad\" 等三字母词无效）。",
         "需要触发按钮文本随内部选择即时更新时不要使用：文本读取 modelValue prop，色块与滑块来自内部 hsv/alpha；父级不回写 v-model 时二者可不一致。",
-        "需要同一页面多实例错误提示 id 唯一时不要使用：错误 p 固定 id=\"wui-color-picker__input-error\"。",
         "需要在 mousedown 合成事件不带 buttons=1 时触发滑块更新时注意：Vue 的 mousedown 处理复用 move 函数并要求 event.buttons === 1。"
       ],
       "platforms": {

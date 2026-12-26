@@ -1,11 +1,13 @@
 <template>
   <div v-bind="$attrs" :class="rootClass">
-    <div v-if="title || extra || $slots.extra" class="wui-descriptions__header">
-      <div v-if="title" class="wui-descriptions__title">
-        <component :is="title" v-if="isVNode(title)" />
-        <template v-else>{{ title }}</template>
+    <div v-if="title || $slots.title || extra || $slots.extra" class="wui-descriptions__header">
+      <div v-if="title || $slots.title" class="wui-descriptions__title">
+        <slot name="title">
+          <component :is="title" v-if="isVNode(title)" />
+          <template v-else>{{ title }}</template>
+        </slot>
       </div>
-      <div class="wui-descriptions__extra">
+      <div v-if="extra || $slots.extra" class="wui-descriptions__extra">
         <slot name="extra">
           <component :is="extra" v-if="isVNode(extra)" />
           <template v-else>{{ extra }}</template>

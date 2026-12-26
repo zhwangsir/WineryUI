@@ -88,7 +88,7 @@ export function Segmented({
   };
 
   const handleKeyDown = (event, index) => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     if (!enabledIndexes.length) return;
     const position = enabledIndexes.indexOf(index);
     let next;

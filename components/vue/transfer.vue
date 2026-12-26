@@ -3,7 +3,7 @@
     <!-- Source list -->
     <div className="wui-transfer__list">
       <div className="wui-transfer__header">
-        <span>{{ titles[0] }}</span>
+        <span>{{ leftTitle }}</span>
         <span className="wui-transfer__count">{{ leftSelected.length }}/{{ sourceItems.length }}</span>
       </div>
       <input
@@ -11,10 +11,10 @@
         class="wui-transfer__search"
         type="text"
         placeholder="搜索"
-        :aria-label="'搜索' + titles[0]"
+        :aria-label="'搜索' + leftTitle"
         :disabled="disabled"
       />
-      <ul className="wui-transfer__items" role="group" :aria-label="titles[0]">
+      <ul className="wui-transfer__items" role="group" :aria-label="leftTitle">
         <li v-if="!filteredSource.length" class="wui-transfer__empty">暂无数据</li>
         <template v-else>
           <li
@@ -22,7 +22,7 @@
             :key="item.key"
             :class="[
               'wui-transfer__item',
-              item.disabled && 'wui-transfer__item--disabled',
+              (item.disabled || disabled) && 'wui-transfer__item--disabled',
               leftSelected.includes(item.key) && 'wui-transfer__item--selected',
             ]"
             @click="onRowClick($event, item, 'left')"
@@ -64,7 +64,7 @@
     <!-- Target list -->
     <div className="wui-transfer__list">
       <div className="wui-transfer__header">
-        <span>{{ titles[1] }}</span>
+        <span>{{ rightTitle }}</span>
         <span className="wui-transfer__count">{{ rightSelected.length }}/{{ targetItems.length }}</span>
       </div>
       <input
@@ -72,10 +72,10 @@
         class="wui-transfer__search"
         type="text"
         placeholder="搜索"
-        :aria-label="'搜索' + titles[1]"
+        :aria-label="'搜索' + rightTitle"
         :disabled="disabled"
       />
-      <ul className="wui-transfer__items" role="group" :aria-label="titles[1]">
+      <ul className="wui-transfer__items" role="group" :aria-label="rightTitle">
         <li v-if="!filteredTarget.length" class="wui-transfer__empty">暂无数据</li>
         <template v-else>
           <li
@@ -83,7 +83,7 @@
             :key="item.key"
             :class="[
               'wui-transfer__item',
-              item.disabled && 'wui-transfer__item--disabled',
+              (item.disabled || disabled) && 'wui-transfer__item--disabled',
               rightSelected.includes(item.key) && 'wui-transfer__item--selected',
             ]"
             @click="onRowClick($event, item, 'right')"
@@ -123,6 +123,10 @@ const props = defineProps({
 
 // 与 React 端 onChange 对齐：change(nextTargetKeys, direction, movedKeys)。
 const emit = defineEmits(["update:targetKeys", "update:modelValue", "change"]);
+
+const safeTitles = computed(() => (Array.isArray(props.titles) ? props.titles : []));
+const leftTitle = computed(() => safeTitles.value[0] ?? "Source");
+const rightTitle = computed(() => safeTitles.value[1] ?? "Target");
 
 const innerTargetKeys = ref(props.defaultTargetKeys);
 const leftSelected = ref([]);

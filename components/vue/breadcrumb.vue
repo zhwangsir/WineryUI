@@ -1,5 +1,5 @@
 <script setup>
-import { computed, provide, useAttrs } from "vue";
+import { computed, provide, ref, useAttrs } from "vue";
 import "../css/breadcrumb.css";
 
 defineOptions({ inheritAttrs: false });
@@ -22,6 +22,26 @@ const rootSeparator = computed(() =>
 
 // 条目通过 getter 读取根节点的分隔符，保持响应式。
 provide("wui-breadcrumb-separator", () => rootSeparator.value);
+
+// 按注册顺序判断最后一项，只有末项输出 aria-current="page"。
+const itemIds = ref([]);
+let nextItemId = 0;
+
+function registerItem() {
+  const id = nextItemId++;
+  itemIds.value = [...itemIds.value, id];
+  return id;
+}
+
+function unregisterItem(id) {
+  itemIds.value = itemIds.value.filter((item) => item !== id);
+}
+
+function isLastItem(id) {
+  return itemIds.value[itemIds.value.length - 1] === id;
+}
+
+provide("wui-breadcrumb-items", { registerItem, unregisterItem, isLastItem });
 </script>
 
 <template>

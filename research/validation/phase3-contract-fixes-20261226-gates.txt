@@ -1,0 +1,46 @@
+### node scripts/build-docs-manifest.mjs
+docs/manifest.json: 88 components
+{"通用":4,"布局":7,"数据展示":17,"数据录入":21,"反馈":14,"导航":10,"AI 对话":11,"数据可视化":4}
+EXIT:0
+### node scripts/build-ai-index.mjs
+{"mode":"generate","counts":{"components":88,"motionCatalog":31,"recipes":31},"revision":"ffcbab2e79b0ed9a98184d3fd28bffc19a5d36b3ea4d67b083ddd5b0184fc4a0","outputFiles":65}
+EXIT:0
+### node scripts/build-selection-index.mjs
+selection-index 已写入（88 项）
+EXIT:0
+### node scripts/build-ai-index.mjs --check
+{"mode":"check","counts":{"components":88,"motionCatalog":31,"recipes":31},"revision":"ffcbab2e79b0ed9a98184d3fd28bffc19a5d36b3ea4d67b083ddd5b0184fc4a0","outputFiles":65}
+EXIT:0
+### node scripts/build-selection-index.mjs --check
+selection-index 已是最新（88 项）
+EXIT:0
+### node scripts/build-design-md.mjs --check
+DESIGN.md 已是最新
+EXIT:0
+### node scripts/check-design-md.mjs
+DESIGN.md 结构校验通过
+EXIT:0
+### node scripts/audit-design-rules.mjs
+离线审计：12 条规则，当前命中 5 处，未通过 0 项
+EXIT:0
+### node scripts/build-component-tokens.mjs --check
+组件令牌已是最新（88 个 CSS）
+EXIT:0
+### node scripts/validate-tokens.js
+WineryUI 组件令牌门禁
+扫描目录：components（281 个文件）
+命中总数：185（已登记 185）
+  undefined-local 1
+  color           60
+  radius          4
+  shadow          11
+  font-size       8
+  letter-spacing  5
+  spacing         7
+  geometry        89
+
+✅ 门禁通过：没有新增硬编码值，登记与实际一致。
+EXIT:0
+### node scripts/run-evals.mjs
+评分器：198 条契约、46 个示例文件；error 0、warning 0
+EXIT:0

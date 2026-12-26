@@ -5,15 +5,37 @@ import "../css/hairline-card.css";
  * WineryUI · HairlineCard — editorial「Hairline Card」配方。
  * 顶部 1px 发丝线 + padding-top；hover 线加深、图片 1.02 慢速放大。
  * Motion 微交互：hover 上浮 2px，navigation 档 240ms emphasized。
+ * size: "small" | "large"；elevated / bordered 对应 CSS 修饰类。
  */
-export function HairlineCard({ image, imageAlt = "", title, meta, children, ...rest }) {
+export function HairlineCard({
+  image,
+  imageAlt = "",
+  title,
+  meta,
+  size = "default",
+  elevated = false,
+  bordered = false,
+  className,
+  children,
+  ...rest
+}) {
   const reduced = useReducedMotion();
+  const cls = [
+    "wui-hairline-card",
+    size !== "default" && `wui-hairline-card--${size}`,
+    elevated && "wui-hairline-card--elevated",
+    bordered && "wui-hairline-card--bordered",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <motion.article
-      className="wui-hairline-card"
+      {...rest}
+      className={cls}
       whileHover={reduced ? undefined : { y: -2 }}
       transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-      {...rest}
     >
       {image ? (
         <div className="wui-hairline-card__media">

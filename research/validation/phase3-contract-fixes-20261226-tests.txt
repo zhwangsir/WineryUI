@@ -1,0 +1,65 @@
+
+ RUN  v3.2.7 /Volumes/NAS/WineryUI
+
+·······························stdout | tests/core-recipes.test.js > five-core static CSS recipes > keeps the default input boundary at least 3:1 on every supported backplate
+INPUT_BOUNDARY_CONTRAST [{"theme":"editorial","backplate":"--winery-bg","foreground":"#7b8798","ratio":3.398576229749522},{"theme":"editorial","backplate":"--winery-surface","foreground":"#7b8798","ratio":3.6450868343383767},{"theme":"editorial","backplate":"--winery-surface-alt","foreground":"#7b8798","ratio":3.2156789116161275},{"theme":"dark-console","backplate":"--winery-bg","foreground":"#6a7b94","ratio":4.276655929155323},{"theme":"dark-console","backplate":"--winery-surface","foreground":"#6a7b94","ratio":3.881871747308792},{"theme":"dark-console","backplate":"--winery-surface-alt","foreground":"#6a7b94","ratio":3.3056195643845374}]
+
+····stdout | tests/core-recipes.test.js > five-core static CSS recipes > keeps enabled text and explicitly resolved placeholder text at least 4.5:1
+ENABLED_TEXT_MINIMUM [33m5.263264065193089[39m
+
+······························································stderr | tests/motion-catalog.test.js > motion catalog contracts > uses current theme/custom tokens for replay, reacts to mutations and disconnects on unmount
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+·············stderr | tests/core-docs.test.jsx > Product Studio documentation structure > filters the directory, recovers empty results and preserves all seventeen legacy routes and JSX copy
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+·························································································································stderr | tests/home.test.jsx > homepage > keeps content visible and respects initial reduced motion=true
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+·····································································································································································································································································································································································································································································································stdout | tests/core-controls.test.jsx > React Switch form reset cycle > restores defaultChecked=false and preserves the next native change
+reset-cycle-trace {"framework":"React","defaultChecked":false,"trace":[{"phase":"initial","checked":false,"aria":"false","callbacks":0,"nativeChanges":0},{"phase":"click","checked":true,"aria":"true","callbacks":1,"nativeChanges":1},{"phase":"reset","checked":false,"aria":"false","callbacks":1,"nativeChanges":1},{"phase":"next-click","checked":true,"aria":"true","callbacks":2,"nativeChanges":2}],"callbackValues":[true,true],"nativeValues":[true,true]}
+
+stdout | tests/core-controls.test.jsx > React Switch form reset cycle > restores defaultChecked=true and preserves the next native change
+reset-cycle-trace {"framework":"React","defaultChecked":true,"trace":[{"phase":"initial","checked":true,"aria":"true","callbacks":0,"nativeChanges":0},{"phase":"click","checked":false,"aria":"false","callbacks":1,"nativeChanges":1},{"phase":"reset","checked":true,"aria":"true","callbacks":1,"nativeChanges":1},{"phase":"next-click","checked":false,"aria":"false","callbacks":2,"nativeChanges":2}],"callbackValues":[false,false],"nativeValues":[false,false]}
+
+stdout | tests/core-controls.test.jsx > React Switch form reset cycle > keeps controlled checked authoritative before and after parent commits
+reset-controlled-trace {"framework":"React","owner":"checked","requested":[[true,false],[false,true]],"checked":[true,false],"nativeChanges":[2,2]}
+
+stdout | tests/core-controls.test.jsx > React Switch form reset cycle > honors a late canceled reset for defaultChecked=false without extra changes
+reset-cancel-trace {"framework":"React","defaultChecked":false,"values":[true,false,true],"checked":false,"aria":"false","nativeChanges":3}
+
+stdout | tests/core-controls.test.jsx > React Switch form reset cycle > honors a late canceled reset for defaultChecked=true without extra changes
+reset-cancel-trace {"framework":"React","defaultChecked":true,"values":[false,true,false],"checked":true,"aria":"true","nativeChanges":3}
+
+····················stdout | tests/core-controls.test.jsx > React Switch form reset cycle > resolves the current external form owner, ignores others and handles repeated reset while disabled
+reset-owner-trace {"framework":"React","owner":"React-reset-owner-1","checked":true,"aria":"true","callbacks":2,"nativeChanges":2}
+
+stdout | tests/core-controls.test.jsx > Vue Switch form reset cycle > restores defaultChecked=false and preserves the next native change
+reset-cycle-trace {"framework":"Vue","defaultChecked":false,"trace":[{"phase":"initial","checked":false,"aria":"false","callbacks":0,"nativeChanges":0},{"phase":"click","checked":true,"aria":"true","callbacks":1,"nativeChanges":1},{"phase":"reset","checked":false,"aria":"false","callbacks":1,"nativeChanges":1},{"phase":"next-click","checked":true,"aria":"true","callbacks":2,"nativeChanges":2}],"callbackValues":[true,true],"nativeValues":[true,true]}
+
+stdout | tests/core-controls.test.jsx > Vue Switch form reset cycle > restores defaultChecked=true and preserves the next native change
+reset-cycle-trace {"framework":"Vue","defaultChecked":true,"trace":[{"phase":"initial","checked":true,"aria":"true","callbacks":0,"nativeChanges":0},{"phase":"click","checked":false,"aria":"false","callbacks":1,"nativeChanges":1},{"phase":"reset","checked":true,"aria":"true","callbacks":1,"nativeChanges":1},{"phase":"next-click","checked":false,"aria":"false","callbacks":2,"nativeChanges":2}],"callbackValues":[false,false],"nativeValues":[false,false]}
+
+stdout | tests/core-controls.test.jsx > Vue Switch form reset cycle > keeps controlled checked authoritative before and after parent commits
+reset-controlled-trace {"framework":"Vue","owner":"checked","requested":[[true,false],[false,true]],"checked":[true,false],"nativeChanges":[2,2]}
+
+stdout | tests/core-controls.test.jsx > Vue Switch form reset cycle > keeps controlled modelValue authoritative before and after parent commits
+reset-controlled-trace {"framework":"Vue","owner":"modelValue","requested":[[true,false],[false,true]],"checked":[true,false],"nativeChanges":[2,2]}
+
+stdout | tests/core-controls.test.jsx > Vue Switch form reset cycle > honors a late canceled reset for defaultChecked=false without extra changes
+reset-cancel-trace {"framework":"Vue","defaultChecked":false,"values":[true,false,true],"checked":false,"aria":"false","nativeChanges":3}
+
+stdout | tests/core-controls.test.jsx > Vue Switch form reset cycle > honors a late canceled reset for defaultChecked=true without extra changes
+reset-cancel-trace {"framework":"Vue","defaultChecked":true,"values":[false,true,false],"checked":true,"aria":"true","nativeChanges":3}
+
+stdout | tests/core-controls.test.jsx > Vue Switch form reset cycle > resolves the current external form owner, ignores others and handles repeated reset while disabled
+reset-owner-trace {"framework":"Vue","owner":"Vue-reset-owner-1","checked":true,"aria":"true","callbacks":2,"nativeChanges":2}
+
+·····································································································································································································································································································································································································································
+
+ Test Files  49 passed (49)
+      Tests  1157 passed (1157)
+   Start at  22:28:47
+   Duration  1124.72s (transform 19.32s, setup 149.45s, collect 290.13s, tests 93.76s, environment 492.71s, prepare 46.66s)
+
+EXIT:0

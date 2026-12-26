@@ -176,6 +176,7 @@ export function Drawer({
         {open ? (
           <motion.div
             key="panel"
+            {...rest}
             ref={panelRef}
             className={panelClass}
             style={panelStyle}
@@ -188,7 +189,6 @@ export function Drawer({
             animate={reduced ? { opacity: 1 } : variant.animate}
             exit={reduced ? { opacity: 0 } : variant.exit}
             transition={reduced ? { duration: 0 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            {...rest}
           >
             <div className="wui-drawer__header">
               {title ? (

@@ -72,6 +72,9 @@ export function Transfer({
   };
 
   const cls = ["wui-transfer", className].filter(Boolean).join(" ");
+  const safeTitles = Array.isArray(titles) ? titles : [];
+  const leftTitle = safeTitles[0] ?? "Source";
+  const rightTitle = safeTitles[1] ?? "Target";
 
   const renderList = (items, selected, toggle, title, count, search, setSearch) => (
     <div className="wui-transfer__list">
@@ -99,7 +102,7 @@ export function Transfer({
               key={item.key}
               className={[
                 "wui-transfer__item",
-                item.disabled && "wui-transfer__item--disabled",
+                (item.disabled || disabled) && "wui-transfer__item--disabled",
                 selected.includes(item.key) && "wui-transfer__item--selected",
               ]
                 .filter(Boolean)
@@ -127,7 +130,7 @@ export function Transfer({
 
   return (
     <div {...rest} className={cls} style={style}>
-      {renderList(filteredSource, leftSelected, toggleLeft, titles[0], sourceItems.length, leftSearch, setLeftSearch)}
+      {renderList(filteredSource, leftSelected, toggleLeft, leftTitle, sourceItems.length, leftSearch, setLeftSearch)}
       <div className="wui-transfer__operations">
         <button
           type="button"
@@ -148,7 +151,7 @@ export function Transfer({
           ←
         </button>
       </div>
-      {renderList(filteredTarget, rightSelected, toggleRight, titles[1], targetItems.length, rightSearch, setRightSearch)}
+      {renderList(filteredTarget, rightSelected, toggleRight, rightTitle, targetItems.length, rightSearch, setRightSearch)}
     </div>
   );
 }

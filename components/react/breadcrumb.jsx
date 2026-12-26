@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { Children, cloneElement, createContext, isValidElement, useContext } from "react";
 import "../css/breadcrumb.css";
 
 /**
@@ -20,6 +20,10 @@ export function Breadcrumb({
 }) {
   const variant = VARIANT_GLYPHS[separator] ? separator : "";
   const glyph = variant ? VARIANT_GLYPHS[variant] : separator;
+  const items = Children.toArray(children);
+  const renderedItems = items.map((child, index) =>
+    isValidElement(child) ? cloneElement(child, { isLast: index === items.length - 1 }) : child
+  );
   return (
     <nav
       {...rest}
@@ -31,13 +35,13 @@ export function Breadcrumb({
       aria-label={ariaLabel}
     >
       <BreadcrumbContext.Provider value={{ separator: glyph }}>
-        <ol className="wui-breadcrumb__list">{children}</ol>
+        <ol className="wui-breadcrumb__list">{renderedItems}</ol>
       </BreadcrumbContext.Provider>
     </nav>
   );
 }
 
-export function BreadcrumbItem({ href, separator, className = "", children, ...rest }) {
+export function BreadcrumbItem({ href, separator, className = "", isLast = true, children, ...rest }) {
   const context = useContext(BreadcrumbContext);
   const glyph = separator ?? context.separator;
   return (
@@ -45,7 +49,7 @@ export function BreadcrumbItem({ href, separator, className = "", children, ...r
       {href ? (
         <a href={href} className="wui-breadcrumb__link">{children}</a>
       ) : (
-        <span className="wui-breadcrumb__current" aria-current="page">{children}</span>
+        <span className="wui-breadcrumb__current" aria-current={isLast ? "page" : undefined}>{children}</span>
       )}
       {glyph ? (
         <span className="wui-breadcrumb__separator" aria-hidden="true">

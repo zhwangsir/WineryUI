@@ -1,6 +1,7 @@
 <template>
   <div ref="rootRef" :class="['wui-color-picker', className]" v-bind="$attrs">
     <button
+      ref="triggerRef"
       type="button"
       :class="['wui-color-picker__trigger', disabled ? 'wui-color-picker__trigger--disabled' : '']"
       :disabled="disabled"
@@ -64,11 +65,11 @@
           :placeholder="activeFormat === 'rgb' ? 'rgb(0, 0, 0)' : '#000000'"
           aria-label="颜色值"
           :aria-invalid="invalid || undefined"
-          :aria-errormessage="invalid ? 'wui-color-picker__input-error' : undefined"
+          :aria-errormessage="invalid ? errorId : undefined"
           @input="onInputChange"
           @blur="onInputBlur"
         />
-        <p v-if="invalid" id="wui-color-picker__input-error" class="wui-color-picker__input-error">颜色格式无效</p>
+        <p v-if="invalid" :id="errorId" class="wui-color-picker__input-error">颜色格式无效</p>
       </div>
       <div class="wui-color-picker__presets">
         <button
@@ -92,13 +93,13 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import "../css/color-picker.css";
 
 defineOptions({ inheritAttrs: false });
 
 
-const HEX_PATTERN = /^#?([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+const HEX_PATTERN = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const RGB_PATTERN = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([0-9]*\.?[0-9]+)\s*)?\)$/i;
 
 function hsvToRgb(h, s, v) {
@@ -195,6 +196,8 @@ const inputValue = ref("");
 const invalid = ref(false);
 const activeFormat = ref(props.format);
 const rootRef = ref(null);
+const triggerRef = ref(null);
+const errorId = `wui-color-picker-input-error-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
 const rgb = computed(() => hsvToRgb(hsv.value[0], hsv.value[1], hsv.value[2]));
 const currentText = computed(() =>
@@ -331,7 +334,9 @@ function handlePointerDown(event) {
   if (rootRef.value && !rootRef.value.contains(event.target)) open.value = false;
 }
 function handleKeyDown(event) {
-  if (event.key === "Escape") open.value = false;
+  if (event.key !== "Escape") return;
+  open.value = false;
+  triggerRef.value?.focus();
 }
 
 onMounted(() => {
@@ -342,6 +347,13 @@ onBeforeUnmount(() => {
   document.removeEventListener("mousedown", handlePointerDown);
   document.removeEventListener("keydown", handleKeyDown);
 });
+
+watch(
+  () => props.format,
+  (value) => {
+    activeFormat.value = value;
+  }
+);
 
 watch(
   () => props.modelValue,

@@ -6,10 +6,18 @@ import "../css/statistic.css";
  * 与 antd 一致：precision 未定义时保留原始小数（不四舍五入成整数）；
  * 提供 formatter 时不再预处理，formatter 收到原始值（antd es/statistic/Number.js 同款语义）。
  */
+function hasContent(value) {
+  return value !== undefined && value !== null && value !== false && value !== "";
+}
+
 function formatNumber(value, precision, groupSeparator) {
   if (value === null || value === undefined || value === "") return "";
   if (typeof value !== "number") return String(value);
-  let str = precision === undefined || precision === null ? String(value) : value.toFixed(precision);
+  let str = String(value);
+  if (precision !== undefined && precision !== null) {
+    const digits = Number.isFinite(Number(precision)) ? Math.min(20, Math.max(0, Math.trunc(Number(precision)))) : 0;
+    str = value.toFixed(digits);
+  }
   if (groupSeparator) {
     const [int, dec] = str.split(".");
     const withSep = int.replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator);
@@ -41,13 +49,13 @@ export function Statistic({
       style={style}
       aria-busy={loading || undefined}
     >
-      {title && <div className="wui-statistic__title">{title}</div>}
+      {hasContent(title) && <div className="wui-statistic__title">{title}</div>}
       <div className="wui-statistic__content">
-        {prefix && <span className="wui-statistic__prefix">{prefix}</span>}
+        {hasContent(prefix) && <span className="wui-statistic__prefix">{prefix}</span>}
         <span className="wui-statistic__value" style={valueStyle}>
           {display}
         </span>
-        {suffix && <span className="wui-statistic__suffix">{suffix}</span>}
+        {hasContent(suffix) && <span className="wui-statistic__suffix">{suffix}</span>}
       </div>
     </div>
   );

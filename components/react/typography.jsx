@@ -5,10 +5,12 @@ import "../css/typography.css";
  * 对标 antd Typography。语义化 HTML + 令牌驱动排印。
  */
 export function TypographyTitle({ level = 1, type, children, className, style, ...rest }) {
-  const Tag = `h${level}`;
+  const numericLevel = Number(level);
+  const safeLevel = Number.isFinite(numericLevel) ? Math.min(5, Math.max(1, Math.trunc(numericLevel))) : 1;
+  const Tag = `h${safeLevel}`;
   const cls = [
     "wui-typography-title",
-    `wui-typography-title--${level}`,
+    `wui-typography-title--${safeLevel}`,
     type && `wui-typography-title--${type}`,
     className,
   ]
@@ -104,11 +106,19 @@ export function TypographyParagraph({
   );
 }
 
-export function TypographyLink({ href, target, children, className, style, ...rest }) {
+function mergeRel(target, rel) {
+  const tokens = [rel, target === "_blank" ? "noopener noreferrer" : ""]
+    .filter(Boolean)
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean);
+  return [...new Set(tokens)].join(" ") || undefined;
+}
+
+export function TypographyLink({ href, target, rel, children, className, style, ...rest }) {
   const cls = ["wui-typography-link", className].filter(Boolean).join(" ");
-  const rel = target === "_blank" ? "noopener noreferrer" : undefined;
   return (
-    <a {...rest} className={cls} href={href} target={target} rel={rel} style={style}>
+    <a {...rest} className={cls} href={href} target={target} rel={mergeRel(target, rel)} style={style}>
       {children}
     </a>
   );

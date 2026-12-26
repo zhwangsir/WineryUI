@@ -15,6 +15,7 @@ export function AutoComplete({
   defaultValue = "",
   onChange,
   onSelect,
+  onOpenChange,
   placeholder,
   disabled = false,
   loading = false,
@@ -41,6 +42,8 @@ export function AutoComplete({
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : innerValue;
   const isOpen = controlledOpen !== undefined ? controlledOpen : innerOpen;
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
 
   const normalizedOptions = useMemo(
     () => options.map((option) => (typeof option === "string" ? { value: option, label: option } : option)),
@@ -88,8 +91,10 @@ export function AutoComplete({
   };
 
   const setOpen = (next) => {
+    if (next === isOpenRef.current) return;
     if (controlledOpen === undefined) setInnerOpen(next);
     if (!next) setActiveIndex(-1);
+    onOpenChange?.(next);
   };
 
   const selectOption = (option) => {

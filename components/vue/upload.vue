@@ -43,6 +43,7 @@ const formatFileSize = (bytes) => {
 };
 
 const addFiles = (list) => {
+  if (!list) return;
   const accepted = Array.from(list).filter((file) => matchesAccept(file, props.accept));
   if (!accepted.length) return;
   files.value = props.multiple ? [...files.value, ...accepted] : accepted;
@@ -62,7 +63,7 @@ const openPicker = () => {
 const onDrop = (event) => {
   dragging.value = false;
   if (props.disabled) return;
-  addFiles(event.dataTransfer.files);
+  addFiles(event.dataTransfer?.files);
 };
 
 const onChange = (event) => {

@@ -55,7 +55,7 @@ export function Step({ title, description, status, className = "", children, ...
   }, []);
 
   const derived = index < 0 ? "wait" : index < current ? "finish" : index === current ? "process" : "wait";
-  const resolved = status ?? derived;
+  const resolved = status || derived;
 
   return (
     <div

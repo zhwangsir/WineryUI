@@ -2,6 +2,7 @@
 
 > 2026-12-21 · 范围：link、section-label、hairline-card、pull-quote、descriptions、image、list、layout（E3a）；autocomplete、mentions、qr-code、watermark、typography、statistic、segmented、transfer（E3b）。
 > 纪律：只复核契约与补测试，**未修改任何组件源码或样式**。
+> 2026-12-26 第三阶段补充：修复本记录中的部分高优先级缺陷并同步契约、指纹与测试，清单见第 5 节；仍未改动任何 CSS。
 
 ## 1. 状态变化
 
@@ -18,7 +19,7 @@
 - **QRCode 生成器独立导出**：`components/qr-code-generator.js` 的 `generateQRCode` 可单独导入；组件未暴露 `version` prop。
 - **Image 预览为内联 fixed 层**：无 Portal、无滚动锁，遮罩与 z-index 为硬编码。
 
-## 3. 发现的真实源码问题（仅记录，未改源码）
+## 3. 发现的真实源码问题（2026-12-21 复核记录；已修复项见第 5 节）
 
 1. **TextLink**：`...rest` 展开在 `className` 之后，传 `className` 会替换 `wui-link` 基础类；CSS 预留的 `--large/--small/--underline/--disabled` 未接线，`--disabled` opacity 硬编码。
 2. **SectionLabel**：只解构 `{ children }`，`className` / `data-*` / `onClick` 全部丢弃；CSS 的 `--large/--small/--primary/--secondary` 未接线。
@@ -40,3 +41,28 @@
 ## 4. 验证边界
 
 jsdom 行为测试 + 静态契约/指纹/审计校验；未做真实浏览器视觉、读屏、触屏、Canvas 像素/二维码可扫性、`prefers-reduced-motion` 或 SSR 实测。
+
+
+## 5. 2026-12-26 第三阶段修复
+
+> 范围：E3 批高优先级行为缺陷与双端一致性；React/Vue 源码、契约与测试同步，CSS 未改动。
+
+已修复并补回归：
+- **TextLink（React/Vue）**：className 与基础类 `wui-link` 合并；新增 size/underline/disabled/href 等 props 接线（对应 link.css 原有修饰类）；disabled 移除 href、输出 aria-disabled 与 tabIndex=-1 并阻止点击；Vue 增加 click emit。
+- **SectionLabel（React/Vue）**：size/tone/className 接线，未声明属性经 rest/attrs 透传。
+- **HairlineCard（React/Vue）**：size/elevated/bordered/className 接线；React rest 移至 className/whileHover/transition 之前，不再覆盖基础类与动效参数。
+- **PullQuote（React/Vue）**：size/bordered/centered/className 接线，React 经 rest 透传额外属性与事件。
+- **Vue Descriptions**：header 条件包含 `$slots.title` 并新增 title 插槽；extra 容器仅在有 extra 或对应插槽时输出；`descriptions-item.vue` 自身引入 `../css/descriptions.css`。（React Descriptions 本轮未改。）
+- **AutoComplete（React/Vue）**：React 新增 `onOpenChange` 并去重派发；Vue 新增 `update:open` 与 `openChange`（值变化时派发）。
+- **Typography（React/Vue）**：Vue 四个子 SFC 均引入 `../css/typography.css`；Title level 夹取到 1–5；React/Vue TypographyLink 的 rel 与调用方值合并去重。
+- **Statistic（React/Vue）**：title/prefix/suffix 的 `0` 正确渲染（hasContent 判空不再按真值）；precision 夹取到 0–20；Vue title/prefix/suffix prop 类型扩展为 String/Number/Object。
+- **Segmented（React/Vue）**：`handleKeyDown` 增加全局 disabled 守卫。
+- **Watermark（React/Vue）**：`normalizeGap` 默认值 `[120, 100]` 且非二元数组不再产生 NaN；`getContext('2d')` 为 null 时守卫；Vue `normalizedGap` 改为 computed。
+- **Transfer（React/Vue）**：`titles` 缺项回退为 Source/Target；根 disabled 时行追加 `--disabled` 类；Vue leftTitle/rightTitle 改为 computed。
+
+验证与边界：
+- 新增 `tests/batch-phase3-e3-e4-regression.test.jsx`（18 项跨批回归），并更新 `tests/batch-e3a-navigation.test.jsx`（35 项）与 `tests/batch-e3b-data-display.test.jsx`（39 项）的断言/标题；5 个测试文件合计 188 项通过。
+- E3a/E3b 契约内容、locators、examples 与 `reviewedSourceHashes` 已随源码更新；未做真实浏览器视觉、读屏、触屏、Canvas 像素、二维码可扫性或 reduced-motion 实测。
+
+未在第三阶段处理（仍按第 3 节记录追踪）：
+- Descriptions 的 React 部分（horizontal 下 rest 位置、Item span 生成 colSpan、响应式订阅）；Image、List、Layout 全部条目；Mentions、QRCode 全部条目；Watermark 的 MutationObserver/onRemove 策略与图片 onerror/字体默认色；Typography 的 underline/delete/strong 修饰与 Text/Paragraph 优先级；Statistic 的 formatter 绕过格式化、大数/非 number 表现；Segmented 的 thumb 布局依赖与 optionsSignature；Transfer 的 renderItem/插槽/全选/搜索保留选项等。

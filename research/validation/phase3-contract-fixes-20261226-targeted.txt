@@ -1,0 +1,31 @@
+=== targeted batches (5 files, 188 tests) ===
+
+RUN  v3.2.7 /Volumes/NAS/WineryUI
+
+····························································································································································································
+
+ Test Files  5 passed (5)
+      Tests  188 passed (188)
+   Start at  22:14:15
+   Duration  168.97s (transform 6.00s, setup 20.03s, collect 63.57s, tests 728ms, environment 75.16s, prepare 4.95s)
+
+EXIT:0
+
+=== ai-index/core-docs/home (3 files, 38 tests) ===
+
+RUN  v3.2.7 /Volumes/NAS/WineryUI
+
+········stderr | tests/core-docs.test.jsx > Product Studio documentation structure > filters the directory, recovers empty results and preserves all seventeen legacy routes and JSX copy
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+························stderr | tests/home.test.jsx > homepage > keeps content visible and respects initial reduced motion=true
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+
+······
+
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  22:50:28
+   Duration  162.35s (transform 2.29s, setup 12.08s, collect 45.94s, tests 66.21s, environment 30.74s, prepare 3.52s)
+
+EXIT:0
