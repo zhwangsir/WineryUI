@@ -13,20 +13,21 @@
 
 - 需要单行文本、密码或带前后缀的输入框，并希望 label、hint、error 自动完成 aria 关联。
 - 需要清空按钮（clearable）或密码明文切换（type="password"）。
-- 需要把原生 input 属性、aria-* 属性或 ref 直接透传到内部 <input>。
+- 需要把原生 input 属性、aria-* 属性、外部键盘监听或 ref 直接透传/合并到内部 <input>。
 
 ### 何时不用
 
 - 需要多行文本输入时用 Textarea。
 - 需要数值步进、范围夹取或精度控制时用 InputNumber。
-- 需要外部接管 Enter/Escape 等键盘事件时不要依赖 onKeyDown 透传：当前实现会用内部 onKeyDown 覆盖 rest.onKeyDown。
+- 需要在外部 onKeyDown 中阻止内部 Escape 清空时不要依赖回调顺序：组件先执行内部 handleKeyDown（Escape 清空并 preventDefault），再调用外部 onKeyDown。
 
 ### 所需上下文
 
-- 应用入口引入一次 tokens/dist/wineryui.css；组件自身 import '../css/input.css'。
+- 应用入口引入一次 tokens/dist/wineryui.css；组件自身 import "../css/input.css"。
 - 受控判定为 value !== undefined；受控时父级必须在 onChange 中更新 value，否则输入与清除都不会改变显示值。
 - className 追加到内部 <input class="wui-input__field"> 上，而不是根 div.wui-input。
-- 清除按钮与 Escape 清空触发的是普通对象 { target, currentTarget, type: 'change' }，不是 React SyntheticEvent。
+- 清除按钮与 Escape 清空触发的是普通对象 { target, currentTarget, type: "change" }，不是 React SyntheticEvent。
+- 外部 onKeyDown 不会被覆盖：组件先执行内部 handleKeyDown（满足条件时 Escape 清空并 preventDefault），再调用 onKeyDown?.(event)。
 
 ### 真实导入与路径基准
 
@@ -64,12 +65,14 @@
 - {"name":"onBlur","type":"(event: FocusEvent) => void","default":"undefined","notes":"失焦时置 focused=false 后回调。"}
 - {"name":"className","type":"string","default":"\"\"","notes":"拼接在内部 <input> 的 wui-input__field 之后，不作用于根 div。"}
 - {"name":"ref","type":"Ref<HTMLInputElement>","default":"undefined","notes":"通过 forwardRef 转发到内部 <input>。"}
-- {"name":"...rest","type":"原生 input 属性与事件","default":"未提供","notes":"展开在内部 <input> 最前；aria-describedby 会与 hint/error id 合并。注意 rest.onKeyDown 会被组件内部 onKeyDown={handleKeyDown} 覆盖，外部传入的 onKeyDown 不会执行。"}
+- {"name":"onKeyDown","type":"(event: React.KeyboardEvent<HTMLInputElement>) => void","default":"undefined","notes":"与内部 handleKeyDown 组合执行：先内部（clearable 且当前值非空、未禁用时 Escape 清空并 preventDefault），后调用外部 onKeyDown。"}
+- {"name":"...rest","type":"原生 input 属性与事件","default":"未提供","notes":"展开在内部 <input> 最前；aria-describedby 会与 hint/error id 合并；onKeyDown 已单独解构并与内部逻辑组合执行。"}
 
 ### 事件签名
 
-- {"name":"onChange","signature":"(event: React.ChangeEvent<HTMLInputElement>) => void | (payload: { target: { value: string }, currentTarget: { value: string }, type: 'change' }) => void","notes":"两条路径：原生输入走合成事件；清除按钮 / Escape 走手写普通对象（无 nativeEvent、preventDefault）。React 19 中 event.target 是活动 DOM 节点，受控还原后异步读取 event.target.value 会得到旧值，必须在回调内同步读取。"}
+- {"name":"onChange","signature":"(event: React.ChangeEvent<HTMLInputElement>) => void | (payload: { target: { value: string }, currentTarget: { value: string }, type: \"change\" }) => void","notes":"两条路径：原生输入走合成事件；清除按钮 / Escape 走手写普通对象（无 nativeEvent、preventDefault）。React 19 中 event.target 是活动 DOM 节点，受控还原后异步读取 event.target.value 会得到旧值，必须在回调内同步读取。"}
 - {"name":"onFocus / onBlur","signature":"(event: React.FocusEvent<HTMLInputElement>) => void","notes":"在内部 focused 状态更新后调用。"}
+- {"name":"onKeyDown","signature":"(event: React.KeyboardEvent<HTMLInputElement>) => void","notes":"外部回调在内部 Escape 清空逻辑之后执行，两者都会收到同一事件。"}
 
 ### 插槽
 
@@ -78,9 +81,10 @@
 ### 状态契约
 
 - 受控（value !== undefined）：显示值完全等于 value，输入与清除只回调 onChange，不修改内部值。
-- 非受控：innerValue 初始为 defaultValue（默认 ''），输入或清除时更新。
+- 非受控：innerValue 初始为 defaultValue（默认 ""），输入或清除时更新。
 - focused 与 showPassword 为组件内部状态；disabled 时不显示聚焦态 class。
 - error 存在时忽略 hint，并设置 aria-invalid / aria-errormessage / role="alert"。
+- onKeyDown：内部 Escape 清空（条件满足时 preventDefault）先执行，再调用外部 onKeyDown；外部无法阻止内部清空。
 
 ### 组合约束
 
@@ -116,13 +120,13 @@
 
 - 不要在受控模式下只传 value 而不更新它，却期望清除按钮或键入能改变显示值。
 - 不要把清除回调当成完整的 React SyntheticEvent 使用（例如调用 event.preventDefault()）。
-- 不要依赖 onKeyDown 透传处理 Enter/Escape；当前实现覆盖了 rest.onKeyDown。
+- 不要假设外部 onKeyDown 会在内部 Escape 清空之前执行：内部处理先运行，外部仍会收到同一事件。
 - 不要把 className 当作根容器 className 使用；它只作用于内部 <input>。
 
 ### 跨平台及环境适配
 
 - 仅限 React Web；使用 forwardRef，无第三方运行时依赖。
-- Vue 对应 components/vue/input.vue：受控改为 modelValue + update:modelValue，change 事件在输入时为原生 Event，且没有 onKeyDown 被覆盖的问题。
+- Vue 对应 components/vue/input.vue：受控改为 modelValue + update:modelValue，change 事件在输入时为原生 Event；React 通过组合调用外部 onKeyDown 解决覆盖问题，Vue 通过 $attrs 合并监听器。
 
 ### 验证事实与缺口
 
@@ -131,7 +135,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/react/input.jsx:1-126",
+      "components/react/input.jsx:1-127",
       "components/css/input.css:1-120"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -142,7 +146,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控不可篡改与普通对象清除载荷、非受控/Escape 清空/禁用密码切换）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 React 3 条 + Vue 3 条；React 侧覆盖默认渲染与透传、受控与普通对象清除载荷、非受控/Escape 清空/外部 onKeyDown 组合/禁用密码切换）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -153,8 +157,7 @@
     "notes": "未执行真实浏览器、读屏、移动端尺寸、prefers-reduced-motion 或 Flutter 验收；行为仅在 jsdom 中验证。"
   },
   "gaps": [
-    "外部 onKeyDown 被内部覆盖的问题未改动源码，仅在契约中标记。",
-    "未做真实浏览器视觉回归与屏幕阅读器朗读验证。"
+    "未做真实浏览器视觉回归与屏幕阅读器朗读验证；未覆盖 IME 组合输入期间的 Escape/Enter 行为。"
   ]
 }
 ```
@@ -288,7 +291,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控/非受控、错误态与 disabled 透传）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控/非受控、错误态与 disabled 透传）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -316,19 +319,20 @@
 
 - 需要单个布尔选项或原生表单复选框，并保留原生 checked/defaultChecked 语义。
 - 需要 label 文本与方框整体可点击的 <label> 包裹结构。
+- 需要 disabled、small/large 尺寸变体或 indeterminate 半选状态。
 
 ### 何时不用
 
-- 需要半选（indeterminate）状态时不要依赖组件 prop：当前未实现 indeterminate，仅 CSS 留有未接线的 .wui-checkbox--indeterminate。
-- 需要尺寸变体时不要传 size：组件未实现 size prop（CSS 中 .wui-checkbox--large/--small 未接线）。
-- 需要同时监听 onChange 并驱动勾选图标动画时需避开当前 bug（见 stateContract）。
+- 需要单选组或开关语义时改用 Radio / RadioGroup / Switch。
+- 需要完全自定义勾选图标或去掉 CSS ::after 双层对勾时不要直接使用：React 端同时存在 CSS ::after 与 motion.svg。
 
 ### 所需上下文
 
 - 依赖 motion/react 的 motion.svg 与 useReducedMotion。
-- 签名仅解构 { checked, defaultChecked, label, id, ...rest }；disabled、name、value、required、onChange 均经 ...rest 透传到内部 <input type="checkbox">。
-- 内部 <input> 上 onChange={handleChange} 写在 {...rest} 之前：调用方传入 onChange 会覆盖 handleChange。
-- 根 <label> 不会根据 disabled 添加 wui-checkbox--disabled 类。
+- 签名解构 { checked, defaultChecked, label, id, disabled, size, indeterminate, onChange, ...rest }；name、value、required、aria-*、className 等经 ...rest 透传到内部 <input type="checkbox">。
+- 根 <label> 根据 props 拼接 wui-checkbox--small / --large / --disabled / --indeterminate。
+- 内部 <input> 通过 ref 写入原生 input.indeterminate，并在 indeterminate 时设置 aria-checked="mixed"；className 会合并到 wui-checkbox__input，而不是根 label。
+- CSS 在 indeterminate 时把方框改为 accent 背景并隐藏 ::after 对勾，只由 motion.svg 绘制水平横线。
 
 ### 真实导入与路径基准
 
@@ -350,15 +354,19 @@
 
 ### 属性与默认值
 
-- {"name":"checked","type":"boolean","default":"undefined","notes":"受控选中态；checked !== undefined 时内部不再 setInternalChecked。"}
+- {"name":"checked","type":"boolean","default":"undefined","notes":"受控选中态；checked !== undefined 时内部不再 setInternalChecked，点击只调用外部 onChange。"}
 - {"name":"defaultChecked","type":"boolean","default":"undefined","notes":"非受控初始选中态；内部 state 以 defaultChecked ?? false 初始化，同时透传给原生 input。"}
 - {"name":"label","type":"ReactNode","default":"undefined","notes":"渲染 <span class=\"wui-checkbox__label\">。"}
 - {"name":"id","type":"string","default":"undefined","notes":"内部 input 的 id。"}
-- {"name":"disabled / name / value / required / onChange / ...rest","type":"原生 checkbox 属性与事件","default":"未提供","notes":"展开在 <input> 末尾。disabled 仅禁用原生 input；onChange 会覆盖内部 handleChange。"}
+- {"name":"disabled","type":"boolean","default":"false","notes":"禁用原生 input，根 label 加 wui-checkbox--disabled（opacity 0.5 / cursor not-allowed）。"}
+- {"name":"size","type":"\"small\" | \"large\" | undefined","default":"undefined","notes":"仅识别 \"small\" 与 \"large\"，分别映射到根 label 的 wui-checkbox--small / --large；其他值忽略。"}
+- {"name":"indeterminate","type":"boolean","default":"false","notes":"半选态：useEffect 设置 input.indeterminate 与 aria-checked=\"mixed\"，根节点加 wui-checkbox--indeterminate，motion.svg 改为水平横线且优先于 checked 显示。"}
+- {"name":"onChange","type":"(event: React.ChangeEvent<HTMLInputElement>) => void","default":"undefined","notes":"非受控时先更新 internalChecked，再调用外部 onChange；受控时只调用外部 onChange。"}
+- {"name":"...rest","type":"原生 checkbox 属性与事件","default":"未提供","notes":"展开在 <input> 前部；className 会与 wui-checkbox__input 合并；disabled / size / indeterminate / onChange 已显式解构，不再经 rest 透传。"}
 
 ### 事件签名
 
-- {"name":"onChange","signature":"(event: React.ChangeEvent<HTMLInputElement>) => void","notes":"完全由 ...rest 透传，组件内部 handleChange 不调用外部 onChange。注意：传入 onChange 后内部 handleChange 被覆盖，非受控下 isChecked 不再更新，motion.svg 对勾不会随点击出现（CSS ::after 对勾仍由 :checked 驱动）。"}
+- {"name":"onChange","signature":"(event: React.ChangeEvent<HTMLInputElement>) => void","notes":"handleChange 在非受控时先 setInternalChecked(e.target.checked)，再调用外部 onChange(event)；受控时只调用外部 onChange。"}
 
 ### 插槽
 
@@ -366,11 +374,11 @@
 
 ### 状态契约
 
-- 受控（checked !== undefined）：React 在事件后恢复 checked，内部 state 不变。
-- 非受控且未传 onChange：点击切换原生 checked 并调用 setInternalChecked，motion.svg 同步缩放显示。
-- 非受控且传入 onChange：handleChange 被 rest.onChange 覆盖，内部 state 停滞，出现双对勾机制不一致。
-- CSS 通过 .wui-checkbox__input:checked + .wui-checkbox__box::after 绘制旋转 45° 边框对勾；React 还额外渲染一个 motion.svg 对勾，两者会同时存在。
-- 禁用依赖原生 input[disabled]；根节点没有禁用修饰类。
+- 受控（checked !== undefined）：显示由 checked 决定，点击时只调用外部 onChange，不修改 internalChecked；React 会恢复原生 checked。
+- 非受控：点击切换原生 checked 并 setInternalChecked，同时调用外部 onChange；motion.svg 同步缩放与路径变化。
+- indeterminate：useEffect 将 input.indeterminate 设为 true 且 input 带 aria-checked="mixed"；根 label 加 wui-checkbox--indeterminate，CSS 改为 accent 背景并隐藏 ::after 对勾，motion.svg 只画水平横线。
+- CSS .wui-checkbox__input:checked + .wui-checkbox__box::after 与 motion.svg 同时渲染；非半选时两者可能叠加（双层对勾）。
+- disabled：原生 input disabled，根 label 加 wui-checkbox--disabled，点击不触发 onChange。
 
 ### 组合约束
 
@@ -381,33 +389,34 @@
 
 - {"name":"--winery-layout-base-unit","usage":"label 间距与 2× 方框尺寸"}
 - {"name":"--winery-font-body","usage":"根 label 字体"}
-- {"name":"--winery-text","usage":"方框边框、选中填充与焦点轮廓"}
+- {"name":"--winery-text","usage":"方框边框、选中填充、焦点轮廓与 indeterminate 标签颜色"}
 - {"name":"--winery-radius-control","usage":"方框圆角"}
 - {"name":"--winery-motion-feedback-duration","usage":"方框背景过渡时长"}
 - {"name":"--winery-motion-feedback-easing","usage":"背景过渡缓动"}
-- {"name":"--winery-accent-contrast","usage":"CSS ::after 对勾颜色"}
-- {"name":"--winery-accent","usage":"未接线的 .wui-checkbox--indeterminate 背景"}
+- {"name":"--winery-accent-contrast","usage":"CSS ::after 对勾与 motion.svg 对勾颜色"}
+- {"name":"--winery-accent","usage":"indeterminate 方框背景与边框"}
 - {"name":"--winery-text-label-size","usage":"label 字号"}
 - {"name":"--winery-text-label-weight","usage":"label 字重"}
 - {"name":"--winery-text-label-tracking","usage":"label 字距"}
 - {"name":"--winery-text-secondary","usage":"label 颜色"}
-- {"name":"--winery-text-body-size","usage":"未接线的大尺寸修饰类字号"}
-- {"name":"--winery-text-caption-size","usage":"未接线的小尺寸修饰类字号"}
+- {"name":"--winery-text-body-size","usage":"large 尺寸标签字号（.wui-checkbox--large）"}
+- {"name":"--winery-text-caption-size","usage":"small 尺寸标签字号（.wui-checkbox--small）"}
 
 ### 允许定制
 
-- 通过 rest 传 name、value、required、aria-label 等原生属性。
-- 不要传未实现的 size / indeterminate prop；也不要依赖 .wui-checkbox--large/--small/--disabled 自动生效。
+- 支持 disabled、size（small/large）、indeterminate 与原生 rest 属性；className 仍合并到内部 input，而不是根 label。
+- 根类 wui-checkbox--disabled / --small / --large / --indeterminate 由组件自动接线；不要虚构 --wui-checkbox-* 局部变量。
 
 ### 禁止做法
 
-- 不要在非受控模式下传入 onChange 后仍期望 motion.svg 对勾同步更新；当前会被 rest 覆盖。
 - 不要同时传 checked 与 defaultChecked；React 会对受控/非受控混用发出警告。
-- 不要假设 disabled 会给根 label 加上 wui-checkbox--disabled 样式。
+- 不要把 className 当作根 label 的类名；它只合并到内部 input。
+- 不要传 "small" / "large" 以外的 size 并期望样式生效。
+- 不要依赖 disabled 时点击 label 改变状态：原生 input 已禁用。
 
 ### 跨平台及环境适配
 
-- React 端有 motion.svg 与 checked/defaultChecked 内部状态逻辑；Vue 端 components/vue/checkbox.vue 无内部状态、无 motion.svg，全部走原生 $attrs。
+- React 端有 motion.svg、checked/defaultChecked 内部状态、disabled/size/indeterminate 接线；Vue 端 components/vue/checkbox.vue 无内部状态、无 motion.svg，不声明 modelValue/size/indeterminate，全部走原生 $attrs。
 
 ### 验证事实与缺口
 
@@ -416,8 +425,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/react/checkbox.jsx:1-50",
-      "components/css/checkbox.css:1-78"
+      "components/react/checkbox.jsx:1-77",
+      "components/css/checkbox.css:1-90"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -427,7 +436,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染、受控/非受控、原生 .click() 下禁用不触发 onChange）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 React 4 条 + Vue 3 条；React 侧覆盖原生属性/双导出、受控与非受控、禁用、外部 onChange 组合及 size/indeterminate 接线）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -438,8 +447,7 @@
     "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收。jsdom 中 fireEvent.click 直接 dispatchEvent 会绕过禁用拦截，禁用测试使用原生 input.click()。"
   },
   "gaps": [
-    "rest.onChange 覆盖 handleChange 与双对勾问题未改动源码，已在契约中标记。",
-    "未验证真实浏览器中的禁用点击与读屏表现。"
+    "未在真实浏览器验证禁用/半选/尺寸变体的视觉与读屏播报；jsdom 中 fireEvent.click 直接 dispatchEvent 仍会绕过禁用拦截，禁用测试使用原生 input.click()。"
   ]
 }
 ```
@@ -567,7 +575,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、原生 .click() 禁用不触发回调）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、原生 .click() 禁用不触发回调）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -595,19 +603,21 @@
 
 - 需要在少量静态选项中做单项选择，并接受自定义 listbox 弹层。
 - 需要受控值变更回调直接拿到选项 value（而非 DOM Event）。
+- 需要整体禁用或禁用部分选项，并让键盘导航跳过禁用项。
 
 ### 何时不用
 
-- 需要禁用整个 Select 或禁用单个选项时不要使用：当前未实现 disabled，rest.disabled 只会落到根 div 上，触发器仍可点击和键盘操作。
 - 需要原生 <select> 的移动端系统选择器、表单自动提交值或多选（multiple）时不要使用。
 - 需要搜索过滤、分组选项或异步加载时不要使用。
+- 需要 size 尺寸变体时不要使用：当前未实现 size prop。
 
 ### 所需上下文
 
 - 依赖 motion/react 的 motion.ul、AnimatePresence 与 useReducedMotion；关闭菜单时有约 200ms 退出动画后才从 DOM 移除。
 - onChange 参数是 o.value 原始值，不是 Event。
-- label 渲染为 <span class="wui-select__label">，与触发器 button 没有 htmlFor/aria-labelledby 关联；...rest（含 aria-label）落在根 div 而非 button 上。
-- options 元素结构为 { value: string | number, label: ReactNode }，按 o.value === selected 严格相等匹配。
+- label 渲染为带 id 的 <span class="wui-select__label">（id 为当前实例 id 加 "-label" 后缀），触发器通过 aria-labelledby 关联该 id；...rest（含 aria-label）仍落在根 div 而非 button。
+- options 元素结构为 { value: string | number, label: ReactNode, disabled?: boolean }，按 o.value === selected 严格相等匹配；非数组 options 回退为空列表。
+- id 由模块级计数器在 useRef 初始化时生成，组件生命周期内稳定；disabled 时触发器 button 原生 disabled，根 div 同时加 wui-select--disabled 与 aria-disabled="true"。
 
 ### 真实导入与路径基准
 
@@ -629,17 +639,19 @@
 
 ### 属性与默认值
 
-- {"name":"options","type":"Array<{ value: string | number, label: ReactNode }>","default":"[]","notes":"渲染 li[role=option]；key 为 String(o.value)。"}
+- {"name":"options","type":"Array<{ value: string | number, label: ReactNode, disabled?: boolean }>","default":"[]","notes":"渲染 li[role=option]；key 为 String(o.value)；disabled 选项加 aria-disabled、wui-select__option--disabled，点击与 Enter/Space 均被 pick 忽略。"}
 - {"name":"value","type":"string | number","default":"undefined","notes":"value !== undefined 时受控；选中项由 options.find(o => o.value === value) 决定。"}
 - {"name":"defaultValue","type":"string | number","default":"undefined","notes":"非受控初始 inner 值。"}
-- {"name":"onChange","type":"(value: string | number) => void","default":"undefined","notes":"pick(o) 时以 o.value 调用，不传事件对象；即使受控且值未变也会调用。"}
+- {"name":"onChange","type":"(value: string | number) => void","default":"undefined","notes":"pick(o) 在组件与选项均未禁用时以 o.value 调用，不传事件对象；即使受控且值未变也会调用。"}
 - {"name":"placeholder","type":"ReactNode","default":"\"请选择\"","notes":"未匹配到选中项时显示，使用 .wui-select__placeholder。"}
-- {"name":"label","type":"ReactNode","default":"undefined","notes":"渲染 <span class=\"wui-select__label\">，非 <label> 元素。"}
-- {"name":"...rest","type":"原生 div 属性","default":"未提供","notes":"展开在根 div.wui-select 上（在 ref 之后）。传 disabled 只会给 div 加无效 disabled 属性；aria-label 也不会传到触发器 button。"}
+- {"name":"label","type":"ReactNode","default":"undefined","notes":"渲染 <span class=\"wui-select__label\">，并生成 id 供触发器 aria-labelledby 引用；非 <label> 元素。"}
+- {"name":"disabled","type":"boolean","default":"false","notes":"禁用触发器 button，根 div 加 wui-select--disabled 与 aria-disabled=\"true\"；阻止打开、选择、键盘处理，并在变为 true 时关闭菜单。"}
+- {"name":"className","type":"string","default":"undefined","notes":"与 wui-select 合并后写到根 div。"}
+- {"name":"...rest","type":"原生 div 属性","default":"未提供","notes":"展开在根 div.wui-select 上（在 ref 之后）；className 已单独合并；aria-label 不会传到触发器 button。"}
 
 ### 事件签名
 
-- {"name":"onChange","signature":"(value: string | number) => void","notes":"点击选项或在 listbox 上按 Enter / Space 选中 activeIndex 项时触发，参数为原始 o.value。"}
+- {"name":"onChange","signature":"(value: string | number) => void","notes":"点击可用选项或在 listbox 上按 Enter / Space 选中 activeIndex 项时触发，参数为原始 o.value；disabled 或 option.disabled 时不会触发。"}
 
 ### 插槽
 
@@ -648,10 +660,12 @@
 ### 状态契约
 
 - open、activeIndex 与 inner 为内部状态；selected = value !== undefined ? value : inner。
-- pick(o) 无条件执行 setInner(o.value)、onChange?.(o.value)、setOpen(false) 并将焦点还给触发器；受控模式下显示仍由 value 决定。
-- 展开时焦点移到 ul[role=listbox][tabIndex=0]，activeIndex 定位到已选项（无已选项则为 0），通过 aria-activedescendant 指向当前项。
+- pick(o) 先守卫 disabled || !o || o.disabled；否则 setInner(o.value)、onChange?.(o.value)、setOpen(false) 并聚焦触发器；受控模式下显示仍由 value 决定。
+- 展开时焦点移到 ul[role=listbox][tabIndex=0]，activeIndex 优先定位到已选且未禁用的选项，否则定位第一个启用项（全部禁用时为 -1）；通过 aria-activedescendant 指向当前项。
+- 键盘导航跳过 option.disabled：ArrowDown/Up 使用 findEnabledIndex 步进，Home/End 定位首尾启用项；Enter/Space 选中前再次校验禁用。
+- disabled 变为 true 时 effect 关闭菜单并重置 activeIndex=-1；触发器 disabled，点击与键盘处理直接返回。
 - 展开期间注册 document mousedown 监听：点击组件外部关闭菜单并聚焦触发器；收起时移除监听并重置 activeIndex=-1。
-- 触发器支持 ArrowDown / Enter / Space 展开；listbox 支持 ArrowUp/ArrowDown/Home/End/Enter/Space/Escape/Tab。
+- 触发器支持 ArrowDown / Enter / Space 展开（非禁用时）；listbox 支持 ArrowUp/ArrowDown/Home/End/Enter/Space/Escape/Tab。
 
 ### 组合约束
 
@@ -678,20 +692,20 @@
 
 ### 允许定制
 
-- 通过 options 与 placeholder 配置内容；不要传 size / disabled / multiple，CSS 中对应修饰类未接线。
-- 需要禁用或只读展示时应改用其他组件或在调用方条件渲染，不要依赖 disabled prop。
+- 通过 options（含 option.disabled）、placeholder、label、disabled、className 配置；className 合并到根 div。
+- 不要传 size / multiple；CSS 中对应修饰类未接线。需要禁用或只读展示时可用 disabled，但仍不提供只读文本模式。
 
 ### 禁止做法
 
-- 不要传 disabled 并期望 Select 不可交互；当前触发器与选项仍可操作并触发 onChange。
+- 不要传 disabled 并期望 onChange 或菜单展开；组件会阻止点击、键盘与 pick。
 - 不要把 onChange 参数当作 Event 读取 event.target.value；它直接就是选项 value。
-- 不要假设 label prop 与触发器具备无障碍名称关联，或 aria-label 会落到 button 上。
-- 不要在 option 中传 disabled 并期望阻止选中；当前未实现。
+- 不要依赖 aria-label 落在触发器 button 上；无 label 时触发器没有自动可访问名称，调用方需自行确保其名称（当前 rest 落在根 div，不能直接把 aria-label 传给 button）。
+- 不要在 option 中传 disabled 并期望选中；禁用项会被 pick 忽略并在键盘导航中跳过。
 
 ### 跨平台及环境适配
 
-- React 端列表关闭有 AnimatePresence 退出动画，id 计数器在模块级自增。
-- Vue 端 components/vue/select.vue 用 v-if 同步卸载菜单、无退出动画，placeholder 无默认值且 id 计数器存在实例重复问题。
+- React 端列表关闭有 AnimatePresence 退出动画，id 由模块级计数器经 useRef 生成；placeholder 默认 "请选择"。
+- Vue 端 components/vue/select.vue 用 v-if 同步卸载菜单、无退出动画，placeholder 无默认值；使用 Vue useId() 保证多实例 id 唯一，并同样支持 disabled、option.disabled、键盘跳过禁用项与关闭态外部点击不抢焦点。
 
 ### 验证事实与缺口
 
@@ -700,8 +714,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/react/select.jsx:1-151",
-      "components/css/select.css:1-102"
+      "components/react/select.jsx:1-203",
+      "components/css/select.css:1-105"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -711,7 +725,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染、鼠标与键盘选择/受控不可篡改、disabled 缺失 characterization）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 React 3 条 + Vue 4 条；React 侧覆盖默认渲染/双导出、非受控/受控与原始 value 载荷、disabled/option.disabled/键盘跳过禁用项）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -722,8 +736,7 @@
     "notes": "未执行真实浏览器、读屏、触屏、减少动态系统设置或 Flutter 验收；仅 jsdom 行为验证。"
   },
   "gaps": [
-    "disabled 与 option.disabled 未实现的问题未改源码，已在契约和测试中如实记录。",
-    "未验证真实浏览器中 listbox 的读屏播报与触屏滚动。"
+    "未验证真实浏览器中 listbox 的读屏播报、触屏滚动与 disabled/option.disabled 的视觉表现。"
   ]
 }
 ```
@@ -855,7 +868,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：命名导出与 spinbutton ARIA、按钮/键盘/清空/NaN/受控键入与改值同步、disabled/readOnly/min=max 禁用）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：命名导出与 spinbutton ARIA、按钮/键盘/清空/NaN/受控键入与改值同步、disabled/readOnly/min=max 禁用）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

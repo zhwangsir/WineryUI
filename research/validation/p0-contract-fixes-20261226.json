@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "phase": "P0 contract fixes and metadata status synchronization",
+  "scope": "Select/Input/Checkbox/Tooltip/Progress P0 behavior fixes; contract and regression test updates; registry/manifest/verification status sync",
+  "targetedTests": [
+    {
+      "command": "npx vitest run tests/batch-e1a-forms.test.jsx tests/batch-e1b-controls.test.jsx tests/batch-e2b-feedback.test.jsx",
+      "files": 3,
+      "tests": 103,
+      "exitCode": 0
+    },
+    {
+      "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
+      "files": 1,
+      "tests": 30,
+      "exitCode": 0,
+      "note": "after Tooltip aria-describedby visibility fix"
+    },
+    {
+      "command": "npx vitest run tests/core-docs.test.jsx",
+      "files": 1,
+      "tests": 11,
+      "exitCode": 0
+    },
+    {
+      "command": "npx vitest run tests/home.test.jsx",
+      "files": 1,
+      "tests": 19,
+      "exitCode": 0,
+      "note": "after manifest description search expectation update"
+    }
+  ],
+  "fullRegression": {
+    "command": "npx vitest run --reporter=dot",
+    "files": 48,
+    "tests": 1134,
+    "failed": 0,
+    "exitCode": 0,
+    "durationSeconds": 1096.23,
+    "startedAt": "2026-12-26T19:26:54+08:00",
+    "log": "research/validation/p0-contract-fixes-20261226-tests.txt",
+    "note": "First full run had one failure in tests/home.test.jsx from the updated manifest description; expectation changed to toast and final full run passed."
+  },
+  "staticGates": {
+    "commands": [
+      "node scripts/build-ai-index.mjs --check",
+      "node scripts/build-selection-index.mjs --check",
+      "node scripts/build-design-md.mjs --check",
+      "node scripts/check-design-md.mjs",
+      "node scripts/audit-design-rules.mjs",
+      "node scripts/build-component-tokens.mjs --check",
+      "node scripts/validate-tokens.js",
+      "node scripts/run-evals.mjs"
+    ],
+    "exitCode": 0,
+    "summary": "AI 索引 88 组件 / 31 动效 / 31 配方；selection-index 88 项；DESIGN.md 最新；离线审计 12 条规则 0 未通过；组件令牌 88 个 CSS 最新；令牌门禁扫描 281 文件、185 处登记一致；evals 198 条契约 0 error / 0 warning"
+  },
+  "build": {
+    "command": "npm run build",
+    "viteModules": 663,
+    "viteDurationSeconds": 48.35,
+    "htmlEntries": 13,
+    "localResourceRefs": 271,
+    "exitCode": 0,
+    "atomicReplace": true,
+    "distAiMatchesDocsAi": true,
+    "note": "最终生产构建退出 0；showcase/dist 原子替换，dist/ai 与 docs/ai 一致，旧临时目录无残留。未部署外部环境。"
+  },
+  "notValidated": [
+    "本批 P0 修复（Select/Input/Checkbox/Tooltip/Progress）的真实浏览器视觉、屏幕阅读器、触屏与跨浏览器复验",
+    "Vue SSR hydration 下 useId 生成 id 的稳定性",
+    "Tooltip 四方向 placement 的视口溢出/自动翻转（实现无碰撞检测）",
+    "Windows、Flutter 与本机以外设备环境"
+  ]
+}

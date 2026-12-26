@@ -281,17 +281,20 @@
 
 - 需要为图标按钮或简短触发文本补充一句话解释（纯辅助说明）。
 - 需要 hover 与键盘 focus 均能唤起的轻量提示。
+- 需要补充 placement 方位或 Escape 关闭，并用 aria-describedby 自动关联触发器。
 
 ### 何时不用
 
-- 需要点击触发、可交互内容、自定义方位（placement）或受控开合时改用 Popover。
-- 需要自动 aria-describedby 关联、Esc 键关闭或富文本/插槽内容时，当前实现不满足，需调用方自行补齐。
+- 需要点击触发、可交互内容或受控开合时改用 Popover。
+- 需要窄容器自动换行、自动翻转/碰撞检测或长文本时不要使用：white-space: nowrap 且无碰撞检测。
+- 需要非单个 React 元素触发器自动建立 aria-describedby（如纯文本或 Fragment）时不要依赖自动关联，需调用方包装单个可聚焦元素。
 
 ### 所需上下文
 
 - 应用入口加载 tokens/dist/wineryui.css；组件引入 ../css/tooltip.css。
 - 同时提供命名导出 Tooltip 与默认导出。
-- 依赖 motion/react 的 AnimatePresence 与 useReducedMotion。
+- 依赖 motion/react 的 AnimatePresence、useReducedMotion、React useId 与 cloneElement。
+- 当 children 为单个有效 React 元素时，组件 cloneElement 合并 aria-describedby：外部已有 id 保留，仅在浮层可见时追加 tooltip useId 生成的 id；隐藏时恢复为仅外部 id（无外部 id 则不输出该属性）。
 
 ### 真实导入与路径基准
 
@@ -312,30 +315,36 @@
 
 ### 属性与默认值
 
-- {"name":"content","type":"ReactNode","default":"undefined","notes":"浮层内容，渲染在 motion.span.wui-tooltip__content[role=tooltip] 内。"}
-- {"name":"children","type":"ReactNode","default":"undefined","notes":"触发器内容，渲染在根 span 内、浮层之后；若需 focus 唤起应为可聚焦元素。"}
-- {"name":"...rest","type":"span 原生属性与 React DOM 事件","default":"未提供","notes":"展开到根 span.wui-tooltip，但写在 {...rest} 之后的 onMouseEnter/onMouseLeave/onFocus/onBlur 会覆盖调用方传入的同名回调。"}
+- {"name":"content","type":"ReactNode","default":"undefined","notes":"浮层内容，渲染在带 id 的 motion.span.wui-tooltip__content[role=tooltip] 内；支持 ReactNode 富内容。"}
+- {"name":"children","type":"ReactNode","default":"undefined","notes":"触发器内容，渲染在根 span 内、浮层之后；若为单个有效 React 元素，会克隆并合并 aria-describedby。"}
+- {"name":"placement","type":"\"top\" | \"bottom\" | \"left\" | \"right\"","default":"\"top\"","notes":"非法值回退为 \"top\"；给浮层添加 wui-tooltip__content-- 加 placement 的类，并按方位设置 transformOrigin（top: bottom center / bottom: top center / left: right center / right: left center）。"}
+- {"name":"className","type":"string","default":"undefined","notes":"追加到根 span.wui-tooltip 的类名。"}
+- {"name":"onMouseEnter / onMouseLeave / onFocus / onBlur / onKeyDown","type":"React DOM 事件处理器","default":"未提供","notes":"与内部显隐逻辑组合执行：onMouseEnter/onFocus 先调用外部，若未被 preventDefault 再显示；onMouseLeave/onBlur 先调用外部再隐藏；onKeyDown 先调用外部，再在 Escape 时隐藏。"}
+- {"name":"...rest","type":"span 原生属性","default":"未提供","notes":"展开到根 span.wui-tooltip（在 className 与事件处理器之前）；id、data-*、style 等可透传；上述事件名已显式解构并组合而非覆盖。"}
 
 ### 事件签名
 
-- {"name":"（无自定义业务事件）","signature":"—","notes":"内部 hover/focus 只切换 visible；传给 rest 的 onMouseEnter/onMouseLeave/onFocus/onBlur 被内联处理器覆盖，不会执行。"}
+- {"name":"onMouseEnter / onFocus","signature":"(event: React.MouseEvent | React.FocusEvent) => void","notes":"外部回调先执行；event.defaultPrevented 为 false 时 setVisible(true)。"}
+- {"name":"onMouseLeave / onBlur","signature":"(event: React.MouseEvent | React.FocusEvent) => void","notes":"外部回调先执行，随后无条件 setVisible(false)。"}
+- {"name":"onKeyDown","signature":"(event: React.KeyboardEvent) => void","notes":"外部回调先执行；event.key === \"Escape\" 时 setVisible(false)。"}
 
 ### 插槽
 
-- {"name":"children（等价插槽）","notes":"触发器内容；content 为 prop 而非插槽。"}
+- {"name":"children（等价插槽）","notes":"触发器内容；content 为 prop 而非插槽。单个有效元素会被 cloneElement 注入 aria-describedby。"}
 
 ### 状态契约
 
-- 内部 visible 初始 false；根 span 的 mouseenter/focus 置 true，mouseleave/blur 置 false（React onFocus/onBlur 冒泡，子元素聚焦可触发）。
-- visible 为 true 时挂载 role=tooltip 节点；关闭时经 AnimatePresence 执行 160ms 退场（opacity + scale 0.92）后卸载。
+- 内部 visible 初始 false；根 span 的 mouseenter/focus 置 true（外部 preventDefault 可阻止），mouseleave/blur 置 false（无条件），Escape 通过 onKeyDown 关闭。
+- visible 为 true 时挂载 role=tooltip 节点（id 来自 useId），带 wui-tooltip__content-- 加 placement 的类与对应 transformOrigin；关闭时经 AnimatePresence 执行 160ms 退场（opacity + scale 0.92）后卸载。
 - useReducedMotion 为 true 时仅保留 opacity 且 duration=0。
-- 无 placement、open、defaultOpen、arrow 开关或 Esc 关闭逻辑。
+- aria-describedby 仅在 visible 时包含 tooltip id；隐藏时若触发器无外部 describedby 则属性不输出。
+- placement 非法值回退 top；不支持 open、defaultOpen、trigger 或 onOpenChange 等受控 props。
 
 ### 组合约束
 
-- 包裹 Button 等可聚焦控件时，focus/blur 在根 span 冒泡触发显隐。
-- 浮层 CSS 固定 bottom: 100% + 2×base-unit、left: 50%，且 white-space: nowrap；长文本不会自动换行。
-- 触发器与 role=tooltip 之间没有 id / aria-describedby 自动关联。
+- 包裹 Button 等可聚焦控件时，focus/blur 在根 span 冒泡触发显隐；同时为单个有效子元素合并 aria-describedby。
+- 浮层 CSS 默认 bottom: 100% + 2×base-unit、left: 50%；--bottom/--left/--right 分别改到下方、左侧、右侧，且 white-space: nowrap。
+- 箭头通过 .wui-tooltip__arrow 按方位旋转定位。
 
 ### 设计令牌
 
@@ -354,20 +363,20 @@
 
 ### 允许定制
 
-- 可用 className（经 rest）追加类；注意 React 动画 transform 写在内联 style（transformOrigin: bottom center）。
-- JS 动画参数硬编码为 160ms / cubic-bezier(0.16, 1, 0.3, 1)，不读取 --winery-motion-* 变量。
+- 可通过 className 追加根 span 类；placement 只接受 top/bottom/left/right。
+- React 动画 transform 写在内联 style（transformOrigin 随 placement 变化）；JS 动画参数硬编码为 160ms / cubic-bezier(0.16, 1, 0.3, 1)，不读取 --winery-motion-* 变量。
 
 ### 禁止做法
 
-- 不要通过 rest 传 onMouseEnter/onMouseLeave/onFocus/onBlur 期待执行，会被组件内联处理器覆盖。
-- 不要传 open、placement、trigger 或 onOpenChange，React Tooltip 不支持这些 props。
-- 不要假设浮层自动通过 aria-describedby 关联到触发器，也不要依赖 Esc 关闭。
+- 不要通过 rest 传 onMouseEnter/onMouseLeave/onFocus/onBlur/onKeyDown 期待单独接管，它们会与内部逻辑组合执行（外部先调用）。
+- 不要传 open、defaultOpen、trigger 或 onOpenChange，React Tooltip 不支持这些受控 props。
+- 不要依赖自动翻转或碰撞检测，浮层不会根据视口边界移动。
 - 不要在窄容器放长句并期待换行，tooltip.css 写死了 white-space: nowrap。
 
 ### 跨平台及环境适配
 
-- 仅限 React Web 路径。
-- Vue 对应 components/vue/tooltip.vue 不使用 JS 状态或 motion，而是内容节点常驻 DOM + CSS :hover/:focus-within 控制 opacity，且 content 仅接受纯文本 String。
+- 仅限 React Web 路径；使用 React useId 生成 tooltip id 并通过 cloneElement 关联单个有效子元素。
+- Vue 对应 components/vue/tooltip.vue 不使用 JS 状态或 motion，而是内容节点常驻 DOM + CSS :hover/:focus-within 控制 opacity，且 content 仅接受纯文本 String；共享 CSS 的 --bottom/--left/--right 方位类仅 React 端接线。
 
 ### 验证事实与缺口
 
@@ -376,8 +385,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/react/tooltip.jsx:1-47",
-      "components/css/tooltip.css:1-64"
+      "components/react/tooltip.jsx:1-74",
+      "components/css/tooltip.css:1-100"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -387,7 +396,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Tooltip 共 5 条用例通过（React 3 + Vue 2）：hover/focus 展开与退场卸载、rest 事件覆盖现状、双导出与无 aria-describedby、Vue 常驻 DOM 与纯文本插值。"
+    "scope": "本批 30 条用例全部通过；Tooltip 5 条（React 3 + Vue 2）：React 悬停/焦点与退场卸载、外部事件组合与 Escape 关闭、aria-describedby 可见性合并/回收与 placement；Vue 常驻 DOM 与纯文本插值。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -398,8 +407,8 @@
     "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
   },
   "gaps": [
-    "未在真实浏览器验证溢出视口时的裁剪（无自动翻转/碰撞检测）。",
-    "未做 WCAG 1.4.13（Esc 关闭/悬停持久）与读屏关联验收。"
+    "未在真实浏览器验证四个 placement 的箭头/溢出视口裁剪（无自动翻转/碰撞检测）。",
+    "未做 WCAG 1.4.13（Esc 关闭/悬停持久）与真实读屏关联验收。"
   ]
 }
 ```

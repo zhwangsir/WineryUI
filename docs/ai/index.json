@@ -5,7 +5,7 @@
     "version": "0.1.0",
     "distribution": "repository-source; no published npm package asserted"
   },
-  "revision": "3b29eedaa997d5d9dd9a09f6d618e46d6f04a8d8ed955fc6e18f81689538465c",
+  "revision": "32dec7f5232ee30b8e8cdbd7c4ec221bbbb36dd69bfb1f84cd49494b063bf680",
   "entrypoints": {
     "guide": "/ai/README.md",
     "catalog": "/ai/CATALOG.md",
@@ -762,7 +762,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控/非受控、错误态与 disabled 透传）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控/非受控、错误态与 disabled 透传）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -800,7 +800,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：attrs 透传与 modelValue 不接线验证、原生 input 同步、错误态与 disabled 透传）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：attrs 透传与 modelValue 不接线验证、原生 input 同步、错误态与 disabled 透传）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -857,8 +857,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/checkbox.jsx:1-50",
-                "components/css/checkbox.css:1-78"
+                "components/react/checkbox.jsx:1-77",
+                "components/css/checkbox.css:1-90"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -868,7 +868,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染、受控/非受控、原生 .click() 下禁用不触发 onChange）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 React 4 条 + Vue 3 条；React 侧覆盖原生属性/双导出、受控与非受控、禁用、外部 onChange 组合及 size/indeterminate 接线）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -879,8 +879,7 @@
               "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收。jsdom 中 fireEvent.click 直接 dispatchEvent 会绕过禁用拦截，禁用测试使用原生 input.click()。"
             },
             "gaps": [
-              "rest.onChange 覆盖 handleChange 与双对勾问题未改动源码，已在契约中标记。",
-              "未验证真实浏览器中的禁用点击与读屏表现。"
+              "未在真实浏览器验证禁用/半选/尺寸变体的视觉与读屏播报；jsdom 中 fireEvent.click 直接 dispatchEvent 仍会绕过禁用拦截，禁用测试使用原生 input.click()。"
             ]
           }
         },
@@ -895,7 +894,7 @@
               "status": "reviewed",
               "locators": [
                 "components/vue/checkbox.vue:1-15",
-                "components/css/checkbox.css:1-78"
+                "components/css/checkbox.css:1-90"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -905,7 +904,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 aria-required、非受控切换与原生 Event、受控 checked 不回滚 characterization 与禁用不触发）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 Vue 3 条 + React 4 条；Vue 侧覆盖默认渲染与 aria-required、非受控切换与原生 Event、受控 checked 不回滚 characterization 与禁用不触发）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -916,7 +915,8 @@
               "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收。"
             },
             "gaps": [
-              "受控 checked 被拒绝时 DOM 视觉不回滚的行为已在测试中固定，未改源码。"
+              "受控 checked 被拒绝时 DOM 视觉不回滚的行为已在测试中固定，未改源码。",
+              "共享 CSS 新增的 .wui-checkbox__check 与 .wui-checkbox--indeterminate 规则未被 Vue SFC 接线（Vue 端仍仅走原生 ::after 对勾）。"
             ]
           }
         }
@@ -1475,7 +1475,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、原生 .click() 禁用不触发回调）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：命名导出与 Context name、非受控互斥与受控 checked、原生 .click() 禁用不触发回调）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1513,7 +1513,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：provide/inject 组名与 vertical、原生互斥与 Event、禁用不触发 change）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：provide/inject 组名与 vertical、原生互斥与 Event、禁用不触发 change）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1668,8 +1668,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/select.jsx:1-151",
-                "components/css/select.css:1-102"
+                "components/react/select.jsx:1-203",
+                "components/css/select.css:1-105"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1679,7 +1679,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染、鼠标与键盘选择/受控不可篡改、disabled 缺失 characterization）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 React 3 条 + Vue 4 条；React 侧覆盖默认渲染/双导出、非受控/受控与原始 value 载荷、disabled/option.disabled/键盘跳过禁用项）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1690,8 +1690,7 @@
               "notes": "未执行真实浏览器、读屏、触屏、减少动态系统设置或 Flutter 验收；仅 jsdom 行为验证。"
             },
             "gaps": [
-              "disabled 与 option.disabled 未实现的问题未改源码，已在契约和测试中如实记录。",
-              "未验证真实浏览器中 listbox 的读屏播报与触屏滚动。"
+              "未验证真实浏览器中 listbox 的读屏播报、触屏滚动与 disabled/option.disabled 的视觉表现。"
             ]
           }
         },
@@ -1705,8 +1704,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/select.vue:1-144",
-                "components/css/select.css:1-102"
+                "components/vue/select.vue:1-187",
+                "components/css/select.css:1-105"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1716,7 +1715,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认空白 placeholder、受控 value 与原始 change 载荷、多实例重复 id 与 disabled 缺失）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 Vue 4 条：默认空白 placeholder、非受控/受控与原始 change 载荷、唯一 id/disabled/关闭态外部点击不抢焦点、option.disabled 与键盘跳过禁用项）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1727,7 +1726,7 @@
               "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收；焦点抢夺问题已在 jsdom 源码路径确认但未做浏览器实测。"
             },
             "gaps": [
-              "重复 id、常驻 mousedown 焦点抢夺与 disabled 缺失均未改源码，已在契约中明确标注。"
+              "未验证真实浏览器、读屏、触屏与 Vue SSR hydration 下 useId id 的稳定性；外部点击焦点行为仅在 jsdom 中验证。"
             ]
           }
         }
@@ -1769,7 +1768,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/progress.jsx:1-32",
+                "components/react/progress.jsx:1-65",
                 "components/css/progress.css:1-66"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -1780,7 +1779,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Progress 共 5 条用例通过（React 3 + Vue 2）：progressbar ARIA 与 label/showValue、越界值 aria-valuenow 不夹取与 max=0 的 NaN% 现状、React 不透传 rest、Vue 填充宽度与 $attrs、Vue NaN% 保留旧内联宽度现状。"
+              "scope": "本批 35 条用例全部通过；Progress 5 条（React 3 + Vue 2）：React 双导出与 ARIA/label/showValue、越界与零 max 夹取、className/id/data-* 透传；Vue ARIA/宽度/$attrs 与边界夹取。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1792,7 +1791,7 @@
             },
             "gaps": [
               "未在真实浏览器测量 280ms scaleX 动画流畅度与 RTL 表现。",
-              "未验证屏幕阅读器对进度变化的实时播报。"
+              "未验证屏幕阅读器对进度变化的实时播报与外部 aria-label 覆盖的读屏效果。"
             ]
           }
         },
@@ -1806,7 +1805,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/progress.vue:1-35",
+                "components/vue/progress.vue:1-55",
                 "components/css/progress.css:1-66"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -1817,7 +1816,7 @@
                 "tests/batch-e2b-feedback.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-              "scope": "本批 Progress 共 5 条用例通过（React 3 + Vue 2）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度计算、$attrs 透传、越界 aria-valuenow 不夹取与 NaN% 残留旧宽度现状。"
+              "scope": "本批 35 条用例全部通过；Progress 5 条（Vue 2 + React 3）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度与 $attrs 透传、越界与零 max 安全夹取。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1973,8 +1972,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/tooltip.jsx:1-47",
-                "components/css/tooltip.css:1-64"
+                "components/react/tooltip.jsx:1-74",
+                "components/css/tooltip.css:1-100"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -1984,7 +1983,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Tooltip 共 5 条用例通过（React 3 + Vue 2）：hover/focus 展开与退场卸载、rest 事件覆盖现状、双导出与无 aria-describedby、Vue 常驻 DOM 与纯文本插值。"
+              "scope": "本批 30 条用例全部通过；Tooltip 5 条（React 3 + Vue 2）：React 悬停/焦点与退场卸载、外部事件组合与 Escape 关闭、aria-describedby 可见性合并/回收与 placement；Vue 常驻 DOM 与纯文本插值。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -1995,8 +1994,8 @@
               "notes": "未执行真实浏览器、屏幕阅读器、触屏、prefers-reduced-motion 系统设置或 Flutter 验收；交互仅在 jsdom 中验证。"
             },
             "gaps": [
-              "未在真实浏览器验证溢出视口时的裁剪（无自动翻转/碰撞检测）。",
-              "未做 WCAG 1.4.13（Esc 关闭/悬停持久）与读屏关联验收。"
+              "未在真实浏览器验证四个 placement 的箭头/溢出视口裁剪（无自动翻转/碰撞检测）。",
+              "未做 WCAG 1.4.13（Esc 关闭/悬停持久）与真实读屏关联验收。"
             ]
           }
         },
@@ -2010,8 +2009,8 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/vue/tooltip.vue:1-20",
-                "components/css/tooltip.css:1-64"
+                "components/vue/tooltip.vue:1-19",
+                "components/css/tooltip.css:1-100"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
             },
@@ -2021,7 +2020,7 @@
                 "tests/batch-e1b-controls.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-              "scope": "本批 Tooltip 共 5 条用例通过（React 3 + Vue 2）：Vue 内容节点常驻 DOM、$attrs 透传、无 aria-describedby、content 纯文本插值且忽略 content 插槽。"
+              "scope": "本批 30 条用例全部通过；Tooltip 5 条（Vue 2 + React 3）：Vue 内容节点常驻 DOM、$attrs 透传、无 aria-describedby、content 纯文本插值且忽略 content 插槽。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4310,7 +4309,7 @@
             "sourceReview": {
               "status": "reviewed",
               "locators": [
-                "components/react/input.jsx:1-126",
+                "components/react/input.jsx:1-127",
                 "components/css/input.css:1-120"
               ],
               "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -4321,7 +4320,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：默认渲染与透传、受控不可篡改与普通对象清除载荷、非受控/Escape 清空/禁用密码切换）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 React 3 条 + Vue 3 条；React 侧覆盖默认渲染与透传、受控与普通对象清除载荷、非受控/Escape 清空/外部 onKeyDown 组合/禁用密码切换）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -4332,8 +4331,7 @@
               "notes": "未执行真实浏览器、读屏、移动端尺寸、prefers-reduced-motion 或 Flutter 验收；行为仅在 jsdom 中验证。"
             },
             "gaps": [
-              "外部 onKeyDown 被内部覆盖的问题未改动源码，仅在契约中标记。",
-              "未做真实浏览器视觉回归与屏幕阅读器朗读验证。"
+              "未做真实浏览器视觉回归与屏幕阅读器朗读验证；未覆盖 IME 组合输入期间的 Escape/Enter 行为。"
             ]
           }
         },
@@ -4358,7 +4356,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：$attrs/class 落到内部 input、受控 modelValue 与事件载荷/清除对象、非受控默认值与禁用密码切换）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 Vue 3 条 + React 3 条；Vue 侧覆盖 $attrs/class 落到内部 input、受控 modelValue 与事件载荷/清除对象、非受控默认值与禁用密码切换）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5078,7 +5076,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 React 用例：命名导出与 spinbutton ARIA、按钮/键盘/清空/NaN/受控键入与改值同步、disabled/readOnly/min=max 禁用）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 React 用例：命名导出与 spinbutton ARIA、按钮/键盘/清空/NaN/受控键入与改值同步、disabled/readOnly/min=max 禁用）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -5115,7 +5113,7 @@
                 "tests/batch-e1a-forms.test.jsx"
               ],
               "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-              "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 ARIA、update:modelValue/change 分层与受控键入保留 text、禁用不触发回调）。"
+              "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 ARIA、update:modelValue/change 分层与受控键入保留 text、禁用不触发回调）。"
             },
             "aiGeneratedExecution": {
               "status": "not-run",
@@ -11978,7 +11976,7 @@
     },
     {
       "path": "components/css/checkbox.css",
-      "sha256": "0ae1fc4ae06f75c55b372cf85dc0ca59555c495da9aba10fee42290c3c2d7cf8",
+      "sha256": "36601aedb02e50b76cadfac5fca5b1b142548ae1e52b4efeb2ea305d72ce8293",
       "url": "/ai/source/components/css/checkbox.css.txt"
     },
     {
@@ -12203,7 +12201,7 @@
     },
     {
       "path": "components/css/select.css",
-      "sha256": "1f112a283dc31ddd052c42e02f7649bbb396c3d392f233c8e8d49dc9b2051ee7",
+      "sha256": "21ce8e631fa295f917b6dfe7cb14ed5f6e9c7db6a5d119f3daff56eda8f7bff5",
       "url": "/ai/source/components/css/select.css.txt"
     },
     {
@@ -12303,7 +12301,7 @@
     },
     {
       "path": "components/css/tooltip.css",
-      "sha256": "013211d0257fb171fd0cc28bcae2ffa52af3c1ea8dec96ce0f299a24dad2e1fe",
+      "sha256": "e522083a719321b8fa68224e85fc00034b77689a48abee586f7cf86a2bea4245",
       "url": "/ai/source/components/css/tooltip.css.txt"
     },
     {
@@ -12523,7 +12521,7 @@
     },
     {
       "path": "components/react/checkbox.jsx",
-      "sha256": "82fa93195ea5871dab6675132f4a04fd32400ba1a44d129903705a534b01298b",
+      "sha256": "ab367fd8dee19296d400d1ad2bb3d823bb769e11336761b8fbab7979456b9b0b",
       "url": "/ai/source/components/react/checkbox.jsx.txt"
     },
     {
@@ -12628,7 +12626,7 @@
     },
     {
       "path": "components/react/input.jsx",
-      "sha256": "da0fab3ebfdf355dc4a390acb3844816c887745184ccd07b9a21b2c28013f1c1",
+      "sha256": "cfc3e48721cc3c716801f4a099b1bce14ff9f57b394aa87aa9e8e5b05a64b252",
       "url": "/ai/source/components/react/input.jsx.txt"
     },
     {
@@ -12703,7 +12701,7 @@
     },
     {
       "path": "components/react/progress.jsx",
-      "sha256": "d64e959d510145c926488108aaac3ba78c3489a6e5fa60169ec66cd325fb136c",
+      "sha256": "1f49da9b92b82072cf5c9e789f79f3b921543a3785a8159c61ea3ccef6379eec",
       "url": "/ai/source/components/react/progress.jsx.txt"
     },
     {
@@ -12748,7 +12746,7 @@
     },
     {
       "path": "components/react/select.jsx",
-      "sha256": "ce85c4b41a1ff6f442c1122de14637d9a85353fef2f72770a9e24e8817e7d668",
+      "sha256": "5fcb921cf46047d6053a6989d25e0e2830333fab270b675298d829fbbb4a8cd6",
       "url": "/ai/source/components/react/select.jsx.txt"
     },
     {
@@ -12848,7 +12846,7 @@
     },
     {
       "path": "components/react/tooltip.jsx",
-      "sha256": "b383dcbe4c90d9226fe4dfcee4375b503a94f8b8c323c74c2c1583e6f7c849b8",
+      "sha256": "c1827dd221281f1e700971df771ed72ab1c156b97861fef288a6553f0adb5713",
       "url": "/ai/source/components/react/tooltip.jsx.txt"
     },
     {
@@ -12883,7 +12881,7 @@
     },
     {
       "path": "components/registry.json",
-      "sha256": "a78cab85beb05e4d41d944eefa0ac60f9c28edd760a6f078920bf79cb84aa496",
+      "sha256": "10d4b739c11922d7f854f16f1ffbf58bf7881163f6ba1abf67d5a9bcb8d9beb7",
       "url": "/ai/source/components/registry.json.txt"
     },
     {
@@ -13193,7 +13191,7 @@
     },
     {
       "path": "components/vue/progress.vue",
-      "sha256": "afc29cf7c443e28351c6d2e8c0c0725385b01e77a47f31fd9cb9644ad5dd40e8",
+      "sha256": "94ef2b355b070ba427ca5aef3e4e04e0baa08e7796f5226a16609a18aaec7ebb",
       "url": "/ai/source/components/vue/progress.vue.txt"
     },
     {
@@ -13248,7 +13246,7 @@
     },
     {
       "path": "components/vue/select.vue",
-      "sha256": "d181aabc2baf9f72e797057d8c4efb41f4936f458d65a2a8b3005d50925a6e32",
+      "sha256": "53b6abc42e94390b98d20c09ee573a32a464d6cd2ab211efb6147e519607e94c",
       "url": "/ai/source/components/vue/select.vue.txt"
     },
     {
@@ -13423,7 +13421,7 @@
     },
     {
       "path": "docs/manifest.json",
-      "sha256": "8efefe2fe252bd37d15ce160e51e535b1297a50a06063377fdeff9922a6943b3",
+      "sha256": "9463104cc4bcc3ed3dcbeb34e705b73dd58aa7f182bcacf60df79fce222a65ff",
       "url": "/ai/source/docs/manifest.json.txt"
     },
     {
@@ -13513,7 +13511,7 @@
     },
     {
       "path": "showcase/src/Docs.jsx",
-      "sha256": "b25e26934c30b129418d2af7e65fbb357f4e4ae6eb8935c5b04330051622febd",
+      "sha256": "e1971f51e4ec2d64677a5b6a04c78789613b5dc09666e1536559defd40308eea",
       "url": "/ai/source/showcase/src/Docs.jsx.txt"
     },
     {
@@ -13794,8 +13792,8 @@
   ],
   "verification": {
     "schemaVersion": 1,
-    "status": "visual-refresh-code-verified-browser-blocked",
-    "scope": "11:07仅修正Vue已接受编码深链的目标与目录/框架上下文分歧；只同步已知解码ID，不改URL/history或接受范围；新版视觉仍阻塞。",
+    "status": "p0-contract-fixes-code-verified-browser-unverified",
+    "scope": "2026-12-26 第一阶段生产可用收口：修复 Select/Input/Checkbox/Tooltip/Progress 的 P0 行为缺陷并同步契约与回归测试，统一 registry/manifest 元数据口径为 88/88 contract-reviewed；全量测试、静态门禁与生产构建产物校验通过；本批未做真实浏览器视觉、读屏、触屏或跨浏览器复验。",
     "handwrittenExamples": {
       "react": "15 same-source compiled examples",
       "vue": "15 compiled SFCs also used as raw copy source",
@@ -13863,33 +13861,30 @@
       "currentVisualScopeNote": "生成实验与8份冻结输入属于上一阶段；本轮未重新生成或独立盲测。190项含已有组合行为，新视觉未获浏览器验收。"
     },
     "currentRegression": {
-      "command": "npm test -- --no-cache /Volumes/NAS/WineryUI/tests",
-      "files": 20,
-      "tests": 190,
+      "command": "npx vitest run --reporter=dot",
+      "files": 48,
+      "tests": 1134,
       "exitCode": 0,
-      "durationSeconds": 107.31,
-      "wallDurationSeconds": 116.14,
-      "log": "research/validation/visual-refresh/round-20261211-1107-full-tests.log",
-      "scope": "11:07本轮实际190项；只增强既有Vue hash用例，不新增数量，不是浏览器原生导航证明。"
+      "durationSeconds": 1096.23,
+      "startedAt": "2026-12-26T19:26:54+08:00",
+      "log": "research/validation/p0-contract-fixes-20261226-tests.txt",
+      "scope": "2026-12-26 最终全量测试：48 文件 / 1134 项全部通过；覆盖 P0 回归、文档页/首页 manifest 描述搜索与 AI 索引校验；属于 jsdom 行为验证，不是真实浏览器/读屏证明。"
     },
     "currentAiDirectedRegression": {
-      "kind": "subset-of-full-regression",
-      "files": 3,
-      "tests": 16,
-      "exitCode": 0,
-      "log": "research/validation/visual-refresh/round-20261211-1107-full-tests.log",
-      "note": "16项属于本轮实际190项，不相加；未做新的AI生成实验。"
+      "status": "not-run-this-round",
+      "note": "2026-12-26 本轮未重新生成或盲测 AI 生成代码；历史实验、冻结输入与旧 AI 回归字段保留在 aiGenerated 与 previousVisualRefreshEvidence。"
     },
     "currentCodeBuild": {
       "command": "npm run build",
-      "modules": 651,
+      "modules": 663,
       "htmlEntries": 13,
       "additionalStaticPublicHtml": 1,
+      "localResourceRefs": 271,
       "exitCode": 0,
-      "durationSeconds": 52.46,
-      "wallDurationSeconds": 64.28,
-      "log": "research/validation/visual-refresh/round-20261211-1107-production-build.log",
-      "note": "11:07实际本地运行源构建；后续验收元数据复建单列，不部署外部环境。"
+      "durationSeconds": 48.35,
+      "log": null,
+      "record": "research/validation/p0-contract-fixes-20261226.json",
+      "note": "2026-12-26 最终生产构建：Vite 663 modules / 48.35s，产物校验 13 入口 / 271 本地引用通过，showcase/dist 原子替换并退出 0；dist/ai 的 index.json、verification.json、selection-index.json、CATALOG.md 与 docs/ai 一致。未部署外部环境。"
     },
     "deviceEvidence": {
       "status": "current-visual-refresh-blocked",
@@ -14367,27 +14362,29 @@
         "closeout-directed.log: interrupted without completion marker"
       ]
     },
-    "contractVerificationScope": "Per-entry verification is the earlier source-review snapshot. Current bounded composition evidence is recorded here; it does not upgrade every prop, variant, platform or environment.",
-    "countingRule": "本轮单文件8项及AI子集16项均不与190项全量相加。历史188/174等快照不当本轮重跑。",
+    "contractVerificationScope": "Per-entry verification is the earlier source-review snapshot; 2026-12-26 P0 fixes update Select/Input/Checkbox/Tooltip/Progress entries and tests. Composition evidence remains bounded and does not upgrade every prop, variant, platform or environment.",
+    "countingRule": "2026-12-26 本轮全量测试为 48 文件 / 1134 项（1096.23s，exit 0）；历史 190 / 188 / 174 等快照仅作历史，不与本轮相加。",
     "publicationEvidence": {
       "record": "research/validation/visual-refresh/round-20261211-1107-http-before-metadata.json",
       "checks": 241,
       "note": "仅原本地preview运行源构建后字节/类型检查；元数据复建与最终HTTP另列1107证据，非页面执行或外部部署。"
     },
     "notValidated": [
-      "新版375/768/1440、浅深、normal/reduce真实重载与截图",
-      "新版页面布局、真实背景对比度、焦点环及移动导航现场",
-      "真实触屏、读屏、跨浏览器、GPU、Flutter",
-      "Modal背景inert/滚动锁/Portal/Teleport（未实现）",
-      "其他17组件/16条metadata-only效果的本轮成熟度",
-      "新版资料的独立第三方AI盲测",
-      "404渲染与实际键盘会话，以及未知路径/HTTP404部署策略"
+      "本批 P0 修复（Select/Input/Checkbox/Tooltip/Progress）的真实浏览器视觉、屏幕阅读器、触屏与跨浏览器复验",
+      "Vue SSR hydration 下 useId 生成 id 的稳定性",
+      "Tooltip 四方向 placement 的视口溢出/自动翻转（实现无碰撞检测）",
+      "真实触屏、屏幕阅读器、GPU 与 Flutter 运行验收",
+      "MCP 对真实客户端的端到端会话",
+      "新版资料的独立第三方 AI 盲测",
+      "404 渲染与实际键盘会话，以及未知路径/HTTP404 部署策略",
+      "图表层其他尺寸/主题/reduced-motion 矩阵"
     ],
     "metadataSynchronization": {
-      "updatedAt": "2026-12-11T11:22:16+08:00",
-      "phase": "11:07 Vue decoded known-hash context consistency",
-      "record": "research/validation/visual-refresh/round-20261211-1107-result.json",
-      "priorRecord": "research/validation/visual-refresh/round-20261211-1107-before-docs__ai__verification.json.snapshot"
+      "updatedAt": "2026-12-26T19:46:00+08:00",
+      "phase": "P0 contract fixes + registry/manifest reviewStatus sync",
+      "record": "research/validation/p0-contract-fixes-20261226.json",
+      "result": "components/registry.json meta.ai.status、docs/manifest.json reviewStatus、docs/ai/index.json 与 selection-index.json 均为 88/88 contract-reviewed；manifest API/事件/设计变量改为读取当前 React 契约，entrySource 保留 core 5 / legacy 17 / generated-from-source 66 来源标记。",
+      "priorRecord": "research/validation/visual-refresh/round-20261211-1107-result.json"
     },
     "previousVisualRefreshEvidence": {
       "currentRegression": {
@@ -15083,6 +15080,10 @@
         "新版视觉、原生type=search默认行为、真实IME/键盘/读屏触控和跨平台仍未验证",
         "未改React、原Escape处理器、CSS/tokens、核心组件接口或依赖；复制只读未见新反例，不计新修复"
       ]
+    },
+    "currentDeviceEvidence": {
+      "status": "not-run-this-round",
+      "scope": "2026-12-26 P0 控件修复未做真实浏览器/读屏/触屏/跨浏览器复验；图表层 4 项视觉回归已于 2026-12-24/2026-12-26 通过内置 Chromium 1280/390/320 生产预览复验，详见 research/CHART-LAYER-20261221.md 第 7 节。deviceEvidence 字段保留 2026-12-11 视觉刷新阻塞历史，不覆盖。"
     }
   }
 }

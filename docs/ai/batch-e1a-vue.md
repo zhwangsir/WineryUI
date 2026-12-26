@@ -26,7 +26,7 @@
 - 入口加载 tokens/dist/wineryui.css；组件自动引入 ../css/input.css。
 - defineOptions({ inheritAttrs: false })，v-bind="$attrs" 只绑定在内部 <input> 上：传入的 class 会落到 input.wui-input__field，而不是根 div.wui-input。
 - 受控判定为 props.modelValue !== undefined；父级拒绝更新 modelValue 时，仅当组件发生重渲染才会把 DOM value patch 回原值（若父级传入的 props/attrs 完全未变，Vue 会跳过子组件更新）。
-- v-bind="$attrs" 位于 @input/@focus/@blur/@keydown 之前，Vue 会合并外部监听器与内部监听器，两者都会执行（与 React Input 覆盖 onKeyDown 不同）。
+- v-bind="$attrs" 位于 @input/@focus/@blur/@keydown 之前，Vue 会合并外部监听器与内部监听器，两者都会执行。
 
 ### 真实导入与路径基准
 
@@ -116,7 +116,7 @@
 ### 跨平台及环境适配
 
 - Vue 3.5 SFC 默认导出；v-model 对应 modelValue / update:modelValue。
-- 与 React 差异：外部 @keydown 不会被内部 Escape 清空逻辑覆盖；prefix/suffix/label 只支持字符串。
+- 与 React 差异：prefix/suffix/label 只支持字符串；React 使用 forwardRef 并组合调用外部 onKeyDown，Vue 通过 $attrs 合并监听器。
 
 ### 验证事实与缺口
 
@@ -136,7 +136,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：$attrs/class 落到内部 input、受控 modelValue 与事件载荷/清除对象、非受控默认值与禁用密码切换）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 Vue 3 条 + React 3 条；Vue 侧覆盖 $attrs/class 落到内部 input、受控 modelValue 与事件载荷/清除对象、非受控默认值与禁用密码切换）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -279,7 +279,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：attrs 透传与 modelValue 不接线验证、原生 input 同步、错误态与 disabled 透传）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：attrs 透传与 modelValue 不接线验证、原生 input 同步、错误态与 disabled 透传）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -371,13 +371,13 @@
 - {"name":"--winery-motion-feedback-duration","usage":"背景过渡时长"}
 - {"name":"--winery-motion-feedback-easing","usage":"背景过渡缓动"}
 - {"name":"--winery-accent-contrast","usage":"::after 对勾颜色"}
-- {"name":"--winery-accent","usage":"未接线的 indeterminate 修饰类背景"}
+- {"name":"--winery-accent","usage":"共享 CSS .wui-checkbox--indeterminate 背景（Vue SFC 未自动加该类）"}
 - {"name":"--winery-text-label-size","usage":"label 字号"}
 - {"name":"--winery-text-label-weight","usage":"label 字重"}
 - {"name":"--winery-text-label-tracking","usage":"label 字距"}
 - {"name":"--winery-text-secondary","usage":"label 颜色"}
-- {"name":"--winery-text-body-size","usage":"未接线的大尺寸修饰类字号"}
-- {"name":"--winery-text-caption-size","usage":"未接线的小尺寸修饰类字号"}
+- {"name":"--winery-text-body-size","usage":"共享 CSS .wui-checkbox--large 字号（Vue SFC 未自动加该类）"}
+- {"name":"--winery-text-caption-size","usage":"共享 CSS .wui-checkbox--small 字号（Vue SFC 未自动加该类）"}
 
 ### 允许定制
 
@@ -402,7 +402,7 @@
     "status": "reviewed",
     "locators": [
       "components/vue/checkbox.vue:1-15",
-      "components/css/checkbox.css:1-78"
+      "components/css/checkbox.css:1-90"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -412,7 +412,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 aria-required、非受控切换与原生 Event、受控 checked 不回滚 characterization 与禁用不触发）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 Vue 3 条 + React 4 条；Vue 侧覆盖默认渲染与 aria-required、非受控切换与原生 Event、受控 checked 不回滚 characterization 与禁用不触发）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -423,7 +423,8 @@
     "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收。"
   },
   "gaps": [
-    "受控 checked 被拒绝时 DOM 视觉不回滚的行为已在测试中固定，未改源码。"
+    "受控 checked 被拒绝时 DOM 视觉不回滚的行为已在测试中固定，未改源码。",
+    "共享 CSS 新增的 .wui-checkbox__check 与 .wui-checkbox--indeterminate 规则未被 Vue SFC 接线（Vue 端仍仅走原生 ::after 对勾）。"
   ]
 }
 ```
@@ -550,7 +551,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：provide/inject 组名与 vertical、原生互斥与 Event、禁用不触发 change）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：provide/inject 组名与 vertical、原生互斥与 Event、禁用不触发 change）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -577,19 +578,22 @@
 
 - 需要在 Vue 中对少量静态选项进行单项选择，并接受自定义 listbox 弹层。
 - 需要 @change 直接拿到选中的 value（而非 DOM Event）。
+- 需要整体禁用或禁用部分选项，并让键盘导航跳过禁用项。
 
 ### 何时不用
 
-- 同页需要渲染多个 Select 且依赖唯一 listbox id / aria-controls 时不要使用：selectIdCounter 定义在 <script setup> 内，每个实例都会生成 wui-select-1。
-- 页面存在其他输入框且用户会在 Select 外部点击时不要忽视焦点问题：document mousedown 监听在 mounted 时即常驻，即使菜单关闭，点击组件外部也会把焦点抢到 Select 触发器上。
-- 需要 disabled、原生 <select>、多选或搜索过滤时不要使用。
+- 需要 v-model 双向绑定或默认 placeholder 时不要依赖：组件只 emit change 且 placeholder 无默认值。
+- 需要原生 <select>、多选、搜索过滤、分组或异步加载时不要使用。
+- 需要 size 大小变体时不要使用：当前未实现。
 
 ### 所需上下文
 
 - 组件自动引入 ../css/select.css；无 motion 依赖，菜单用 v-if 同步挂载/卸载。
-- props 为 options / value / defaultValue / placeholder / label；defineEmits(['change'])。
-- placeholder 未提供时默认为 undefined（显示空白），不像 React 端默认 '请选择'。
-- label 是 <span class="wui-select__label">，不与触发器 button 关联；$attrs 落在根 div 上。
+- props 为 options / value / defaultValue / placeholder / label / disabled；defineEmits(["change"])。
+- placeholder 未提供时默认为 undefined（显示空白），不像 React 端默认 "请选择"。
+- label 是带 id 的 <span class="wui-select__label">，触发器通过 aria-labelledby 关联；$attrs 落在根 div 上。
+- selectId 由 Vue 3.5 useId() 生成（wui-select- 前缀加 useId() 返回值），同页多实例唯一；options 非数组时回退为空列表。
+- disabled 时触发器 button 原生 disabled，根 div 加 wui-select--disabled。
 
 ### 真实导入与路径基准
 
@@ -609,16 +613,17 @@
 
 ### 属性与默认值
 
-- {"name":"options","type":"Array<{ value: string | number, label: any }>","default":"() => []","notes":"渲染 li[role=option]，key 为 String(o.value)。"}
+- {"name":"options","type":"Array<{ value: string | number, label: any, disabled?: boolean }>","default":"() => []","notes":"渲染 li[role=option]，key 为 String(o.value)；disabled 选项加 aria-disabled 与 wui-select__option--disabled，点击和键盘选择均被忽略并跳过。"}
 - {"name":"value","type":"[String, Number]","default":"undefined","notes":"!== undefined 时受控；selected = value !== undefined ? value : inner。"}
 - {"name":"defaultValue","type":"[String, Number]","default":"undefined","notes":"非受控 inner 初始值。"}
-- {"name":"placeholder","type":"String","default":"undefined","notes":"无默认值；未匹配选项时渲染空文本（React 端默认为 '请选择'）。"}
-- {"name":"label","type":"String","default":"undefined","notes":"渲染 <span class=\"wui-select__label\">，非 <label>。"}
-- {"name":"$attrs","type":"原生 div 属性与监听器","default":"未提供","notes":"v-bind=\"$attrs\" 在根 div.wui-select 上；传 disabled 不会禁用触发器 button。"}
+- {"name":"placeholder","type":"String","default":"undefined","notes":"无默认值；未匹配选项时渲染空文本（React 端默认为 \"请选择\"）。"}
+- {"name":"label","type":"String","default":"undefined","notes":"渲染 <span class=\"wui-select__label\">，并生成 id 供触发器 aria-labelledby 引用；非 <label>。"}
+- {"name":"disabled","type":"Boolean","default":"false","notes":"禁用触发器并阻止打开/选择/键盘处理；watch 到 true 时关闭菜单；根 div 加 wui-select--disabled。"}
+- {"name":"$attrs","type":"原生 div 属性与监听器","default":"未提供","notes":"v-bind=\"$attrs\" 在根 div.wui-select 上；class/style/id/data-* 透传。disabled 为显式 prop，不会再作为无效 attr 落到根 div。"}
 
 ### 事件签名
 
-- {"name":"change","signature":"(value: string | number) => void","notes":"pick(o) 时 emit('change', o.value)，参数为原始选项值；不 emit update:modelValue，因此不支持 v-model。"}
+- {"name":"change","signature":"(value: string | number) => void","notes":"pick(o) 在组件与选项均未禁用时 emit(\"change\", o.value)，参数为原始选项值；不 emit update:modelValue，因此不支持 v-model。"}
 
 ### 插槽
 
@@ -627,10 +632,12 @@
 ### 状态契约
 
 - 内部状态：open、inner、activeIndex；selected 优先取 props.value。
-- pick(o) 执行 inner.value = o.value、emit('change', o.value)、open = false 并聚焦触发器；受控显示仍由 props.value 决定。
-- watch(open)：打开时 nextTick 聚焦 listbox 并设 activeIndex 为已选项索引（无则 0）；关闭时重置为 -1。
-- 缺陷 1：let selectIdCounter = 0 位于 <script setup> 内，每个实例独立计数，导致同页多个 Select 的 listbox id 全部为 wui-select-1-listbox。
-- 缺陷 2：onMounted 无条件注册 document mousedown，onBeforeUnmount 才移除；即使 open=false，点击组件外部也会执行 triggerRef.value?.focus() 抢走焦点。
+- selectId 由 useId() 生成，多实例不重复；label id 与触发器 aria-labelledby 对应。
+- pick(o) 守卫 disabled || !o || o.disabled 后执行 inner.value = o.value、emit("change", o.value)、open = false 并聚焦触发器；受控显示仍由 props.value 决定。
+- toggle/onTriggerKeyDown/onListboxKeyDown 在 disabled 时直接返回；watch(props.disabled) 为 true 时关闭菜单。
+- watch(open)：打开时 nextTick 聚焦 listbox，activeIndex 优先定位已选且未禁用项，否则首个启用项（全部禁用为 -1）；关闭时重置为 -1。
+- 键盘导航跳过 option.disabled：ArrowDown/Up 使用 findEnabledIndex，Home/End 定位首尾启用项，Enter/Space 选中前校验禁用。
+- onMounted 注册 document mousedown，onBeforeUnmount 移除；onDoc 在 open=false 时立即返回，只有菜单展开时外部点击才关闭并聚焦触发器。
 
 ### 组合约束
 
@@ -657,19 +664,20 @@
 
 ### 允许定制
 
-- 显式传 placeholder 以避免空白占位。
-- 不要传 disabled / multiple / size；对应 CSS 修饰类未接线。
+- 显式传 placeholder 以避免空白占位；支持 disabled 与 option.disabled，class/style/id/data-* 经 $attrs 落到根 div。
+- 不要传 multiple / size；对应 CSS 修饰类未接线。
 
 ### 禁止做法
 
-- 不要在同页多个 Vue Select 共存时依赖 aria-controls / aria-activedescendant 指向唯一 listbox（id 会重复）。
-- 不要在含其他可聚焦控件的表单中忽视 Vue Select 常驻 document mousedown 导致的焦点抢夺。
-- 不要传 disabled 并期望阻止交互；也不要把 @change 参数当作 Event。
+- 不要把 @change 参数当作 Event；它直接是选项 value。
+- 不要传 disabled 或禁用项并期望展开/emit change，均会被守卫拦截。
 - 不要使用 v-model；组件只 emit change。
+- 不要依赖 placeholder 默认文案（Vue 端为空）。
 
 ### 跨平台及环境适配
 
-- 与 React 版差异：无 motion 退出动画、placeholder 默认 undefined、id 计数器在实例内、document mousedown 常驻。
+- 与 React 版差异：无 motion 退出动画、placeholder 默认 undefined；两端现均支持 disabled、option.disabled、键盘跳过禁用项与 label/aria-labelledby 关联。
+- Vue 端使用 useId() 生成多实例唯一 id，document mousedown 仅在菜单展开期间处理外部点击；React 端用模块级计数器经 useRef 生成 id。
 
 ### 验证事实与缺口
 
@@ -678,8 +686,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/select.vue:1-144",
-      "components/css/select.css:1-102"
+      "components/vue/select.vue:1-187",
+      "components/css/select.css:1-105"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -689,7 +697,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认空白 placeholder、受控 value 与原始 change 载荷、多实例重复 id 与 disabled 缺失）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 Vue 4 条：默认空白 placeholder、非受控/受控与原始 change 载荷、唯一 id/disabled/关闭态外部点击不抢焦点、option.disabled 与键盘跳过禁用项）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",
@@ -700,7 +708,7 @@
     "notes": "未执行真实浏览器、读屏、触屏或 Flutter 验收；焦点抢夺问题已在 jsdom 源码路径确认但未做浏览器实测。"
   },
   "gaps": [
-    "重复 id、常驻 mousedown 焦点抢夺与 disabled 缺失均未改源码，已在契约中明确标注。"
+    "未验证真实浏览器、读屏、触屏与 Vue SSR hydration 下 useId id 的稳定性；外部点击焦点行为仅在 jsdom 中验证。"
   ]
 }
 ```
@@ -829,7 +837,7 @@
       "tests/batch-e1a-forms.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1a-forms.test.jsx",
-    "scope": "E1a 全批 36 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 ARIA、update:modelValue/change 分层与受控键入保留 text、禁用不触发回调）。"
+    "scope": "E1a 全批 38 条用例全部通过（本组件 3 条 Vue 用例：默认渲染与 ARIA、update:modelValue/change 分层与受控键入保留 text、禁用不触发回调）。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

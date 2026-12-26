@@ -268,26 +268,31 @@ describe("Progress (React + Vue)", () => {
     expect(bar).toHaveAttribute("aria-valuenow", "1");
     expect(bar).toHaveAttribute("aria-valuemin", "0");
     expect(bar).toHaveAttribute("aria-valuemax", "3");
-    expect(bar).not.toHaveAttribute("aria-label");
+    expect(bar).toHaveAttribute("aria-label", "进度");
     expect(container.querySelector(".wui-progress__meta")).toBeNull();
 
+    rerender(<ReactProgress value={1} max={3} aria-label="自定义进度" />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-label", "自定义进度");
+
     rerender(<ReactProgress value={1} max={3} label="上传进度" showValue />);
-    expect(bar).toHaveAttribute("aria-label", "上传进度");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-label", "上传进度");
     expect(container.querySelector(".wui-progress__label")).toHaveTextContent("上传进度");
     expect(container.querySelector(".wui-progress__value")).toHaveTextContent("33%");
   });
 
-  it("React Progress 填充百分比夹取到 [0,100]，但 aria-valuenow 保留原始越界值；max=0 且 value=0 产生 NaN%", () => {
+  it("React Progress clamps fill and ARIA values and handles zero max safely", () => {
     const { container, rerender } = render(<ReactProgress value={-20} max={100} showValue />);
     expect(container.querySelector(".wui-progress__value")).toHaveTextContent("0%");
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "-20");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
 
     rerender(<ReactProgress value={150} max={100} showValue />);
     expect(container.querySelector(".wui-progress__value")).toHaveTextContent("100%");
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "150");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
 
     rerender(<ReactProgress value={0} max={0} showValue />);
-    expect(container.querySelector(".wui-progress__value")).toHaveTextContent("NaN%");
+    expect(container.querySelector(".wui-progress__value")).toHaveTextContent("0%");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "0");
 
     rerender(<ReactProgress value={50} />);
     const fill = container.querySelector(".wui-progress__fill");
@@ -296,15 +301,15 @@ describe("Progress (React + Vue)", () => {
     expect(fill.style.transition).toBe("none");
   });
 
-  it("React Progress 不透传 className / id / data-*（未解构 ...rest）", () => {
+  it("React Progress forwards className / id / data-* to its root", () => {
     const { container } = render(
       <ReactProgress value={30} className="extra" id="pg-1" data-testid="pg" />
     );
     const root = container.firstElementChild;
-    expect(root).toHaveClass("wui-progress");
-    expect(root).not.toHaveClass("extra");
-    expect(root).not.toHaveAttribute("id");
-    expect(root).not.toHaveAttribute("data-testid");
+    expect(root).toHaveClass("wui-progress", "extra");
+    expect(root).toHaveAttribute("id", "pg-1");
+    expect(root).toHaveAttribute("data-testid", "pg");
+    expect(root).toHaveAttribute("role", "progressbar");
   });
 
   it("Vue Progress 输出 progressbar ARIA 与按 pct 计算的填充宽度，透传 $attrs", async () => {
@@ -323,25 +328,27 @@ describe("Progress (React + Vue)", () => {
     expect(parseFloat(host.querySelector(".wui-progress__fill").style.width)).toBeCloseTo(100 / 3, 5);
   });
 
-  it("Vue Progress 填充宽度夹取到 0%/100%，aria-valuenow 不夹取，max=0 且 value=0 显示 NaN%", async () => {
+  it("Vue Progress clamps fill and ARIA values and handles zero max safely", async () => {
     const value = ref(150);
     const max = ref(100);
     const { host } = await mountVue(() =>
       h(VueProgress, { value: value.value, max: max.value, showValue: true })
     );
     expect(host.querySelector(".wui-progress__fill").style.width).toBe("100%");
-    expect(host.querySelector(".wui-progress")).toHaveAttribute("aria-valuenow", "150");
+    expect(host.querySelector(".wui-progress")).toHaveAttribute("aria-valuenow", "100");
+    expect(host.querySelector(".wui-progress")).toHaveAttribute("aria-label", "进度");
 
     value.value = -5;
     await flush();
     expect(host.querySelector(".wui-progress__fill").style.width).toBe("0%");
-    expect(host.querySelector(".wui-progress")).toHaveAttribute("aria-valuenow", "-5");
+    expect(host.querySelector(".wui-progress")).toHaveAttribute("aria-valuenow", "0");
 
     value.value = 0;
     max.value = 0;
     await flush();
-    expect(host.querySelector(".wui-progress__value")).toHaveTextContent("NaN%");
-    // CSSOM 拒绝非法的 NaN%，保留上一次合法内联宽度（若初始即为 NaN% 则为空字符串）
+    expect(host.querySelector(".wui-progress__value")).toHaveTextContent("0%");
+    expect(host.querySelector(".wui-progress")).toHaveAttribute("aria-valuenow", "0");
+    expect(host.querySelector(".wui-progress")).toHaveAttribute("aria-valuemax", "0");
     expect(host.querySelector(".wui-progress__fill").style.width).toBe("0%");
   });
 });

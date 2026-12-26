@@ -46,6 +46,14 @@
   outline-offset: 2px;
 }
 
+.wui-checkbox__check {
+  color: var(--winery-accent-contrast);
+}
+
+.wui-checkbox--indeterminate .wui-checkbox__label {
+  color: var(--winery-text);
+}
+
 .wui-checkbox__label {
   font-size: var(--winery-text-label-size);
   font-weight: var(--winery-text-label-weight);
@@ -75,4 +83,8 @@
 .wui-checkbox--indeterminate .wui-checkbox__box {
   background: var(--winery-accent);
   border-color: var(--winery-accent);
+}
+
+.wui-checkbox--indeterminate .wui-checkbox__input:checked + .wui-checkbox__box::after {
+  content: none;
 }

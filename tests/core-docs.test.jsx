@@ -51,9 +51,10 @@ describe('Product Studio documentation structure', () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     const manifest = JSON.parse(readFileSync(resolve(process.cwd(), 'docs/manifest.json'), 'utf8'));
     const legacy = manifest.components.filter(component => !CORE_COMPONENTS[component.name]);
-    // 手写旧版条目与源码派生条目分开断言：数量跟随真实清单，不再写死。
-    const handwritten = legacy.filter(component => component.reviewStatus !== 'generated-from-source');
-    const generated = legacy.filter(component => component.reviewStatus === 'generated-from-source');
+    // 旧版示例条目与目录补齐条目用 entrySource 区分；契约覆盖状态统一为 contract-reviewed。
+    const handwritten = legacy.filter(component => component.entrySource === 'legacy');
+    const generated = legacy.filter(component => component.entrySource === 'generated-from-source');
+    expect(manifest.components.every(component => component.reviewStatus === 'contract-reviewed')).toBe(true);
     expect(handwritten).toHaveLength(17);
     expect(legacy).toHaveLength(manifest.components.length - Object.keys(CORE_COMPONENTS).length);
     render(<Docs />);
@@ -122,7 +123,7 @@ describe('Product Studio documentation structure', () => {
     for (const [index, component] of handwritten.entries()) {
       go(component.name);
       expect(screen.getByRole('heading', { name: component.title, level: 2 })).toBeInTheDocument();
-      expect(screen.getByText(/旧版参考条目：以下示例与 API/)).toBeInTheDocument();
+      expect(screen.getByText(/契约已复核（旧版示例条目）/)).toBeInTheDocument();
       const usage = document.getElementById(`doc-${component.name}--usage`);
       expect(usage.querySelector('pre code').textContent).toBe(component.usage);
       fireEvent.click(within(usage).getByRole('button', { name: '复制 JSX' }));

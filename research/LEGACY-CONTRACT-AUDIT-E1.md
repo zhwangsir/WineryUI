@@ -2,7 +2,7 @@
 
 > 2026-12-19 · 范围：input、textarea、checkbox、radio、select、input-number、slider、rate、tooltip、popover、dropdown、alert。
 > 方法：逐文件读取 React / Vue / CSS 真实源码，独立 bundle（`batch-e1a-*` / `batch-e1b-*`）记录契约，新增 66 项 React + Vue 行为测试固化现状。
-> 纪律：本轮只复核契约与补测试，**未修改任何组件源码或样式**。下列问题均已在对应契约的 `avoidWhen` / `stateContract` / `prohibited` 中标注。
+> 纪律：复核时只记录与补测试；2026-12-26 已修复下列 P0 条目（见文末），其余仍未改源码。
 
 ## 1. 状态变化
 
@@ -44,3 +44,11 @@
 ## 4. 验证边界
 
 本轮验证为 jsdom 行为测试 + 静态契约/指纹/审计校验；未做真实浏览器视觉、触屏（Slider 仅监听 mouse 事件）、屏幕阅读器或 `prefers-reduced-motion` 系统级实测。
+
+## 5. 2026-12-26 修复记录（P0）
+
+- React Input：`onKeyDown` 改为与内部 Escape 清空逻辑组合调用。
+- React Checkbox：外部 `onChange` 与内部状态合并；接线 `disabled` / `size` / `indeterminate` 与 `aria-checked="mixed"`；半选隐藏 CSS 对勾只显示横线。
+- React/Vue Select：实现 `disabled` 与 `option.disabled`，键盘跳过禁用项，补 `label` → 触发器 `aria-labelledby`；Vue 改用 `useId()` 唯一 id，外部点击处理仅在菜单展开时生效。
+- React Tooltip：组合调用外部鼠标/焦点/键盘事件；支持 Escape 关闭与四个 `placement`；单个有效子元素仅在浮层可见时合并 `aria-describedby`。
+- 对应契约（`batch-e1a/e1b-{react,vue}.json`）、测试与共享指纹已同步；未做本轮真实浏览器/读屏复验。

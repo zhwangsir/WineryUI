@@ -127,7 +127,7 @@ describe('homepage', () => {
     ['  TEXT-FIELD  ', 'text-field'],
     ['TeXtLiNk', 'link'],
     ['导航', 'tabs'],
-    ['吐司', 'message'],
+    ['吐司', 'toast'],
   ])('searches the manifest for %s without case or whitespace sensitivity', (query, name) => {
     render(<App />);
     fireEvent.change(screen.getByRole('searchbox', { name: '搜索组件' }), { target: { value: query } });

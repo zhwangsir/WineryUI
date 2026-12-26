@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // WineryUI docs manifest: 21 组件元数据（props 签名自 components/react/*.jsx 源码核对）-> docs/manifest.json
 // docs 页（showcase/src/docs.jsx）消费：分类/描述/设计说明/props 表/用法片段。
-import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -238,9 +238,27 @@ const components = [
 ];
 
 // The array above is the legacy catalog, not a fresh all-component API audit.
-// Core metadata must come from the current reviewed platform contract. Fail closed
-// if the bundle is absent, rather than restoring old animation or 12px claims.
-const coreBundle = JSON.parse(readFileSync(join(outDir, "ai/contracts/react-core.json"), "utf8"));
+// Build a contract index for every reviewed platform bundle; manifest API tables
+// read from the React contract and status reflects both React + Vue coverage.
+const contractDir = join(outDir, "ai/contracts");
+const contractEntries = readdirSync(contractDir)
+  .filter((file) => file.endsWith(".json"))
+  .sort()
+  .flatMap((file) => {
+    const bundle = JSON.parse(readFileSync(join(contractDir, file), "utf8"));
+    return (bundle.entries ?? []).map((entry) => ({
+      ...entry,
+      platform: entry.framework || entry.platform || bundle.platform,
+      bundleFile: file,
+    }));
+  })
+  .filter((entry) => entry.platform === "react" || entry.platform === "vue");
+const contractsById = new Map();
+for (const entry of contractEntries) {
+  const pair = contractsById.get(entry.id) ?? {};
+  if (!pair[entry.platform]) pair[entry.platform] = entry;
+  contractsById.set(entry.id, pair);
+}
 const descriptions = {
   button: ["原生操作按钮：solid/outline、明确type、禁用语义与可见焦点。", "Product Studio主次操作：16px正常字距、8px控件圆角与44px最小目标；accent主操作与surface次操作即时反馈。"],
   "text-field": ["原生文本输入：可见标签、提示/错误关联与稳定实例ID。", "完整strong边框与8px圆角输入面；16px文字、44px最小目标；错误优先并同步aria-describedby。"],
@@ -250,22 +268,13 @@ const descriptions = {
 };
 for (const [name, [description, designNotes]] of Object.entries(descriptions)) {
   const item = components.find(c => c.name === name);
-  const contract = coreBundle.entries.find(c => c.id === `component.${name}`);
-  if (!contract) throw new Error(`Missing current core contract: ${name}`);
-  Object.assign(item, { description, designNotes,
-    props: contract.props.map(p => P(p.name, p.type, p.default, p.notes || p.description || "")),
-    events: contract.events.map(e => E(e.name, e.signature, e.notes || e.description || "")),
-    slots: (contract.slots || []).map(s => typeof s === "string" ? S(s, "See platform contract") : S(s.name, s.notes || s.description || "")),
-    cssVariables: contract.tokens.map(token => V(token.name, token.usage || token.notes || "")),
-    apiPlatform: "react", reviewStatus: "core-contract-reviewed",
-    aiContracts: { react: `ai/contracts/react-core.json#component.${name}`, vue: `ai/contracts/vue-core.json#component.${name}` },
-  });
+  if (!contractsById.get(`component.${name}`)?.react) throw new Error(`Missing current core contract: ${name}`);
+  Object.assign(item, { description, designNotes });
 }
-// —— 源码派生条目 ——
-// registry 已登记、但手写目录未覆盖的组件，在这里从真实源码派生文档条目：
-// 属性取自 React 导出签名（名称与默认值，类型按默认值推断），事件取自 on* 属性，
-// 设计变量取自对应 CSS 的 var() 引用。这些条目标记为 generated-from-source，
-// 不等同于五核心那种逐项人工复核的契约，文档页会如实显示该状态。
+// —— 目录补齐条目 ——
+// registry 已登记、但旧版手写目录未覆盖的组件先补齐分类/标题/占位，
+// API、事件、插槽与设计变量统一在下方从来源绑定的 React 契约读取；
+// entrySource 保留 generated-from-source 以区分旧版手写示例来源。
 const CATEGORY = {
   button: '通用', link: '通用', 'section-label': '通用', icon: '通用',
   divider: '布局', layout: '布局', affix: '布局',
@@ -390,26 +399,44 @@ for (const item of registryForDocs.items) {
   if (!reactFile) continue;
   const name = reactFile.split('/').pop().replace(/\.jsx$/, '');
   if (covered.has(name)) continue;
-  const source = readFileSync(join(root, reactFile), 'utf8');
-  const props = readReactProps(source);
-  const cssPath = join(root, 'components', 'css', name + '.css');
   components.push({
     name,
     title: item.title || name,
     category: CATEGORY[name] || '其他',
     description: item.description || '',
-    designNotes: '属性、事件与设计变量由源码派生，未经逐项人工复核；类型列为按默认值推断，实际类型以源码为准。',
-    props: props || [P('（签名非解构对象）', '—', '—', '请直接阅读组件源码。')],
-    events: (props || []).filter(p => /^on[A-Z]/.test(p.name)).map(p => E(p.name, '—', PROP_NOTES[p.name] || '回调；参数见源码。')),
-    slots: [],
-    cssVariables: readCssVariables(cssPath),
-    reviewStatus: 'generated-from-source',
+    designNotes: 'API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。',
+    props: [], events: [], slots: [], cssVariables: [],
+    entrySource: 'generated-from-source',
   });
   covered.add(name);
 }
-for (const item of components) item.reviewStatus ||= "legacy-awaiting-review";
+for (const item of components) {
+  if (!item.entrySource) item.entrySource = descriptions[item.name] ? "core" : "legacy";
+  const id = `component.${item.name}`;
+  const pair = contractsById.get(id) ?? {};
+  const react = pair.react;
+  const vue = pair.vue;
+  if (react) {
+    if (!descriptions[item.name]) {
+      if (react.description) item.description = react.description;
+      item.designNotes = "API、事件与设计变量读取已复核的 React 契约；Vue 契约单独核对；本页不提供交互预览。";
+    }
+    Object.assign(item, {
+      props: (react.props ?? []).map(p => P(p.name, p.type ?? "—", p.default ?? "—", p.notes ?? p.description ?? "")),
+      events: (react.events ?? []).map(e => E(e.name, e.signature ?? "—", e.notes ?? e.description ?? "")),
+      slots: (react.slots ?? []).map(s => typeof s === "string" ? S(s, "See platform contract") : S(s.name, s.notes ?? s.description ?? "")),
+      cssVariables: (react.tokens ?? []).map(token => V(token.name, token.usage ?? token.notes ?? "")),
+      apiPlatform: "react",
+      aiContracts: {
+        ...(react ? { react: `ai/contracts/${react.bundleFile}#${id}` } : {}),
+        ...(vue ? { vue: `ai/contracts/${vue.bundleFile}#${id}` } : {}),
+      },
+    });
+  }
+  item.reviewStatus = react && vue ? "contract-reviewed" : react || vue ? "partial-contract" : "legacy-awaiting-contract";
+}
 const doc = {
-  generator: "scripts/build-docs-manifest.mjs；五核心API来自来源绑定的React契约，其余为待复核历史元数据。Vue签名单独读取vue-core契约。",
+  generator: "scripts/build-docs-manifest.mjs；五核心描述为人工复核，全部组件 API/事件/设计变量来自来源绑定的 React 契约，Vue 契约单独读取并用于双端覆盖状态；旧版 JSX 用法仅作迁移参考。",
   count: components.length,
   components,
 };
@@ -423,8 +450,11 @@ for (const item of registry.items) {
   const name = reactFile?.split("/").pop().replace(/\.jsx$/, "") || item.name;
   const vuePath = `components/vue/${name}.vue`;
   if (existsSync(join(root, vuePath)) && !item.files.some(f => f.path === vuePath)) item.files.push({ path: vuePath, type: "registry:ui" });
+  const pair = contractsById.get(`component.${name}`) ?? {};
   if (descriptions[name]) item.description = descriptions[name].join(" ");
-  item.meta = { ...item.meta, ai: { id: `component.${name}`, status: descriptions[name] ? "core-contract-reviewed" : "legacy-awaiting-contract",
+  else if (pair.react?.description) item.description = pair.react.description;
+  const aiStatus = pair.react && pair.vue ? "contract-reviewed" : pair.react || pair.vue ? "partial-contract" : "legacy-awaiting-contract";
+  item.meta = { ...item.meta, ai: { id: `component.${name}`, status: aiStatus,
     platforms: { react: reactFile ? "source-present" : "unsupported", vue: existsSync(join(root, vuePath)) ? "source-present" : "unsupported" },
     entrypoint: "docs/ai/index.json", distribution: "repository-source; framework and tokens required; no AI execution inferred" } };
 }

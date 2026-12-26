@@ -1,7 +1,7 @@
 # 老组件契约复核记录 · E2 批（14 个组件）
 
 > 2026-12-19 · 范围：badge、tag、avatar、card、divider、icon、empty（E2a）；skeleton、spin、progress、result、message、toast、notification（E2b）。
-> 纪律：只复核契约与补测试，**未修改任何组件源码或样式**。
+> 纪律：复核时只记录与补测试；2026-12-26 已修复 Progress 边界/ARIA 与 React 根属性透传中的 Progress 条目（见文末），其余仍未改源码。
 
 ## 1. 状态变化
 
@@ -34,3 +34,8 @@
 ## 4. 验证边界
 
 jsdom 行为测试 + 静态契约/指纹/审计校验；未做真实浏览器视觉、读屏、触屏或系统级 `prefers-reduced-motion` 实测。
+
+## 5. 2026-12-26 修复记录（部分）
+
+- React/Vue Progress：`value`/`max` 安全转有限数并夹取 `[0, effectiveMax]`，`max<=0` 输出 0% 与 0 ARIA 值；默认可访问名称「进度」，外部 `aria-label` 优先；React 透传 `className` / `id` / `data-*` 等 rest 属性，Vue 明确 `$attrs` 与显式 ARIA 的优先级。
+- 对应契约（`batch-e2b-{react,vue}.json`）、测试与共享指纹已同步；其余 E2 问题仍未改源码，未做本轮真实浏览器/读屏复验。

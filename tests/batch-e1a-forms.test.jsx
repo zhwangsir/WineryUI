@@ -132,13 +132,15 @@ describe("Input (React + Vue)", () => {
     expect(input).toHaveValue("fixed");
   });
 
-  it("React Input updates uncontrolled value via typing and Escape clear, and blocks toggle when disabled", () => {
+  it("React Input updates uncontrolled value via typing and Escape clear, composes external onKeyDown, and blocks toggle when disabled", () => {
     const onChange = vi.fn();
-    const { unmount } = render(<ReactInput defaultValue="abc" clearable onChange={onChange} aria-label="非受控" />);
+    const onKeyDown = vi.fn();
+    const { unmount } = render(<ReactInput defaultValue="abc" clearable onChange={onChange} onKeyDown={onKeyDown} aria-label="非受控" />);
     const input = screen.getByLabelText("非受控");
     fireEvent.change(input, { target: { value: "abcd" } });
     expect(input).toHaveValue("abcd");
     fireEvent.keyDown(input, { key: "Escape" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
     expect(input).toHaveValue("");
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ type: "change" }));
     unmount();
@@ -379,11 +381,35 @@ describe("Checkbox (React + Vue)", () => {
     const { container } = render(<ReactCheckbox disabled label="禁用" onChange={onChange} />);
     const input = container.querySelector("input");
     expect(input).toBeDisabled();
+    expect(container.firstElementChild).toHaveClass("wui-checkbox--disabled");
     await act(async () => {
       input.click();
     });
     expect(onChange).not.toHaveBeenCalled();
     expect(input).not.toBeChecked();
+  });
+
+  it("React Checkbox composes external onChange with internal state and wires size/indeterminate", async () => {
+    const onChange = vi.fn();
+    const { container, rerender } = render(
+      <ReactCheckbox defaultChecked={false} size="small" onChange={onChange} label="混合" />
+    );
+    const input = container.querySelector("input");
+    const mark = container.querySelector(".wui-checkbox__check");
+    expect(container.firstElementChild).toHaveClass("wui-checkbox--small");
+    expect(mark).not.toBeNull();
+    fireEvent.click(input);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][0].target.checked).toBe(true);
+    expect(input).toBeChecked();
+    await waitFor(() => expect(mark.style.opacity).toBe("1"));
+
+    rerender(<ReactCheckbox indeterminate size="large" label="半选" />);
+    const mixed = container.querySelector("input");
+    expect(container.firstElementChild).toHaveClass("wui-checkbox--large", "wui-checkbox--indeterminate");
+    expect(mixed.indeterminate).toBe(true);
+    expect(mixed).toHaveAttribute("aria-checked", "mixed");
+    expect(container.querySelector(".wui-checkbox__check path")).toHaveAttribute("d", "M2 5 L8 5");
   });
 
   it("Vue Checkbox renders native attrs and aria-required on the inner input", async () => {
@@ -614,17 +640,37 @@ describe("Select (React + Vue)", () => {
     await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   });
 
-  it("React Select characterizes missing disabled support: disabled attr lands on root div, not trigger", () => {
+  it("React Select respects disabled, option.disabled, and skips disabled options in keyboard navigation", () => {
     const onChange = vi.fn();
     const { container } = render(<ReactSelect disabled options={options} onChange={onChange} />);
     const root = container.firstElementChild;
-    const trigger = screen.getByRole("button");
-    expect(root.tagName).toBe("DIV");
-    expect(root).toHaveAttribute("disabled");
-    expect(trigger).not.toBeDisabled();
-    fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole("option", { name: "工程" }));
-    expect(onChange).toHaveBeenCalledWith("code");
+    const disabledTrigger = screen.getByRole("button");
+    expect(root).toHaveClass("wui-select--disabled");
+    expect(root).not.toHaveAttribute("disabled");
+    expect(disabledTrigger).toBeDisabled();
+    fireEvent.click(disabledTrigger);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(onChange).not.toHaveBeenCalled();
+    cleanup();
+
+    const mixedOptions = [
+      { value: "design", label: "设计" },
+      { value: "code", label: "工程", disabled: true },
+      { value: "ops", label: "运维" },
+    ];
+    const onMixedChange = vi.fn();
+    render(<ReactSelect options={mixedOptions} onChange={onMixedChange} />);
+    fireEvent.click(screen.getByRole("button"));
+    const disabledOption = screen.getByRole("option", { name: "工程" });
+    expect(disabledOption).toHaveAttribute("aria-disabled", "true");
+    expect(disabledOption).toHaveClass("wui-select__option--disabled");
+    fireEvent.click(disabledOption);
+    expect(onMixedChange).not.toHaveBeenCalled();
+    const listbox = screen.getByRole("listbox");
+    expect(listbox).toHaveFocus();
+    fireEvent.keyDown(listbox, { key: "ArrowDown" });
+    fireEvent.keyDown(listbox, { key: "Enter" });
+    expect(onMixedChange).toHaveBeenCalledWith("ops");
   });
 
   it("Vue Select renders empty placeholder by default (unlike React's 请选择)", async () => {
@@ -660,21 +706,69 @@ describe("Select (React + Vue)", () => {
     expect(host.querySelector("[role=listbox]")).toBeNull();
   });
 
-  it("Vue Select generates duplicate listbox ids across instances and lacks disabled support", async () => {
+  it("Vue Select uses unique ids, respects disabled, and does not steal focus on closed outside clicks", async () => {
+    const onChange = vi.fn();
     const { host } = await mountVue(() =>
       h("div", [
-        h(VueSelect, { options, disabled: true }),
+        h(VueSelect, { options, disabled: true, onChange }),
         h(VueSelect, { options }),
+        h(VueSelect, { options }),
+        h("button", { type: "button", class: "outside" }, "外部"),
       ])
     );
     const triggers = host.querySelectorAll(".wui-select__trigger");
+    expect(triggers[0]).toBeDisabled();
+    expect(host.querySelector(".wui-select")).toHaveClass("wui-select--disabled");
     await clickVue(triggers[0]);
+    expect(host.querySelectorAll("[role=listbox]")).toHaveLength(0);
     await clickVue(triggers[1]);
+    await clickVue(triggers[2]);
     const menus = host.querySelectorAll("[role=listbox]");
     expect(menus).toHaveLength(2);
-    expect(menus[0].id).toBe("wui-select-1-listbox");
-    expect(menus[1].id).toBe("wui-select-1-listbox");
-    expect(triggers[0]).not.toBeDisabled();
+    expect(menus[0].id).not.toBe(menus[1].id);
+    expect(triggers[1].getAttribute("aria-controls")).toBe(menus[0].id);
+    expect(triggers[2].getAttribute("aria-controls")).toBe(menus[1].id);
+
+    const outside = host.querySelector(".outside");
+    await act(async () => {
+      outside.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      await nextTick();
+    });
+    expect(host.querySelectorAll("[role=listbox]")).toHaveLength(0);
+    expect([triggers[1], triggers[2]]).toContain(document.activeElement);
+    outside.focus();
+    await act(async () => {
+      outside.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      await nextTick();
+    });
+    expect(document.activeElement).toBe(outside);
+  });
+
+  it("Vue Select ignores disabled options and skips them with its keyboard", async () => {
+    const mixedOptions = [
+      { value: "design", label: "设计" },
+      { value: "code", label: "工程", disabled: true },
+      { value: "ops", label: "运维" },
+    ];
+    const changes = [];
+    const { host } = await mountVue(() => h(VueSelect, { options: mixedOptions, onChange: (v) => changes.push(v) }));
+    const trigger = host.querySelector(".wui-select__trigger");
+    await clickVue(trigger);
+    const optionEls = host.querySelectorAll("[role=option]");
+    expect(optionEls[1]).toHaveAttribute("aria-disabled", "true");
+    expect(optionEls[1]).toHaveClass("wui-select__option--disabled");
+    await clickVue(optionEls[1]);
+    expect(changes).toEqual([]);
+    const listbox = host.querySelector("[role=listbox]");
+    await act(async () => {
+      listbox.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      await nextTick();
+    });
+    await act(async () => {
+      listbox.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      await nextTick();
+    });
+    expect(changes).toEqual(["ops"]);
   });
 });
 

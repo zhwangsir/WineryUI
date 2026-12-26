@@ -26,7 +26,7 @@
       "meta": {
         "ai": {
           "id": "component.button",
-          "status": "core-contract-reviewed",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -40,7 +40,7 @@
       "name": "text-link",
       "type": "registry:ui",
       "title": "TextLink",
-      "description": "Underline 文字链接：12px 大写；下划线 hover 展开 500ms emphasized。",
+      "description": "React 下划线文字链接：12px 大写标签排版，仅含 accent 强调色开关；默认导出与命名导出并存，...rest 透传到根 a。",
       "dependencies": [],
       "files": [
         {
@@ -59,7 +59,7 @@
       "meta": {
         "ai": {
           "id": "component.link",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -73,7 +73,7 @@
       "name": "section-label",
       "type": "registry:ui",
       "title": "SectionLabel",
-      "description": "栏目标签：12px 全大写石墨色 + 前置 24px 墨黑横线。",
+      "description": "React 栏目标签：12px 大写次要文字 + ::before 前置 24px 墨黑横线；仅接收 children，不接收任何额外属性。",
       "dependencies": [],
       "files": [
         {
@@ -92,7 +92,7 @@
       "meta": {
         "ai": {
           "id": "component.section-label",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -106,7 +106,7 @@
       "name": "hairline-card",
       "type": "registry:ui",
       "title": "HairlineCard",
-      "description": "发丝线卡片：顶部 1px 边线；hover 线加深 /10→/40，图片 1→1.02 慢速放大。",
+      "description": "React 图文卡片：顶部 1px 发丝线、可选图片/标题/元信息与正文槽；motion.article 提供 reduced-motion 感知的悬停上浮 2px，CSS 提供边线加深与图片 1.02 放大。",
       "dependencies": [],
       "files": [
         {
@@ -125,7 +125,7 @@
       "meta": {
         "ai": {
           "id": "component.hairline-card",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -158,7 +158,7 @@
       "meta": {
         "ai": {
           "id": "component.text-field",
-          "status": "core-contract-reviewed",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -172,7 +172,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "与 TextField 同配方的多行版。",
+      "description": "多行文本输入：复用 TextField 配方与 motion 聚焦下划线/label 微交互，支持 label/hint/error 与 rows；原生 value/defaultValue/onChange 通过 ...rest 透传。",
       "dependencies": [],
       "files": [
         {
@@ -195,7 +195,7 @@
       "meta": {
         "ai": {
           "id": "component.textarea",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -209,7 +209,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "直角方框勾选：勾选 = 墨黑填充 + 纸色对勾；键盘焦点 outline。",
+      "description": "复选框：隐藏原生 input + 16px 方框，受控用 checked，非受控用 defaultChecked；支持 disabled、size（small/large）与 indeterminate（半选横线）；同时保留 CSS ::after 与 motion.svg 勾选绘制。",
       "dependencies": [],
       "files": [
         {
@@ -228,7 +228,7 @@
       "meta": {
         "ai": {
           "id": "component.checkbox",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -261,7 +261,7 @@
       "meta": {
         "ai": {
           "id": "component.switch",
-          "status": "core-contract-reviewed",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -275,7 +275,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "描边直角标签：大写 0.2em；accent 变体陈玫色（面积纪律同引文）。",
+      "description": "状态徽标：1px 描边、大写字距标签，可选 accent 强调色；React 端带 motion 入场动画，命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -294,7 +294,7 @@
       "meta": {
         "ai": {
           "id": "component.badge",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -308,7 +308,7 @@
       "name": "pull-quote",
       "type": "registry:ui",
       "title": "PullQuote",
-      "description": "引文：衬线斜体、左 2px 墨黑竖线、引号陈玫 1.5 倍；可带 cite。",
+      "description": "React 引文块：blockquote 语义、左 2px 墨黑竖线、陈玫色装饰引号（aria-hidden）、斜体标题字号正文与可选 cite 出处。",
       "dependencies": [],
       "files": [
         {
@@ -327,7 +327,7 @@
       "meta": {
         "ai": {
           "id": "component.pull-quote",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -341,7 +341,7 @@
       "name": "divider",
       "type": "registry:ui",
       "title": "Divider",
-      "description": "发丝线分隔：1px /10，可选区块距。",
+      "description": "水平分隔线：基于原生 <hr> 的 1px 发丝线，通过 spacing 布尔值控制是否附加上下区块间距。命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -360,7 +360,7 @@
       "meta": {
         "ai": {
           "id": "component.divider",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -374,7 +374,7 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio / RadioGroup",
-      "description": "圆形单选：16px 发丝圆环，选中 = 墨黑填充 + 纸色圆点；RadioGroup 经 context 下发 name，支持纵排与禁用。",
+      "description": "单选框与同文件 RadioGroup：RadioGroup 仅通过 React Context 下发 name，选中与取消完全遵循原生同名 radio 语义。两者均为命名导出，无默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -397,7 +397,7 @@
       "meta": {
         "ai": {
           "id": "component.radio",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -411,7 +411,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "提示条：发丝边框 + 2px 色条；变体 info / success / warning / danger，danger 带 role=alert。",
+      "description": "内联告警：1px 发丝边框 + 左侧 2px 语义色条，danger 变体输出 role=alert，其余输出 role=status；React 端带 280ms 进出场动画。",
       "dependencies": [],
       "files": [
         {
@@ -430,7 +430,7 @@
       "meta": {
         "ai": {
           "id": "component.alert",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -444,7 +444,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "发丝下拉：底部 1px 线触发器 + caret；菜单发丝描边直角盒；外点 / Escape 关闭。",
+      "description": "自定义发丝下拉框（button + ul[role=listbox]，非原生 select）：支持受控 value + onChange(value)、非受控 defaultValue、整体 disabled 与 option.disabled、↑↓/Home/End/Enter/Escape 键盘导航（跳过禁用项），label 通过 id + aria-labelledby 关联触发器。",
       "dependencies": [],
       "files": [
         {
@@ -463,7 +463,7 @@
       "meta": {
         "ai": {
           "id": "component.select",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -477,7 +477,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "发丝轨道 + 墨黑填充；label / 百分比可选；role=progressbar。",
+      "description": "线性进度条：role=progressbar + 发丝轨道，React 端用 motion scaleX 驱动填充（280ms），支持 label 与四舍五入百分比显示；value/max 会安全转为有限数并夹取，默认可访问名称「进度」，支持 className/aria-label/rest 透传。",
       "dependencies": [],
       "files": [
         {
@@ -496,7 +496,7 @@
       "meta": {
         "ai": {
           "id": "component.progress",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -510,7 +510,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "版面占位块：surface-alt + 透明度脉动；变体 text / title / circle。",
+      "description": "版面占位块：text / title / circle 变体 + 脉动/扫光动画，支持 width/height 内联覆盖，固定输出 role=status 与 aria-busy=true。",
       "dependencies": [],
       "files": [
         {
@@ -529,7 +529,7 @@
       "meta": {
         "ai": {
           "id": "component.skeleton",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -543,7 +543,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "发丝描边浮层：hover / focus-within 浮现，透明度 160ms。",
+      "description": "文字提示浮层：React 端 hover/focus 挂载 motion.span[role=tooltip]（160ms scale+fade），支持 top/bottom/left/right placement、Escape 关闭、外部事件组合与 aria-describedby 关联。",
       "dependencies": [],
       "files": [
         {
@@ -562,7 +562,7 @@
       "meta": {
         "ai": {
           "id": "component.tooltip",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -595,7 +595,7 @@
       "meta": {
         "ai": {
           "id": "component.modal",
-          "status": "core-contract-reviewed",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -609,7 +609,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "顶部居中吐司：发丝描边 + 左侧 2px 语义色；可自动关闭。",
+      "description": "顶部居中轻提示（声明式）：fixed 定位 + 左侧 2px 语义色条，autoClose 到期后回调 onDone / emit done，由父级负责卸载。",
       "dependencies": [],
       "files": [
         {
@@ -628,7 +628,7 @@
       "meta": {
         "ai": {
           "id": "component.message",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -661,7 +661,7 @@
       "meta": {
         "ai": {
           "id": "component.tabs",
-          "status": "core-contract-reviewed",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -675,7 +675,7 @@
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "空状态：发丝圆环 + 说明 + 可选动作。",
+      "description": "空状态：固定 CSS 圆环横线图形 + 可选 description 说明 + 可选 children 操作区；命名与默认导出并存，不透传额外属性。",
       "dependencies": [],
       "files": [
         {
@@ -694,7 +694,7 @@
       "meta": {
         "ai": {
           "id": "component.empty",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -708,7 +708,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
-      "description": "细线图标集：16 枚描边图标，方端点直角接合，继承文字色。",
+      "description": "16 枚 24×24 细线 SVG 图标：stroke=currentColor 继承文字色，默认 aria-hidden 装饰；同时导出 ICON_PATHS 与 ICON_NAMES。",
       "dependencies": [],
       "files": [
         {
@@ -727,7 +727,7 @@
       "meta": {
         "ai": {
           "id": "component.icon",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -741,7 +741,7 @@
       "name": "descriptions",
       "type": "registry:ui",
       "title": "Descriptions",
-      "description": "描述列表：标签 + 内容对，支持 bordered / vertical / size / 响应式 column，对标 antd Descriptions 与 Element Plus el-descriptions。",
+      "description": "React 描述列表：标签 + 内容对，支持 items 数组或 Descriptions.Item 子元素两种用法，bordered / vertical / size / 响应式 column；命名导出 DescriptionsItem 并挂载为 Descriptions.Item。",
       "dependencies": [],
       "files": [
         {
@@ -764,7 +764,7 @@
       "meta": {
         "ai": {
           "id": "component.descriptions",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -778,7 +778,7 @@
       "name": "image",
       "type": "registry:ui",
       "title": "Image",
-      "description": "图片：加载占位 / 错误回退 / 点击预览（缩放、旋转、关闭），对标 antd Image 与 Element Plus el-image。",
+      "description": "React 图片组件：加载占位、错误回退 fallback、加载完成后可点击或键盘打开预览对话框（缩放/旋转/重置/关闭、焦点圈定与归还）；默认导出与命名导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -797,7 +797,7 @@
       "meta": {
         "ai": {
           "id": "component.image",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -811,7 +811,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "列表：数据项 + Meta + 操作区 + 加载/空态，支持 bordered / split / size / grid，对标 antd List。",
+      "description": "React 列表：dataSource+renderItem 或 children 两种用法，支持 ListItem 的 Meta/extra/actions、加载骨架、空态、bordered/split/size/grid/itemLayout；命名导出 ListItem 并挂载 List.Item 与 ListItem.Meta。",
       "dependencies": [],
       "files": [
         {
@@ -834,7 +834,7 @@
       "meta": {
         "ai": {
           "id": "component.list",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -848,7 +848,7 @@
       "name": "layout",
       "type": "registry:ui",
       "title": "Layout",
-      "description": "布局：Header / Footer / Sider / Content，自动检测 Sider 切换 flex 方向，对标 antd Layout 与 Element Plus el-container。",
+      "description": "React 页面布局骨架：Layout / Header / Footer / Content / Sider 映射 section/header/footer/main/aside，自动检测直接子级 LayoutSider 切换横向 flex 方向；命名导出子组件并挂载为 Layout.Header 等静态属性。",
       "dependencies": [],
       "files": [
         {
@@ -883,7 +883,7 @@
       "meta": {
         "ai": {
           "id": "component.layout",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -897,7 +897,7 @@
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "AutoComplete",
-      "description": "自动完成：输入框 + 过滤下拉，键盘导航与外点关闭，对标 antd AutoComplete 与 Element Plus el-autocomplete。",
+      "description": "自动完成：受控/非受控文本输入框 + 过滤下拉列表，支持选项字符串归一化、过滤函数、键盘高亮导航、loading/空状态与外点关闭；命名导出与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -916,7 +916,7 @@
       "meta": {
         "ai": {
           "id": "component.autocomplete",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -930,7 +930,7 @@
       "name": "mentions",
       "type": "registry:ui",
       "title": "Mentions",
-      "description": "提及：textarea + 触发字符下拉，选中插入到光标处，对标 antd Mentions。",
+      "description": "提及输入：textarea + 触发字符过滤下拉，选中后在光标处插入「前缀+值+空格」；支持受控/非受控值、词边界防邮箱误触发与键盘导航；命名导出与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -949,7 +949,7 @@
       "meta": {
         "ai": {
           "id": "component.mentions",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -963,7 +963,7 @@
       "name": "qr-code",
       "type": "registry:ui",
       "title": "QRCode",
-      "description": "二维码：纯 JS 字节模式编码器（版本 1–10，纠错 L/M/Q/H），SVG 渲染，无外部依赖。",
+      "description": "二维码：内置纯 JS 字节模式 QR 编码器（版本 1–10、纠错 L/M/Q/H）并渲染为 SVG；命名导出与默认导出并存，编码失败降级为错误占位而非抛错。",
       "dependencies": [],
       "files": [
         {
@@ -986,7 +986,7 @@
       "meta": {
         "ai": {
           "id": "component.qr-code",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1000,7 +1000,7 @@
       "name": "watermark",
       "type": "registry:ui",
       "title": "Watermark",
-      "description": "水印：Canvas 生成重复纹理覆盖层，支持文字/图片、旋转、间距、防篡改，对标 antd Watermark。",
+      "description": "水印：Canvas 生成重复纹理并作为绝对定位覆盖层叠在子内容上方，支持文字（多行数组）或图片、旋转、字号/颜色/字体、间距、zIndex 与覆盖层被移除时的回调。",
       "dependencies": [],
       "files": [
         {
@@ -1019,7 +1019,7 @@
       "meta": {
         "ai": {
           "id": "component.watermark",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1033,7 +1033,7 @@
       "name": "typography",
       "type": "registry:ui",
       "title": "Typography",
-      "description": "排印：Title / Text / Paragraph / Link，语义化 HTML + 令牌驱动排印，对标 antd Typography。",
+      "description": "排印组件族：Title / Text / Paragraph / Link 四个语义化 HTML 组件，令牌驱动字号/行高/颜色与 type/disabled/mark/code 等修饰；React 端同时提供命名导出、Typography 命名空间对象与默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -1068,7 +1068,7 @@
       "meta": {
         "ai": {
           "id": "component.typography",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1082,7 +1082,7 @@
       "name": "statistic",
       "type": "registry:ui",
       "title": "Statistic",
-      "description": "统计数值：标题 + 前缀 + 值 + 后缀，支持 precision / groupSeparator / formatter / loading，对标 antd Statistic。",
+      "description": "统计数值：标题 + 前缀 + 值 + 后缀的结构化展示，支持 precision、千分位 groupSeparator、原始值 formatter 与 loading 视觉态；命名导出与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -1101,7 +1101,7 @@
       "meta": {
         "ai": {
           "id": "component.statistic",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1115,7 +1115,7 @@
       "name": "spin",
       "type": "registry:ui",
       "title": "Spin",
-      "description": "加载旋转器：独立或覆盖内容，支持 spinning / delay / size / tip，对标 antd Spin。",
+      "description": "加载旋转器：支持独立 status 或包裹 children 的半透明遮罩模式，提供 spinning / delay / size / tip 与容器类名定制。",
       "dependencies": [],
       "files": [
         {
@@ -1134,7 +1134,7 @@
       "meta": {
         "ai": {
           "id": "component.spin",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1148,7 +1148,7 @@
       "name": "segmented",
       "type": "registry:ui",
       "title": "Segmented",
-      "description": "分段控制器：滑动指示器，键盘导航，block/size/disabled，对标 antd Segmented。",
+      "description": "分段控制器：少量互斥选项 + 滑动指示器，支持受控/非受控值、block/size/disabled、roving tabindex 与方向键/Home/End 键盘导航；命名导出与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -1167,7 +1167,7 @@
       "meta": {
         "ai": {
           "id": "component.segmented",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1181,7 +1181,7 @@
       "name": "result",
       "type": "registry:ui",
       "title": "Result",
-      "description": "结果页：状态图标 + 标题 + 副标题 + 操作区，对标 antd Result。",
+      "description": "结果页/空态反馈：状态图标 + 标题 + 副标题 + 操作区，支持 success / error / info / warning / 404 / 403 / 500 与自定义 icon。",
       "dependencies": [],
       "files": [
         {
@@ -1200,7 +1200,7 @@
       "meta": {
         "ai": {
           "id": "component.result",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1214,7 +1214,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "轻量吐司通知：固定定位 + 自动关闭 + 语义色左边线，支持 6 种位置与 3 种尺寸。",
+      "description": "轻量吐司（声明式）：支持 6 种固定方位、3 种尺寸与 4 种语义类型，error 输出 role=alert，duration 到期回调 onClose，由父级卸载。",
       "dependencies": [],
       "files": [
         {
@@ -1233,7 +1233,7 @@
       "meta": {
         "ai": {
           "id": "component.toast",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1247,7 +1247,7 @@
       "name": "transfer",
       "type": "registry:ui",
       "title": "Transfer",
-      "description": "穿梭框：双列表 + 移动按钮 + 搜索，对标 antd Transfer 与 Element Plus el-transfer。",
+      "description": "穿梭框：双列表 + 搜索框 + 左右移动按钮，支持受控 targetKeys/defaultTargetKeys、禁用项、onChange(nextTargetKeys, direction, movedKeys) 与基础键盘/鼠标选择；命名导出与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -1266,7 +1266,7 @@
       "meta": {
         "ai": {
           "id": "component.transfer",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1280,7 +1280,7 @@
       "name": "tree",
       "type": "registry:ui",
       "title": "Tree",
-      "description": "树形控件：层级展开 + 复选 + 选择，对标 antd Tree 与 Element Plus el-tree。",
+      "description": "React 树形控件：层级展开、复选（含后代级联与半选态）与选择，支持三组键受控/非受控、roving tabindex 与方向键/Enter/空格导航；无 motion 依赖，命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -1303,7 +1303,7 @@
       "meta": {
         "ai": {
           "id": "component.tree",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1317,7 +1317,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "单行输入：前缀/后缀、清空、密码切换与禁用态，对标 antd Input 与 Element Plus el-input。",
+      "description": "单行文本输入：支持 label/hint/error 关联、前后缀、清除按钮与密码可见切换。受控用 value + onChange，非受控用 defaultValue；外部 onKeyDown 与内部 Escape 清空逻辑组合调用；命名导出与默认导出为同一 forwardRef 组件。",
       "dependencies": [],
       "files": [
         {
@@ -1336,7 +1336,7 @@
       "meta": {
         "ai": {
           "id": "component.input",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1350,7 +1350,7 @@
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
-      "description": "表单布局与校验：vertical / horizontal / inline 三种布局、必填标记与错误提示，对标 antd Form。",
+      "description": "React 表单布局与受控校验配方：Form（默认与命名导出）+ FormItem（命名导出），支持 vertical/horizontal/inline、onValidate 返回布尔或字段错误对象、FormItem 自动关联 label/错误/aria 且支持元素克隆或函数子节点；内置 motion 提交按钮。",
       "dependencies": [],
       "files": [
         {
@@ -1369,7 +1369,7 @@
       "meta": {
         "ai": {
           "id": "component.form",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1383,7 +1383,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "数据表格：排序、分页与多选，对标 antd Table 与 Element Plus el-table。",
+      "description": "React 数据表格配方：列配置驱动排序、列筛选、分页与当前页多选（含表头半选）；内部持有排序/筛选/页码/选中状态，通过回调向外报告；行 hover 使用 motion.tr 背景动画。",
       "dependencies": [],
       "files": [
         {
@@ -1402,7 +1402,7 @@
       "meta": {
         "ai": {
           "id": "component.table",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1416,7 +1416,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "轮播：受控/非受控当前项、自动播放、循环与指示器，对标 antd Carousel。",
+      "description": "React 轮播：slides 驱动，current + onChange 受控或 defaultCurrent 非受控，支持循环、自动播放（悬停暂停）、箭头、指示器与键盘 ←/→/Home/End；使用 motion 的 AnimatePresence 做滑动/淡入切换，slides 为空返回 null。",
       "dependencies": [],
       "files": [
         {
@@ -1435,7 +1435,7 @@
       "meta": {
         "ai": {
           "id": "component.carousel",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1449,7 +1449,7 @@
       "name": "collapse",
       "type": "registry:ui",
       "title": "Collapse",
-      "description": "折叠面板：手风琴与多开两种模式，对标 antd Collapse 与 Element Plus el-collapse。",
+      "description": "React 折叠面板：items 驱动，activeKey（单值或数组）受控或 defaultActiveKey 非受控，支持 accordion 单开与多开、bordered、size 修饰；标题按钮 ARIA 完整，内容区用 motion scaleY+fade 展开收起。",
       "dependencies": [],
       "files": [
         {
@@ -1468,7 +1468,7 @@
       "meta": {
         "ai": {
           "id": "component.collapse",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1482,7 +1482,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "抽屉：右/左/下三个方向滑出，含遮罩、Escape 关闭与焦点管理，对标 antd Drawer。",
+      "description": "React 抽屉：受控 open + onClose，四方向滑入，含遮罩、可选标题/关闭按钮/页脚、body 滚动锁（模块级计数）、焦点陷阱与关闭后焦点还原；非 Portal，直接渲染在组件位置。",
       "dependencies": [],
       "files": [
         {
@@ -1501,7 +1501,7 @@
       "meta": {
         "ai": {
           "id": "component.drawer",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1515,7 +1515,7 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "下拉菜单：触发按钮 + 选项列表，支持键盘导航与外部点击关闭，对标 antd Dropdown。",
+      "description": "单选下拉列表：发丝触发按钮 + listbox 菜单，焦点留在触发器，通过 aria-activedescendant 高亮选项，支持键盘导航与 motion 展开/收起。",
       "dependencies": [],
       "files": [
         {
@@ -1534,7 +1534,7 @@
       "meta": {
         "ai": {
           "id": "component.dropdown",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1548,7 +1548,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "分页：上一页/下一页、页码与省略号，对标 antd Pagination 与 Element Plus el-pagination。",
+      "description": "React 分页导航：页码窗口 + 省略号、上一页/下一页、可选每页条数选择与总数；current 受控/非受控、pageSize 受控/非受控；当前页按钮使用 motion 淡入，其余为原生按钮。",
       "dependencies": [],
       "files": [
         {
@@ -1567,7 +1567,7 @@
       "meta": {
         "ai": {
           "id": "component.pagination",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1581,7 +1581,7 @@
       "name": "input-number",
       "type": "registry:ui",
       "title": "InputNumber",
-      "description": "数字输入：步进、上下限、精度与键盘上下键，对标 antd InputNumber。",
+      "description": "数字步进输入：input[role=spinbutton] + 减/增按钮，支持 min/max 夹取、precision 舍入、↑/↓ 键盘步进；onChange 回传 number | null。仅命名导出，无默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -1600,7 +1600,7 @@
       "meta": {
         "ai": {
           "id": "component.input-number",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1614,7 +1614,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "头像：图片、文字回退、尺寸与形状，对标 antd Avatar 与 Element Plus el-avatar。",
+      "description": "头像容器：支持图片或文字/图标子节点、预设三档尺寸或数值像素尺寸、圆形/方形。React 端仅命名导出，无图片加载失败回退逻辑。",
       "dependencies": [],
       "files": [
         {
@@ -1633,7 +1633,7 @@
       "meta": {
         "ai": {
           "id": "component.avatar",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1647,7 +1647,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "面包屑：层级路径，最后一项为当前页并带 aria-current，对标 antd Breadcrumb。",
+      "description": "React 面包屑：Breadcrumb 与 BreadcrumbItem 两个命名导出（无默认导出）；支持根 separator 与条目 separator 覆盖、slash/arrow 命名变体修饰类、链接项与当前页 aria-current；条目自身不判断末项，末项分隔符靠 CSS :last-child 隐藏。",
       "dependencies": [],
       "files": [
         {
@@ -1670,7 +1670,7 @@
       "meta": {
         "ai": {
           "id": "component.breadcrumb",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1684,7 +1684,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "卡片：标题、内容区与元信息区，可选描边与悬浮态，对标 antd Card。",
+      "description": "内容卡片：可选 title/description 头部、body 正文与独立导出的 CardMeta 元信息块；仅命名导出（Card、CardMeta），无默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -1703,7 +1703,7 @@
       "meta": {
         "ai": {
           "id": "component.card",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1717,7 +1717,7 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
-      "description": "菜单：纵向菜单项、选中与禁用态，对标 antd Menu 与 Element Plus el-menu。",
+      "description": "React 菜单：Menu、MenuItem、MenuSubmenu 三个命名导出（无默认导出）；支持垂直/水平角色（menu/menubar）、选中/禁用、子菜单受控/非受控展开、同级 roving tabindex 与完整方向键/Enter/Space/ArrowRight/ArrowLeft/Escape 导航。",
       "dependencies": [],
       "files": [
         {
@@ -1740,7 +1740,7 @@
       "meta": {
         "ai": {
           "id": "component.menu",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1754,7 +1754,7 @@
       "name": "notification",
       "type": "registry:ui",
       "title": "Notification",
-      "description": "通知：带标题与内容的浮层提示，可自动关闭，对标 antd Notification。",
+      "description": "右上角通知卡片（声明式）：标题 + 描述 + 自定义内容 + 内置关闭按钮，支持自动关闭与手动关闭，close 回调保证只触发一次。",
       "dependencies": [],
       "files": [
         {
@@ -1773,7 +1773,7 @@
       "meta": {
         "ai": {
           "id": "component.notification",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1787,7 +1787,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "气泡卡片：点击触发的浮层内容，对标 antd Popover 与 Element Plus el-popover。",
+      "description": "气泡卡片：click 或 hover 触发的非模态浮层，支持受控/非受控 open、四向 placement、Enter/Space 切换、Escape 与外部点击关闭。",
       "dependencies": [],
       "files": [
         {
@@ -1806,7 +1806,7 @@
       "meta": {
         "ai": {
           "id": "component.popover",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1820,7 +1820,7 @@
       "name": "rate",
       "type": "registry:ui",
       "title": "Rate",
-      "description": "评分：星级选择、半星与禁用态，对标 antd Rate 与 Element Plus el-rate。",
+      "description": "星级评分：radiogroup + radio 按钮组，支持半星（按指针半区）、悬停预览、roving tabindex 键盘导航与禁用态。",
       "dependencies": [],
       "files": [
         {
@@ -1839,7 +1839,7 @@
       "meta": {
         "ai": {
           "id": "component.rate",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1853,7 +1853,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "滑块：拖拽与键盘调节，支持最小/最大/步长，对标 antd Slider 与 Element Plus el-slider。",
+      "description": "单值范围滑块：轨道点击/拖拽与键盘调节（方向键、Home/End、PageUp/PageDown），按 step 对齐并夹取到 [min, max]。",
       "dependencies": [],
       "files": [
         {
@@ -1872,7 +1872,7 @@
       "meta": {
         "ai": {
           "id": "component.slider",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1886,7 +1886,7 @@
       "name": "steps",
       "type": "registry:ui",
       "title": "Steps",
-      "description": "步骤条：步骤状态、描述与横向/纵向方向，对标 antd Steps 与 Element Plus el-steps。",
+      "description": "步骤条：水平/垂直、small 尺寸；Step 通过 DOM 顺序测量序号，未显式给 status 时按 current 推导 finish/process/wait；React 端 Steps 与 Step 均为命名导出，无默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -1909,7 +1909,7 @@
       "meta": {
         "ai": {
           "id": "component.steps",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1923,7 +1923,7 @@
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag",
-      "description": "标签：预设状态色、尺寸与可关闭，对标 antd Tag 与 Element Plus el-tag。",
+      "description": "分类/筛选标签：支持颜色变体、三档尺寸与可选关闭按钮；关闭仅触发回调，是否移除由父级决定。React 端仅命名导出。",
       "dependencies": [],
       "files": [
         {
@@ -1942,7 +1942,7 @@
       "meta": {
         "ai": {
           "id": "component.tag",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1956,7 +1956,7 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "时间线：按时间排列的节点列表，对标 antd Timeline 与 Element Plus el-timeline。",
+      "description": "垂直时间线：Timeline 根 role=list，TimelineItem 渲染圆点（aria-hidden）、可选 label 与内容体，color 拼接修饰类；React 端仅命名导出。",
       "dependencies": [],
       "files": [
         {
@@ -1979,7 +1979,7 @@
       "meta": {
         "ai": {
           "id": "component.timeline",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -1993,7 +1993,7 @@
       "name": "upload",
       "type": "registry:ui",
       "title": "Upload",
-      "description": "上传：点击选择与拖拽上传、文件列表与移除，对标 antd Upload 与 Element Plus el-upload。",
+      "description": "文件上传：拖拽区 + 隐藏 file input + 内部文件列表；支持 accept 规则过滤、multiple 追加/替换、移除回调与文件大小格式化。React 端仅命名导出 Upload。",
       "dependencies": [],
       "files": [
         {
@@ -2012,7 +2012,7 @@
       "meta": {
         "ai": {
           "id": "component.upload",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2026,7 +2026,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "DatePicker",
-      "description": "日期选择：日期面板、年月切换与范围选择，对标 antd DatePicker 与 Element Plus el-date-picker。",
+      "description": "日期与日期范围选择器：只读输入框 + 弹出日历面板，支持年月日视图切换、键盘网格导航、disabledDate、presets、格式化与清除；React 单文件同时导出 DatePicker/RangePicker，Vue 拆为 date-picker.vue 与 range-picker.vue 两个 SFC。",
       "dependencies": [],
       "files": [
         {
@@ -2049,7 +2049,7 @@
       "meta": {
         "ai": {
           "id": "component.date-picker",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2063,7 +2063,7 @@
       "name": "anchor",
       "type": "registry:ui",
       "title": "Anchor",
-      "description": "锚点：目录导航与滚动高亮，可固定在视口，对标 antd Anchor。",
+      "description": "页面锚点导航：items 支持二级 children、affix 吸顶样式、横向/纵向方向、scrollspy 当前项高亮、指示器位置测量与平滑滚动；React 端同时提供命名导出与默认导出。",
       "dependencies": [],
       "files": [
         {
@@ -2082,7 +2082,7 @@
       "meta": {
         "ai": {
           "id": "component.anchor",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2096,7 +2096,7 @@
       "name": "cascader",
       "type": "registry:ui",
       "title": "Cascader",
-      "description": "级联选择：多级选项展开、搜索与清空，对标 antd Cascader 与 Element Plus el-cascader。",
+      "description": "级联选择器：options 树形列展开、showSearch 关键词筛选、changeOnSelect、isLeaf:false + onLoad 懒加载、loading 整态、clearable 清除与自定义 displayRender；React 端命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -2115,7 +2115,7 @@
       "meta": {
         "ai": {
           "id": "component.cascader",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2129,7 +2129,7 @@
       "name": "affix",
       "type": "registry:ui",
       "title": "Affix",
-      "description": "固钉：滚动到阈值后固定在视口顶部或底部，对标 antd Affix。",
+      "description": "固钉容器：滚动到阈值时将子内容 position:fixed 并用隐藏占位元素保留原布局；支持 offsetTop/offsetBottom、自定义滚动 target 与 onChange(affixed)。React 端命名与默认导出并存。",
       "dependencies": [],
       "files": [
         {
@@ -2148,7 +2148,7 @@
       "meta": {
         "ai": {
           "id": "component.affix",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2162,7 +2162,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "ColorPicker",
-      "description": "颜色选择：色板、透明度与十六进制输入，对标 antd ColorPicker 与 Element Plus el-color-picker。",
+      "description": "颜色选择器：触发按钮（色块 + 文本/占位）+ 弹出面板（饱和度/明度区、色相/透明度滑块、颜色文本输入、预设色板、HEX/RGB 切换与清除）；React 端同时导出默认、命名 ColorPicker 与 parseColor。",
       "dependencies": [],
       "files": [
         {
@@ -2181,7 +2181,7 @@
       "meta": {
         "ai": {
           "id": "component.color-picker",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2214,7 +2214,7 @@
       "meta": {
         "ai": {
           "id": "component.space",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2247,7 +2247,7 @@
       "meta": {
         "ai": {
           "id": "component.grid",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2280,7 +2280,7 @@
       "meta": {
         "ai": {
           "id": "component.time-picker",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2313,7 +2313,7 @@
       "meta": {
         "ai": {
           "id": "component.calendar",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2346,7 +2346,7 @@
       "meta": {
         "ai": {
           "id": "component.tree-select",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2379,7 +2379,7 @@
       "meta": {
         "ai": {
           "id": "component.popconfirm",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2412,7 +2412,7 @@
       "meta": {
         "ai": {
           "id": "component.conversation",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2445,7 +2445,7 @@
       "meta": {
         "ai": {
           "id": "component.chat-message",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2478,7 +2478,7 @@
       "meta": {
         "ai": {
           "id": "component.composer",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2492,7 +2492,7 @@
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "StreamingText",
-      "description": "流式文本渲染：自实现最小 Markdown 子集（标题、列表、粗斜体、行内代码、围栏代码块、链接），流式末尾显示光标。",
+      "description": "流式文本渲染：自实现最小 Markdown 子集，流式末尾显示光标。",
       "dependencies": [],
       "files": [
         {
@@ -2511,7 +2511,7 @@
       "meta": {
         "ai": {
           "id": "component.streaming-text",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2544,7 +2544,7 @@
       "meta": {
         "ai": {
           "id": "component.code-block",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2577,7 +2577,7 @@
       "meta": {
         "ai": {
           "id": "component.message-actions",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2610,7 +2610,7 @@
       "meta": {
         "ai": {
           "id": "component.thinking-block",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2643,7 +2643,7 @@
       "meta": {
         "ai": {
           "id": "component.tool-call-card",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2676,7 +2676,7 @@
       "meta": {
         "ai": {
           "id": "component.citation-list",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2709,7 +2709,7 @@
       "meta": {
         "ai": {
           "id": "component.model-selector",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2742,7 +2742,7 @@
       "meta": {
         "ai": {
           "id": "component.agent-timeline",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2775,7 +2775,7 @@
       "meta": {
         "ai": {
           "id": "component.approval-card",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2808,7 +2808,7 @@
       "meta": {
         "ai": {
           "id": "component.row",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2841,7 +2841,7 @@
       "meta": {
         "ai": {
           "id": "component.column",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2855,7 +2855,7 @@
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
-      "description": "迷你趋势折线：无坐标轴，可带面积与平滑曲线；SVG 自研，默认 --winery-accent。",
+      "description": "React 迷你趋势折线：零依赖自研 SVG，无坐标轴、图例与提示框；支持面积、平滑曲线、color/style 覆盖与无效值断线。命名导出与默认导出并存，props 的 ...rest 透传到根 div。",
       "dependencies": [],
       "files": [
         {
@@ -2874,7 +2874,7 @@
       "meta": {
         "ai": {
           "id": "component.sparkline",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2888,7 +2888,7 @@
       "name": "line-chart",
       "type": "registry:ui",
       "title": "LineChart",
-      "description": "多系列折线 / 面积图：网格、图例、指针与键盘提示框；SVG 自研，支持 yMin / yMax 与自定义取值格式。",
+      "description": "React 多系列折线 / 面积图：零依赖自研 SVG，内置网格、Y 轴刻度、X 轴标签稀疏化、图例、指针与键盘提示框；不引入任何图表库。通过 useState 维护内部 hoverIndex，无对外回调；根容器窄于内建宽度时按实测宽度自适应坐标，末端提示框贴齐绘图区右缘。",
       "dependencies": [],
       "files": [
         {
@@ -2907,7 +2907,7 @@
       "meta": {
         "ai": {
           "id": "component.line-chart",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2921,7 +2921,7 @@
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "BarChart",
-      "description": "柱状图：vertical / horizontal 两种朝向，负值围绕 0 轴绘制，带网格与提示框；SVG 自研。",
+      "description": "React 柱状图：SVG 自研零依赖，支持 vertical / horizontal 方向、负值与数值轴（自动包含 0 并附加 10% padding，可用 min/max 覆盖）；指针与焦点聚焦柱时显示 tooltip 并压暗其他柱。默认导出与命名导出 BarChart 并存。",
       "dependencies": [],
       "files": [
         {
@@ -2940,7 +2940,7 @@
       "meta": {
         "ai": {
           "id": "component.bar-chart",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"
@@ -2954,7 +2954,7 @@
       "name": "donut-chart",
       "type": "registry:ui",
       "title": "DonutChart",
-      "description": "环形占比图：非正数忽略，支持间隙、中心摘要、图例与提示框；SVG 自研。",
+      "description": "React 环形占比图：SVG 自研零依赖，过滤非正值后按占比切段；支持间隙角度（0..45 度）、厚度与内径下限、中心摘要、图例与提示框；指针/焦点悬停时段时压暗其他段。命名与默认导出 DonutChart 并存。",
       "dependencies": [],
       "files": [
         {
@@ -2973,7 +2973,7 @@
       "meta": {
         "ai": {
           "id": "component.donut-chart",
-          "status": "legacy-awaiting-contract",
+          "status": "contract-reviewed",
           "platforms": {
             "react": "source-present",
             "vue": "source-present"

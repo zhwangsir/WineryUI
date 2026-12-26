@@ -75,6 +75,9 @@
 
 .wui-select__option:hover { background: var(--winery-surface-alt); color: var(--winery-text); }
 .wui-select__option--selected { color: var(--winery-text); font-weight: 500; }
+.wui-select__trigger:disabled { cursor: not-allowed; }
+.wui-select__option--disabled { opacity: 0.5; cursor: not-allowed; }
+.wui-select__option--disabled:hover { background: transparent; color: var(--winery-text-secondary); }
 
 @media (prefers-reduced-motion: reduce) {
   .wui-select__trigger,

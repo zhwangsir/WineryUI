@@ -27,6 +27,43 @@
   opacity: 1;
 }
 
+.wui-tooltip__content--bottom {
+  bottom: auto;
+  top: calc(100% + calc(var(--winery-layout-base-unit) * 2));
+}
+
+.wui-tooltip__content--left {
+  bottom: auto;
+  top: 50%;
+  left: auto;
+  right: calc(100% + calc(var(--winery-layout-base-unit) * 2));
+  transform: translateY(-50%);
+}
+
+.wui-tooltip__content--right {
+  bottom: auto;
+  top: 50%;
+  left: calc(100% + calc(var(--winery-layout-base-unit) * 2));
+  transform: translateY(-50%);
+}
+
+.wui-tooltip__content--bottom .wui-tooltip__arrow {
+  top: 0;
+  transform: translate(-50%, -50%) rotate(225deg);
+}
+
+.wui-tooltip__content--left .wui-tooltip__arrow {
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.wui-tooltip__content--right .wui-tooltip__arrow {
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
 .wui-tooltip__arrow {
   position: absolute;
   top: 100%;

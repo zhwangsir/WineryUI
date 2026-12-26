@@ -25,6 +25,7 @@ export const Input = forwardRef(({
   onChange,
   onFocus,
   onBlur,
+  onKeyDown,
   className = "",
   ...rest
 }, ref) => {
@@ -83,7 +84,7 @@ export const Input = forwardRef(({
           onChange={handleChange}
           onFocus={(event) => { setFocused(true); onFocus?.(event); }}
           onBlur={(event) => { setFocused(false); onBlur?.(event); }}
-          onKeyDown={handleKeyDown}
+          onKeyDown={(event) => { handleKeyDown(event); onKeyDown?.(event); }}
           aria-invalid={error ? true : rest["aria-invalid"]}
           aria-errormessage={error ? messageId : undefined}
           aria-describedby={describedBy}

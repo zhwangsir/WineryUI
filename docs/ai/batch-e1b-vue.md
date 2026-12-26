@@ -325,7 +325,7 @@
 - 无响应式状态：role=tooltip 节点从首次渲染起就常驻 DOM。
 - 默认 opacity: 0 + pointer-events: none；.wui-tooltip:hover 或 :focus-within 时 opacity: 1。
 - 过渡时长/曲线取 --winery-motion-status-duration / --winery-motion-status-easing；prefers-reduced-motion: reduce 时 transition: none。
-- 无 placement、无 JS 定位、无 Esc 关闭、无 aria-describedby 自动关联。
+- 无 placement prop：固定默认顶部居中，共享 CSS 的 --bottom/--left/--right 方位类不会被 SFC 自动应用；无 JS 定位、无 Esc 关闭、无 aria-describedby 自动关联。
 
 ### 组合约束
 
@@ -356,13 +356,13 @@
 
 - 不要假设未悬停时 role=tooltip 不在 DOM 中，也不要用 v-if 心智写断言。
 - 不要传 #content 插槽或 v-html 富文本，组件不支持且会忽略 content 插槽。
-- 不要传 v-model:open、trigger、placement 等 props，当前均未声明。
+- 不要传 v-model:open、trigger、placement 等 props，当前均未声明（共享 CSS 虽新增方位类，SFC 不会自动应用）。
 - 不要依赖自动 aria-describedby 或 Esc 关闭。
 
 ### 跨平台及环境适配
 
 - Vue 3 SFC，零依赖（不引入 motion）。
-- React 对应 components/react/tooltip.jsx 使用 motion 挂载/卸载节点；两端 DOM 生命周期不同。
+- React 对应 components/react/tooltip.jsx 使用 motion 挂载/卸载节点；共享 CSS 的方位类仅在 React 端接线，两端 DOM 生命周期不同。
 
 ### 验证事实与缺口
 
@@ -371,8 +371,8 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/tooltip.vue:1-20",
-      "components/css/tooltip.css:1-64"
+      "components/vue/tooltip.vue:1-19",
+      "components/css/tooltip.css:1-100"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
   },
@@ -382,7 +382,7 @@
       "tests/batch-e1b-controls.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-    "scope": "本批 Tooltip 共 5 条用例通过（React 3 + Vue 2）：Vue 内容节点常驻 DOM、$attrs 透传、无 aria-describedby、content 纯文本插值且忽略 content 插槽。"
+    "scope": "本批 30 条用例全部通过；Tooltip 5 条（Vue 2 + React 3）：Vue 内容节点常驻 DOM、$attrs 透传、无 aria-describedby、content 纯文本插值且忽略 content 插槽。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

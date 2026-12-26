@@ -385,13 +385,17 @@ export default function Docs() {
             <section className="showcase__section docs-refresh__component" key={c.name} id={`doc-${c.name}`} tabIndex={-1} aria-labelledby={`title-${c.name}`}>
               <header className="docs-refresh__component-header">
                 <div><p className="docs-refresh__eyebrow">{c.category} / React</p><h2 className="docs__title" id={`title-${c.name}`}>{c.title}</h2></div>
-                <span className="docs-refresh__badge">{spec ? '核心组件' : c.reviewStatus === 'generated-from-source' ? '源码派生' : '旧版参考'}</span>
+                <span className="docs-refresh__badge">{spec ? '核心组件' : c.reviewStatus === 'contract-reviewed' ? '契约已复核' : c.entrySource === 'generated-from-source' ? '源码派生' : '旧版参考'}</span>
               </header>
               {spec ? <CoreExamples key={c.name} name={c.name} /> : <>
                 <p className="docs__desc">{c.description}</p>
-                <p className="docs-refresh__notice">{c.reviewStatus === 'generated-from-source'
-                  ? '源码派生条目：属性、事件与设计变量由组件源码自动提取，未经逐项人工复核；类型列为按默认值推断。'
-                  : '旧版参考条目：以下示例与 API 尚未完成本轮交互和跨端复核。'}</p>
+                <p className="docs-refresh__notice">{c.reviewStatus === 'contract-reviewed'
+                  ? (c.entrySource === 'generated-from-source'
+                    ? '契约已复核（源码派生条目）：API、事件与设计变量读取当前 React 契约；Vue 契约单独核对。本页不提供交互预览。'
+                    : '契约已复核（旧版示例条目）：API、事件与设计变量读取当前 React 契约；JSX 用法为旧版片段，仅供迁移参考。')
+                  : c.reviewStatus === 'generated-from-source'
+                    ? '源码派生条目：属性、事件与设计变量由组件源码自动提取，未经逐项人工复核；类型列为按默认值推断。'
+                    : '旧版参考条目：以下示例与 API 尚未完成本轮交互和跨端复核。'}</p>
                 {hasExamples && <section id={sectionId('examples')} tabIndex={-1} aria-labelledby={`examples-title-${c.name}`}>
                   <h3 className="docs__subtitle" id={`examples-title-${c.name}`}>预览与源码</h3>
                   {(examples[c.name] || []).map((example, index) => <div key={index} className="docs__example">
@@ -402,6 +406,7 @@ export default function Docs() {
               <section className="docs-refresh__reference" id={sectionId('api')} tabIndex={-1} aria-label={`${c.title} API`}>
                 <h3 className="docs__subtitle">API 契约</h3>
                 <p className="docs-refresh__section-note">{spec ? '以下仅为 React 接口，属性与默认值读取本仓库 React 契约。原生透传范围以各属性说明为准。'
+                  : c.reviewStatus === 'contract-reviewed' ? '属性、事件与设计变量读取本仓库 React 契约；Vue 接口需单独核对。'
                   : c.reviewStatus === 'generated-from-source' ? '属性与默认值读取组件源码签名；类型为推断值，未逐项复核。'
                   : '保留原有参考接口；不代表本轮已逐项复核。'}</p>
                 <div className="docs-refresh__table-scroll" tabIndex={0} role="region" aria-label={`${c.title} 属性表`}>
@@ -439,6 +444,7 @@ export default function Docs() {
               </section>}
               {!spec && c.usage && <section className="docs-refresh__reference" id={sectionId('usage')} tabIndex={-1} aria-labelledby={`usage-title-${c.name}`}>
                 <h3 className="docs__subtitle" id={`usage-title-${c.name}`}>JSX 用法</h3>
+                <p className="docs-refresh__section-note">旧版 JSX 用法片段仅供迁移参考；完整接口以当前契约为准。</p>
                 <div className="docs__usage-wrapper"><CopyButton text={c.usage} /><pre className="docs__usage" tabIndex={0}><code>{c.usage}</code></pre></div>
               </section>}
             </section>
@@ -450,7 +456,7 @@ export default function Docs() {
             </section>
           </div>
         </div>
-        <footer className="docs-refresh__footer"><span>WineryUI / React 文档</span><span>{manifest.components.length} 个目录条目 · 其中 {manifest.components.filter(component => component.reviewStatus === 'generated-from-source').length} 项由源码派生</span></footer>
+        <footer className="docs-refresh__footer"><span>WineryUI / React 文档</span><span>{manifest.components.length} 个目录条目 · 其中 {manifest.components.filter(component => component.reviewStatus === 'contract-reviewed').length} 项契约已复核</span></footer>
       </main>
     </div>
   );

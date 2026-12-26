@@ -1024,11 +1024,11 @@
   ],
   "reviewedSourceHashes": {
     "components/css/button.css": "1590690069fba6d0eea6e2c859be5d3a3e71d9bd3a03a74c3c4667cb0b28a1ab",
-    "components/css/checkbox.css": "0ae1fc4ae06f75c55b372cf85dc0ca59555c495da9aba10fee42290c3c2d7cf8",
+    "components/css/checkbox.css": "36601aedb02e50b76cadfac5fca5b1b142548ae1e52b4efeb2ea305d72ce8293",
     "components/css/hairline-card.css": "773c917cfe5eaf5192f7a9916287a74793d26091e1904f5967e494aea036933a",
     "components/css/link.css": "eda0aa557e62dfc3f09d8711871edeaac0aee676db0b1c7a4077dbc82d460475",
     "components/css/switch.css": "e8524de41758254d2540afbbaf1fbc11a4bff3d85bfc35aca5a1500e331296e8",
-    "components/css/tooltip.css": "013211d0257fb171fd0cc28bcae2ffa52af3c1ea8dec96ce0f299a24dad2e1fe",
+    "components/css/tooltip.css": "e522083a719321b8fa68224e85fc00034b77689a48abee586f7cf86a2bea4245",
     "docs/ai/contract-schema.json": "13420575db20bc54e0037f642533ff3824b0b5652f7d5f0b2f6a23c745e459b2",
     "package.json": "4b7ee68ded693c567b451ca04b04c6afdbbe3f5c69ac3e7160ae5735e74b2b7e",
     "showcase/src/App.jsx": "7373097d65a3245288cc61fbf6c961eca048dfcec5ad054337eb237aa643dd88",

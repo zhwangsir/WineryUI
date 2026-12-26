@@ -9,7 +9,17 @@ let selectIdCounter = 0;
  * 无障碍：键盘导航（↑↓/Enter/Escape）、aria-activedescendant、焦点管理、aria-controls。
  * Motion 微交互：展开时 slide-down + fade，收起时 slide-up + fade，navigation 档 200ms。
  */
-export function Select({ options = [], value, defaultValue, onChange, placeholder = "请选择", label, ...rest }) {
+export function Select({
+  options = [],
+  value,
+  defaultValue,
+  onChange,
+  placeholder = "请选择",
+  label,
+  disabled = false,
+  className,
+  ...rest
+}) {
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [inner, setInner] = useState(defaultValue);
@@ -21,8 +31,23 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
   const id = useRef(`wui-select-${++selectIdCounter}`);
   const navigation = { duration: 0.2, ease: [0.16, 1, 0.3, 1] };
   const noAnim = { duration: 0 };
+  const list = Array.isArray(options) ? options : [];
+  const labelId = `${id.current}-label`;
 
-  const current = options.find((o) => o.value === selected);
+  const current = list.find((o) => o.value === selected);
+
+  const findEnabledIndex = (start, step) => {
+    for (let i = start; i >= 0 && i < list.length; i += step) {
+      if (!list[i] || !list[i].disabled) return i;
+    }
+    return -1;
+  };
+
+  useEffect(() => {
+    if (!disabled) return;
+    setOpen(false);
+    setActiveIndex(-1);
+  }, [disabled]);
 
   useEffect(() => {
     if (!open) {
@@ -42,12 +67,14 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
   useEffect(() => {
     if (open) {
       listboxRef.current?.focus();
-      const selIdx = options.findIndex((o) => o.value === selected);
-      setActiveIndex(selIdx >= 0 ? selIdx : 0);
+      const selIdx = list.findIndex((o) => o.value === selected);
+      const initial = selIdx >= 0 && list[selIdx] && !list[selIdx].disabled ? selIdx : findEnabledIndex(0, 1);
+      setActiveIndex(initial);
     }
   }, [open]);
 
   const handleTriggerKeyDown = (e) => {
+    if (disabled) return;
     if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       if (!open) setOpen(true);
@@ -55,27 +82,36 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
   };
 
   const handleListboxKeyDown = (e) => {
+    if (disabled) return;
     switch (e.key) {
-      case "ArrowDown":
+      case "ArrowDown": {
         e.preventDefault();
-        setActiveIndex((i) => Math.min(i + 1, options.length - 1));
+        const next = activeIndex < 0 ? findEnabledIndex(0, 1) : findEnabledIndex(activeIndex + 1, 1);
+        if (next >= 0) setActiveIndex(next);
         break;
-      case "ArrowUp":
+      }
+      case "ArrowUp": {
         e.preventDefault();
-        setActiveIndex((i) => Math.max(i - 1, 0));
+        const prev = findEnabledIndex(activeIndex < 0 ? list.length - 1 : activeIndex - 1, -1);
+        if (prev >= 0) setActiveIndex(prev);
         break;
-      case "Home":
+      }
+      case "Home": {
         e.preventDefault();
-        setActiveIndex(0);
+        const first = findEnabledIndex(0, 1);
+        if (first >= 0) setActiveIndex(first);
         break;
-      case "End":
+      }
+      case "End": {
         e.preventDefault();
-        setActiveIndex(options.length - 1);
+        const last = findEnabledIndex(list.length - 1, -1);
+        if (last >= 0) setActiveIndex(last);
         break;
+      }
       case "Enter":
       case " ":
         e.preventDefault();
-        if (activeIndex >= 0 && activeIndex < options.length) pick(options[activeIndex]);
+        if (activeIndex >= 0 && activeIndex < list.length) pick(list[activeIndex]);
         break;
       case "Escape":
         e.preventDefault();
@@ -89,6 +125,7 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
   };
 
   const pick = (o) => {
+    if (disabled || !o || o.disabled) return;
     setInner(o.value);
     onChange?.(o.value);
     setOpen(false);
@@ -96,16 +133,23 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
   };
 
   return (
-    <div className="wui-select" ref={rootRef} {...rest}>
-      {label ? <span className="wui-select__label">{label}</span> : null}
+    <div
+      ref={rootRef}
+      {...rest}
+      className={["wui-select", disabled ? "wui-select--disabled" : "", className].filter(Boolean).join(" ")}
+      aria-disabled={disabled || undefined}
+    >
+      {label ? <span id={labelId} className="wui-select__label">{label}</span> : null}
       <button
         ref={triggerRef}
         type="button"
         className="wui-select__trigger"
+        disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={`${id.current}-listbox`}
-        onClick={() => setOpen(!open)}
+        aria-labelledby={label ? labelId : undefined}
+        onClick={() => { if (!disabled) setOpen((prev) => !prev); }}
         onKeyDown={handleTriggerKeyDown}
       >
         <span className={current ? "wui-select__value" : "wui-select__placeholder"}>
@@ -129,18 +173,26 @@ export function Select({ options = [], value, defaultValue, onChange, placeholde
             transition={reduced ? noAnim : navigation}
             style={{ transformOrigin: "top center" }}
           >
-            {options.map((o, i) => (
-              <li
-                key={String(o.value)}
-                id={`${id.current}-option-${i}`}
-                role="option"
-                aria-selected={o.value === selected}
-                className={"wui-select__option" + (o.value === selected ? " wui-select__option--selected" : "")}
-                onClick={() => pick(o)}
-              >
-                {o.label}
-              </li>
-            ))}
+            {list.map((o, i) => {
+              const optionDisabled = Boolean(o && o.disabled);
+              return (
+                <li
+                  key={String(o.value)}
+                  id={`${id.current}-option-${i}`}
+                  role="option"
+                  aria-selected={o.value === selected}
+                  aria-disabled={optionDisabled || undefined}
+                  className={
+                    "wui-select__option" +
+                    (o.value === selected ? " wui-select__option--selected" : "") +
+                    (optionDisabled ? " wui-select__option--disabled" : "")
+                  }
+                  onClick={() => pick(o)}
+                >
+                  {o.label}
+                </li>
+              );
+            })}
           </motion.ul>
         ) : null}
       </AnimatePresence>

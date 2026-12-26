@@ -2,8 +2,8 @@
   "$schema": "../contract-schema.json",
   "schemaVersion": 1,
   "platform": "vue",
-  "reviewedAt": "2026-12-19T16:30:00+08:00",
-  "reviewedRevision": "E1 批源码复核；身份以 reviewedSourceHashes 为准",
+  "reviewedAt": "2026-12-26T18:55:00+08:00",
+  "reviewedRevision": "E1b 批源码复核；2026-12-26 同步共享 Tooltip CSS 方位类与测试口径，指纹随共享 CSS 更新",
   "entries": [
     {
       "id": "component.slider",
@@ -450,7 +450,7 @@
       "kind": "component",
       "name": "Tooltip",
       "title": "Tooltip",
-      "description": "纯 CSS 文字提示：内容节点始终渲染在触发器前方，通过 .wui-tooltip:hover / :focus-within 控制 opacity 显隐，固定顶部居中。",
+      "description": "纯 CSS 文字提示：内容节点始终渲染在触发器前方，通过 .wui-tooltip:hover / :focus-within 控制 opacity 显隐，默认顶部居中（共享 CSS 另有 --bottom/--left/--right 方位类，仅 React 端接线）。",
       "sourceFiles": [
         "components/vue/tooltip.vue",
         "components/css/tooltip.css",
@@ -544,7 +544,7 @@
         "无响应式状态：role=tooltip 节点从首次渲染起就常驻 DOM。",
         "默认 opacity: 0 + pointer-events: none；.wui-tooltip:hover 或 :focus-within 时 opacity: 1。",
         "过渡时长/曲线取 --winery-motion-status-duration / --winery-motion-status-easing；prefers-reduced-motion: reduce 时 transition: none。",
-        "无 placement、无 JS 定位、无 Esc 关闭、无 aria-describedby 自动关联。"
+        "无 placement prop：固定默认顶部居中，共享 CSS 的 --bottom/--left/--right 方位类不会被 SFC 自动应用；无 JS 定位、无 Esc 关闭、无 aria-describedby 自动关联。"
       ],
       "composition": [
         "与 React Tooltip 的关键差异：React 端关闭时节点不挂载（AnimatePresence 卸载），Vue 端始终挂载；写跨端测试或读屏逻辑时不可假设节点不存在。",
@@ -607,19 +607,19 @@
       "prohibited": [
         "不要假设未悬停时 role=tooltip 不在 DOM 中，也不要用 v-if 心智写断言。",
         "不要传 #content 插槽或 v-html 富文本，组件不支持且会忽略 content 插槽。",
-        "不要传 v-model:open、trigger、placement 等 props，当前均未声明。",
+        "不要传 v-model:open、trigger、placement 等 props，当前均未声明（共享 CSS 虽新增方位类，SFC 不会自动应用）。",
         "不要依赖自动 aria-describedby 或 Esc 关闭。"
       ],
       "adaptation": [
         "Vue 3 SFC，零依赖（不引入 motion）。",
-        "React 对应 components/react/tooltip.jsx 使用 motion 挂载/卸载节点；两端 DOM 生命周期不同。"
+        "React 对应 components/react/tooltip.jsx 使用 motion 挂载/卸载节点；共享 CSS 的方位类仅在 React 端接线，两端 DOM 生命周期不同。"
       ],
       "verification": {
         "sourceReview": {
           "status": "reviewed",
           "locators": [
-            "components/vue/tooltip.vue:1-20",
-            "components/css/tooltip.css:1-64"
+            "components/vue/tooltip.vue:1-19",
+            "components/css/tooltip.css:1-100"
           ],
           "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
         },
@@ -629,7 +629,7 @@
             "tests/batch-e1b-controls.test.jsx"
           ],
           "command": "npx vitest run tests/batch-e1b-controls.test.jsx",
-          "scope": "本批 Tooltip 共 5 条用例通过（React 3 + Vue 2）：Vue 内容节点常驻 DOM、$attrs 透传、无 aria-describedby、content 纯文本插值且忽略 content 插槽。"
+          "scope": "本批 30 条用例全部通过；Tooltip 5 条（Vue 2 + React 3）：Vue 内容节点常驻 DOM、$attrs 透传、无 aria-describedby、content 纯文本插值且忽略 content 插槽。"
         },
         "aiGeneratedExecution": {
           "status": "not-run",
@@ -1375,7 +1375,7 @@
     "components/vue/alert.vue": "77ed398484726c7e5997610e1da6c8e920e1e5bc5444bba1d5f92fb99bae69d3",
     "components/css/slider.css": "7631a134cd5d41654242e51ff1b142c0b20e9f90d934ca55adf841a78a33362c",
     "components/css/rate.css": "bdaa3ab83dfa512bd6a9cf2922277b152fafef98cd705e8a329bc3f6f57699e6",
-    "components/css/tooltip.css": "013211d0257fb171fd0cc28bcae2ffa52af3c1ea8dec96ce0f299a24dad2e1fe",
+    "components/css/tooltip.css": "e522083a719321b8fa68224e85fc00034b77689a48abee586f7cf86a2bea4245",
     "components/css/popover.css": "83952f3888ecb1fa7db61dbcfdf8f4e28170b9b1d41a9a7c6c6e8bbace38e0fd",
     "components/css/dropdown.css": "04aab0240d9859e4ee6a41fc717e415f31ef78a502fe1f896db33a9810e223ef",
     "components/css/alert.css": "9bab8368a62e664c9b0703ca1f8976016c01d081cbc1525a67eee8ae1d2b425d",

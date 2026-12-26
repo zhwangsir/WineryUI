@@ -270,14 +270,15 @@
 
 ### 何时不用
 
-- max 可能为 0 且 value 也为 0 时需外部兜底：pct 为 NaN，文本显示「NaN%」，且 CSSOM 会拒绝 NaN% 宽度（保留旧内联宽度或为空）。
 - 需要不确定进度（indeterminate）、环形进度、分段进度或自定义填充色时不要使用。
+- 需要通过 $attrs 覆盖 role、aria-valuenow、aria-valuemin 或 aria-valuemax 时不要使用：显式绑定写在 v-bind="$attrs" 之后。
 
 ### 所需上下文
 
 - 应用入口加载 tokens/dist/wineryui.css；SFC 引入 ../css/progress.css。
-- SFC 默认导出；defineOptions({ inheritAttrs: false })，根节点末尾 v-bind="$attrs"。
-- 不传 label 时无默认 aria-label，可经 $attrs 传入 aria-label。
+- SFC 默认导出；defineOptions({ inheritAttrs: false })，根节点先 v-bind="$attrs" 再绑定显式 ARIA 属性。
+- 不传 label 且未提供 aria-label 时默认 aria-label="进度"；$attrs 中的 aria-label 优先于 label。
+- value/max 经 Number 转换，非有限数回退；max 仅保留 >0 的有效值，aria-valuenow 与 pct 均夹取到 [0, effectiveMax]。
 
 ### 真实导入与路径基准
 
@@ -297,11 +298,11 @@
 
 ### 属性与默认值
 
-- {"name":"value","type":"Number","default":"0","notes":"当前进度值；原样写入 aria-valuenow（不夹取），仅用于计算填充比例。"}
-- {"name":"max","type":"Number","default":"100","notes":"最大值，写入 aria-valuemax；pct = Math.max(0, Math.min(100, (value / max) * 100))。max=0 且 value=0 时 pct 为 NaN。"}
-- {"name":"label","type":"String","default":"undefined","notes":"truthy 时渲染 .wui-progress__label（CSS text-transform: uppercase），同时作为根节点 aria-label。"}
+- {"name":"value","type":"Number","default":"0","notes":"经 Number() 转有限数（非有限回退 0），再夹取到 [0, effectiveMax] 用于 aria-valuenow 与填充比例。"}
+- {"name":"max","type":"Number","default":"100","notes":"经 Number() 转有限数；仅保留 >0 的有效值作为 effectiveMax，否则为 0（此时 pct=0、aria-valuenow=0、aria-valuemax=0）。"}
+- {"name":"label","type":"String","default":"undefined","notes":"truthy 时渲染 .wui-progress__label（CSS text-transform: uppercase）；未传非空 aria-label 时作为根节点 aria-label 的回退名称。"}
 - {"name":"showValue","type":"Boolean","default":"false","notes":"true 时渲染 Math.round(pct) + \"%\"；label 或 showValue 任一为真即渲染 .wui-progress__meta。模板中可用 kebab-case show-value。"}
-- {"name":"$attrs","type":"原生 div 属性、class、style","default":"未提供","notes":"inheritAttrs: false + 根节点末尾 v-bind=\"$attrs\"；可透传 id/data-*/class，并可覆盖 aria-label、role、aria-valuenow 等。"}
+- {"name":"$attrs","type":"原生 div 属性、class、style","default":"未提供","notes":"inheritAttrs: false + 根节点 v-bind=\"$attrs\"；class/id/style/data-* 透传；aria-label 会参与 resolvedLabel（优先于 label）。显式 :role/:aria-valuenow/:aria-valuemin/:aria-valuemax/:aria-label 位于 v-bind 之后，因此 $attrs 不能覆盖这些绑定。"}
 
 ### 事件签名
 
@@ -313,10 +314,10 @@
 
 ### 状态契约
 
-- pct = computed(() => Math.max(0, Math.min(100, (props.value / props.max) * 100)))。
-- ARIA：role="progressbar"，aria-valuemin=0，aria-valuemax=max，aria-valuenow=value（越界原样暴露，与视觉填充不一致）。
-- 填充层 :style="{ width: pct + '%' }"，走 CSS transition: width var(--winery-motion-surface-duration) var(--winery-motion-surface-easing)。
-- 当 pct 从合法值变为 NaN 时，style.width = 'NaN%' 被 CSSOM 拒绝，元素保留上一次合法内联宽度（若初始即 NaN% 则 style.width 为空）。
+- effectiveMax = computed(() => Number(props.max) 有限且 >0 ? 该值 : 0)；ariaNow 对 Number(props.value)（非有限回退 0）夹取到 [0, effectiveMax]，effectiveMax<=0 时为 0。
+- pct = effectiveMax > 0 ? ariaNow / effectiveMax * 100 : 0。
+- ARIA：role="progressbar"，aria-valuemin=0，aria-valuemax=effectiveMax，aria-valuenow=ariaNow，aria-label=resolvedLabel（$attrs["aria-label"] 非空优先，其次 label，否则 "进度"）。
+- 填充层 :style="{ width: pct + "%" }"，走 CSS transition: width var(--winery-motion-surface-duration) var(--winery-motion-surface-easing)；pct 始终为有限数（无 NaN%）。
 - @media (prefers-reduced-motion: reduce) 下 .wui-progress__fill { transition: none; }。
 
 ### 组合约束
@@ -339,20 +340,20 @@
 
 ### 允许定制
 
-- 支持 value / max / label / showValue 与 $attrs；无 --wui-* 局部变量。
+- 支持 value / max / label / showValue 与 $attrs（class/id/style/data-*/aria-label）；无 --wui-* 局部变量。
 - CSS 末尾的 .wui-progress--large / --small / --striped / --animated 无对应 prop；且 --striped / --animated 选择未使用的 .wui-progress__bar（实际类名为 __fill），属于失效规则。
 
 ### 禁止做法
 
-- 不要在未兜底时传入 :max="0" 且 :value="0"，会显示「NaN%」并残留旧填充宽度。
-- 不要假设 aria-valuenow 已夹取到 [0, max]，源码原样输出 value。
+- 不要依赖 $attrs 覆盖 role、aria-valuenow、aria-valuemin、aria-valuemax；aria-label 仅通过组件内部 resolvedLabel 生效。
+- 不要传 NaN、Infinity 或负数 max 期待特殊效果：组件会回退为 0 并显示 0%。
 - 不要传 status、strokeColor、type="circle" 或 indeterminate 等未实现属性。
 - 不要期待 Vue 端有 motion 动画参数或默认插槽。
 
 ### 跨平台及环境适配
 
-- 仅限 Vue 3 Web 路径。
-- React 对应 components/react/progress.jsx 使用 motion scaleX 动画且不透传 $attrs/rest。
+- 仅限 Vue 3 Web 路径；使用 CSS width transition。
+- React 对应 components/react/progress.jsx 同样做有限数与夹取处理、默认「进度」并通过 rest 透传 id/style/data-*，但使用 motion scaleX 动画；React 的 aria-label 经顶层 prop 传入，Vue 经 $attrs。
 
 ### 验证事实与缺口
 
@@ -361,7 +362,7 @@
   "sourceReview": {
     "status": "reviewed",
     "locators": [
-      "components/vue/progress.vue:1-35",
+      "components/vue/progress.vue:1-55",
       "components/css/progress.css:1-66"
     ],
     "identity": "以顶层 reviewedSourceHashes 绑定本轮读取内容"
@@ -372,7 +373,7 @@
       "tests/batch-e2b-feedback.test.jsx"
     ],
     "command": "npx vitest run tests/batch-e2b-feedback.test.jsx",
-    "scope": "本批 Progress 共 5 条用例通过（React 3 + Vue 2）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度计算、$attrs 透传、越界 aria-valuenow 不夹取与 NaN% 残留旧宽度现状。"
+    "scope": "本批 35 条用例全部通过；Progress 5 条（Vue 2 + React 3）：Vue progressbar ARIA、label/showValue 四舍五入、填充宽度与 $attrs 透传、越界与零 max 安全夹取。"
   },
   "aiGeneratedExecution": {
     "status": "not-run",

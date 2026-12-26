@@ -373,33 +373,72 @@ describe("Tooltip (React + Vue)", () => {
     await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
   });
 
-  it("React Tooltip 内联鼠标/焦点处理器覆盖 rest 中的同名回调（源码现状）", () => {
+  it("React Tooltip composes external handlers and closes on Escape", async () => {
     const onMouseEnter = vi.fn();
+    const onMouseLeave = vi.fn();
     const onFocus = vi.fn();
+    const onBlur = vi.fn();
+    const onKeyDown = vi.fn();
     render(
-      <ReactTooltip content="提示" onMouseEnter={onMouseEnter} onFocus={onFocus} data-testid="tip">
+      <ReactTooltip
+        content="提示"
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        onFocus={onFocus}
+        onBlur={onBlur}
+        onKeyDown={onKeyDown}
+        data-testid="tip"
+      >
         <button type="button">触发</button>
       </ReactTooltip>
     );
     const root = screen.getByTestId("tip");
+    const button = screen.getByRole("button", { name: "触发" });
     fireEvent.mouseEnter(root);
-    fireEvent.focus(screen.getByRole("button", { name: "触发" }));
+    expect(onMouseEnter).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
-    expect(onMouseEnter).not.toHaveBeenCalled();
-    expect(onFocus).not.toHaveBeenCalled();
+    fireEvent.keyDown(root, { key: "Escape" });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+    fireEvent.focus(button);
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    fireEvent.blur(button);
+    expect(onBlur).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+    fireEvent.mouseEnter(root);
+    fireEvent.mouseLeave(root);
+    expect(onMouseLeave).toHaveBeenCalledTimes(1);
   });
 
-  it("React Tooltip 同时提供命名与默认导出，且触发器不自动关联 aria-describedby", () => {
+  it("React Tooltip links trigger via aria-describedby, merges existing ids, and supports placement", async () => {
     expect(ReactTooltip).toBe(ReactTooltipNamed);
-    render(
+    const { rerender } = render(
       <ReactTooltip content="帮助">
+        <button type="button" aria-label="帮助按钮" aria-describedby="external-hint">?</button>
+      </ReactTooltip>
+    );
+    const button = screen.getByRole("button", { name: "帮助按钮" });
+    expect(button).toHaveAttribute("aria-describedby", "external-hint");
+    fireEvent.mouseEnter(document.querySelector(".wui-tooltip"));
+    const tip = screen.getByRole("tooltip");
+    expect(tip).toHaveClass("wui-tooltip__content--top");
+    expect(tip.id).not.toBe("");
+    expect(button).toHaveAttribute("aria-describedby", "external-hint " + tip.id);
+    expect(tip.querySelector(".wui-tooltip__arrow")).not.toBeNull();
+    fireEvent.mouseLeave(document.querySelector(".wui-tooltip"));
+    await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
+    expect(button).toHaveAttribute("aria-describedby", "external-hint");
+
+    rerender(
+      <ReactTooltip content="帮助" placement="bottom">
         <button type="button" aria-label="帮助按钮">?</button>
       </ReactTooltip>
     );
     fireEvent.mouseEnter(document.querySelector(".wui-tooltip"));
-    const tip = screen.getByRole("tooltip");
-    expect(screen.getByRole("button", { name: "帮助按钮" })).not.toHaveAttribute("aria-describedby");
-    expect(tip.id).toBe("");
+    const bottomTip = screen.getByRole("tooltip");
+    expect(bottomTip).toHaveClass("wui-tooltip__content--bottom");
+    expect(bottomTip.style.transformOrigin).toBe("top center");
   });
 
   it("Vue Tooltip 内容节点始终常驻 DOM，由 CSS hover / focus-within 控制显隐", async () => {
