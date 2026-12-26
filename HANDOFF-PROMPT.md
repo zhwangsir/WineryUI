@@ -63,11 +63,11 @@ WineryUI 是个人 UI 组件库与前端风格库：tokens · components · show
 
 ### 验证结果
 
-- 全量测试：1132/1132 通过（48 个文件，vitest 1039.57s，2026-12-21）
-- 分步验收（2026-12-21）：全量测试 + 静态门禁（AI 索引 / 选型索引 / DESIGN.md / 规则审计 / 组件令牌 / 令牌门禁 / evals）+ 生产构建全部通过；因 NAS SMB 慢与单次命令时限，未在单次 `npm run check` 会话内完成
+- 全量测试：1132/1132 通过（48 个文件，vitest 1314.92s，2026-12-24，图表修复后）
+- 分步验收（2026-12-21 基线，2026-12-24 修复后复跑，2026-12-26 再复核）：全量测试 + 静态门禁（AI 索引 / 选型索引 / DESIGN.md / 规则审计 / 组件令牌 / 令牌门禁 / evals）+ 生产构建全部通过；因 NAS SMB 慢与单次命令时限，未在单次 `npm run check` 会话内完成
 - 原子构建：48.43s，13 入口页 / 271 本地资源引用，`showcase/dist` 已原子替换
 - evals：198 条契约 0 error / 0 warning；离线规则审计 12 条 0 未通过；令牌门禁通过（185 处历史登记不变）
-- 浏览器复验：动效页第 05 节七条全部工作，0 控制台错误；Tone UI 密度/圆角/玻璃在默认/compact/spacious 实测计算样式正确、0 控制台错误（2026-12-16）；图表层已做真实 Chromium 视觉回归（2026-12-21，1280/390/320 视口，0 控制台错误；发现 4 项视觉/可读性观察，见 `research/CHART-LAYER-20261221.md` 第 6 节）
+- 浏览器复验：动效页第 05 节七条全部工作，0 控制台错误；Tone UI 密度/圆角/玻璃在默认/compact/spacious 实测计算样式正确、0 控制台错误（2026-12-16）；图表层 4 项视觉回归问题（窄屏轴文字过小、LineChart 右端提示框越界、BarChart 横向提示框压柱端、DonutChart 提示框遮中心/越界）已修复，并经 1280/390/320 真实 Chromium 复验通过（2026-12-24、2026-12-26），0 控制台错误、0 失败请求，详见 `research/CHART-LAYER-20261221.md` 第 7 节
 
 ## 三、文件清单
 
@@ -194,11 +194,11 @@ node scripts/build-selection-index.mjs --check  # 选型索引校验
 
 ## 六、待办 / 未验证
 
-- 图表层仅有 4 个基础组件（Sparkline / LineChart / BarChart / DonutChart），雷达、热力、树图等未建；图表真实浏览器视觉回归已完成并记录 4 项问题待确认是否修复（见 CHART-LAYER 第 6 节）；虚拟滚动、富文本、拖拽看板等复杂交互组件未建
-- 注册表 `meta.ai.status` 仍是旧口径（5 core + 83 legacy），以 `docs/ai/index.json` 与 `docs/ai/selection-index.json` 为准
+- 图表层仅有 4 个基础组件（Sparkline / LineChart / BarChart / DonutChart），雷达、热力、树图等未建；4 项视觉回归问题已修复并复验（见 CHART-LAYER 第 7 节）；虚拟滚动、富文本、拖拽看板等复杂交互组件未建
+- 注册表 `meta.ai.status` 与 `docs/manifest.json` 的 `reviewStatus` 仍是旧口径（5 core + 83 legacy），以 `docs/ai/index.json` 与 `docs/ai/selection-index.json` 为准
 - 存量 185 处硬编码未改（改它们会动视觉，需新增令牌并重跑主题复验）；存量组件多数未接 `--winery-layout-density-*`
 - MCP 未做真实客户端端到端实测；读屏、触屏、Flutter 与多尺寸视觉回归覆盖有限
-- 未提交 git（用户未要求）；工作区约 487 条未提交/未跟踪改动，`docs/ai/` 整目录未跟踪
+- 已提交并推送 GitHub 公开仓库 `zhwangsir/WineryUI`（`main`）；图表修复基线提交 `ece2008`，文档状态同步见其后提交，工作区干净
 
 ## 七、接手后第一步
 

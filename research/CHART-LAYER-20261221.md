@@ -100,5 +100,6 @@
 
 - **真实浏览器方法**：最终构建 `showcase/dist`（docs-DcE6AU7H.js）经 `npm run preview` 服务；桌面 1280×720 为会话内置 Chromium Browser，窄屏为同源真实布局 iframe 390×844 / 320×844；指针交互使用真实鼠标事件，逐项读取 DOM 矩形与 computed style，控制台无 warn/error。
 - **修复后回归**：`npx vitest run tests/batch-charts-a.test.jsx tests/batch-charts-b.test.jsx` 86/86 通过；最终全量 `npx vitest run --reporter=dot`：**48 个测试文件、1132/1132 通过**（耗时 1314.92s）；`build-ai-index --check` 88 组件，selection-index 88 项全部 `contract-reviewed`，evals 198 条契约 0 error / 0 warning，离线规则审计 12 条 0 未通过，DESIGN.md 结构校验通过。
-- **构建与收尾**：最终 `showcase/dist` 构建成功（13 个入口页面 / 271 个本地资源引用通过），未推送、未部署、未发布。
+- **构建与收尾**：最终 `showcase/dist` 构建成功（13 个入口页面 / 271 个本地资源引用通过），未推送、未部署、未发布；后续 2026-12-26 已随 `ece2008` 提交并推送至 GitHub 公开仓库 `zhwangsir/WineryUI`（`main`）。
+- **2026-12-26 再复验**：图表测试 `tests/batch-charts-a.test.jsx` + `tests/batch-charts-b.test.jsx` 86/86 通过；静态门禁全部通过（AI 索引入口 88 组件、selection-index 88 项全部 `contract-reviewed`、DESIGN.md 生成与结构校验、离线规则审计 12 条 0 未通过、组件令牌 88 个、令牌门禁 185 处登记一致、evals 198 条契约 0 error / 0 warning）。真实内置 Chromium（1280×720，以及同源 390×844 / 320×844 iframe）复测四项修复：LineChart/BarChart 窄屏 viewBox 为 318×159 与 248×124，轴文字有效字号 12px，X 标签无重叠；LineChart 首点/次末点/末点及面积示例末点提示框均在 SVG 与卡片内（末点 `overSvgRight=0`、距卡片右缘 20px）；BarChart 横向提示框与柱体重叠 0px（垂直间距约 0.002px），三档均在卡片内；DonutChart 桌面两例 5 个扇区及 390/320 首例 3 个扇区提示框均未超出 SVG，中心数值与标签遮挡面积 0，320 下图例换行至环图下方且 `scrollWidth=320`。全程 0 console warn/error、0 失败或 4xx/5xx 请求。
 

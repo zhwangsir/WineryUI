@@ -4,7 +4,7 @@ AI 优先的跨平台设计与实现系统：用自研设计令牌、真实组�
 
 **从 [AI 使用入口](docs/ai/README.md) 或 `llms.txt` 开始。** 机器索引与人读目录由真实 registry、manifest、动效目录和同源示例生成；实际支持端、生成复现与未验证环境见 `docs/ai/verification.json`，不能从源码存在推断四端完成。
 
-当前主线：React/Vue 的 Button、TextField、Switch、Modal、Tabs 及有界高价值效果。其余登记项明确待复核；Vanilla 以真实模板能力为限，Flutter 尚无本机编译运行证据。下面旧路线/进展保留为历史，不是当前验收。
+当前状态：88 个组件（React + Vue + 共享 CSS 三端，88/88 契约已复核）、5 套主题、31 条动效元数据与 31 个配方、33 个契约包、只读 MCP 服务与离线设计门禁；图表层含 Sparkline / LineChart / BarChart / DonutChart。Vanilla 以真实模板能力为限，Flutter 尚无本机编译运行证据。下面旧路线/进展保留为历史，不是当前验收。
 
 资料校验：`node scripts/build-ai-index.mjs --check`。它只验证来源与派生产物一致，不能替代生成用例、行为测试和真实页面。当前完整证据与接力状态见 `PROGRESS.md`。
 
